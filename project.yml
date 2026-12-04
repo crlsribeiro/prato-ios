@@ -1,0 +1,108 @@
+name: Prato
+
+options:
+  deploymentTarget:
+    iOS: "18.0"
+  developmentLanguage: en
+  createIntermediateGroups: true
+  generateEmptyDirectories: true
+
+configs:
+  Dev: debug
+  QA: release
+  Prod: release
+
+configFiles:
+  Dev: Config/Dev.xcconfig
+  QA: Config/QA.xcconfig
+  Prod: Config/Prod.xcconfig
+
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    SWIFT_STRICT_CONCURRENCY: complete
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+    LOCALIZATION_PREFERS_STRING_CATALOGS: YES
+    SWIFT_EMIT_LOC_STRINGS: YES
+
+packages:
+  Core:
+    path: Packages/Core
+  DesignSystem:
+    path: Packages/DesignSystem
+
+targets:
+  Prato:
+    type: application
+    platform: iOS
+    sources:
+      - path: App
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: $(APP_DISPLAY_NAME)
+        CFBundleDevelopmentRegion: en
+        CFBundleLocalizations: [en, pt-BR]
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        AppEnvironment: $(APP_ENV)
+        UILaunchScreen:
+          UIColorName: LaunchBackground
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UIUserInterfaceStyle: Dark
+    settings:
+      base:
+        TARGETED_DEVICE_FAMILY: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+    dependencies:
+      - package: Core
+      - package: DesignSystem
+
+  PratoTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: AppTests
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(BASE_BUNDLE_ID).tests
+        GENERATE_INFOPLIST_FILE: YES
+    dependencies:
+      - target: Prato
+
+schemes:
+  Prato-Dev:
+    build:
+      targets:
+        Prato: all
+        PratoTests: [test]
+    run:
+      config: Dev
+    test:
+      config: Dev
+      gatherCoverageData: true
+      targets:
+        - PratoTests
+    archive:
+      config: Dev
+
+  Prato-QA:
+    build:
+      targets:
+        Prato: all
+    run:
+      config: QA
+    archive:
+      config: QA
+
+  Prato-Prod:
+    build:
+      targets:
+        Prato: all
+    run:
+      config: Prod
+    archive:
+      config: Prod
