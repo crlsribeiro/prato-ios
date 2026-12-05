@@ -230,3 +230,31 @@ Uma entrada por tarefa. Cada tarefa = uma branch = um PR (squash em `develop`).
   - `CameraScreen` recebe `onPhoto` e a sessão do preview por parâmetro; quem monta é o roteador da 1a-14.
 - **Débitos criados:** corte de 3 s da sessão; flash.
 - **Pendências:** a tela não está ligada ao `RootView` (1a-14). Próxima: 1a-10.
+
+## 2026-12-05 — Fatia 1a / Tarefa 1a-10 (PlateViewModel)
+
+- **Branch / PR:** `feat/plate-view-model` · PR #18
+- **O que foi feito:**
+  - `PlateViewModel` (`@MainActor @Observable`) com as fases A (`choosing`), B (`needsWeight`) e C (`result`), estado em `ViewState<Result>` (`idle` nas fases A/B, `loaded` com o resultado, `failed(.calculationFailed)` com o chip problemático em `problemFood`). Usa as regras do Core: `WeightInput` (só peso válido muda o prato, RN6), `NutritionCalculator`/`PortionSplitter` (porção Pouco/Normal/Bastante), `SpokenSummary` (RN9) e `SpeechPolicy` (RN10, RN11).
+  - Resultado novo: `successCount` (gatilho do haptic `.success`) e fala pela política (sem fone → `.respectSilentSwitch`, fone → `.playEvenIfSilent`, VoiceOver → só anúncio, ajuste desligado ou ligação → nada). Recálculo (chips, porção ou peso) não fala, para a voz se estiver falando e acende `hasUnheardResult` (ponto verde). "Ouvir de novo" fala o resultado atual ou para a voz se estiver falando. Tirar todos os chips volta à fase A.
+  - Grade: 12 quick picks + alimentos escolhidos no "Adicionar" ao fim; `foods(in:)` para o sheet. Confirmar salva o `MealRecord` (data da foto, miniatura, itens, `catalogVersion`) só com resultado (RN15); falha vira `saveError = .storageFailed` e o resultado continua na tela.
+  - Portas `SpeechSpeaking` e `AudioContextProviding` (contrato da arquitetura) e `PlateEnvironment` (dependências injetadas: catálogo, repositório, voz, contexto de áudio, ajuste "Falar resultado", gerador de id).
+  - `SpokenText`: frase falada a partir do String Catalog (`speech.weighed`, `speech.photo`, en + pt-BR) e idioma da voz pelo idioma do app.
+- **Arquivos alterados:**
+  - `App/Sources/Features/Plate/`: `PlateViewModel.swift`, `PlateEnvironment.swift`, `SpokenText.swift`
+  - `App/Sources/Services/Speech/SpeechSpeaking.swift`
+  - `App/Resources/Localizable.xcstrings`
+  - `AppTests/Plate/`: `PlateViewModelTests.swift` (cenários), `PlateViewModelBehaviorTests.swift`, `SpokenTextTests.swift`; `AppTests/Support/PlateFakes.swift`
+- **Testes adicionados (critério coberto):**
+  - `PlateViewModelTests` (6 cenários BDD, Dado/Quando/Então, tag `acceptance`): **"Resultado com peso digitado"** (arroz + feijão + frango, 482 g → 590 kcal, 60/71/5 g, selo com peso, haptic, fala uma vez); **"Peso em quilos"** ("0,482" → 482 g); **"Peso fora da faixa"** ("5000": nada calculado, falado nem vibrado); **"Corrigir alimentos"** (macarrão → batata recalcula, não fala, ponto verde; "Ouvir de novo" fala o novo resultado); **"Modo silencioso sem fone"** (`.respectSilentSwitch`, haptic, fase C com "Ouvir de novo"); **"VoiceOver ativo"** (um anúncio, nenhuma voz, mesmo depois de recalcular).
+  - `PlateViewModelBehaviorTests` (17 testes, 18 casos): fases A e B; fone toca mesmo no silencioso; ajuste desligado (sem fala, com haptic, replay funciona); ligação; "Ouvir de novo" durante a fala para; mudar o peso não fala (RN11); porção Bastante; tirar todos os chips volta à fase A; peso vazio/ilegível; alimento sem valor na tabela (erro, chip marcado, tirar resolve); adicionar do "Mais"; grupos; confirmar salva o snapshot; confirmar sem resultado não salva (RN15); falha ao salvar; cancelar para a voz.
+  - `SpokenTextTests` (4 testes, 7 casos): frases pt-BR iguais ao design (com peso e só foto), frase em inglês, idioma da voz.
+- **Resultado do build/testes:** `xcodegen generate` + `xcodebuild test -scheme Prato-Dev` (iPhone 17, simulador): `TEST SUCCEEDED`, 82 testes em 13 suítes. `swiftlint lint --strict`: sem violações. Pacotes não mudaram.
+- **Desvios do plano de arquitetura:**
+  - `PlateEnvironment` agrupa as dependências (o lint estrito não aceita mais de 5 parâmetros no `init`).
+  - A frase falada é montada já na 1a-10 (`SpokenText`), não na 1a-12: o VM precisa dela para a legenda e para chamar a voz. A 1a-12 só implementa a voz real.
+  - O atraso de 0,5 s do anúncio do VoiceOver fica com o serviço de fala (1a-12), não com o VM.
+  - Um recálculo para a voz que estava falando os números antigos (a arquitetura não definia).
+  - Sem feature flag: a fatia 1a é o fluxo base (arquitetura, "Feature flags"). `skipWeight` (fatia 3) e `plateRecognition` (1b) não são lidas ainda.
+- **Débitos criados:** nenhum.
+- **Pendências:** telas (1a-11). Próxima: 1a-11.

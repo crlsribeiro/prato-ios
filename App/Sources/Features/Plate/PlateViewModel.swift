@@ -1,0 +1,226 @@
+import Core
+import Foundation
+import Observation
+
+/// The plate screen: choose foods (phase A), give the weight (phase B), get the number (phase C).
+@MainActor
+@Observable
+final class PlateViewModel {
+    enum Phase: Equatable {
+        /// A: no food yet.
+        case choosing
+        /// B: foods, no weight.
+        case needsWeight
+        /// C: foods and weight; the state holds the result or the calculation error.
+        case result
+    }
+
+    struct Result: Equatable, Sendable {
+        let estimate: PlateEstimate
+        let summary: SpokenSummary
+        /// Spoken and shown in the caption.
+        let spokenText: String
+    }
+
+    let photo: PlatePhoto
+    private(set) var items: [PlateItem] = []
+    private(set) var weighedGrams: Int?
+    private(set) var state: ViewState<Result> = .idle
+    /// The food that broke the calculation (chip with a warning).
+    private(set) var problemFood: FoodID?
+    /// The numbers changed after the last time they were spoken (green dot on "Listen again").
+    private(set) var hasUnheardResult = false
+    /// What happened with the voice the last time a result was spoken (caption icon).
+    private(set) var lastSpeechAction: SpeechAction = .none
+    /// Bumped when a result appears; drives the success haptic.
+    private(set) var successCount = 0
+    private(set) var savedMeal: MealRecord?
+    var saveError: AppError?
+
+    private let environment: PlateEnvironment
+    private let calculator: NutritionCalculator
+
+    init(photo: PlatePhoto, environment: PlateEnvironment) {
+        self.photo = photo
+        self.environment = environment
+        calculator = NutritionCalculator(catalog: environment.catalog)
+    }
+
+    var phase: Phase {
+        if items.isEmpty { return .choosing }
+        return weighedGrams == nil ? .needsWeight : .result
+    }
+
+    var isSpeaking: Bool {
+        environment.speech.isSpeaking
+    }
+
+    var spokenRange: Range<String.Index>? {
+        environment.speech.spokenRange
+    }
+
+    // MARK: Foods
+
+    /// The 12 quick picks, then any other chosen food (from "More") in the order it was added.
+    var gridFoods: [Food] {
+        let quickPicks = environment.catalog.quickPicks
+        let extras = items
+            .filter { item in !quickPicks.contains { $0.id == item.foodID } }
+            .compactMap { environment.catalog.food($0.foodID) }
+        return quickPicks + extras
+    }
+
+    func foods(in group: FoodGroup) -> [Food] {
+        environment.catalog.foods.filter { $0.group == group }
+    }
+
+    func isSelected(_ id: FoodID) -> Bool {
+        items.contains { $0.foodID == id }
+    }
+
+    func portion(of id: FoodID) -> Portion? {
+        items.first { $0.foodID == id }?.portion
+    }
+
+    func toggle(_ id: FoodID) {
+        if isSelected(id) {
+            items.removeAll { $0.foodID == id }
+        } else {
+            items.append(PlateItem(foodID: id))
+        }
+        recalculate()
+    }
+
+    /// From the "Add food" sheet: adds the food if it is not on the plate yet.
+    func add(_ id: FoodID) {
+        guard !isSelected(id) else { return }
+        toggle(id)
+    }
+
+    func setPortion(_ portion: Portion, for id: FoodID) {
+        guard let index = items.firstIndex(where: { $0.foodID == id }), items[index].portion != portion else { return }
+        items[index].portion = portion
+        recalculate()
+    }
+
+    // MARK: Weight
+
+    /// Only a valid weight changes the plate (RN6): nothing is calculated or spoken otherwise.
+    @discardableResult
+    func submitWeight(_ text: String) -> WeightParseResult {
+        let parsed = WeightInput.parse(text)
+        if case let .valid(grams) = parsed {
+            weighedGrams = grams
+            recalculate()
+        }
+        return parsed
+    }
+
+    func retry() {
+        recalculate()
+    }
+
+    // MARK: Voice
+
+    /// "Listen again": stops the voice if it is talking, otherwise says the current result.
+    func replay() {
+        if environment.speech.isSpeaking {
+            environment.speech.stop()
+            return
+        }
+        hasUnheardResult = false
+        speak(.replayTapped)
+    }
+
+    // MARK: Confirm and cancel
+
+    /// Saves the meal (RN15). The day list and the undo toast come with task 1a-13.
+    func confirm() {
+        guard let estimate = state.value?.estimate else { return }
+        environment.speech.stop()
+        let meal = MealRecord(
+            id: environment.makeID(),
+            takenAt: photo.takenAt,
+            items: items,
+            estimate: estimate,
+            catalogVersion: environment.catalog.version,
+            thumbnailJPEG: photo.thumbnailJPEG
+        )
+        do {
+            try environment.repository.save(meal)
+            savedMeal = meal
+        } catch {
+            saveError = .storageFailed
+        }
+    }
+
+    func cancel() {
+        environment.speech.stop()
+    }
+
+    // MARK: Calculation
+
+    private func recalculate() {
+        guard !items.isEmpty, let grams = weighedGrams else {
+            clearResult()
+            return
+        }
+        let wasShowingResult = state.value != nil
+        do throws(CalculationError) {
+            let estimate = try calculator.estimate(items: items, weighedGrams: grams)
+            let summary = SpokenSummary(estimate)
+            state = .loaded(Result(estimate: estimate, summary: summary, spokenText: SpokenText.make(summary)))
+            problemFood = nil
+            if wasShowingResult {
+                showRecalculatedResult()
+            } else {
+                showNewResult()
+            }
+        } catch {
+            if case let .unknownFood(id) = error { problemFood = id }
+            state = .failed(.calculationFailed)
+            hasUnheardResult = false
+        }
+    }
+
+    /// The "wow" moment: haptic and voice (or VoiceOver) as the number lands.
+    private func showNewResult() {
+        hasUnheardResult = false
+        successCount += 1
+        speak(.resultAppeared)
+    }
+
+    /// RN11: edits never speak; old numbers stop and the dot invites to listen again.
+    private func showRecalculatedResult() {
+        if environment.speech.isSpeaking { environment.speech.stop() }
+        hasUnheardResult = true
+    }
+
+    private func clearResult() {
+        if environment.speech.isSpeaking { environment.speech.stop() }
+        state = .idle
+        problemFood = nil
+        hasUnheardResult = false
+    }
+
+    private func speak(_ trigger: SpeechTrigger) {
+        guard let text = state.value?.spokenText else { return }
+        let audio = environment.audioContext
+        let context = SpeechContext(
+            speakSetting: environment.speakSetting(),
+            voiceOverRunning: audio.voiceOverRunning,
+            headphonesConnected: audio.headphonesConnected,
+            inCall: audio.inCall
+        )
+        let action = SpeechPolicy.action(for: trigger, in: context)
+        lastSpeechAction = action
+        switch action {
+        case .none:
+            break
+        case .announceWithVoiceOver:
+            environment.speech.announce(text)
+        case let .speak(policy):
+            environment.speech.speak(text, language: SpokenText.language, policy: policy)
+        }
+    }
+}
