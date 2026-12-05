@@ -1,6 +1,38 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "chip.a11y.hint.add" : {
+      "comment" : "VoiceOver hint of a food chip that is not on the plate.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Double-tap to add." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Toque duas vezes para adicionar." } }
+      }
+    },
+    "chip.a11y.hint.remove" : {
+      "comment" : "VoiceOver hint of a food chip that is on the plate.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Double-tap to remove." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Toque duas vezes para remover." } }
+      }
+    },
+    "chip.a11y.problem" : {
+      "comment" : "VoiceOver value of a food chip that broke the calculation.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "could not be calculated" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "não consegui calcular" } }
+      }
+    },
+    "chip.a11y.suggested" : {
+      "comment" : "VoiceOver value of a food chip pre-selected by the photo.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "suggested by the photo" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "sugerido pela foto" } }
+      }
+    },
     "confidence.photo" : {
       "comment" : "Confidence badge when the number has no weight (a range).",
       "extractionState" : "manual",
@@ -111,6 +143,14 @@
       "localizations" : {
         "en" : { "stringUnit" : { "state" : "translated", "value" : "Protein" } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Proteína" } }
+      }
+    },
+    "plate.foods.more" : {
+      "comment" : "Last chip of the food grid. Opens the full food list.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "More" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Mais" } }
       }
     },
     "plate.kcal" : {

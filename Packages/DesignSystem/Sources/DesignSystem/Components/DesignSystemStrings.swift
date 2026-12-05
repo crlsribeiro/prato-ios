@@ -15,6 +15,11 @@ public enum DesignSystemStrings {
         "ring.a11y.awaiting",
         "ring.a11y.failed",
         "ring.a11y.weighed %lld %lld",
-        "ring.a11y.photo %lld %lld"
+        "ring.a11y.photo %lld %lld",
+        "plate.foods.more",
+        "chip.a11y.suggested",
+        "chip.a11y.problem",
+        "chip.a11y.hint.add",
+        "chip.a11y.hint.remove"
     ]
 }

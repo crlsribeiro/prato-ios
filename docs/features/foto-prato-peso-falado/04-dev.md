@@ -126,3 +126,29 @@ Uma entrada por tarefa. Cada tarefa = uma branch = um PR (squash em `develop`).
   - Haptic `.success` ao fechar o anel fica fora do componente (é do `PlateViewModel`/tela, junto com a política de fala), para não tocar duas vezes.
 - **Débitos criados:** `macro.a11y.*` sem variação de plural ("1 gramas" quando o macro for 1 g). Resolver com plural no String Catalog quando a tela usar.
 - **Pendências:** conferir os componentes em aparelho com VoiceOver e Dynamic Type de acessibilidade quando entrarem na tela (1a-11). Próxima: 1a-06.
+
+## 2026-12-05 — Fatia 1a / Tarefa 1a-06 (DesignSystem, parte 2)
+
+- **Branch / PR:** `feat/design-system-chips-toast-permission` · PR #14
+- **O que foi feito:**
+  - `FoodChip` com 4 estados (`FoodChipState`): não selecionado (vidro), selecionado (`accent` + `checkmark`), sugerido (`accent` + `sparkles`, VoiceOver "sugerido pela foto") e problema (contorno `warning` + `exclamationmark.triangle`, VoiceOver "não consegui calcular"). Altura mínima 44 pt escalada com Dynamic Type, traço `isSelected` e dica "Toque duas vezes para adicionar/remover". `MoreFoodChip` ("+ Mais"). O menu de porção (toque e segure + ação de acessibilidade) fica com a tela, por `.contextMenu`/`.accessibilityAction` sobre o chip.
+  - `FoodChipGrid` sobre um `FlowLayout` (`Layout` público): chips da esquerda para a direita com quebra de linha; item mais largo que a linha é limitado à largura e o texto quebra dentro dele; em tamanhos de acessibilidade, um chip por linha. A conta de quebra está em `FlowLayoutEngine` (puro, testado em Linux).
+  - `UndoToast`: vidro, mensagem + linha extra opcional (Saúde negado), botão de desfazer ≥ 44 pt e anel que esvazia em 5 s com os segundos dentro. `UndoCountdown` recebe o "agora" (testável); a View usa o relógio do `TimelineView` e, com Reduce Motion, atualiza uma vez por segundo. Quem mostra o toast decide quando esconder (relógio injetado no `TodayViewModel`, 1a-13).
+  - `PermissionCard`: ícone, título (traço de cabeçalho), texto, ação principal (`PrimaryActionButton`) e secundária opcional em texto.
+  - 5 chaves novas no `Localizable.xcstrings` (en + pt-BR): `plate.foods.more`, `chip.a11y.*`.
+- **Arquivos alterados:**
+  - `Packages/DesignSystem/Sources/DesignSystem/Components/`: `FoodChipAppearance.swift`, `FoodChip.swift`, `FlowLayoutEngine.swift`, `FoodChipGrid.swift`, `UndoCountdown.swift`, `UndoToast.swift`, `PermissionCard.swift`, `DesignSystemStrings.swift`
+  - `App/Resources/Localizable.xcstrings`
+  - `Packages/DesignSystem/Tests/DesignSystemTests/Components/`: `FoodChipTests.swift`, `FlowLayoutEngineTests.swift`, `UndoCountdownTests.swift`
+- **Testes adicionados (critério coberto):**
+  - `FoodChipTests` (6 testes): cada estado; estados diferem por ícone ou preenchimento (confiança e seleção nunca só por cor); alvo de 44 pt.
+  - `FlowLayoutEngineTests` (8 testes): uma linha com espaçamento; quebra quando não cabe; encaixe exato; linha com a altura do item mais alto; item largo limitado; uma coluna; sem limite de largura; vazio.
+  - `UndoCountdownTests` (4 testes, 13 casos): progresso de 1 a 0 em 5 s (antes do início e depois do fim limitados); segundos arredondados para cima (mostra 1 até o fim); expira exatamente em 5 s (RN17); duração configurável.
+  - `DesignSystemStringsTests` (app) passa a cobrir as 5 chaves novas.
+- **Resultado do build/testes:** `swift test --package-path Packages/DesignSystem`: 42 testes em 9 suítes, todos passando. `xcodegen generate` + `xcodebuild test -scheme Prato-Dev` (iPhone 17, simulador): `TEST SUCCEEDED`, 9 testes em 4 suítes. `swiftlint lint --strict`: sem violações.
+- **Desvios do plano de arquitetura:**
+  - `FlowLayout` ficou público (além do `FoodChipGrid`): serve para o sheet "Adicionar alimento" sem duplicar o layout.
+  - `MoreFoodChip` separado do `FoodChip`: o "+ Mais" não tem estado de seleção.
+  - Textos do `UndoToast` e do `PermissionCard` vêm de quem usa (`Text`/`LocalizedStringKey`): são contêineres genéricos; as chaves (`today.undo`, `action.openSettings` etc.) entram com as telas.
+- **Débitos criados:** nenhum novo. Observação: o gitleaks (regra `generic-api-key`) acusou falso positivo em propriedades com nome terminado em "Key" que recebiam uma chave do String Catalog como texto literal. As propriedades viraram `voiceOverValue`/`voiceOverHint` e os commits da branch foram refeitos (o scan olha cada commit do PR). Evitar nomes terminados em `Key`/`Token` com literal atribuído.
+- **Pendências:** nomes dos alimentos (`food.*`) no String Catalog entram com a tela do Prato (1a-11). Foco do VoiceOver no "Desfazer" e tempo do toast com VoiceOver (pergunta 5 da arquitetura) ficam com o `TodayScreen` (1a-13). Próxima: 1a-07.
