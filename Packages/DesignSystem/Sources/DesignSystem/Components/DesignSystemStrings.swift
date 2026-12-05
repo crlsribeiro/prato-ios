@@ -1,0 +1,20 @@
+/// String Catalog keys the design system components read from the app bundle.
+/// The app tests check that each one has English and Portuguese text.
+public enum DesignSystemStrings {
+    public static let allKeys: [String] = [
+        "confidence.photo",
+        "confidence.weighed",
+        "confidence.photo.short",
+        "confidence.weighed.short",
+        "plate.kcal",
+        "macro.protein",
+        "macro.carbs",
+        "macro.fat",
+        "macro.a11y.exact %lld",
+        "macro.a11y.approximate %lld",
+        "ring.a11y.awaiting",
+        "ring.a11y.failed",
+        "ring.a11y.weighed %lld %lld",
+        "ring.a11y.photo %lld %lld"
+    ]
+}

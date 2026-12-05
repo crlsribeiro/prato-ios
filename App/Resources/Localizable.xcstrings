@@ -1,6 +1,38 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "confidence.photo" : {
+      "comment" : "Confidence badge when the number has no weight (a range).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Estimate from photo" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Estimativa pela foto" } }
+      }
+    },
+    "confidence.photo.short" : {
+      "comment" : "Short confidence label in the day list, no weight.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "From photo" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Pela foto" } }
+      }
+    },
+    "confidence.weighed" : {
+      "comment" : "Confidence badge when the number uses the real weight.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "With real weight" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Com peso real" } }
+      }
+    },
+    "confidence.weighed.short" : {
+      "comment" : "Short confidence label in the day list, real weight.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Real weight" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Peso real" } }
+      }
+    },
     "error.calculationFailed" : {
       "comment" : "Error shown when the plate could not be calculated.",
       "extractionState" : "manual",
@@ -39,6 +71,86 @@
       "localizations" : {
         "en" : { "stringUnit" : { "state" : "translated", "value" : "Check the weight: Prato accepts 50 g to 2 kg." } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Confira o peso: o Prato aceita de 50 g a 2 kg." } }
+      }
+    },
+    "macro.a11y.approximate %lld" : {
+      "comment" : "VoiceOver value of a macro tile without weight. %lld is grams.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "about %lld grams" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "cerca de %lld gramas" } }
+      }
+    },
+    "macro.a11y.exact %lld" : {
+      "comment" : "VoiceOver value of a macro tile with real weight. %lld is grams.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "%lld grams" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "%lld gramas" } }
+      }
+    },
+    "macro.carbs" : {
+      "comment" : "Macro tile title.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Carbs" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Carboidrato" } }
+      }
+    },
+    "macro.fat" : {
+      "comment" : "Macro tile title.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Fat" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Gordura" } }
+      }
+    },
+    "macro.protein" : {
+      "comment" : "Macro tile title.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Protein" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Proteína" } }
+      }
+    },
+    "plate.kcal" : {
+      "comment" : "Unit under the calorie number in the ring.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "kcal" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "kcal" } }
+      }
+    },
+    "ring.a11y.awaiting" : {
+      "comment" : "VoiceOver label of the calorie ring before a result.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "No result yet" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Sem resultado ainda" } }
+      }
+    },
+    "ring.a11y.failed" : {
+      "comment" : "VoiceOver label of the calorie ring when the plate could not be calculated.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "I couldn't calculate this plate." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Não consegui calcular este prato." } }
+      }
+    },
+    "ring.a11y.photo %lld %lld" : {
+      "comment" : "VoiceOver label of the calorie ring without weight. 1: low kcal, 2: high kcal.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Between %1$lld and %2$lld calories, estimate from photo." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Entre %1$lld e %2$lld calorias, estimativa pela foto." } }
+      }
+    },
+    "ring.a11y.weighed %lld %lld" : {
+      "comment" : "VoiceOver label of the calorie ring with real weight. 1: kcal, 2: margin percent.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "About %1$lld calories, with real weight, margin of %2$lld percent." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Cerca de %1$lld calorias, com peso real, margem de %2$lld por cento." } }
       }
     },
     "root.environment %@" : {

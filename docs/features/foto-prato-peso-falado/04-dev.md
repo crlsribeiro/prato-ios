@@ -93,3 +93,36 @@ Uma entrada por tarefa. Cada tarefa = uma branch = um PR (squash em `develop`).
   - `ErrorStringsTests` no app (não estava no plano) para garantir os textos dos erros novos. Ele cobre só os erros da 1a: os 4 antigos (`network`, `unauthorized`, `notFound`, `unknown`) ainda não têm texto no String Catalog.
 - **Débitos criados:** textos dos 4 `AppError` antigos fora do String Catalog (débito anterior, agora visível). Quando entrarem, trocar a lista do `ErrorStringsTests` por `AppError.allCases`.
 - **Pendências:** fatia 1a segue com 1a-05 (componentes do DesignSystem, parte 1). O domínio puro do Core (1a-01 a 1a-04) está completo.
+
+## 2026-12-05 — Fatia 1a / Tarefa 1a-05 (DesignSystem, parte 1)
+
+- **Branch / PR:** `feat/design-system-confidence-components` · PR #13
+- **O que foi feito:**
+  - Token `warning` (âmbar `0xE8B04B`) em `PratoPalette`/`PratoColor`, com contraste WCAG AA testado sobre `background`, `surface` e `surfaceRaised` (≥ 8,7:1).
+  - `ConfidenceRing`: estados `awaiting` ("?"), `failed` (tracejado âmbar + `exclamationmark.triangle`), `photo(low:high:)` (tracejado `textSecondary`, faixa 40 pt) e `weighed(kcal:marginPercent:)` (contínuo `accent` com brilho, número 56 pt). Tracejado → contínuo anima (`dash` [4, 8] → [1, 0], mola 0,6 s); com Reduce Motion vira fade de 0,2 s e o número troca por opacidade em vez de `numericText`. Número e anel crescem com Dynamic Type até 1,6×; em tamanhos de acessibilidade o anel vira um glifo de 28 pt ao lado do número em linha (a forma continua indicando a confiança). Um elemento só para o VoiceOver ("Cerca de 640 calorias, com peso real, margem de 15 por cento.").
+  - `ConfidenceBadge`: regular (cápsula cheia `accent` + `scalemass.fill` / vazada + `camera.viewfinder`) e compacto (ícone colorido + texto curto, para a lista do dia).
+  - `MacroTile` + `MacroTileStack`: "38 g" / "~38 g" (espaço sem quebra), `numericText`, linha em vez de coluna em tamanhos de acessibilidade; VoiceOver lê "Proteína, cerca de 38 gramas" (nunca "til").
+  - `PrimaryActionButton` + `PrimaryActionButtonStyle`: cápsula em largura total, altura mínima 56 pt escalada, texto em várias linhas, desativado com `.disabled(_:)` (superfície elevada + `textSecondary`), leve encolhida ao tocar (desligada com Reduce Motion).
+  - Regras de cada componente em tipos puros (`ConfidenceRingAppearance`, `ConfidenceBadgeAppearance`, `MacroKind`, `PrimaryActionAppearance`) testados também em Linux; as Views ficam em `#if canImport(SwiftUI)`.
+  - 14 chaves novas no `Localizable.xcstrings` do app (en + pt-BR): `confidence.*`, `plate.kcal`, `macro.*`, `macro.a11y.*`, `ring.a11y.*`.
+- **Arquivos alterados:**
+  - `Packages/DesignSystem/Sources/DesignSystem/PratoPalette.swift`, `PratoColor.swift`
+  - `Packages/DesignSystem/Sources/DesignSystem/Components/`: `ConfidenceLevel.swift`, `ConfidenceRingAppearance.swift`, `ConfidenceRing.swift`, `ConfidenceBadgeAppearance.swift`, `ConfidenceBadge.swift`, `MacroKind.swift`, `MacroTile.swift`, `PrimaryActionAppearance.swift`, `PrimaryActionButton.swift`, `DesignSystemStrings.swift`
+  - `App/Resources/Localizable.xcstrings`
+  - `Packages/DesignSystem/Tests/DesignSystemTests/Components/` (4 arquivos), `PaletteAccessibilityTests.swift`, `AppTests/DesignSystemStringsTests.swift`
+- **Testes adicionados (critério coberto):**
+  - `ConfidenceRingTests` (7 testes, 17 casos): contínuo/`accent`/brilho com peso; tracejado/`textSecondary` só foto; "?" antes do resultado; âmbar sem número no erro; peso e foto diferem na forma (decisão 4 do design: confiança nunca só por cor); número por locale ("1.240" pt-BR, "1,240" en-US, "520–760"); limite de 1,6× no Dynamic Type.
+  - `ConfidenceBadgeTests` (4 testes): cheio/vazado, ícones diferentes por nível, chaves curtas no compacto.
+  - `MacroTileTests` (3 testes, 8 casos): "~" só em estimativa (RN3), chaves, ordem P/C/G.
+  - `PrimaryActionButtonTests` (5 testes): cores, contraste AA nos dois estados, 56 pt, Reduce Motion.
+  - `PaletteAccessibilityTests`: `warning` entra na matriz de contraste.
+  - `DesignSystemStringsTests` (app, 2 testes, 32 casos): toda chave usada pelo DesignSystem existe em en e pt-BR; títulos de confiança iguais ao design.
+- **Resultado do build/testes:** `swift test --package-path Packages/DesignSystem`: 24 testes em 6 suítes, todos passando. `xcodegen generate` + `xcodebuild test -scheme Prato-Dev` (iPhone 17, simulador): `TEST SUCCEEDED`, 9 testes em 4 suítes. `swiftlint lint --strict`: sem violações.
+- **Desvios do plano de arquitetura:**
+  - **`ConfidenceLevel` no DesignSystem** (espelho de `Core.Confidence`) em vez de o DesignSystem depender do Core: o pacote visual continua sem dependência de domínio. O app converte com um `switch` de duas linhas.
+  - **Textos dos componentes vêm do String Catalog do app** (`Text(key, bundle: .main)`), não de um catálogo no pacote: `.xcstrings` em pacote não compila no CI Linux. As chaves ficam listadas em `DesignSystemStrings.allKeys` e o app testa a tradução de cada uma. Consequência: nos `#Preview` do pacote os textos aparecem como chave.
+  - **Estado de erro do anel em âmbar (`warning`)**: o design pede "vermelho-neutro", que não existe na paleta. Reaproveitei o `warning` proposto para não criar dois tokens; a forma (tracejado + ícone) já diferencia.
+  - `MacroTileStack` (três macros juntos, linha → coluna em acessibilidade) não estava na lista, mas evita repetir esse layout no Prato e no Hoje.
+  - Haptic `.success` ao fechar o anel fica fora do componente (é do `PlateViewModel`/tela, junto com a política de fala), para não tocar duas vezes.
+- **Débitos criados:** `macro.a11y.*` sem variação de plural ("1 gramas" quando o macro for 1 g). Resolver com plural no String Catalog quando a tela usar.
+- **Pendências:** conferir os componentes em aparelho com VoiceOver e Dynamic Type de acessibilidade quando entrarem na tela (1a-11). Próxima: 1a-06.

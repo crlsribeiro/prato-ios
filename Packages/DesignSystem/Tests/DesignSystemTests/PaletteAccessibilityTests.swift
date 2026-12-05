@@ -7,7 +7,8 @@ struct PaletteAccessibilityTests {
     static let textTokens: [(name: String, hex: UInt32)] = [
         ("textPrimary", PratoPalette.textPrimary),
         ("textSecondary", PratoPalette.textSecondary),
-        ("accent", PratoPalette.accent)
+        ("accent", PratoPalette.accent),
+        ("warning", PratoPalette.warning)
     ]
 
     static let backgrounds: [UInt32] = [

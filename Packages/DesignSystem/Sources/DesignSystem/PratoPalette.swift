@@ -8,4 +8,6 @@ public enum PratoPalette {
     public static let onAccent: UInt32 = 0x0B0B0B
     public static let textPrimary: UInt32 = 0xF5F1E8
     public static let textSecondary: UInt32 = 0xA8A29A
+    /// Amber for "check this" states (weight out of range, failed calculation). Never the only cue.
+    public static let warning: UInt32 = 0xE8B04B
 }
