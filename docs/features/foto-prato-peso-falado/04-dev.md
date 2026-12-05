@@ -48,3 +48,24 @@ Uma entrada por tarefa. Cada tarefa = uma branch = um PR (squash em `develop`).
   - Os nomes dos alimentos (`food.*`) ainda não estão no String Catalog do app; entram com a grade de chips (1a-06/1a-11).
 - **Débitos criados:** nenhum novo além dos nomes `food.*` pendentes.
 - **Pendências:** nomes `food.*` em en + pt-BR no `Localizable.xcstrings` quando a UI usar o catálogo. Próxima: 1a-03.
+
+## 2026-12-05 — Fatia 1a / Tarefa 1a-03 (divisão do peso, cálculo e resumo falado)
+
+- **Branch / PR:** `feat/nutrition-calculator` · PR #11
+- **O que foi feito:**
+  - `PortionSplitter`: divide o peso total por `porçãoTípica × fator` (Pouco 0,5 · Normal 1,0 · Bastante 1,5). As partes somam o total; um alimento só recebe tudo; o mesmo alimento duas vezes vira uma entrada; alimento fora do catálogo fica de fora. `estimatedTotal` (fatia 3) já existe e é testado.
+  - `NutritionCalculator` com `throws(CalculationError)`: `noItems` para prato vazio (nunca inventa número), `unknownFood(id)` para alimento sem valor. Com peso: confiança `weighed`, margem ±15% (RN4). Sem peso: confiança `photo`, total pelas porções típicas, faixa ±30% (RN3). Margens injetáveis (`EstimateMargins`).
+  - `Confidence` e `PlateEstimate` (sem arredondar) e `SpokenSummary` (RN9: kcal e faixa na dezena, meio sobe; macros em grama inteiro).
+- **Arquivos alterados:**
+  - `Packages/Core/Sources/Core/Domain/PlateEstimate.swift`, `Packages/Core/Sources/Core/Domain/SpokenSummary.swift`
+  - `Packages/Core/Sources/Core/Rules/PortionSplitter.swift`, `Packages/Core/Sources/Core/Rules/NutritionCalculator.swift`
+  - `Packages/Core/Tests/CoreTests/Support/TestCatalog.swift` (catálogo em memória com valores TACO do arroz, feijão carioca e peito de frango grelhado, independente do JSON)
+  - `Packages/Core/Tests/CoreTests/Rules/PortionSplitterTests.swift`, `NutritionCalculatorTests.swift`, `Packages/Core/Tests/CoreTests/Domain/SpokenSummaryTests.swift`
+- **Testes adicionados (critério coberto):**
+  - `PortionSplitterTests` (8 testes, 11 casos): soma = total (50, 482, 1.240, 2.000 g); item único recebe tudo; divisão 120/100/100 → 180,75 / 150,625 / 150,625 g; Bastante > Normal > Pouco; prato vazio; alimento desconhecido ignorado; duplicado somado; peso estimado sem balança.
+  - `NutritionCalculatorTests` (8 testes): arroz + feijão + frango com 482 g → 585,33 kcal, 59,95 g proteína, 71,28 g carboidrato, 4,88 g gordura (cenário "Resultado com peso digitado", tag `acceptance`); margem ±15% com peso (RN4); faixa ±30% sem peso (RN3); gramas por alimento somam o peso; margens customizadas; `noItems`; `unknownFood`; mudar a porção muda a divisão e mantém o total.
+  - `SpokenSummaryTests` (4 testes, 9 casos): 635→640, 634,9→630, 634→630, 645→650, 4→0, 5→10; macros 37,5→38, 71,49→71, 20,51→21; faixa 517,4–764,6 → 520–760; confiança preservada.
+- **Resultado do build/testes:** `swift test --package-path Packages/Core`: 51 testes em 8 suítes, todos passando. `swiftlint lint --strict`: sem violações. Só o Core mudou (build do app fica com o CI).
+- **Desvios do plano de arquitetura:** nenhum na assinatura. O `NutritionCalculator` guarda o catálogo como `any FoodCatalog` (a arquitetura recebe `some FoodCatalog` no `init`, que continua igual para quem chama).
+- **Débitos criados:** nenhum.
+- **Pendências:** o texto falado (`speech.weighed` / `speech.photo`) é montado no app a partir do `SpokenSummary` (1a-12). Próxima: 1a-04.
