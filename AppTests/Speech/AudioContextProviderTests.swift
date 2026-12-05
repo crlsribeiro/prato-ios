@@ -86,3 +86,32 @@ struct AudioContextProviderTests {
         #expect(stops == 0)
     }
 }
+
+/// The voice and the route wired together, as the app builds them.
+@MainActor
+@Suite("Voice services")
+struct VoiceServicesTests {
+    @Test("Unplugging the headphones while talking stops the voice")
+    func unplugStopsVoice() {
+        let synthesizer = FakeSynthesizer()
+        let center = NotificationCenter()
+        let services = VoiceServices(
+            speech: SpeechService(synthesizer: synthesizer, session: FakeAudioSession(), hasVoice: { _ in true }),
+            audioContext: AudioContextProvider(
+                sources: .init(outputPorts: { [.headphones] }, voiceOverRunning: { false }, inCall: { false }),
+                notificationCenter: center
+            )
+        )
+        services.speech.speak("Cerca de 590 calorias.", language: "pt-BR", policy: .playEvenIfSilent)
+
+        let unplugged = AVAudioSession.RouteChangeReason.oldDeviceUnavailable.rawValue
+        center.post(
+            name: AVAudioSession.routeChangeNotification,
+            object: nil,
+            userInfo: [AVAudioSessionRouteChangeReasonKey: unplugged]
+        )
+
+        #expect(!services.speech.isSpeaking)
+        #expect(synthesizer.stopCalls == 1)
+    }
+}

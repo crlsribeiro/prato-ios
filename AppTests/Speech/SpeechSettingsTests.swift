@@ -38,13 +38,13 @@ struct SpeechSettingsTests {
         #expect(SilentModeTip.applies(after: action) == shows)
     }
 
+    nonisolated static let footer = "No modo silencioso o Prato não fala, a não ser que você use fones. "
+        + "Você sempre pode tocar em Ouvir de novo."
+
     @Test("Settings and tip texts match the design in Portuguese", arguments: [
         ("settings.title", "Ajustes"),
         ("settings.speak", "Falar resultado"),
-        (
-            "settings.speak.footer",
-            "No modo silencioso o Prato não fala, a não ser que você use fones. Você sempre pode tocar em Ouvir de novo."
-        ),
+        ("settings.speak.footer", footer),
         ("speech.silentTip", "No silencioso eu não falo. Toque em Ouvir de novo.")
     ])
     func portugueseText(key: String, expected: String) throws {
