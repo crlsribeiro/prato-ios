@@ -1,0 +1,138 @@
+import Core
+import Foundation
+@testable import Prato
+
+/// Records what the plate screen asked the voice to do.
+@MainActor
+final class FakeSpeaker: SpeechSpeaking {
+    struct Utterance: Equatable {
+        let text: String
+        let language: String
+        let policy: AudioPolicy
+    }
+
+    var isSpeaking = false
+    var spokenRange: Range<String.Index>?
+    private(set) var utterances: [Utterance] = []
+    private(set) var announcements: [String] = []
+    private(set) var stopCalls = 0
+
+    func speak(_ text: String, language: String, policy: AudioPolicy) {
+        utterances.append(Utterance(text: text, language: language, policy: policy))
+    }
+
+    func announce(_ text: String) {
+        announcements.append(text)
+    }
+
+    func stop() {
+        stopCalls += 1
+        isSpeaking = false
+    }
+}
+
+@MainActor
+final class FakeAudioContext: AudioContextProviding {
+    var headphonesConnected = false
+    var voiceOverRunning = false
+    var inCall = false
+}
+
+@MainActor
+final class InMemoryMealRepository: MealRepository {
+    var failsToSave = false
+    private(set) var saved: [MealRecord] = []
+
+    func save(_ meal: MealRecord) throws {
+        if failsToSave { throw AppError.storageFailed }
+        saved.append(meal)
+    }
+
+    func delete(id: UUID) throws {
+        saved.removeAll { $0.id == id }
+    }
+
+    func meals(in interval: DateInterval) throws -> [MealRecord] {
+        saved.filter { interval.contains($0.takenAt) }
+    }
+}
+
+/// Catalog with the TACO values of the bundled JSON for the foods the scenarios use.
+enum PlateTestCatalog {
+    static let version = "test-catalog-1"
+
+    static func make(without missing: Set<FoodID> = []) -> BundledFoodCatalog {
+        let foods = [
+            food("rice", .base, kcal: 128, protein: 2.5, carbs: 28.1, fat: 0.2, portion: 120, rank: 1),
+            food("beans-carioca", .base, kcal: 76, protein: 4.8, carbs: 13.6, fat: 0.5, portion: 100, rank: 2),
+            food("chicken-grilled", .meat, kcal: 159, protein: 32, carbs: 0, fat: 2.5, portion: 100, rank: 3),
+            food("pasta", .base, kcal: 120, protein: 4.9, carbs: 22.5, fat: 0.9, portion: 120, rank: 4),
+            food("potato", .sides, kcal: 52, protein: 1.2, carbs: 11.9, fat: 0, portion: 100, rank: 5),
+            food("tomato", .salads, kcal: 15, protein: 1.1, carbs: 3.1, fat: 0.2, portion: 50, rank: nil)
+        ]
+        return BundledFoodCatalog(
+            source: "TACO test subset",
+            version: version,
+            foods: foods.filter { !missing.contains($0.id) }
+        )
+    }
+
+    // swiftlint:disable:next function_parameter_count
+    private static func food(
+        _ id: FoodID,
+        _ group: FoodGroup,
+        kcal: Double,
+        protein: Double,
+        carbs: Double,
+        fat: Double,
+        portion: Double,
+        rank: Int?
+    ) -> Food {
+        Food(
+            id: id,
+            nameKey: "food.\(id.rawValue)",
+            group: group,
+            tacoNumber: 1,
+            tacoDescription: id.rawValue,
+            per100g: NutrientsPer100g(kcal: kcal, protein: protein, carbs: carbs, fat: fat),
+            typicalPortionGrams: portion,
+            quickPickRank: rank
+        )
+    }
+}
+
+/// Everything a plate test needs: fakes plus a factory for the view model.
+@MainActor
+final class PlateTestRig {
+    let speaker = FakeSpeaker()
+    let audio = FakeAudioContext()
+    let repository = InMemoryMealRepository()
+    let mealID = UUID()
+    let photo = PlatePhoto(thumbnailJPEG: Data([0xFF, 0xD8]), takenAt: Date(timeIntervalSince1970: 1_796_399_220))
+    /// The "Speak result" setting.
+    var speakSetting = true
+
+    func makeViewModel(catalog: BundledFoodCatalog = PlateTestCatalog.make()) -> PlateViewModel {
+        let mealID = mealID
+        return PlateViewModel(
+            photo: photo,
+            environment: PlateEnvironment(
+                catalog: catalog,
+                repository: repository,
+                speech: speaker,
+                audioContext: audio,
+                speakSetting: { [weak self] in self?.speakSetting ?? true },
+                makeID: { mealID }
+            )
+        )
+    }
+
+    /// Rice, carioca beans and grilled chicken: the plate of the happy path.
+    func makeRiceBeansChicken() -> PlateViewModel {
+        let viewModel = makeViewModel()
+        viewModel.toggle("rice")
+        viewModel.toggle("beans-carioca")
+        viewModel.toggle("chicken-grilled")
+        return viewModel
+    }
+}
