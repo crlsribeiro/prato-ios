@@ -1,6 +1,46 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "error.calculationFailed" : {
+      "comment" : "Error shown when the plate could not be calculated.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "I couldn't calculate this plate." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Não consegui calcular este prato." } }
+      }
+    },
+    "error.cameraDenied" : {
+      "comment" : "Error shown when camera access was denied.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Prato needs the camera to see your plate." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "O Prato precisa da câmera para ver seu prato." } }
+      }
+    },
+    "error.cameraUnavailable" : {
+      "comment" : "Error shown when the camera failed to start.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "The camera didn't open." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "A câmera não abriu." } }
+      }
+    },
+    "error.storageFailed" : {
+      "comment" : "Error shown when meals could not be saved or loaded.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "I couldn't open your meals." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Não consegui abrir suas refeições." } }
+      }
+    },
+    "error.weightOutOfRange" : {
+      "comment" : "Error shown when the typed weight is outside 50 g to 2 kg.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Check the weight: Prato accepts 50 g to 2 kg." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Confira o peso: o Prato aceita de 50 g a 2 kg." } }
+      }
+    },
     "root.environment %@" : {
       "comment" : "VoiceOver label for the environment badge. %@ is DEV or QA.",
       "extractionState" : "manual",
