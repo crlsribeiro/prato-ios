@@ -280,6 +280,22 @@
         "en" : { "stringUnit" : { "state" : "translated", "value" : "Snap it. Weigh it. Know it." } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Fotografe. Pese. Saiba." } }
       }
+    },
+    "speech.photo" : {
+      "comment" : "Spoken result without weight (RN9). 1: low kcal, 2: high kcal, 3: protein g, 4: carbs g, 5: fat g.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Between %1$lld and %2$lld calories. About %3$lld grams of protein, %4$lld of carbs and %5$lld of fat." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Entre %1$lld e %2$lld calorias. Cerca de %3$lld gramas de proteína, %4$lld de carboidrato e %5$lld de gordura." } }
+      }
+    },
+    "speech.weighed" : {
+      "comment" : "Spoken result with real weight (RN9). 1: kcal rounded to tens, 2: protein g, 3: carbs g, 4: fat g.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "About %1$lld calories. %2$lld grams of protein, %3$lld of carbs and %4$lld of fat." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Cerca de %1$lld calorias. %2$lld gramas de proteína, %3$lld de carboidrato e %4$lld de gordura." } }
+      }
     }
   },
   "version" : "1.0"
