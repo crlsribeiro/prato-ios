@@ -3,7 +3,10 @@ import SwiftData
 
 /// First version of the stored meals. Versioned from day one so slice 2 can migrate lightly.
 enum SchemaV1: VersionedSchema {
-    static let versionIdentifier = Schema.Version(1, 0, 0)
+    // Computed, not stored: `Schema.Version` is not `Sendable` in older SDKs (Xcode 16).
+    static var versionIdentifier: Schema.Version {
+        Schema.Version(1, 0, 0)
+    }
 
     static var models: [any PersistentModel.Type] {
         [MealEntity.self, MealItemEntity.self]
