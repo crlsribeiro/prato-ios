@@ -8,7 +8,7 @@ struct WeightInputTests {
         arguments: [
             ("482", 482),
             ("50", 50),
-            ("2000", 2_000),
+            ("2000", 2000),
             ("482,4", 482),
             ("482.6", 483)
         ]
@@ -22,9 +22,9 @@ struct WeightInputTests {
         arguments: [
             ("0,482", 482),
             ("0.482", 482),
-            ("1,240", 1_240),
-            ("1.240", 1_240),
-            ("2", 2_000),
+            ("1,240", 1240),
+            ("1.240", 1240),
+            ("2", 2000),
             ("0,05", 50)
         ]
     )
@@ -41,8 +41,8 @@ struct WeightInputTests {
             ("482 G", 482),
             ("0,482 kg", 482),
             ("0,482kg", 482),
-            ("1,2 KG", 1_200),
-            ("\t1.240\n", 1_240)
+            ("1,2 KG", 1200),
+            ("\t1.240\n", 1240)
         ]
     )
     func unitsAndSpacesAreAccepted(text: String, grams: Int) {
@@ -51,17 +51,17 @@ struct WeightInputTests {
 
     @Test("Given a thousands separator, then the number is read in grams")
     func thousandsSeparatorIsReadAsGrams() {
-        #expect(WeightInput.parse("1.240,5") == .valid(grams: 1_241))
-        #expect(WeightInput.parse("10.500") == .outOfRange(grams: 10_500))
+        #expect(WeightInput.parse("1.240,5") == .valid(grams: 1241))
+        #expect(WeightInput.parse("10.500") == .outOfRange(grams: 10500))
     }
 
     @Test(
         "Given a weight outside 50 g to 2 kg, then it is out of range",
         arguments: [
-            ("5000", 5_000),
+            ("5000", 5000),
             ("49", 49),
-            ("2001", 2_001),
-            ("5", 5_000),
+            ("2001", 2001),
+            ("5", 5000),
             ("0,02", 20),
             ("12,5", 13)
         ]
@@ -99,6 +99,6 @@ struct WeightInputTests {
 
     @Test("The valid range is 50 g to 2 kg")
     func validRangeMatchesRule() {
-        #expect(WeightInput.validRange == 50 ... 2_000)
+        #expect(WeightInput.validRange == 50 ... 2000)
     }
 }
