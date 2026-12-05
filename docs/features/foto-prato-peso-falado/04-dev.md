@@ -152,3 +152,31 @@ Uma entrada por tarefa. Cada tarefa = uma branch = um PR (squash em `develop`).
   - Textos do `UndoToast` e do `PermissionCard` vêm de quem usa (`Text`/`LocalizedStringKey`): são contêineres genéricos; as chaves (`today.undo`, `action.openSettings` etc.) entram com as telas.
 - **Débitos criados:** nenhum novo. Observação: o gitleaks (regra `generic-api-key`) acusou falso positivo em propriedades com nome terminado em "Key" que recebiam uma chave do String Catalog como texto literal. As propriedades viraram `voiceOverValue`/`voiceOverHint` e os commits da branch foram refeitos (o scan olha cada commit do PR). Evitar nomes terminados em `Key`/`Token` com literal atribuído.
 - **Pendências:** nomes dos alimentos (`food.*`) no String Catalog entram com a tela do Prato (1a-11). Foco do VoiceOver no "Desfazer" e tempo do toast com VoiceOver (pergunta 5 da arquitetura) ficam com o `TodayScreen` (1a-13). Próxima: 1a-07.
+
+## 2026-12-05 — Fatia 1a / Tarefa 1a-07 (persistência SwiftData)
+
+- **Branch / PR:** `feat/swiftdata-meal-repository` · PR #15
+- **O que foi feito:**
+  - `SchemaV1` (`VersionedSchema` 1.0.0) com `MealEntity` (`id` único, índice em `takenAt`, snapshot dos números, `catalogVersion`, miniatura em `.externalStorage`, itens com `.cascade`) e `MealItemEntity`. `PratoMigrationPlan` vazio, pronto para a `SchemaV2` da fatia 2.
+  - `MealEntity+Record`: mapeamento ida e volta `MealRecord` ↔ entidade. Valor gravado desconhecido cai no mais seguro: confiança `.photo` (mostra como estimativa) e porção `.normal`.
+  - `SwiftDataMealRepository` (`@MainActor`, `mainContext`): `save` insere ou substitui a refeição com o mesmo id (itens antigos apagados), `delete(id:)` (id desconhecido não faz nada), `meals(in:)` com intervalo meio-aberto (`>= início && < fim`: meia-noite é do dia novo), do mais antigo para o mais novo. Qualquer falha desfaz as mudanças pendentes (`rollback`) e vira `AppError.storageFailed`.
+  - `PersistenceController`: store local sem CloudKit (`cloudKitDatabase: .none`). No app, cria a pasta `Application Support` antes de abrir (evita o log de erro do CoreData na primeira abertura) e, se o store em disco não abrir, o app sobe com store em memória em vez de travar na abertura (com log).
+  - `PratoApp` injeta o `ModelContainer` com `.modelContainer(_:)`.
+- **Arquivos alterados:**
+  - `App/Sources/Services/Persistence/SchemaV1.swift`, `MealEntity+Record.swift`, `SwiftDataMealRepository.swift`, `PersistenceController.swift`
+  - `App/Sources/PratoApp.swift`
+  - `AppTests/Persistence/SwiftDataMealRepositoryTests.swift`
+- **Testes adicionados (critério coberto):** `SwiftDataMealRepositoryTests` (12 testes, store em memória, fuso `America/Sao_Paulo` injetado no calendário):
+  - ida e volta de refeição pesada e só foto (D7, RN5; parte local de "Confirmar e salvar");
+  - ordem dos itens preservada; refeições do dia do mais antigo ao mais novo;
+  - 23:59 e 00:01 em dias diferentes; meia-noite exata no dia novo; dia vazio (RN16, base de "Dia vazio");
+  - apagar remove os itens (cascade); apagar id desconhecido; salvar de novo substitui sem sobrar item;
+  - valores gravados desconhecidos; versão do schema 1.0.0 com 2 modelos.
+- **Resultado do build/testes:** `xcodegen generate` + `xcodebuild test -scheme Prato-Dev` (iPhone 17, simulador, app reinstalado do zero): `TEST SUCCEEDED`, 21 testes em 5 suítes. Conferido no simulador que o `default.store` é criado em disco. `swiftlint lint --strict`: sem violações. Pacotes não mudaram. CI: a 1ª execução falhou no Xcode 16.4 do runner (`Schema.Version` não é `Sendable` nesse SDK, então `static let versionIdentifier` não compila no Swift 6 estrito); corrigido com propriedade computada (`fix(persistence)`), que compila nos dois Xcodes.
+- **Desvios do plano de arquitetura:**
+  - **`MealItemEntity.position: Int`** (não estava no esquema): relacionamento do SwiftData não guarda ordem, e o `MealRecord` guarda os itens na ordem escolhida. Entrou já na V1 para não exigir migração depois.
+  - `items` com valor padrão `[]` e `init` explícito nas entidades (exigência do `@Model`).
+  - `save` também substitui (upsert por id), não só insere: deixa o repositório idempotente para a fatia 2 (atualizar status do Saúde) e para repetições.
+  - Fallback para store em memória se o disco falhar (a arquitetura não definia). Os dados dessa sessão não são gravados; a tela vai mostrar `storageFailed` só se a leitura falhar. Ver "Para revisar".
+- **Débitos criados:** o fallback em memória não avisa o usuário; quando o `TodayViewModel` existir (1a-13), avaliar mostrar o erro de armazenamento uma vez.
+- **Pendências:** `TodayViewModel` usa o repositório na 1a-13. Próxima: 1a-08.
