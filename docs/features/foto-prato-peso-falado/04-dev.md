@@ -201,3 +201,32 @@ Uma entrada por tarefa. Cada tarefa = uma branch = um PR (squash em `develop`).
   - Além de "YES", um booleano `true` também liga a flag (caso alguém declare a chave como booleano no `project.yml`).
 - **Débitos criados:** nenhum. Lembrete: App Privacy no App Store Connect = "Dados não coletados" (ação do usuário).
 - **Pendências:** fatia 1a segue com 1a-09 (câmera: `CameraService`, `CameraViewModel`, `CameraScreen`, `PhotosPicker`, `ThumbnailMaker`).
+
+## 2026-12-05 — Fatia 1a / Tarefa 1a-09 (câmera, galeria e miniatura)
+
+- **Branch / PR:** `feat/camera-capture-and-library` · PR #17
+- **O que foi feito:**
+  - Porta `CameraControlling` (`isAvailable`, `authorization`, `requestAccess`, `start`, `stop`, `capture`) com `CameraAuthorization` e `CapturedPhoto`. A `AVCaptureSession` fica escondida atrás dela: testes e previews usam fakes, sem câmera.
+  - `CameraService` (`actor`): configura a câmera traseira uma vez, `startRunning()` fora da main, captura JPEG com `withCheckedThrowingContinuation` no delegate. Sem câmera, sessão que não sobe ou captura com erro viram `AppError.cameraUnavailable`. A sessão é exposta ao preview pelo único `nonisolated(unsafe)` do app (débito já aceito na arquitetura).
+  - `CameraPreview` (`AVCaptureVideoPreviewLayer`, tela cheia).
+  - `ThumbnailMaker` (ImageIO, fora da main): miniatura JPEG de no máximo 256 px no maior lado, qualidade 0,7, **sem metadados** (não leva EXIF nem localização); lê `DateTimeOriginal` com `OffsetTimeOriginal` quando existe, senão no fuso local.
+  - `CameraViewModel` (`@MainActor @Observable`, `ViewState<Content>`): sem câmera no aparelho (simulador) → `cameraUnavailable` **sem pedir permissão**; negada ou restrita → `cameraDenied`; não pedida → pede e segue; falha ao iniciar → `cameraUnavailable` com "Tentar de novo". Captura usa a hora da captura; foto da galeria usa a data EXIF (D12, RN16) ou "agora". Dado que não é imagem é ignorado. Relógio e fuso injetados.
+  - `CameraScreen`: preview em tela cheia, guia circular com "Enquadre o prato" que some em 2 s, barra de vidro com galeria e obturador (76 pt, `skeleton` enquanto inicia, haptic leve no disparo). Estados "sem permissão" (Abrir Ajustes + Escolher da galeria) e "indisponível" (Escolher da galeria + Tentar de novo) com `PermissionCard` que rola em Dynamic Type grande. Galeria por `PhotosPicker` (fora do processo, sem permissão de fototeca).
+  - 9 chaves novas no String Catalog (en + pt-BR): `camera.*`, `action.openSettings`, `action.pickFromLibrary`, `action.tryAgain`.
+- **Arquivos alterados:**
+  - `App/Sources/Services/Camera/`: `CameraControlling.swift`, `CameraService.swift`, `CameraPreview.swift`, `ThumbnailMaker.swift`
+  - `App/Sources/Features/Camera/`: `CameraViewModel.swift`, `CameraScreen.swift`, `PlatePhoto.swift`, `PreviewCamera.swift` (só `DEBUG`)
+  - `App/Resources/Localizable.xcstrings`
+  - `AppTests/Camera/`: `CameraViewModelTests.swift`, `ThumbnailMakerTests.swift`, `CameraStringsTests.swift`; `AppTests/Support/`: `FakeCamera.swift`, `JPEGFixture.swift` (JPEG gerado em memória, sem fixture binária), `Tags.swift` (+`acceptance`)
+- **Testes adicionados (critério coberto):**
+  - `CameraViewModelTests` (15): cenário **"Câmera negada"** (tag `acceptance`: estado `cameraDenied`, nenhuma sessão iniciada e a galeria entrega a foto); restrita = negada; pedir e aceitar; pedir e recusar; aparelho sem câmera → indisponível sem pedido de permissão; falha ao iniciar e "Tentar de novo"; parar a sessão; captura → miniatura 256 px + hora da captura + haptic; falha na captura; obturador inativo antes de a câmera estar pronta; foto da galeria de ontem mantém a data (RN16); galeria sem data → agora; dado que não é imagem; foto consumida pela tela do Prato.
+  - `ThumbnailMakerTests` (8 testes, 10 casos): 4032×3024 → 256×192; retrato → 192×256; miniatura sem EXIF (RN19/LGPD); data local; offset; sem data; dado inválido; datas EXIF malformadas.
+  - `CameraStringsTests` (9 casos): textos pt-BR iguais ao design.
+- **Resultado do build/testes:** `xcodegen generate` + `xcodebuild test -scheme Prato-Dev` (iPhone 17, simulador): `TEST SUCCEEDED`, 55 testes em 10 suítes, sem warnings de compilação. `swiftlint lint --strict`: sem violações. Pacotes não mudaram. Conferido no simulador (pt-BR) com uma raiz temporária não commitada: estado "indisponível" real (simulador não tem câmera) e "sem permissão".
+- **Desvios do plano de arquitetura:**
+  - `CameraControlling.isAvailable()` (não estava no contrato): sem ele o simulador pediria permissão de câmera antes de mostrar "indisponível".
+  - **Sem o corte de 3 s** para a sessão iniciar: `startRunning()` é síncrono e não cancelável; a falha é detectada quando ele volta sem a sessão rodando. Fica como débito (medir em aparelho na 1a-14).
+  - Pílula "Hoje" e botão de flash do topo da câmera ficaram fora: a pílula depende do Hoje/roteamento (1a-13/1a-14) e o flash não estava em nenhuma tarefa da arquitetura.
+  - `CameraScreen` recebe `onPhoto` e a sessão do preview por parâmetro; quem monta é o roteador da 1a-14.
+- **Débitos criados:** corte de 3 s da sessão; flash.
+- **Pendências:** a tela não está ligada ao `RootView` (1a-14). Próxima: 1a-10.
