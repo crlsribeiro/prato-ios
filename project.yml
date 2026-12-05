@@ -46,6 +46,11 @@ targets:
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         AppEnvironment: $(APP_ENV)
+        NSCameraUsageDescription: To photograph your plate and the scale display. Photos stay on your iPhone.
+        FFPlateRecognition: $(FF_PLATE_RECOGNITION)
+        FFHealthKitSync: $(FF_HEALTHKIT_SYNC)
+        FFSkipWeight: $(FF_SKIP_WEIGHT)
+        FFScaleScan: $(FF_SCALE_SCAN)
         UILaunchScreen:
           UIColorName: LaunchBackground
         UIApplicationSceneManifest:

@@ -1,0 +1,14 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "NSCameraUsageDescription" : {
+      "comment" : "Camera permission prompt.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "To photograph your plate and the scale display. Photos stay on your iPhone." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Para fotografar seu prato e o visor da balança. As fotos ficam só no seu iPhone." } }
+      }
+    }
+  },
+  "version" : "1.0"
+}
