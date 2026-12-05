@@ -180,3 +180,24 @@ Uma entrada por tarefa. Cada tarefa = uma branch = um PR (squash em `develop`).
   - Fallback para store em memória se o disco falhar (a arquitetura não definia). Os dados dessa sessão não são gravados; a tela vai mostrar `storageFailed` só se a leitura falhar. Ver "Para revisar".
 - **Débitos criados:** o fallback em memória não avisa o usuário; quando o `TodayViewModel` existir (1a-13), avaliar mostrar o erro de armazenamento uma vez.
 - **Pendências:** `TodayViewModel` usa o repositório na 1a-13. Próxima: 1a-08.
+
+## 2026-12-05 — Fatia 1a / Tarefa 1a-08 (feature flags, Privacy Manifest, permissão de câmera)
+
+- **Branch / PR:** `feat/feature-flags-privacy-manifest` · PR #16
+- **O que foi feito:**
+  - `FeatureFlags` (D14): `plateRecognition` (1b), `healthKitSync` (2), `skipWeight` (3), `scaleScan` (4). Caminho: `FF_*` no `.xcconfig` → chave `FF...` no Info.plist (via `project.yml`) → `FeatureFlags.from(infoDictionary:)`. Liga só com "YES" (qualquer caixa) ou booleano `true`; ausente, vazio, variável não resolvida ou outro valor = desligada. Dev: todas ligadas; QA e Prod: todas desligadas. Nenhuma tela lê as flags ainda (a fatia 1a é o fluxo base e não tem flag).
+  - `PrivacyInfo.xcprivacy`: sem rastreamento, sem domínios, nenhum dado coletado; API `UserDefaults` com motivo `CA92.1` (ajuste "Falar resultado", nota de primeiro uso, TipKit).
+  - `NSCameraUsageDescription` no `project.yml` (texto base em inglês, porque o Info.plist é gerado) e `InfoPlist.xcstrings` com en + pt-BR ("Para fotografar seu prato e o visor da balança. As fotos ficam só no seu iPhone.", texto do design).
+- **Arquivos alterados:**
+  - `App/Sources/FeatureFlags.swift`, `App/Resources/PrivacyInfo.xcprivacy`, `App/Resources/InfoPlist.xcstrings`
+  - `project.yml`, `Config/Dev.xcconfig`, `Config/QA.xcconfig`, `Config/Prod.xcconfig`
+  - `AppTests/FeatureFlagsTests.swift`, `AppTests/InfoPlistTests.swift`
+- **Testes adicionados (critério coberto):**
+  - `FeatureFlagsTests` (5 testes, 11 casos): sem valores = tudo desligado; só "YES"/"yes" ligam ("NO", "", "$(FF_...)", "1", "true" desligam); booleano lido como está; cada flag lê a sua chave; build Dev com todas ligadas.
+  - `InfoPlistTests` (5 testes, 8 casos, regressão do Info.plist gerado): `NSCameraUsageDescription` presente; tradução pt-BR igual ao design (cenário "Permissão ainda não pedida"); as 4 chaves de flag presentes; manifesto sem rastreamento nem coleta; `UserDefaults` com `CA92.1`.
+- **Resultado do build/testes:** `xcodegen generate` (o manifesto e o `InfoPlist.xcstrings` entram na fase de recursos) + `xcodebuild test -scheme Prato-Dev` (iPhone 17, simulador, app reinstalado): `TEST SUCCEEDED`, 31 testes em 7 suítes. `swiftlint lint --strict`: sem violações. Pacotes não mudaram.
+- **Desvios do plano de arquitetura:**
+  - Chaves do Info.plist com prefixo `FF` em camelCase (`FFPlateRecognition` etc.); a arquitetura só fixava o nome do `.xcconfig` (`FF_*`).
+  - Além de "YES", um booleano `true` também liga a flag (caso alguém declare a chave como booleano no `project.yml`).
+- **Débitos criados:** nenhum. Lembrete: App Privacy no App Store Connect = "Dados não coletados" (ação do usuário).
+- **Pendências:** fatia 1a segue com 1a-09 (câmera: `CameraService`, `CameraViewModel`, `CameraScreen`, `PhotosPicker`, `ThumbnailMaker`).
