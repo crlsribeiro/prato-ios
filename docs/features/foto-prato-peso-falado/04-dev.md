@@ -258,3 +258,36 @@ Uma entrada por tarefa. Cada tarefa = uma branch = um PR (squash em `develop`).
   - Sem feature flag: a fatia 1a é o fluxo base (arquitetura, "Feature flags"). `skipWeight` (fatia 3) e `plateRecognition` (1b) não são lidas ainda.
 - **Débitos criados:** nenhum.
 - **Pendências:** telas (1a-11). Próxima: 1a-11.
+
+## 2026-12-05 — Fatia 1a / Tarefa 1a-11 (telas do Prato)
+
+- **Branch / PR:** `feat/plate-screens` · PR #19
+- **O que foi feito:**
+  - `PlateScreen` ligada ao `PlateViewModel` com os componentes do DesignSystem: barra de topo (fechar + miniatura redonda de 48 pt), `ConfidenceRing` (aguardando "?", com peso, erro), `ConfidenceBadge` com salto de escala, "cerca de · ±15%", `MacroTileStack`, legenda da fala, linha de peso (abre o sheet), grade de chips (`FoodChipGrid` com 12 quick picks + escolhidos no "Mais" + `MoreFoodChip`), nota de primeiro uso e barra de ação fixa com **uma** ação principal por fase (A desativada, B "Informar peso", C "Confirmar", erro "Tentar de novo") e o botão "Ouvir de novo"/"Parar" com ponto verde de resultado novo. Haptic `.success` quando o resultado aparece. Em tamanhos de acessibilidade a barra entra na rolagem; o conteúdo some num degradê sob a barra fixa. Animações viram fade de 0,2 s com Reduce Motion.
+  - Chips: toque adiciona/remove; toque e segure abre "Porção" (Pouco/Normal/Bastante) e o VoiceOver tem as mesmas opções como ações; chip que quebrou o cálculo aparece como `problem`.
+  - `WeightSheet`: título, campo grande (`decimalPad`, foco automático, tamanho escalado), linha de conversão "= 482 g" sempre antes de calcular, fora da faixa com contorno âmbar, ícone, texto do design ("5.000 g parece demais…") e haptic `.warning`; "Calcular" só com peso válido. Lógica em `WeightFeedback` (pura, testada).
+  - `AddFoodSheet`: os 30 alimentos por grupo (Base, Carnes, Acompanhamentos, Saladas); toque adiciona e fecha.
+  - `SpokenCaption` + `SpokenCaptionStyle`: onda animada e palavra destacada enquanto fala, `arrow.clockwise` depois de editar, `speaker.slash` quando não falou, alto-falante parado depois de falar. Oculta do VoiceOver.
+  - `FirstUseNote` (RN20), uma vez só (`@AppStorage("plate.disclaimerSeen")`).
+  - Fala ainda **não** existe: `SilentSpeechService` e `StaticAudioContext` cumprem os protocolos sem tocar som (a voz real é a 1a-12).
+  - String Catalog: 30 nomes `food.*` e 40 chaves das telas (`plate.*`, `weight.*`, `addFood.*`, `speech.replay`/`stop`, `disclaimer.*`, `action.ok`), en + pt-BR.
+  - Previews de todos os estados (fase A, B, C com peso, erro de cálculo, C em acessibilidade XXXL, sheet de peso, legenda).
+- **Arquivos alterados:**
+  - `App/Sources/Features/Plate/`: `PlateScreen.swift`, `PlateComponents.swift` (`PlateTopBar`, `PlateFoodChip`, `ReplayButton`), `WeightSheet.swift`, `WeightFeedback.swift`, `AddFoodSheet.swift`, `SpokenCaption.swift`, `FirstUseNote.swift`, `PlatePreviews.swift` (só `DEBUG`)
+  - `App/Sources/Services/Speech/SilentSpeechService.swift`
+  - `App/Resources/Localizable.xcstrings`
+  - `AppTests/LocalizationCatalogTests.swift`, `AppTests/Plate/WeightFeedbackTests.swift`, `SpokenCaptionStyleTests.swift`, `PlateStringsTests.swift`
+- **Testes adicionados (critério coberto):**
+  - `LocalizationCatalogTests` (4 testes, 9 casos): **todo item do `Localizable.xcstrings` e do `InfoPlist.xcstrings` tem texto en e pt-BR** (lê o catálogo-fonte); en e pt-BR usam os mesmos placeholders; todo alimento do catálogo TACO tem nome traduzido; nomes da grade iguais ao design.
+  - `WeightFeedbackTests` (4 testes, 9 casos): vazio/ilegível → dica e "Calcular" desativado; gramas e quilos mostram a conversão (cenário "Peso em quilos"); 5000 → "parece demais" e 49 → "confira o peso" (cenário "Peso fora da faixa").
+  - `SpokenCaptionStyleTests` (4 testes, 6 casos): falando, atualizado (RN11, "Corrigir alimentos"), sem fala ("Modo silencioso"/ajuste desligado), falado ou anunciado.
+  - `PlateStringsTests` (20 casos): textos pt-BR das telas iguais ao design.
+- **Resultado do build/testes:** `xcodegen generate` + `xcodebuild test -scheme Prato-Dev` (iPhone 17, simulador): `TEST SUCCEEDED`, 95 testes em 17 suítes. `swiftlint lint --strict`: sem violações. Pacotes não mudaram. Telas conferidas no simulador (pt-BR) com uma raiz temporária não commitada: fase A, fase C com peso real, erro de cálculo e sheet de peso fora da faixa.
+- **Desvios do plano de arquitetura e do design:**
+  - "Ouvir de novo" fica só na barra da base (como o protótipo); o design deixava a duplicação no topo como premissa a validar.
+  - A conversão do peso mostra sempre "= 482 g" (o design sugeria "482 g" sem "=" quando o usuário já digita gramas).
+  - Grade usa `LazyVGrid`→`FoodChipGrid` (fluxo real do DesignSystem) e o número de itens "No prato 3" é texto, não badge.
+  - Sem: queda dos macros com 80 ms de atraso, voo do peso para a linha e `matchedGeometryEffect` da foto (dependem do roteamento da 1a-14), data "Ontem, 12:47" no topo para fotos antigas da galeria (lacuna 4 do design, premissa). Ficam como pendências da fatia.
+  - "Não achou? Buscar" do Adicionar não entra (busca é fora da fatia 1, RN13).
+- **Débitos criados:** `SilentSpeechService`/`StaticAudioContext` saem quando a 1a-12 trouxer a voz real. `macro.a11y.*` continua sem plural (débito da 1a-05).
+- **Pendências:** a tela não está ligada ao `RootView` (1a-14). Checagem manual de Dynamic Type de acessibilidade e VoiceOver em aparelho. Próxima: 1a-12 (`SpeechService` + `AudioContextProvider` + ajuste "Falar resultado").
