@@ -69,3 +69,27 @@ Uma entrada por tarefa. Cada tarefa = uma branch = um PR (squash em `develop`).
 - **Desvios do plano de arquitetura:** nenhum na assinatura. O `NutritionCalculator` guarda o catálogo como `any FoodCatalog` (a arquitetura recebe `some FoodCatalog` no `init`, que continua igual para quem chama).
 - **Débitos criados:** nenhum.
 - **Pendências:** o texto falado (`speech.weighed` / `speech.photo`) é montado no app a partir do `SpokenSummary` (1a-12). Próxima: 1a-04.
+
+## 2026-12-05 — Fatia 1a / Tarefa 1a-04 (política de fala, erros, refeição e repositório)
+
+- **Branch / PR:** `feat/speech-policy-meal-record` · PR #12
+- **O que foi feito:**
+  - `SpeechPolicy` (RN10, RN11) com `SpeechTrigger`, `SpeechContext`, `AudioPolicy` e `SpeechAction`, seguindo a tabela de verdade da arquitetura: VoiceOver sempre anuncia (nunca voz); recalcular nunca fala; resultado novo fala só com o ajuste ligado e fora de ligação (`.playEvenIfSilent` com fone, `.respectSilentSwitch` sem fone); "Ouvir de novo" toca mesmo no silencioso e ignora o ajuste, menos em ligação.
+  - 5 novos `AppError` da fatia 1a (`cameraDenied`, `cameraUnavailable`, `weightOutOfRange`, `calculationFailed`, `storageFailed`) com chaves `error.*` em en + pt-BR no `Localizable.xcstrings` (textos do design).
+  - `MealRecord` (snapshot dos números, D7) com `init` a partir de `PlateItem` + `PlateEstimate`: guarda confiança, peso pesado (só quando `weighed`), kcal e faixa, macros, gramas por item na ordem escolhida e `catalogVersion`.
+  - Porta `MealRepository` (`@MainActor`, `save`, `delete(id:)`, `meals(in:)`).
+- **Arquivos alterados:**
+  - `Packages/Core/Sources/Core/Rules/SpeechPolicy.swift`, `Packages/Core/Sources/Core/AppError.swift`, `Packages/Core/Sources/Core/Domain/MealRecord.swift`, `Packages/Core/Sources/Core/Ports/MealRepository.swift`
+  - `App/Resources/Localizable.xcstrings`
+  - `Packages/Core/Tests/CoreTests/Rules/SpeechPolicyTests.swift`, `Packages/Core/Tests/CoreTests/Domain/MealRecordTests.swift`, `Packages/Core/Tests/CoreTests/AppErrorTests.swift`, `AppTests/ErrorStringsTests.swift`
+- **Testes adicionados (critério coberto):**
+  - `SpeechPolicyTests` (5 testes, 52 casos): todas as 48 combinações (3 gatilhos × ajuste × VoiceOver × fone × ligação) conferidas contra a tabela de verdade escrita no teste na mesma ordem do documento; cenários "Modo silencioso sem fone", "VoiceOver ativo" e "Corrigir alimentos" (tag `acceptance`, nível de regra); "Ouvir de novo" ignora o ajuste.
+  - `MealRecordTests` (3 testes): snapshot de uma refeição pesada (D7, RN5); itens com porção e gramas na ordem; refeição só foto sem `weighedGrams`.
+  - `AppErrorTests` (+1 teste, 5 casos): chave de cada erro novo. Os testes existentes de prefixo `error.` e unicidade passam a cobrir os 9 casos.
+  - `ErrorStringsTests` (app, 10 casos): cada erro da 1a tem texto em `en` e `pt-BR` no bundle do app.
+- **Resultado do build/testes:** `swift test --package-path Packages/Core`: 60 testes em 10 suítes, todos passando. `xcodegen generate` + `xcodebuild test -scheme Prato-Dev` (simulador iPhone): `TEST SUCCEEDED`, 7 testes em 3 suítes. `swiftlint lint --strict`: sem violações.
+- **Desvios do plano de arquitetura:**
+  - `MealRecord` ganhou um `init(id:takenAt:items:estimate:catalogVersion:thumbnailJPEG:)` para montar o snapshot num lugar só (a arquitetura lista só os campos). O `init` completo continua para o mapeamento do SwiftData (1a-07).
+  - `ErrorStringsTests` no app (não estava no plano) para garantir os textos dos erros novos. Ele cobre só os erros da 1a: os 4 antigos (`network`, `unauthorized`, `notFound`, `unknown`) ainda não têm texto no String Catalog.
+- **Débitos criados:** textos dos 4 `AppError` antigos fora do String Catalog (débito anterior, agora visível). Quando entrarem, trocar a lista do `ErrorStringsTests` por `AppError.allCases`.
+- **Pendências:** fatia 1a segue com 1a-05 (componentes do DesignSystem, parte 1). O domínio puro do Core (1a-01 a 1a-04) está completo.
