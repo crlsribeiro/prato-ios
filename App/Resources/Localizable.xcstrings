@@ -1,6 +1,14 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "action.ok" : {
+      "comment" : "Dismisses an alert.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "OK" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "OK" } }
+      }
+    },
     "action.openSettings" : {
       "comment" : "Button that opens the app page in iOS Settings.",
       "extractionState" : "manual",
@@ -23,6 +31,46 @@
       "localizations" : {
         "en" : { "stringUnit" : { "state" : "translated", "value" : "Try Again" } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Tentar de novo" } }
+      }
+    },
+    "addFood.group.base" : {
+      "comment" : "Food group in the Add food sheet.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Base" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Base" } }
+      }
+    },
+    "addFood.group.meat" : {
+      "comment" : "Food group in the Add food sheet.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Meats" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Carnes" } }
+      }
+    },
+    "addFood.group.salads" : {
+      "comment" : "Food group in the Add food sheet.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Salads" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Saladas" } }
+      }
+    },
+    "addFood.group.sides" : {
+      "comment" : "Food group in the Add food sheet.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Sides" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Acompanhamentos" } }
+      }
+    },
+    "addFood.title" : {
+      "comment" : "Title of the Add food sheet.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Add to plate" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Adicionar ao prato" } }
       }
     },
     "camera.a11y.shutter" : {
@@ -137,6 +185,22 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Peso real" } }
       }
     },
+    "disclaimer.firstUse" : {
+      "comment" : "First-use note on the result (RN20).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Values are estimates for reference. Prato is not a medical app." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Os valores são estimativas para referência. O Prato não é um app médico." } }
+      }
+    },
+    "disclaimer.ok" : {
+      "comment" : "Dismisses the first-use note.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Got it" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Entendi" } }
+      }
+    },
     "error.calculationFailed" : {
       "comment" : "Error shown when the plate could not be calculated.",
       "extractionState" : "manual",
@@ -175,6 +239,246 @@
       "localizations" : {
         "en" : { "stringUnit" : { "state" : "translated", "value" : "Check the weight: Prato accepts 50 g to 2 kg." } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Confira o peso: o Prato aceita de 50 g a 2 kg." } }
+      }
+    },
+    "food.beansBlack" : {
+      "comment" : "Food name on chips and in the Add food sheet. Singular, capitalized, no brands.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Black beans" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Feijão preto" } }
+      }
+    },
+    "food.beansCarioca" : {
+      "comment" : "Food name on chips and in the Add food sheet. Singular, capitalized, no brands.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Beans" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Feijão" } }
+      }
+    },
+    "food.beefGrilled" : {
+      "comment" : "Food name on chips and in the Add food sheet. Singular, capitalized, no brands.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Beef" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Carne bovina" } }
+      }
+    },
+    "food.beefGround" : {
+      "comment" : "Food name on chips and in the Add food sheet. Singular, capitalized, no brands.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Ground beef" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Carne moída" } }
+      }
+    },
+    "food.beefStroganoff" : {
+      "comment" : "Food name on chips and in the Add food sheet. Singular, capitalized, no brands.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Beef stroganoff" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Estrogonofe de carne" } }
+      }
+    },
+    "food.beet" : {
+      "comment" : "Food name on chips and in the Add food sheet. Singular, capitalized, no brands.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Beet" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Beterraba" } }
+      }
+    },
+    "food.cassava" : {
+      "comment" : "Food name on chips and in the Add food sheet. Singular, capitalized, no brands.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Cassava" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Mandioca" } }
+      }
+    },
+    "food.cassavaFried" : {
+      "comment" : "Food name on chips and in the Add food sheet. Singular, capitalized, no brands.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Fried cassava" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Mandioca frita" } }
+      }
+    },
+    "food.chickenBreaded" : {
+      "comment" : "Food name on chips and in the Add food sheet. Singular, capitalized, no brands.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Breaded chicken" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Frango à milanesa" } }
+      }
+    },
+    "food.chickenGrilled" : {
+      "comment" : "Food name on chips and in the Add food sheet. Singular, capitalized, no brands.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Grilled chicken" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Frango grelhado" } }
+      }
+    },
+    "food.chickenStroganoff" : {
+      "comment" : "Food name on chips and in the Add food sheet. Singular, capitalized, no brands.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Chicken stroganoff" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Estrogonofe de frango" } }
+      }
+    },
+    "food.chickenThigh" : {
+      "comment" : "Food name on chips and in the Add food sheet. Singular, capitalized, no brands.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Chicken thigh" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Coxa de frango" } }
+      }
+    },
+    "food.collardGreens" : {
+      "comment" : "Food name on chips and in the Add food sheet. Singular, capitalized, no brands.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Collard greens" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Couve refogada" } }
+      }
+    },
+    "food.cucumber" : {
+      "comment" : "Food name on chips and in the Add food sheet. Singular, capitalized, no brands.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Cucumber" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Pepino" } }
+      }
+    },
+    "food.egg" : {
+      "comment" : "Food name on chips and in the Add food sheet. Singular, capitalized, no brands.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Egg" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Ovo" } }
+      }
+    },
+    "food.farofa" : {
+      "comment" : "Food name on chips and in the Add food sheet. Singular, capitalized, no brands.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Farofa" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Farofa" } }
+      }
+    },
+    "food.fish" : {
+      "comment" : "Food name on chips and in the Add food sheet. Singular, capitalized, no brands.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Fish" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Peixe" } }
+      }
+    },
+    "food.fries" : {
+      "comment" : "Food name on chips and in the Add food sheet. Singular, capitalized, no brands.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "French fries" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Batata frita" } }
+      }
+    },
+    "food.greenSalad" : {
+      "comment" : "Food name on chips and in the Add food sheet. Singular, capitalized, no brands.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Green salad" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Salada verde" } }
+      }
+    },
+    "food.mayoSalad" : {
+      "comment" : "Food name on chips and in the Add food sheet. Singular, capitalized, no brands.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Mayo salad" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Salada de maionese" } }
+      }
+    },
+    "food.pasta" : {
+      "comment" : "Food name on chips and in the Add food sheet. Singular, capitalized, no brands.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Pasta" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Macarrão" } }
+      }
+    },
+    "food.picanha" : {
+      "comment" : "Food name on chips and in the Add food sheet. Singular, capitalized, no brands.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Picanha" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Picanha" } }
+      }
+    },
+    "food.porkLoin" : {
+      "comment" : "Food name on chips and in the Add food sheet. Singular, capitalized, no brands.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Pork loin" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Lombo de porco" } }
+      }
+    },
+    "food.porkSausage" : {
+      "comment" : "Food name on chips and in the Add food sheet. Singular, capitalized, no brands.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Sausage" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Linguiça" } }
+      }
+    },
+    "food.potato" : {
+      "comment" : "Food name on chips and in the Add food sheet. Singular, capitalized, no brands.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Potato" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Batata" } }
+      }
+    },
+    "food.pumpkin" : {
+      "comment" : "Food name on chips and in the Add food sheet. Singular, capitalized, no brands.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Pumpkin" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Abóbora" } }
+      }
+    },
+    "food.rice" : {
+      "comment" : "Food name on chips and in the Add food sheet. Singular, capitalized, no brands.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Rice" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Arroz" } }
+      }
+    },
+    "food.riceBrown" : {
+      "comment" : "Food name on chips and in the Add food sheet. Singular, capitalized, no brands.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Brown rice" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Arroz integral" } }
+      }
+    },
+    "food.tomato" : {
+      "comment" : "Food name on chips and in the Add food sheet. Singular, capitalized, no brands.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Tomato" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Tomate" } }
+      }
+    },
+    "food.vegetables" : {
+      "comment" : "Food name on chips and in the Add food sheet. Singular, capitalized, no brands.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Vegetables" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Legumes" } }
       }
     },
     "macro.a11y.approximate %lld" : {
@@ -217,6 +521,62 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Proteína" } }
       }
     },
+    "plate.a11y.cancel" : {
+      "comment" : "VoiceOver label of the close button on the plate screen.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Cancel" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Cancelar" } }
+      }
+    },
+    "plate.a11y.photo" : {
+      "comment" : "VoiceOver label of the plate photo thumbnail.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Plate photo" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Foto do prato" } }
+      }
+    },
+    "plate.calcError.body" : {
+      "comment" : "Body when the plate could not be calculated.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Remove the marked food or try again." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Tire o alimento marcado ou tente de novo." } }
+      }
+    },
+    "plate.calcError.title" : {
+      "comment" : "Title when the plate could not be calculated.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "I couldn't calculate this plate." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Não consegui calcular este prato." } }
+      }
+    },
+    "plate.cta.chooseFirst" : {
+      "comment" : "Disabled main button in phase A.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Choose what's on the plate" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Escolha o que tem no prato" } }
+      }
+    },
+    "plate.cta.confirm" : {
+      "comment" : "Main button in phase C. Saves the meal.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Confirm" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Confirmar" } }
+      }
+    },
+    "plate.cta.enterWeight" : {
+      "comment" : "Main button in phase B. Opens the weight sheet.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Enter weight" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Informar peso" } }
+      }
+    },
     "plate.foods.more" : {
       "comment" : "Last chip of the food grid. Opens the full food list.",
       "extractionState" : "manual",
@@ -225,12 +585,108 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Mais" } }
       }
     },
+    "plate.foods.title" : {
+      "comment" : "Title of the food chips section.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "On the plate" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "No prato" } }
+      }
+    },
+    "plate.hint.chooseFoods" : {
+      "comment" : "Text under the empty ring in phase A.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Choose the foods and enter the weight to see the calories." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Escolha os alimentos e informe o peso para ver as calorias." } }
+      }
+    },
+    "plate.hint.enterWeight" : {
+      "comment" : "Text under the empty ring in phase B.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Enter the scale weight for a more accurate number." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Informe o peso da balança para um número mais certo." } }
+      }
+    },
     "plate.kcal" : {
       "comment" : "Unit under the calorie number in the ring.",
       "extractionState" : "manual",
       "localizations" : {
         "en" : { "stringUnit" : { "state" : "translated", "value" : "kcal" } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "kcal" } }
+      }
+    },
+    "plate.margin.weighed %lld" : {
+      "comment" : "Under the ring with real weight. %lld is the margin percent.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "about · ±%lld%%" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "cerca de · ±%lld%%" } }
+      }
+    },
+    "plate.portion.large" : {
+      "comment" : "Portion: more than usual.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "A lot" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Bastante" } }
+      }
+    },
+    "plate.portion.normal" : {
+      "comment" : "Portion: usual.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Normal" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Normal" } }
+      }
+    },
+    "plate.portion.small" : {
+      "comment" : "Portion: less than usual.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "A little" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Pouco" } }
+      }
+    },
+    "plate.portion.title" : {
+      "comment" : "Title of the portion menu of a chip.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Portion" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Porção" } }
+      }
+    },
+    "plate.title.choose" : {
+      "comment" : "Plate title in phase A (no food chosen).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "What's on the plate?" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "O que tem no prato?" } }
+      }
+    },
+    "plate.weight.enter" : {
+      "comment" : "Weight row value when there is no weight yet.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Enter" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Informar" } }
+      }
+    },
+    "plate.weight.label" : {
+      "comment" : "Label of the weight row.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Weight" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Peso" } }
+      }
+    },
+    "plate.weight.value %@" : {
+      "comment" : "Weight row value. %@ is the formatted number of grams.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "%@ g" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "%@ g" } }
       }
     },
     "ring.a11y.awaiting" : {
@@ -281,6 +737,14 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Fotografe. Pese. Saiba." } }
       }
     },
+    "speech.a11y.newResult" : {
+      "comment" : "VoiceOver value of Listen again when the numbers changed.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "new result" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "novo resultado" } }
+      }
+    },
     "speech.photo" : {
       "comment" : "Spoken result without weight (RN9). 1: low kcal, 2: high kcal, 3: protein g, 4: carbs g, 5: fat g.",
       "extractionState" : "manual",
@@ -289,12 +753,92 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Entre %1$lld e %2$lld calorias. Cerca de %3$lld gramas de proteína, %4$lld de carboidrato e %5$lld de gordura." } }
       }
     },
+    "speech.replay" : {
+      "comment" : "Button that says the result again.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Listen again" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Ouvir de novo" } }
+      }
+    },
+    "speech.stop" : {
+      "comment" : "Listen again button while the voice is talking.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Stop" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Parar" } }
+      }
+    },
     "speech.weighed" : {
       "comment" : "Spoken result with real weight (RN9). 1: kcal rounded to tens, 2: protein g, 3: carbs g, 4: fat g.",
       "extractionState" : "manual",
       "localizations" : {
         "en" : { "stringUnit" : { "state" : "translated", "value" : "About %1$lld calories. %2$lld grams of protein, %3$lld of carbs and %4$lld of fat." } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Cerca de %1$lld calorias. %2$lld gramas de proteína, %3$lld de carboidrato e %4$lld de gordura." } }
+      }
+    },
+    "weight.a11y.field" : {
+      "comment" : "VoiceOver label of the weight field.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Weight in grams or kilograms" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Peso em gramas ou quilos" } }
+      }
+    },
+    "weight.calculate" : {
+      "comment" : "Main button of the weight sheet.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Calculate" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Calcular" } }
+      }
+    },
+    "weight.conversion %@" : {
+      "comment" : "Conversion shown before calculating. %@ is the formatted number of grams.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "= %@ g" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "= %@ g" } }
+      }
+    },
+    "weight.hint" : {
+      "comment" : "Weight sheet hint when the field is empty.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Type grams (482) or kilograms (0.482)." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Digite em gramas (482) ou quilos (0,482)." } }
+      }
+    },
+    "weight.outOfRange" : {
+      "comment" : "Weight below the accepted range.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Check the weight: Prato accepts 50 g to 2 kg." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Confira o peso: o Prato aceita de 50 g a 2 kg." } }
+      }
+    },
+    "weight.tare" : {
+      "comment" : "Note about the plate weight (RN8).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Use the weight shown on the scale, without the plate." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Use o peso que aparece na balança, já sem o prato." } }
+      }
+    },
+    "weight.title" : {
+      "comment" : "Title of the weight sheet.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Scale weight" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Peso da balança" } }
+      }
+    },
+    "weight.tooHigh %@" : {
+      "comment" : "Weight above the accepted range. %@ is the formatted number of grams.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "%@ g looks like too much for a plate. Check the weight." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "%@ g parece demais para um prato. Confira o peso." } }
       }
     }
   },
