@@ -1,6 +1,78 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "action.openSettings" : {
+      "comment" : "Button that opens the app page in iOS Settings.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Open Settings" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Abrir Ajustes" } }
+      }
+    },
+    "action.pickFromLibrary" : {
+      "comment" : "Button that opens the photo library picker.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Choose from Library" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Escolher da galeria" } }
+      }
+    },
+    "action.tryAgain" : {
+      "comment" : "Button that retries the failed action.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Try Again" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Tentar de novo" } }
+      }
+    },
+    "camera.a11y.shutter" : {
+      "comment" : "VoiceOver label of the shutter button.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Take a photo of the plate" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Tirar foto do prato" } }
+      }
+    },
+    "camera.denied.body" : {
+      "comment" : "Body of the card when camera access was denied.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "The photo stays on your iPhone." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "A foto fica só no seu iPhone." } }
+      }
+    },
+    "camera.denied.title" : {
+      "comment" : "Title of the card when camera access was denied.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Prato needs the camera to see your plate." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "O Prato precisa da câmera para ver seu prato." } }
+      }
+    },
+    "camera.error.body" : {
+      "comment" : "Body of the card when the camera did not start.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Close other apps that use the camera or pick a photo from your library." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Feche outros apps que usam a câmera ou escolha uma foto da galeria." } }
+      }
+    },
+    "camera.error.title" : {
+      "comment" : "Title of the card when the camera did not start (or the device has none).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "The camera didn't open." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "A câmera não abriu." } }
+      }
+    },
+    "camera.hint" : {
+      "comment" : "Hint inside the frame guide of the camera. Fades after 2 s.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Frame your plate" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Enquadre o prato" } }
+      }
+    },
     "chip.a11y.hint.add" : {
       "comment" : "VoiceOver hint of a food chip that is not on the plate.",
       "extractionState" : "manual",

@@ -6,7 +6,7 @@ import Testing
 @MainActor
 @Suite("Camera view model")
 struct CameraViewModelTests {
-    private static let now = Date(timeIntervalSince1970: 1_796_000_000)
+    nonisolated private static let now = Date(timeIntervalSince1970: 1_796_000_000)
     private let saoPaulo = TimeZone(identifier: "America/Sao_Paulo") ?? .gmt
 
     private func makeViewModel(_ camera: FakeCamera) -> CameraViewModel {
