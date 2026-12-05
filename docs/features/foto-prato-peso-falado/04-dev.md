@@ -172,7 +172,7 @@ Uma entrada por tarefa. Cada tarefa = uma branch = um PR (squash em `develop`).
   - 23:59 e 00:01 em dias diferentes; meia-noite exata no dia novo; dia vazio (RN16, base de "Dia vazio");
   - apagar remove os itens (cascade); apagar id desconhecido; salvar de novo substitui sem sobrar item;
   - valores gravados desconhecidos; versão do schema 1.0.0 com 2 modelos.
-- **Resultado do build/testes:** `xcodegen generate` + `xcodebuild test -scheme Prato-Dev` (iPhone 17, simulador, app reinstalado do zero): `TEST SUCCEEDED`, 21 testes em 5 suítes. Conferido no simulador que o `default.store` é criado em disco. `swiftlint lint --strict`: sem violações. Pacotes não mudaram.
+- **Resultado do build/testes:** `xcodegen generate` + `xcodebuild test -scheme Prato-Dev` (iPhone 17, simulador, app reinstalado do zero): `TEST SUCCEEDED`, 21 testes em 5 suítes. Conferido no simulador que o `default.store` é criado em disco. `swiftlint lint --strict`: sem violações. Pacotes não mudaram. CI: a 1ª execução falhou no Xcode 16.4 do runner (`Schema.Version` não é `Sendable` nesse SDK, então `static let versionIdentifier` não compila no Swift 6 estrito); corrigido com propriedade computada (`fix(persistence)`), que compila nos dois Xcodes.
 - **Desvios do plano de arquitetura:**
   - **`MealItemEntity.position: Int`** (não estava no esquema): relacionamento do SwiftData não guarda ordem, e o `MealRecord` guarda os itens na ordem escolhida. Entrou já na V1 para não exigir migração depois.
   - `items` com valor padrão `[]` e `init` explícito nas entidades (exigência do `@Model`).
