@@ -1,0 +1,438 @@
+{
+  "source": "TACO - Tabela Brasileira de Composição de Alimentos, 4ª ed. rev. e ampl. Campinas: NEPA/UNICAMP, 2011. É permitida a reprodução parcial ou total desta obra, desde que citada a fonte.",
+  "version": "TACO-4-2011+prato-1",
+  "foods": [
+    {
+      "id": "rice",
+      "nameKey": "food.rice",
+      "group": "base",
+      "tacoNumber": 3,
+      "tacoDescription": "Arroz, tipo 1, cozido",
+      "per100g": {
+        "kcal": 128,
+        "protein": 2.5,
+        "carbs": 28.1,
+        "fat": 0.2
+      },
+      "typicalPortionGrams": 120,
+      "quickPickRank": 1
+    },
+    {
+      "id": "beans-carioca",
+      "nameKey": "food.beansCarioca",
+      "group": "base",
+      "tacoNumber": 561,
+      "tacoDescription": "Feijão, carioca, cozido",
+      "per100g": {
+        "kcal": 76,
+        "protein": 4.8,
+        "carbs": 13.6,
+        "fat": 0.5
+      },
+      "typicalPortionGrams": 100,
+      "quickPickRank": 2
+    },
+    {
+      "id": "chicken-grilled",
+      "nameKey": "food.chickenGrilled",
+      "group": "meat",
+      "tacoNumber": 410,
+      "tacoDescription": "Frango, peito, sem pele, grelhado",
+      "per100g": {
+        "kcal": 159,
+        "protein": 32.0,
+        "carbs": 0.0,
+        "fat": 2.5
+      },
+      "typicalPortionGrams": 100,
+      "quickPickRank": 3
+    },
+    {
+      "id": "beef-grilled",
+      "nameKey": "food.beefGrilled",
+      "group": "meat",
+      "tacoNumber": 346,
+      "tacoDescription": "Carne, bovina, contra-filé, sem gordura, grelhado",
+      "per100g": {
+        "kcal": 194,
+        "protein": 35.9,
+        "carbs": 0.0,
+        "fat": 4.5
+      },
+      "typicalPortionGrams": 100,
+      "quickPickRank": 4
+    },
+    {
+      "id": "green-salad",
+      "nameKey": "food.greenSalad",
+      "group": "salads",
+      "tacoNumber": 78,
+      "tacoDescription": "Alface, crespa, crua",
+      "per100g": {
+        "kcal": 11,
+        "protein": 1.3,
+        "carbs": 1.7,
+        "fat": 0.2
+      },
+      "typicalPortionGrams": 30,
+      "quickPickRank": 5
+    },
+    {
+      "id": "farofa",
+      "nameKey": "food.farofa",
+      "group": "sides",
+      "tacoNumber": 131,
+      "tacoDescription": "Mandioca, farofa, temperada",
+      "per100g": {
+        "kcal": 406,
+        "protein": 2.1,
+        "carbs": 80.3,
+        "fat": 9.1
+      },
+      "typicalPortionGrams": 30,
+      "quickPickRank": 6
+    },
+    {
+      "id": "pasta",
+      "nameKey": "food.pasta",
+      "group": "base",
+      "tacoNumber": 542,
+      "tacoDescription": "Macarrão, molho bolognesa",
+      "per100g": {
+        "kcal": 120,
+        "protein": 4.9,
+        "carbs": 22.5,
+        "fat": 0.9
+      },
+      "typicalPortionGrams": 120,
+      "quickPickRank": 7
+    },
+    {
+      "id": "potato",
+      "nameKey": "food.potato",
+      "group": "sides",
+      "tacoNumber": 91,
+      "tacoDescription": "Batata, inglesa, cozida",
+      "per100g": {
+        "kcal": 52,
+        "protein": 1.2,
+        "carbs": 11.9,
+        "fat": 0.0
+      },
+      "typicalPortionGrams": 100,
+      "quickPickRank": 8
+    },
+    {
+      "id": "egg",
+      "nameKey": "food.egg",
+      "group": "meat",
+      "tacoNumber": 488,
+      "tacoDescription": "Ovo, de galinha, inteiro, cozido/10minutos",
+      "per100g": {
+        "kcal": 146,
+        "protein": 13.3,
+        "carbs": 0.6,
+        "fat": 9.5
+      },
+      "typicalPortionGrams": 50,
+      "quickPickRank": 9
+    },
+    {
+      "id": "vegetables",
+      "nameKey": "food.vegetables",
+      "group": "sides",
+      "tacoNumber": 546,
+      "tacoDescription": "Salada, de legumes, cozida no vapor",
+      "per100g": {
+        "kcal": 35,
+        "protein": 2.0,
+        "carbs": 7.1,
+        "fat": 0.3
+      },
+      "typicalPortionGrams": 80,
+      "quickPickRank": 10
+    },
+    {
+      "id": "fish",
+      "nameKey": "food.fish",
+      "group": "meat",
+      "tacoNumber": 301,
+      "tacoDescription": "Merluza, filé, assado",
+      "per100g": {
+        "kcal": 122,
+        "protein": 26.6,
+        "carbs": 0.0,
+        "fat": 0.9
+      },
+      "typicalPortionGrams": 100,
+      "quickPickRank": 11
+    },
+    {
+      "id": "cassava",
+      "nameKey": "food.cassava",
+      "group": "sides",
+      "tacoNumber": 129,
+      "tacoDescription": "Mandioca, cozida",
+      "per100g": {
+        "kcal": 125,
+        "protein": 0.6,
+        "carbs": 30.1,
+        "fat": 0.3
+      },
+      "typicalPortionGrams": 80,
+      "quickPickRank": 12
+    },
+    {
+      "id": "rice-brown",
+      "nameKey": "food.riceBrown",
+      "group": "base",
+      "tacoNumber": 1,
+      "tacoDescription": "Arroz, integral, cozido",
+      "per100g": {
+        "kcal": 124,
+        "protein": 2.6,
+        "carbs": 25.8,
+        "fat": 1.0
+      },
+      "typicalPortionGrams": 120
+    },
+    {
+      "id": "beans-black",
+      "nameKey": "food.beansBlack",
+      "group": "base",
+      "tacoNumber": 567,
+      "tacoDescription": "Feijão, preto, cozido",
+      "per100g": {
+        "kcal": 77,
+        "protein": 4.5,
+        "carbs": 14.0,
+        "fat": 0.5
+      },
+      "typicalPortionGrams": 100
+    },
+    {
+      "id": "beef-ground",
+      "nameKey": "food.beefGround",
+      "group": "meat",
+      "tacoNumber": 326,
+      "tacoDescription": "Carne, bovina, acém, moído, cozido",
+      "per100g": {
+        "kcal": 212,
+        "protein": 26.7,
+        "carbs": 0.0,
+        "fat": 10.9
+      },
+      "typicalPortionGrams": 80
+    },
+    {
+      "id": "beef-stroganoff",
+      "nameKey": "food.beefStroganoff",
+      "group": "meat",
+      "tacoNumber": 537,
+      "tacoDescription": "Estrogonofe de carne",
+      "per100g": {
+        "kcal": 173,
+        "protein": 15.0,
+        "carbs": 3.0,
+        "fat": 10.8
+      },
+      "typicalPortionGrams": 120
+    },
+    {
+      "id": "chicken-stroganoff",
+      "nameKey": "food.chickenStroganoff",
+      "group": "meat",
+      "tacoNumber": 538,
+      "tacoDescription": "Estrogonofe de frango",
+      "per100g": {
+        "kcal": 157,
+        "protein": 17.6,
+        "carbs": 2.6,
+        "fat": 8.0
+      },
+      "typicalPortionGrams": 120
+    },
+    {
+      "id": "chicken-thigh",
+      "nameKey": "food.chickenThigh",
+      "group": "meat",
+      "tacoNumber": 398,
+      "tacoDescription": "Frango, coxa, sem pele, cozida",
+      "per100g": {
+        "kcal": 167,
+        "protein": 26.9,
+        "carbs": 0.0,
+        "fat": 5.8
+      },
+      "typicalPortionGrams": 100
+    },
+    {
+      "id": "chicken-breaded",
+      "nameKey": "food.chickenBreaded",
+      "group": "meat",
+      "tacoNumber": 401,
+      "tacoDescription": "Frango, filé, à milanesa",
+      "per100g": {
+        "kcal": 221,
+        "protein": 28.5,
+        "carbs": 7.5,
+        "fat": 7.8
+      },
+      "typicalPortionGrams": 100
+    },
+    {
+      "id": "picanha",
+      "nameKey": "food.picanha",
+      "group": "meat",
+      "tacoNumber": 381,
+      "tacoDescription": "Carne, bovina, picanha, com gordura, grelhada",
+      "per100g": {
+        "kcal": 289,
+        "protein": 26.4,
+        "carbs": 0.0,
+        "fat": 19.5
+      },
+      "typicalPortionGrams": 100
+    },
+    {
+      "id": "pork-loin",
+      "nameKey": "food.porkLoin",
+      "group": "meat",
+      "tacoNumber": 432,
+      "tacoDescription": "Porco, lombo, assado",
+      "per100g": {
+        "kcal": 210,
+        "protein": 35.7,
+        "carbs": 0.0,
+        "fat": 6.4
+      },
+      "typicalPortionGrams": 100
+    },
+    {
+      "id": "pork-sausage",
+      "nameKey": "food.porkSausage",
+      "group": "meat",
+      "tacoNumber": 423,
+      "tacoDescription": "Lingüiça, porco, grelhada",
+      "per100g": {
+        "kcal": 296,
+        "protein": 23.2,
+        "carbs": 0.0,
+        "fat": 21.9
+      },
+      "typicalPortionGrams": 60
+    },
+    {
+      "id": "fries",
+      "nameKey": "food.fries",
+      "group": "sides",
+      "tacoNumber": 93,
+      "tacoDescription": "Batata, inglesa, frita",
+      "per100g": {
+        "kcal": 267,
+        "protein": 5.0,
+        "carbs": 35.6,
+        "fat": 13.1
+      },
+      "typicalPortionGrams": 80
+    },
+    {
+      "id": "cassava-fried",
+      "nameKey": "food.cassavaFried",
+      "group": "sides",
+      "tacoNumber": 132,
+      "tacoDescription": "Mandioca, frita",
+      "per100g": {
+        "kcal": 300,
+        "protein": 1.4,
+        "carbs": 50.3,
+        "fat": 11.2
+      },
+      "typicalPortionGrams": 80
+    },
+    {
+      "id": "collard-greens",
+      "nameKey": "food.collardGreens",
+      "group": "sides",
+      "tacoNumber": 116,
+      "tacoDescription": "Couve, manteiga, refogada",
+      "per100g": {
+        "kcal": 90,
+        "protein": 1.7,
+        "carbs": 8.7,
+        "fat": 6.6
+      },
+      "typicalPortionGrams": 50
+    },
+    {
+      "id": "pumpkin",
+      "nameKey": "food.pumpkin",
+      "group": "sides",
+      "tacoNumber": 64,
+      "tacoDescription": "Abóbora, cabotian, cozida",
+      "per100g": {
+        "kcal": 48,
+        "protein": 1.4,
+        "carbs": 10.8,
+        "fat": 0.7
+      },
+      "typicalPortionGrams": 80
+    },
+    {
+      "id": "tomato",
+      "nameKey": "food.tomato",
+      "group": "salads",
+      "tacoNumber": 161,
+      "tacoDescription": "Tomate, salada",
+      "per100g": {
+        "kcal": 21,
+        "protein": 0.8,
+        "carbs": 5.1,
+        "fat": 0.0
+      },
+      "typicalPortionGrams": 50
+    },
+    {
+      "id": "cucumber",
+      "nameKey": "food.cucumber",
+      "group": "salads",
+      "tacoNumber": 142,
+      "tacoDescription": "Pepino, cru",
+      "per100g": {
+        "kcal": 10,
+        "protein": 0.9,
+        "carbs": 2.0,
+        "fat": 0.0
+      },
+      "typicalPortionGrams": 40
+    },
+    {
+      "id": "beet",
+      "nameKey": "food.beet",
+      "group": "salads",
+      "tacoNumber": 97,
+      "tacoDescription": "Beterraba, cozida",
+      "per100g": {
+        "kcal": 32,
+        "protein": 1.3,
+        "carbs": 7.2,
+        "fat": 0.1
+      },
+      "typicalPortionGrams": 50
+    },
+    {
+      "id": "mayo-salad",
+      "nameKey": "food.mayoSalad",
+      "group": "salads",
+      "tacoNumber": 545,
+      "tacoDescription": "Salada, de legumes, com maionese",
+      "per100g": {
+        "kcal": 96,
+        "protein": 1.1,
+        "carbs": 8.9,
+        "fat": 7.0
+      },
+      "typicalPortionGrams": 80
+    }
+  ]
+}

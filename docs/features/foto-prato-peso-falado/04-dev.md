@@ -24,3 +24,27 @@ Uma entrada por tarefa. Cada tarefa = uma branch = um PR (squash em `develop`).
   - Regra de milhar com ponto e unidade explícita ("g"/"kg") detalham o que a arquitetura deixava em aberto.
 - **Débitos criados:** a versão local do SwiftFormat adiciona vírgula final em listas de argumentos e o SwiftLint (`trailing_comma`) recusa. Mantido o que o SwiftLint pede (é ele que roda no CI). Vale alinhar `.swiftformat` (`--commas inline`) num `chore` separado.
 - **Pendências:** nenhuma desta tarefa. Próxima: 1a-02 (catálogo TACO).
+
+## 2026-12-05 — Fatia 1a / Tarefa 1a-02 (catálogo TACO)
+
+- **Branch / PR:** `feat/taco-food-catalog` · PR #10
+- **O que foi feito:** porta `FoodCatalog` e `BundledFoodCatalog` (carrega `food-catalog.json` do `Bundle.module`, índice por `FoodID`, `quickPicks` ordenados). Curadoria de **30 alimentos** da TACO 4ª ed. (NEPA/UNICAMP, 2011), com número do item, descrição exata e a citação da fonte no campo `source` do JSON. Valores conferidos no PDF oficial da 4ª edição (Tabela 1, centesimal).
+  - 12 quick picks na ordem do design: Arroz (3), Feijão carioca (561), Frango grelhado (410), Carne bovina contra-filé grelhado (346), Salada verde = alface crespa (78), Farofa (131), Macarrão (542), Batata cozida (91), Ovo cozido (488), Legumes no vapor (546), Peixe = merluza assada (301), Mandioca cozida (129).
+  - Outros 18: arroz integral, feijão preto, carne moída, estrogonofe de carne e de frango, coxa de frango, frango à milanesa, picanha, lombo, linguiça, batata frita, mandioca frita, couve refogada, abóbora, tomate, pepino, beterraba, salada de maionese.
+  - `typicalPortionGrams` (30 a 120 g) é **[PREMISSA]** de porção de restaurante por quilo; calibrar com o conjunto de 50 pratos.
+- **Arquivos alterados:**
+  - `Packages/Core/Package.swift` (`resources: [.process("Resources")]`)
+  - `Packages/Core/Sources/Core/Resources/food-catalog.json` (~10 KB)
+  - `Packages/Core/Sources/Core/Ports/FoodCatalog.swift`, `Packages/Core/Sources/Core/Catalog/BundledFoodCatalog.swift`
+  - `Packages/Core/Tests/CoreTests/Catalog/FoodCatalogIntegrityTests.swift`
+- **Testes adicionados (critério coberto):** `FoodCatalogIntegrityTests` (12 testes, RN5): carrega do bundle; versão e citação TACO/NEPA presentes; ids e `nameKey` únicos (prefixo `food.`); 12 quick picks com ranks 1–12 sem buraco; porção > 0 e macros ≥ 0; número TACO entre 1 e 597 e descrição preenchida; **Atwater** (`|kcal − (4P + 4C + 9G)| ≤ máx(15%, 5 kcal)`); busca por id e id desconhecido; valor de referência do arroz (item 3); todo grupo tem alimento; JSON inválido lança erro.
+- **Resultado do build/testes:** `swift test --package-path Packages/Core`: 31 testes em 5 suítes, todos passando. `xcodegen generate` + `xcodebuild test -scheme Prato-Dev` (simulador iPhone): `TEST SUCCEEDED`, 6 testes do app passando (o recurso do pacote entra no app sem ajuste). `swiftlint lint --strict`: sem violações.
+- **Desvios do plano de arquitetura:**
+  - **Purê saiu da grade inicial** e entrou **Mandioca cozida**: a TACO 4ª ed. não tem purê de batata, e a regra é "item sem TACO não entra".
+  - **Macarrão = "Macarrão, molho bolognesa" (542):** a TACO não tem macarrão cozido simples (só cru). É a preparação pronta mais próxima; o chip continua "Macarrão". Precisa de validação (ver "Para revisar").
+  - **Atwater com piso de 5 kcal:** a regra de 15% sozinha reprova alface (11 kcal, diferença de 2,8 kcal) e pepino (10 kcal), porque o carboidrato da TACO inclui fibra. O piso só afeta alimentos de baixíssima caloria.
+  - Feijoada ficou fora: a diferença de Atwater passa de 15% (fibra alta); entraria só com o campo de fibra, que não existe no modelo.
+  - `load(from: Bundle? = nil)` em vez de `Bundle = .module`: `Bundle.module` é interno e não pode ser argumento padrão de função pública.
+  - Os nomes dos alimentos (`food.*`) ainda não estão no String Catalog do app; entram com a grade de chips (1a-06/1a-11).
+- **Débitos criados:** nenhum novo além dos nomes `food.*` pendentes.
+- **Pendências:** nomes `food.*` em en + pt-BR no `Localizable.xcstrings` quando a UI usar o catálogo. Próxima: 1a-03.
