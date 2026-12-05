@@ -17,5 +17,6 @@ public enum PratoColor {
     public static let onAccent = Color(hex: PratoPalette.onAccent)
     public static let textPrimary = Color(hex: PratoPalette.textPrimary)
     public static let textSecondary = Color(hex: PratoPalette.textSecondary)
+    public static let warning = Color(hex: PratoPalette.warning)
 }
 #endif

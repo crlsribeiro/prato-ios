@@ -56,7 +56,7 @@ struct ConfidenceRingTests {
     @Test(
         "The number follows the locale",
         arguments: [
-            (ConfidenceRingState.weighed(kcal: 640, marginPercent: 15), "pt_BR", "640"),
+            (ConfidenceRingState.weighed(kcal: 640, marginPercent: 15), "pt_BR", String?("640")),
             (.weighed(kcal: 1_240, marginPercent: 15), "pt_BR", "1.240"),
             (.weighed(kcal: 1_240, marginPercent: 15), "en_US", "1,240"),
             (.photo(low: 520, high: 760), "pt_BR", "520–760"),
