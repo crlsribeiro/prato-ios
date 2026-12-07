@@ -9,6 +9,12 @@ actor CameraService: CameraControlling {
     /// attaches to it. This is the single accepted `nonisolated(unsafe)` of the app (see 03-arquitetura.md).
     nonisolated(unsafe) let session = AVCaptureSession()
 
+    /// The session for `CameraPreview`, handed out from inside the actor type: Swift 6.1 does not let a
+    /// non-`Sendable` value leave a `nonisolated(unsafe)` property when another actor reads it directly.
+    nonisolated func previewSession() -> AVCaptureSession {
+        session
+    }
+
     private let photoOutput = AVCapturePhotoOutput()
     private let now: @Sendable () -> Date
     private var isConfigured = false

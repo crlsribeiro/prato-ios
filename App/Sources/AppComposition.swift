@@ -16,7 +16,7 @@ struct AppComposition {
         let repository = SwiftDataMealRepository(context: store.container.mainContext)
         let voice = VoiceServices()
         let cameraService = CameraService()
-        previewSession = cameraService.session
+        previewSession = cameraService.previewSession()
         catalogVersion = catalog.version
         router = AppRouter(
             camera: CameraViewModel(camera: cameraService),
