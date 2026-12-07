@@ -1,50 +1,62 @@
+import AVFoundation
 import DesignSystem
 import SwiftUI
 
-/// Temporary root screen. It proves the environment setup,
-/// the design system tokens, localization and the glass modifier.
+/// Shows the screen the router is on (camera, plate or today) and the DEV/QA badge on top.
 struct RootView: View {
     let environment: AppEnvironment
+    @State private var router: AppRouter
+    private let previewSession: AVCaptureSession?
+    private let catalogVersion: String
+
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    init(environment: AppEnvironment, composition: AppComposition) {
+        self.environment = environment
+        _router = State(initialValue: composition.router)
+        previewSession = composition.previewSession
+        catalogVersion = composition.catalogVersion
+    }
 
     var body: some View {
         ZStack {
             PratoColor.background.ignoresSafeArea()
-
-            VStack(spacing: 16) {
-                Image(systemName: "fork.knife")
-                    .font(.system(size: 56, weight: .thin))
-                    .foregroundStyle(PratoColor.accent)
-                    .accessibilityHidden(true)
-
-                Text(verbatim: "PRATO")
-                    .font(.system(.title, design: .serif, weight: .semibold))
-                    .tracking(4)
-                    .foregroundStyle(PratoColor.textPrimary)
-
-                Text("root.tagline")
-                    .font(.subheadline)
-                    .foregroundStyle(PratoColor.textSecondary)
-            }
-
+            screen
+                .transition(.opacity)
+        }
+        // Dev and QA only: the badge takes its own row so it never covers a screen's top bar.
+        .safeAreaInset(edge: .top, spacing: 0) {
             if let badge = environment.badgeTitle {
                 Text(verbatim: badge)
-                    .font(.caption.weight(.semibold))
+                    .font(.caption2.weight(.semibold))
                     .foregroundStyle(PratoColor.accent)
-                    .padding(.horizontal, 14)
-                    .padding(.vertical, 6)
+                    .padding(.horizontal, 10)
+                    .padding(.vertical, 2)
                     .pratoGlass()
-                    .frame(maxHeight: .infinity, alignment: .top)
-                    .padding(.top, 8)
+                    .allowsHitTesting(false)
                     .accessibilityLabel(Text("root.environment \(badge)"))
             }
         }
+        .animation(reduceMotion ? .easeInOut(duration: 0.2) : .easeInOut(duration: 0.3), value: router.screen)
     }
-}
 
-#Preview("Dev") {
-    RootView(environment: .dev)
-}
-
-#Preview("Prod") {
-    RootView(environment: .prod)
+    @ViewBuilder
+    private var screen: some View {
+        switch router.screen {
+        case .camera:
+            CameraScreen(
+                viewModel: router.camera,
+                previewSession: previewSession,
+                todayKcal: router.todayKcal,
+                onOpenToday: router.openToday,
+                onPhoto: router.photoTaken
+            )
+        case .plate:
+            if let plate = router.plateViewModel {
+                PlateScreen(viewModel: plate, onCancel: router.plateCancelled, onSaved: router.mealSaved)
+            }
+        case .today:
+            TodayScreen(viewModel: router.today, catalogVersion: catalogVersion, onOpenCamera: router.openCamera)
+        }
+    }
 }

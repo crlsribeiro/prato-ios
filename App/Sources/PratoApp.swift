@@ -5,9 +5,12 @@ import TipKit
 
 @main
 struct PratoApp: App {
-    private let store = PersistenceController.makeAppStore()
+    private let store: AppStore
+    private let composition: AppComposition
 
     init() {
+        store = PersistenceController.makeAppStore()
+        composition = AppComposition(store: store)
         do {
             try Tips.configure()
         } catch {
@@ -18,7 +21,7 @@ struct PratoApp: App {
 
     var body: some Scene {
         WindowGroup {
-            RootView(environment: .current)
+            RootView(environment: .current, composition: composition)
         }
         .modelContainer(store.container)
     }

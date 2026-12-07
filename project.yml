@@ -78,6 +78,18 @@ targets:
     dependencies:
       - target: Prato
 
+  PratoUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: UITests
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(BASE_BUNDLE_ID).uitests
+        GENERATE_INFOPLIST_FILE: YES
+    dependencies:
+      - target: Prato
+
 schemes:
   Prato-Dev:
     build:
@@ -93,6 +105,19 @@ schemes:
         - PratoTests
     archive:
       config: Dev
+
+  # Local only (not in CI): walks the main flow and saves screenshots for the PR.
+  Prato-UITests:
+    build:
+      targets:
+        Prato: all
+        PratoUITests: [test]
+    run:
+      config: Dev
+    test:
+      config: Dev
+      targets:
+        - PratoUITests
 
   Prato-QA:
     build:
