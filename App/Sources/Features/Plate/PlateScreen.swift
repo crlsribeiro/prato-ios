@@ -1,6 +1,7 @@
 import Core
 import DesignSystem
 import SwiftUI
+import TipKit
 
 /// One screen in three phases: choose foods (A), give the weight (B), get the number (C).
 /// There is always one main action at the bottom.
@@ -11,6 +12,7 @@ struct PlateScreen: View {
 
     @State private var showsWeightSheet = false
     @State private var showsAddFood = false
+    private let silentTip = SilentModeTip()
     @AppStorage("plate.disclaimerSeen") private var disclaimerSeen = false
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -89,6 +91,10 @@ struct PlateScreen: View {
             numberBlock
             if let result = viewModel.state.value {
                 resultDetails(result)
+                if SilentModeTip.applies(after: viewModel.lastSpeechAction) {
+                    TipView(silentTip)
+                        .tipBackground(PratoColor.surface)
+                }
             }
             if viewModel.phase != .choosing {
                 weightRow
@@ -238,9 +244,11 @@ struct PlateScreen: View {
             if viewModel.state.value != nil {
                 ReplayButton(
                     isSpeaking: viewModel.isSpeaking,
-                    hasUnheardResult: viewModel.hasUnheardResult,
-                    action: viewModel.replay
-                )
+                    hasUnheardResult: viewModel.hasUnheardResult
+                ) {
+                    silentTip.invalidate(reason: .actionPerformed)
+                    viewModel.replay()
+                }
             }
             primaryButton
         }

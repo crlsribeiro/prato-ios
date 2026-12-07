@@ -737,6 +737,38 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Fotografe. Pese. Saiba." } }
       }
     },
+    "settings.about %@" : {
+      "comment" : "Where the numbers come from. %@ is the food table version.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Estimates for reference, calculated with the TACO table (version %@). Prato is not a medical app." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Estimativas para referência, calculadas com a Tabela TACO (versão %@). O Prato não é um app médico." } }
+      }
+    },
+    "settings.speak" : {
+      "comment" : "Toggle that turns the spoken result on or off.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Speak result" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Falar resultado" } }
+      }
+    },
+    "settings.speak.footer" : {
+      "comment" : "Footer under the Speak result toggle.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "In silent mode Prato does not speak, unless you use headphones. You can always tap Listen again." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "No modo silencioso o Prato não fala, a não ser que você use fones. Você sempre pode tocar em Ouvir de novo." } }
+      }
+    },
+    "settings.title" : {
+      "comment" : "Title of the settings sheet.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Settings" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Ajustes" } }
+      }
+    },
     "speech.a11y.newResult" : {
       "comment" : "VoiceOver value of Listen again when the numbers changed.",
       "extractionState" : "manual",
@@ -759,6 +791,14 @@
       "localizations" : {
         "en" : { "stringUnit" : { "state" : "translated", "value" : "Listen again" } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Ouvir de novo" } }
+      }
+    },
+    "speech.silentTip" : {
+      "comment" : "One-time tip after the first result spoken without headphones.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "In silent mode I don't speak. Tap Listen again." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "No silencioso eu não falo. Toque em Ouvir de novo." } }
       }
     },
     "speech.stop" : {

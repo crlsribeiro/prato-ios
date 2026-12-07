@@ -291,3 +291,47 @@ Uma entrada por tarefa. Cada tarefa = uma branch = um PR (squash em `develop`).
   - "Não achou? Buscar" do Adicionar não entra (busca é fora da fatia 1, RN13).
 - **Débitos criados:** `SilentSpeechService`/`StaticAudioContext` saem quando a 1a-12 trouxer a voz real. `macro.a11y.*` continua sem plural (débito da 1a-05).
 - **Pendências:** a tela não está ligada ao `RootView` (1a-14). Checagem manual de Dynamic Type de acessibilidade e VoiceOver em aparelho. Próxima: 1a-12 (`SpeechService` + `AudioContextProvider` + ajuste "Falar resultado").
+
+## 2026-12-05 — Fatia 1a / Tarefa 1a-12 (voz real, rota de áudio, ajuste "Falar resultado" e dica)
+
+- **Branch / PR:** `feat/speech-service-audio-route` · PR #20
+- **O que foi feito:**
+  - `SpeechService` (`@MainActor @Observable`, `NSObject` + delegate do `AVSpeechSynthesizer`): configura a `AVAudioSession` a cada frase (D8), fala com a voz do idioma do app (pt-BR), atualiza `spokenRange` palavra a palavra para a legenda e, ao terminar ou cancelar, desativa a sessão com `.notifyOthersOnDeactivation` (a música volta). O fim atrasado de uma frase antiga nunca corta a nova (compara a identidade da frase). Sem voz para o idioma ou sessão que não ativa: não fala e não dá erro (fica só a legenda).
+  - VoiceOver (D9, RN10): `announce` publica `AccessibilityNotification.Announcement` com prioridade alta 0,5 s depois da troca de fase, sem nunca tocar a voz própria. Sair da tela antes cancela o anúncio.
+  - `AudioSessionSetup` (regra pura): `.respectSilentSwitch` → `.ambient`/`.default`; `.playEvenIfSilent` → `.playback`/`.spokenAudio`/`[.duckOthers]`.
+  - `AudioRoute`: fone = alguma saída em `headphones`, `bluetoothA2DP`, `bluetoothLE`, `bluetoothHFP`, `usbAudio`, `carAudio`. AirPlay, HDMI, line out e alto-falante não contam. Só `oldDeviceUnavailable` (tirou o fone) para a voz.
+  - `AudioContextProvider`: lê a rota atual (`currentRoute.outputs`), `UIAccessibility.isVoiceOverRunning` e ligação ativa (`CXCallObserver`, sem permissão) **a cada** resultado; observa `routeChangeNotification` e avisa quando o fone sai. `VoiceServices` liga os dois: tirar o fone chama `stop()` na hora.
+  - Ajuste "Falar resultado": `SpeechSettings` (`settings.speakResult` no `UserDefaults`, padrão ligado) e `SettingsSheet` (toggle com o rodapé do design e "Sobre os valores" com a versão da TACO). O sheet é aberto pelo botão de Ajustes do Hoje (1a-13).
+  - Dica TipKit única (`SilentModeTip`, `MaxDisplayCount(1)`): aparece abaixo da legenda só depois de um resultado falado sem fone (`.ambient`, o que fica mudo no silencioso) e é invalidada ao tocar em "Ouvir de novo". `Tips.configure()` na abertura do app.
+  - `SilentSpeechService`/`StaticAudioContext` ficaram só em `DEBUG` (previews).
+  - String Catalog: `settings.title`, `settings.speak`, `settings.speak.footer`, `settings.about %@`, `speech.silentTip` (en + pt-BR).
+- **Arquivos alterados:**
+  - `App/Sources/Services/Speech/`: `AudioSession.swift` (portas `AudioSessionControlling` e `SpeechSynthesizing`, `AudioSessionSetup`, `AudioRoute`), `SpeechService.swift`, `AudioContextProvider.swift`, `VoiceServices.swift`, `SpeechSettings.swift`, `SilentSpeechService.swift`, `SpeechSpeaking.swift`
+  - `App/Sources/Features/Settings/SettingsSheet.swift`, `App/Sources/Features/Plate/SilentModeTip.swift`, `App/Sources/Features/Plate/PlateScreen.swift`, `App/Sources/PratoApp.swift`
+  - `App/Resources/Localizable.xcstrings`
+  - `AppTests/Speech/`: `AudioSessionSetupTests.swift`, `SpeechServiceTests.swift`, `AudioContextProviderTests.swift`, `SpeechSettingsTests.swift`; `AppTests/Support/SpeechFakes.swift`
+- **Testes adicionados (critério coberto):**
+  - `AudioSessionSetupTests` (2): categoria por política (D8; base de "Modo silencioso sem fone" e "Fone conectado").
+  - `AudioRouteTests` (4 testes, 14 casos): 6 saídas privadas; alto-falante, receptor, AirPlay, HDMI, line out e rota vazia não são fone; rota mista; só "dispositivo saiu" para a voz.
+  - `SpeechServiceTests` (11): fala com `.ambient` e com `.playback/.spokenAudio/.duckOthers`; voz pt-BR ausente → só legenda, sem sessão; sessão falha → não fala; legenda segue a palavra (`spokenRange`); fim libera a sessão avisando os outros apps; parar; parar sem fala; fim atrasado da frase antiga ignorado; **"VoiceOver ativo"** (tag `acceptance`: só anúncio, nenhuma voz, nenhuma sessão); sair da tela cancela o anúncio.
+  - `AudioContextProviderTests` (5) + `VoiceServicesTests` (1): rota lida a cada vez (AirPods); AirPlay não é fone; VoiceOver e ligação; tirar o fone para a voz; outras mudanças de rota não param; integração "tirar o fone durante a fala para na hora".
+  - `SpeechSettingsTests` (4 testes, 10 casos): "Falar resultado" ligado por padrão; desligado é lembrado; regra da dica (só depois de `.speak(.respectSilentSwitch)`); textos pt-BR iguais ao design.
+- **Resultado do build/testes:** `xcodegen generate` + `xcodebuild test -scheme Prato-Dev` (iPhone 17, simulador, `CODE_SIGNING_ALLOWED=NO`): `TEST SUCCEEDED`, 122 testes em 23 suítes. `swiftlint lint --strict`: sem violações. Pacotes não mudaram.
+- **Checklist em aparelho físico** (o simulador não tem chave de silencioso, rota de fone real, ligação nem VoiceOver fiel). Fazer antes de promover para QA; nenhum item foi validado ainda:
+  1. [ ] Silencioso ligado, sem fone: o resultado aparece sem som (legenda + haptic + dica única); "Ouvir de novo" fala pelo alto-falante.
+  2. [ ] Silencioso desligado, sem fone: fala sozinha ao aparecer o resultado.
+  3. [ ] Silencioso ligado, com AirPods e com fone USB-C: fala sozinha, só no fone.
+  4. [ ] Tirar o fone durante a fala: para na hora e não sai pelo alto-falante.
+  5. [ ] Música tocando: com fone, abaixa (ducking) e volta ao fim; sem fone, mistura (`.ambient`).
+  6. [ ] Durante uma ligação: não fala (nem no "Ouvir de novo").
+  7. [ ] VoiceOver ligado: uma leitura só (anúncio), sem voz sintetizada; "Ouvir de novo" também anuncia.
+  8. [ ] Voz pt-BR presente e frase com duração ≤ 7 s (RN9); com o iPhone em inglês, voz en-US.
+  9. [ ] AirPlay para uma caixa de som: tratado como sem fone (respeita o silencioso).
+  10. [ ] "Falar resultado" desligado em Ajustes: não fala sozinho; "Ouvir de novo" continua falando.
+- **Desvios do plano de arquitetura:**
+  - Além da porta da sessão (`AudioSessionControlling`), o sintetizador também ficou atrás de uma porta fina (`SpeechSynthesizing`): os testes não tocam som nem dependem da voz instalada no simulador.
+  - `VoiceServices` (não previsto) junta voz e contexto de áudio e faz a ligação "tirou o fone → parar"; o roteador (1a-14) cria uma instância para o app.
+  - A dica é inline (`TipView` abaixo da legenda), não popover: não cobre o botão "Ouvir de novo" que ela manda tocar. Texto do design (`speech.silentTip`), não o condicional sugerido na arquitetura.
+  - O ajuste "Apple Saúde" do sheet fica para a fatia 2.
+- **Débitos criados:** interrupção de áudio (ligação que começa no meio da fala) não é tratada além do que o sistema faz; validar no item 6 do checklist.
+- **Pendências:** o app ainda não usa o `SpeechService` (o Prato só é alcançável pelo roteador da 1a-14); Ajustes é aberto pelo Hoje (1a-13). Próxima: 1a-13.
