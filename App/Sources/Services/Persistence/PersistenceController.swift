@@ -17,19 +17,33 @@ enum PersistenceController {
     }
 
     /// Container for the app. If the store on disk cannot open, the app still starts with
-    /// an in-memory store (nothing is saved) instead of crashing at launch.
-    static func makeAppContainer() -> ModelContainer {
+    /// an in-memory store (nothing is kept after closing) and says so with `isTemporary`,
+    /// so the day list can warn instead of hiding it.
+    static func makeAppStore(
+        openOnDisk: () throws -> ModelContainer = PersistenceController.openOnDisk
+    ) -> AppStore {
         do {
-            // On first launch the folder does not exist yet and Core Data logs scary (harmless) errors.
-            try FileManager.default.createDirectory(at: .applicationSupportDirectory, withIntermediateDirectories: true)
-            return try makeContainer()
+            return AppStore(container: try openOnDisk(), isTemporary: false)
         } catch {
             logger.error("Could not open the meal store: \(error.localizedDescription, privacy: .public)")
         }
         do {
-            return try makeContainer(inMemory: true)
+            return AppStore(container: try makeContainer(inMemory: true), isTemporary: true)
         } catch {
             fatalError("Could not create even an in-memory meal store: \(error)")
         }
     }
+
+    private static func openOnDisk() throws -> ModelContainer {
+        // On first launch the folder does not exist yet and Core Data logs scary (harmless) errors.
+        try FileManager.default.createDirectory(at: .applicationSupportDirectory, withIntermediateDirectories: true)
+        return try makeContainer()
+    }
+}
+
+/// The meal store the app runs with.
+struct AppStore {
+    let container: ModelContainer
+    /// `true` when the disk store failed and the app is using memory only.
+    let isTemporary: Bool
 }

@@ -5,7 +5,7 @@ import TipKit
 
 @main
 struct PratoApp: App {
-    private let modelContainer = PersistenceController.makeAppContainer()
+    private let store = PersistenceController.makeAppStore()
 
     init() {
         do {
@@ -20,6 +20,6 @@ struct PratoApp: App {
         WindowGroup {
             RootView(environment: .current)
         }
-        .modelContainer(modelContainer)
+        .modelContainer(store.container)
     }
 }
