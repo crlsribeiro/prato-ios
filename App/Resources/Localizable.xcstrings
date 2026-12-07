@@ -89,6 +89,22 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Tirar foto do prato" } }
       }
     },
+    "camera.a11y.todayPill %lld" : {
+      "comment" : "VoiceOver label of the Today pill with the total.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Today, %lld calories. Opens the day list." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Hoje, %lld calorias. Abre a lista do dia." } }
+      }
+    },
+    "camera.a11y.todayPill.empty" : {
+      "comment" : "VoiceOver label of the Today pill on an empty day.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Today. Opens the day list." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Hoje. Abre a lista do dia." } }
+      }
+    },
     "camera.denied.body" : {
       "comment" : "Body of the card when camera access was denied.",
       "extractionState" : "manual",
@@ -127,6 +143,22 @@
       "localizations" : {
         "en" : { "stringUnit" : { "state" : "translated", "value" : "Frame your plate" } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Enquadre o prato" } }
+      }
+    },
+    "camera.todayPill %@" : {
+      "comment" : "Pill on the camera with today's total. %@ is the formatted calories.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Today · %@ kcal" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Hoje · %@ kcal" } }
+      }
+    },
+    "camera.todayPill.empty" : {
+      "comment" : "Pill on the camera when nothing was logged today.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Today" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Hoje" } }
       }
     },
     "chip.a11y.hint.add" : {
@@ -735,14 +767,6 @@
       "localizations" : {
         "en" : { "stringUnit" : { "state" : "translated", "value" : "Environment: %@" } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Ambiente: %@" } }
-      }
-    },
-    "root.tagline" : {
-      "comment" : "Tagline under the app name on the root screen.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Snap it. Weigh it. Know it." } },
-        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Fotografe. Pese. Saiba." } }
       }
     },
     "settings.about %@" : {

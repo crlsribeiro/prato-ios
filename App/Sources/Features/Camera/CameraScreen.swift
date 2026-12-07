@@ -9,6 +9,8 @@ import SwiftUI
 struct CameraScreen: View {
     @State private var viewModel: CameraViewModel
     private let previewSession: AVCaptureSession?
+    private let todayKcal: Int?
+    private let onOpenToday: () -> Void
     private let onPhoto: (PlatePhoto) -> Void
 
     @State private var showsLibrary = false
@@ -16,9 +18,17 @@ struct CameraScreen: View {
     @State private var showsHint = true
     @Environment(\.openURL) private var openURL
 
-    init(viewModel: CameraViewModel, previewSession: AVCaptureSession?, onPhoto: @escaping (PlatePhoto) -> Void) {
+    init(
+        viewModel: CameraViewModel,
+        previewSession: AVCaptureSession?,
+        todayKcal: Int? = nil,
+        onOpenToday: @escaping () -> Void = {},
+        onPhoto: @escaping (PlatePhoto) -> Void
+    ) {
         _viewModel = State(initialValue: viewModel)
         self.previewSession = previewSession
+        self.todayKcal = todayKcal
+        self.onOpenToday = onOpenToday
         self.onPhoto = onPhoto
     }
 
@@ -31,6 +41,10 @@ struct CameraScreen: View {
                     .accessibilityHidden(true)
             }
             VStack(spacing: 0) {
+                TodayPill(kcal: todayKcal, action: onOpenToday)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(.horizontal, 20)
+                    .padding(.top, 8)
                 center
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                 bottomBar

@@ -5,9 +5,13 @@ import Foundation
 /// The real camera. `AVCaptureSession` lives inside this actor, so `startRunning()`
 /// (which blocks for a moment) never runs on the main thread.
 actor CameraService: CameraControlling {
-    /// Read by `CameraPreview` only. `AVCaptureSession` is not `Sendable`; the preview layer just
-    /// attaches to it. This is the single accepted `nonisolated(unsafe)` of the app (see 03-arquitetura.md).
-    nonisolated(unsafe) let session = AVCaptureSession()
+    /// Shared with `CameraPreview` on the main actor. This is the single accepted unsafe point of the
+    /// camera (see 03-arquitetura.md): `AVCaptureSession` is not `Sendable`, the preview layer only attaches to it.
+    nonisolated let sessionHolder = CaptureSessionHolder()
+
+    private var session: AVCaptureSession {
+        sessionHolder.session
+    }
 
     private let photoOutput = AVCapturePhotoOutput()
     private let now: @Sendable () -> Date
@@ -107,4 +111,11 @@ private final class PhotoCaptureDelegate: NSObject, AVCapturePhotoCaptureDelegat
             continuation.resume(throwing: NoPhotoData())
         }
     }
+}
+
+/// Holds the capture session so the camera actor (start, stop, capture) and the preview layer (main actor)
+/// can share it. `@unchecked Sendable` because AVFoundation does not mark the session `Sendable`; only the
+/// actor changes it, the preview just attaches. Pay this off when AVFoundation adopts `Sendable`.
+final class CaptureSessionHolder: @unchecked Sendable {
+    let session = AVCaptureSession()
 }

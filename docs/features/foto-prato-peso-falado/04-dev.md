@@ -364,3 +364,37 @@ Uma entrada por tarefa. Cada tarefa = uma branch = um PR (squash em `develop`).
   - A lista usa `List` (para o deslizar nativo); a transição "anel encolhe e vira a linha" (`meal-<id>`) não foi feita (ver 1a-14).
 - **Débitos criados:** nenhum novo. O aviso de armazenamento temporário só aparece no Hoje (não na câmera nem no Prato).
 - **Pendências:** ligar Hoje ao roteador e à pílula da câmera (1a-14). Próxima: 1a-14.
+
+## 2026-12-07 — Fatia 1a / Tarefa 1a-14 (roteamento Câmera → Prato → Hoje)
+
+- **Branch / PR:** `feat/app-router-camera-plate-today` · PR #22
+- **O que foi feito:**
+  - `AppRouter` (`@MainActor @Observable`): o app **abre na Câmera**; foto → Prato; cancelar → Câmera; confirmar → Hoje com a refeição no dia dela e o toast "Desfazer"; pílula → Hoje (sempre hoje); botão da câmera do Hoje → Câmera com o total da pílula atualizado.
+  - `AppComposition`: cria uma vez os serviços reais (catálogo TACO, `SwiftDataMealRepository`, `CameraService`, `VoiceServices` com `SpeechService` + `AudioContextProvider`, ajuste "Falar resultado" lido do `UserDefaults`, `AppStore.isTemporary` para o aviso do Hoje). **A partir daqui o app fala** (voz real da 1a-12).
+  - `RootView` deixou de ser a tela temporária: mostra a tela do roteador com fade. O selo DEV/QA continua (Prod sem selo) numa faixa própria no topo (`safeAreaInset`), sem cobrir a barra de nenhuma tela. A chave `root.tagline` saiu do catálogo.
+  - `TodayPill` na câmera: "Hoje · 590 kcal" ou "Hoje" no dia vazio, em vidro, com rótulo do VoiceOver "Hoje, 590 calorias. Abre a lista do dia."
+  - Target local `PratoUITests` + esquema `Prato-UITests` (fora do CI): percorre o fluxo em pt-BR e salva as capturas.
+- **Arquivos alterados:**
+  - `App/Sources/AppRouter.swift`, `App/Sources/AppComposition.swift`, `App/Sources/RootView.swift`, `App/Sources/PratoApp.swift`
+  - `App/Sources/Features/Camera/CameraScreen.swift`, `App/Sources/Features/Camera/TodayPill.swift`
+  - `App/Resources/Localizable.xcstrings` (`camera.todayPill*`, `camera.a11y.todayPill*`; sai `root.tagline`)
+  - `project.yml` (target `PratoUITests` e esquema `Prato-UITests`), `.swiftlint.yml` (inclui `UITests`)
+  - `AppTests/App/AppRouterTests.swift`, `AppTests/App/CameraPillTests.swift`, `UITests/MainFlowScreenshots.swift`
+  - `docs/features/foto-prato-peso-falado/screenshots/01-camera-indisponivel.png`, `02-galeria.png`, `03-prato-resultado.png`, `04-hoje-desfazer.png`
+- **Testes adicionados (critério coberto):**
+  - `AppRouterTests` (5): estado inicial = câmera; pílula com o total de hoje e sem número no dia vazio; foto → Prato e cancelar → Câmera; **"Confirmar e salvar"** (tag `acceptance`: confirmar abre Hoje com a refeição e o toast); pílula abre hoje e a volta à câmera atualiza o total.
+  - `CameraPillTests` (2 casos): textos pt-BR da pílula iguais ao design.
+  - `LaunchConfigurationRegressionTests` (regressão da tela preta) segue passando.
+  - `MainFlowScreenshots` (UI, local): Câmera indisponível → galeria → Prato com peso real (voz real falando, dica do silencioso) → Hoje com "Refeição salva." e "Desfazer". Passou no iPhone 17 (simulador, pt-BR).
+- **Resultado do build/testes:** `xcodegen generate` + `xcodebuild test -scheme Prato-Dev` (iPhone 17, simulador, `CODE_SIGNING_ALLOWED=NO`): `TEST SUCCEEDED`, 152 testes em 30 suítes. `xcodebuild test -scheme Prato-UITests`: 1 teste, 0 falhas. `swiftlint lint --strict`: sem violações. Pacotes não mudaram.
+- **Desvios do plano de arquitetura:**
+  - `AppComposition` (não previsto) separa a criação dos serviços do roteador; o `AppRouter` só recebe as peças e é testado com fakes.
+  - Target de UI test criado só para as capturas e como teste de fumaça local (a arquitetura não tinha XCUITest); não entra no CI para não pesar o pipeline e porque depende de foto na fototeca do simulador.
+  - Selo DEV/QA numa faixa própria no topo em vez de sobreposto (sobreposto, cobria a miniatura do Prato e o título do Hoje).
+  - **Sessão da câmera para o preview:** o `nonisolated(unsafe) let session` do `CameraService` (1a-09) não compila no Swift 6.1 do CI (Xcode 16.4) quando o main actor lê a sessão ("non-sendable type 'AVCaptureSession' … cannot exit nonisolated(unsafe) context"); passou despercebido até agora porque nada lia a sessão fora do actor. Virou um `CaptureSessionHolder: @unchecked Sendable` no mesmo arquivo, exposto como `nonisolated let sessionHolder`. Continua sendo o único ponto inseguro da câmera (débito já aceito na arquitetura, agora com outra forma). Duas execuções do CI falharam antes desta correção.
+- **Débitos criados (animações que não couberam num PR pequeno):**
+  - `matchedGeometryEffect` da foto (câmera → miniatura do Prato, id `plate-photo`) e do anel → linha nova do Hoje (`meal-<id>`): exigem namespace compartilhado entre telas trocadas pelo roteador e uma foto "congelada" na câmera. Hoje a troca de tela é um fade.
+  - Macros "caindo" um a um com 80 ms: precisa de um `MacroTileStack` com atraso escalonado no DesignSystem.
+  - Peso "voando" do sheet para a linha de peso: `matchedGeometryEffect` não atravessa a apresentação do sheet; pede uma sobreposição própria.
+  - Medição de abertura < 1 s (Instruments, App Launch) só em aparelho.
+- **Pendências:** checklist de áudio em aparelho (1a-12, 10 itens) e medição de abertura; VoiceOver e Dynamic Type de acessibilidade em aparelho. Com isso, a fatia 1a está com todo o código entregue.
