@@ -208,4 +208,4 @@ Data: ____ · Participantes: ____ · Fatia: 1a
 
 ## Registro
 
-- 2026-12-07 — Pilar 5, plano de entrega da fatia 1a. Branch `docs/foto-prato-peso-falado-entrega`. PR de promoção `develop → qa`: **não aberto** (aguarda o checklist de aparelho).
+- 2026-12-07 — Pilar 5, plano de entrega da fatia 1a. Branch `docs/foto-prato-peso-falado-entrega` · [PR #23](https://github.com/crlsribeiro/prato-ios/pull/23) (squash em `develop` com CI verde). PR de promoção `develop → qa`: **não aberto** (aguarda o checklist de aparelho).
