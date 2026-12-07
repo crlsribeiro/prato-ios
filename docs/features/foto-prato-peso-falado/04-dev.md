@@ -335,3 +335,32 @@ Uma entrada por tarefa. Cada tarefa = uma branch = um PR (squash em `develop`).
   - O ajuste "Apple Saúde" do sheet fica para a fatia 2.
 - **Débitos criados:** interrupção de áudio (ligação que começa no meio da fala) não é tratada além do que o sistema faz; validar no item 6 do checklist.
 - **Pendências:** o app ainda não usa o `SpeechService` (o Prato só é alcançável pelo roteador da 1a-14); Ajustes é aberto pelo Hoje (1a-13). Próxima: 1a-13.
+
+## 2026-12-07 — Fatia 1a / Tarefa 1a-13 (Hoje: lista do dia, desfazer e apagar)
+
+- **Branch / PR:** `feat/today-screen` · PR #21
+- **O que foi feito:**
+  - `TodayViewModel` (`@MainActor @Observable`, `ViewState<DaySummary>`, relógio, calendário e espera injetados): carrega o dia (vazio → `.empty`, falha → `.failed(.storageFailed)`), navega entre dias (nunca para amanhã), "Voltar para hoje", `mealSaved` (abre o dia da refeição, RN16, haptic `.success` e toast "Desfazer" com `UndoCountdown` de 5 s que some sozinho), `undoSave` (só dentro dos 5 s, RN17), apagar com confirmação, erro de apagar/desfazer vira alerta `storageFailed`, e `todayKcal()` para a pílula da câmera (1a-14).
+  - `DaySummary`/`MealNumbers`/`DayTitle` (regras puras): mesmo arredondamento do Prato e da voz (kcal na dezena, macros no grama, RN9); total = soma do que as linhas mostram; "~" e "inclui estimativas pela foto" se houver refeição só foto; título "Hoje"/"Ontem"/data.
+  - `TodayScreen`: barra do dia (‹ título › e `gearshape` que abre o `SettingsSheet` da 1a-12), resumo com total grande e macros, lista (`MealRow`: miniatura redonda 44 pt, horário, kcal ou faixa, selo compacto; deslizar ou ação do VoiceOver "Apagar" + `confirmationDialog`), skeleton no carregamento, dia vazio de hoje (ícone, convite e botão grande da câmera) e de dia passado ("Voltar para hoje"), erro com "Tentar de novo", botão flutuante "Fotografar prato" e o `UndoToast` acima dele.
+  - **Armazenamento temporário:** `PersistenceController.makeAppStore()` devolve `AppStore(container, isTemporary)`; quando o store em disco falha e o app sobe em memória (fallback do PR #15), o Hoje mostra um aviso discreto ("Não consegui abrir o armazenamento do iPhone. As refeições registradas agora somem quando o app fechar.") em vez de esconder.
+  - 24 chaves novas no String Catalog (`today.*`, `action.cancel`), en + pt-BR. Previews: dia com refeições, hoje vazio, armazenamento temporário, erro.
+- **Arquivos alterados:**
+  - `App/Sources/Features/Today/`: `TodayViewModel.swift`, `DaySummary.swift`, `TodayScreen.swift`, `MealRow.swift`, `DayComponents.swift`, `TodayPreviews.swift` (só `DEBUG`)
+  - `App/Sources/Services/Persistence/PersistenceController.swift`, `App/Sources/PratoApp.swift`
+  - `App/Resources/Localizable.xcstrings`
+  - `AppTests/Today/`: `TodayViewModelTests.swift`, `DaySummaryTests.swift`, `TodayStringsTests.swift`; `AppTests/Persistence/PersistenceControllerTests.swift`; `AppTests/Support/TodayFakes.swift`, `PlateFakes.swift` (repositório em memória com falhas e intervalo meio-aberto)
+- **Testes adicionados (critério coberto):**
+  - `TodayViewModelTests` (9, tag `acceptance` nos cenários): **"Confirmar e salvar"** (parte local: refeição no topo, título Hoje, toast com o relógio, haptic); **"Desfazer"** dentro de 5 s (some da lista) e depois de 5 s (não apaga, toast some); toast expira sozinho; **"Dia vazio"**; erro ao carregar → `storageFailed`; desfazer que falha; foto de ontem abre em Ontem (RN16); aviso de armazenamento temporário.
+  - `TodayNavigationTests` (7): 23:59 de ontem e 00:01 de hoje em dias diferentes, sem amanhã; dia passado vazio e "Voltar para hoje"; apagar com confirmação (RN17); cancelar; falha ao apagar; total de hoje para a pílula e pílula sem número.
+  - `DaySummaryTests` (5): kcal na dezena; faixa da foto; total e macros = soma das linhas, mais nova primeiro; "~" com estimativa; títulos.
+  - `PersistenceControllerTests` (2): store em disco não é temporário; falha no disco cai para memória com `isTemporary`.
+  - `TodayStringsTests` (13 casos): textos pt-BR iguais ao design.
+- **Resultado do build/testes:** `xcodegen generate` + `xcodebuild test -scheme Prato-Dev` (iPhone 17, simulador): `TEST SUCCEEDED`, 146 testes em 28 suítes. `swiftlint lint --strict`: sem violações. Pacotes não mudaram.
+- **Desvios do plano de arquitetura e do design:**
+  - Confirmação de apagar: "Apagar esta refeição?" sem "Ela também sai do Apple Saúde." — a 1a não grava no Saúde; a frase entra com a fatia 2.
+  - A janela de 5 s é fixa também com VoiceOver e o foco não vai para "Desfazer" (pergunta em aberto 5 da arquitetura).
+  - O VM é dono do temporizador do toast (espera injetada), não a View: deixa "Desfazer" testável com o relógio.
+  - A lista usa `List` (para o deslizar nativo); a transição "anel encolhe e vira a linha" (`meal-<id>`) não foi feita (ver 1a-14).
+- **Débitos criados:** nenhum novo. O aviso de armazenamento temporário só aparece no Hoje (não na câmera nem no Prato).
+- **Pendências:** ligar Hoje ao roteador e à pílula da câmera (1a-14). Próxima: 1a-14.

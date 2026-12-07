@@ -41,6 +41,8 @@ final class FakeAudioContext: AudioContextProviding {
 @MainActor
 final class InMemoryMealRepository: MealRepository {
     var failsToSave = false
+    var failsToLoad = false
+    var failsToDelete = false
     private(set) var saved: [MealRecord] = []
 
     func save(_ meal: MealRecord) throws {
@@ -49,11 +51,16 @@ final class InMemoryMealRepository: MealRepository {
     }
 
     func delete(id: UUID) throws {
+        if failsToDelete { throw AppError.storageFailed }
         saved.removeAll { $0.id == id }
     }
 
+    /// Same contract as the SwiftData repository: half-open interval, oldest first.
     func meals(in interval: DateInterval) throws -> [MealRecord] {
-        saved.filter { interval.contains($0.takenAt) }
+        if failsToLoad { throw AppError.storageFailed }
+        return saved
+            .filter { $0.takenAt >= interval.start && $0.takenAt < interval.end }
+            .sorted { $0.takenAt < $1.takenAt }
     }
 }
 

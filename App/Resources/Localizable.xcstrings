@@ -1,6 +1,14 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "action.cancel" : {
+      "comment" : "Cancels a confirmation.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Cancel" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Cancelar" } }
+      }
+    },
     "action.ok" : {
       "comment" : "Dismisses an alert.",
       "extractionState" : "manual",
@@ -815,6 +823,190 @@
       "localizations" : {
         "en" : { "stringUnit" : { "state" : "translated", "value" : "About %1$lld calories. %2$lld grams of protein, %3$lld of carbs and %4$lld of fat." } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Cerca de %1$lld calorias. %2$lld gramas de proteína, %3$lld de carboidrato e %4$lld de gordura." } }
+      }
+    },
+    "today.a11y.nextDay" : {
+      "comment" : "VoiceOver label of the next day button.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Next day" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Próximo dia" } }
+      }
+    },
+    "today.a11y.previousDay" : {
+      "comment" : "VoiceOver label of the previous day button.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Previous day" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Dia anterior" } }
+      }
+    },
+    "today.backToToday" : {
+      "comment" : "Button on an empty past day.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Back to today" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Voltar para hoje" } }
+      }
+    },
+    "today.cta.camera" : {
+      "comment" : "Camera button of the day list.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Snap plate" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Fotografar prato" } }
+      }
+    },
+    "today.delete" : {
+      "comment" : "Destructive action that deletes a meal.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Delete" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Apagar" } }
+      }
+    },
+    "today.delete.title" : {
+      "comment" : "Confirmation before deleting a meal.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Delete this meal?" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Apagar esta refeição?" } }
+      }
+    },
+    "today.empty.body" : {
+      "comment" : "Empty today invitation.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Snap your plate and hear the calories in seconds." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Fotografe seu prato e ouça as calorias em segundos." } }
+      }
+    },
+    "today.empty.pastTitle" : {
+      "comment" : "Empty past day title.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Nothing logged on this day." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Nada registrado neste dia." } }
+      }
+    },
+    "today.empty.title" : {
+      "comment" : "Empty today title.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Nothing logged today." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Nada registrado hoje." } }
+      }
+    },
+    "today.includesEstimates" : {
+      "comment" : "Under the day total when a photo-only meal is included.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "includes photo estimates" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "inclui estimativas pela foto" } }
+      }
+    },
+    "today.loadError.body" : {
+      "comment" : "Body of the load error.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Your data is still on your iPhone. Try again." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Seus dados continuam no iPhone. Tente de novo." } }
+      }
+    },
+    "today.loadError.title" : {
+      "comment" : "The day list could not load.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "I couldn't open your meals." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Não consegui abrir suas refeições." } }
+      }
+    },
+    "today.meal.a11y.photo %@ %lld %lld" : {
+      "comment" : "VoiceOver label of a photo meal: time, low and high calories.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "%1$@, between %2$lld and %3$lld calories, from the photo." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "%1$@, entre %2$lld e %3$lld calorias, pela foto." } }
+      }
+    },
+    "today.meal.a11y.weighed %@ %lld" : {
+      "comment" : "VoiceOver label of a weighed meal: time and calories.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "%1$@, %2$lld calories, real weight." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "%1$@, %2$lld calorias, peso real." } }
+      }
+    },
+    "today.meal.kcal %@" : {
+      "comment" : "Calories of a weighed meal in the list. %@ is the formatted number.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "%@ kcal" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "%@ kcal" } }
+      }
+    },
+    "today.meal.kcalRange %@ %@" : {
+      "comment" : "Calorie range of a photo meal in the list. Low and high numbers.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "%1$@–%2$@ kcal" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "%1$@–%2$@ kcal" } }
+      }
+    },
+    "today.saved" : {
+      "comment" : "Toast after confirming a meal.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Meal saved." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Refeição salva." } }
+      }
+    },
+    "today.temporaryStorage" : {
+      "comment" : "Warning when the store opened in memory only.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "I couldn't open the storage on your iPhone. Meals logged now are lost when the app closes." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Não consegui abrir o armazenamento do iPhone. As refeições registradas agora somem quando o app fechar." } }
+      }
+    },
+    "today.title" : {
+      "comment" : "Day bar title for today.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Today" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Hoje" } }
+      }
+    },
+    "today.total %@" : {
+      "comment" : "Day total. %@ is the formatted calories.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "%@ kcal" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "%@ kcal" } }
+      }
+    },
+    "today.total.approx %@" : {
+      "comment" : "Day total that includes estimates. %@ is the formatted calories.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "~%@ kcal" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "~%@ kcal" } }
+      }
+    },
+    "today.undo" : {
+      "comment" : "Undo button of the saved toast.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Undo" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Desfazer" } }
+      }
+    },
+    "today.yesterday" : {
+      "comment" : "Day bar title for yesterday.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Yesterday" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Ontem" } }
       }
     },
     "weight.a11y.field" : {
