@@ -1,8 +1,8 @@
+#if DEBUG
 import Core
 import Foundation
 
-/// Stand-in voice until the real `SpeechService` (task 1a-12): it never talks,
-/// so the plate screen shows the caption only. Used by previews and the temporary wiring.
+/// Voice for SwiftUI previews: never talks, so the plate screen shows the caption only.
 @MainActor
 final class SilentSpeechService: SpeechSpeaking {
     let isSpeaking = false
@@ -15,10 +15,11 @@ final class SilentSpeechService: SpeechSpeaking {
     func stop() {}
 }
 
-/// Stand-in audio context until `AudioContextProvider` (task 1a-12): no headphones, no VoiceOver, no call.
+/// Audio context for SwiftUI previews: no headphones, no VoiceOver, no call.
 @MainActor
 final class StaticAudioContext: AudioContextProviding {
     let headphonesConnected = false
     let voiceOverRunning = false
     let inCall = false
 }
+#endif

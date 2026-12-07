@@ -1,7 +1,7 @@
 import Core
 import Foundation
 
-/// The voice of the app. The real one (`AVSpeechSynthesizer`) comes in task 1a-12.
+/// The voice of the app: `SpeechService` (`AVSpeechSynthesizer`) in the app, fakes in tests and previews.
 @MainActor
 protocol SpeechSpeaking: AnyObject {
     var isSpeaking: Bool { get }
