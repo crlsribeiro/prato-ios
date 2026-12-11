@@ -36,6 +36,8 @@ final class HealthSyncCoordinator {
     private(set) var lastAccess: HealthAccess?
     /// Meals inside the undo window or being written. Retries never touch them.
     private var inFlight: Set<UUID> = []
+    /// Serializes `appBecameActive`.
+    private var isActivating = false
     // Session state (not persisted).
     private var healthOffShownThisSession = false
     private var writeFailureShownThisSession = false
@@ -126,6 +128,27 @@ final class HealthSyncCoordinator {
         preferences.confirmationShown()
     }
 
+    // MARK: App becomes active
+
+    /// Launch or return from the background: retry pending meals (≤ 7 days, never the ones
+    /// in their undo window), abandon older ones and drain the deletion queue. Silent (RN11, RN14).
+    /// Never asks for permission (RN2).
+    func appBecameActive() async {
+        guard !isActivating else { return }
+        isActivating = true
+        defer { isActivating = false }
+        let access = await store.access()
+        lastAccess = access
+        await retryPending(access: access)
+        await drainDeletions()
+    }
+
+    /// Numbers for the Diagnostics section (Dev and QA only, RN19).
+    func diagnostics() -> HealthDiagnostics {
+        let pending = (try? ledger.meals(withHealthSync: .pending).count) ?? 0
+        return HealthDiagnostics(counters: preferences.counters, pendingNow: pending)
+    }
+
     // MARK: Delete
 
     /// Sync state before deleting; read it before the meal leaves the repository.
@@ -161,6 +184,39 @@ final class HealthSyncCoordinator {
     }
 
     // MARK: Private
+
+    private func retryPending(access: HealthAccess) async {
+        let pending = ((try? ledger.meals(withHealthSync: .pending)) ?? []).filter { !inFlight.contains($0.meal.id) }
+        let plan = HealthSyncPolicy.retryPlan(pending: pending, now: now())
+        plan.abandon.forEach { setState(.skipped, for: $0) }
+        switch HealthSyncPolicy.afterUndoWindow(access: access) {
+        case let .write(nutrients):
+            for meal in plan.retry where !inFlight.contains(meal.id) {
+                inFlight.insert(meal.id)
+                _ = await write(meal, nutrients: nutrients)
+                inFlight.remove(meal.id)
+            }
+        case .skip:
+            plan.retry.forEach { setState(.skipped, for: $0.id) }
+        case .keepPending:
+            break
+        }
+    }
+
+    /// Deleted or refused (no permission, unavailable) leave the queue; temporary failures stay.
+    private func drainDeletions() async {
+        for id in preferences.pendingDeletions {
+            do {
+                try await store.deleteMeal(id: id)
+                preferences.increment(\.deleted)
+                preferences.removeDeletion(id)
+            } catch .failed {
+                continue
+            } catch {
+                preferences.removeDeletion(id)
+            }
+        }
+    }
 
     /// Writes with a fresh version (H4), so a retry replaces an earlier copy instead of duplicating it.
     private func write(_ meal: MealRecord, nutrients: Set<HealthNutrient>) async -> Bool {
@@ -202,4 +258,10 @@ final class HealthSyncCoordinator {
             justDenied: justDenied
         )
     }
+}
+
+/// What the Diagnostics section shows.
+struct HealthDiagnostics: Equatable {
+    let counters: HealthCounters
+    let pendingNow: Int
 }

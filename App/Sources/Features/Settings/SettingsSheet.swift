@@ -1,9 +1,12 @@
 import DesignSystem
 import SwiftUI
 
-/// Settings: "Speak result" and where the numbers come from. Apple Health joins in slice 2.
+/// Settings: "Speak result", where the numbers come from and, in Dev/QA with Apple Health on,
+/// the Diagnostics counters (RN19). The Apple Health status section is slice 2b.
 struct SettingsSheet: View {
     let catalogVersion: String
+    var health: HealthSyncCoordinator?
+    var environment: AppEnvironment = .current
 
     @AppStorage(SpeechSettings.speakResultEntry) private var speakResult = SpeechSettings.speakResultDefault
     @Environment(\.dismiss) private var dismiss
@@ -21,6 +24,9 @@ struct SettingsSheet: View {
                     Text("settings.about \(catalogVersion)")
                         .font(.footnote)
                         .foregroundStyle(PratoColor.textSecondary)
+                }
+                if let health, DiagnosticsSection.isVisible(environment: environment, healthEnabled: true) {
+                    DiagnosticsSection(diagnostics: health.diagnostics())
                 }
             }
             .navigationTitle(Text("settings.title"))

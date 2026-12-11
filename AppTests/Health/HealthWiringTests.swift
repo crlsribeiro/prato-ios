@@ -52,7 +52,8 @@ struct HealthWiringTests {
             bundle: bundle
         )
 
-        #expect(names == ["Arroz", "Feijão carioca"])
+        // As the chips show them (design, microcopy): "Feijão", not the TACO description.
+        #expect(names == ["Arroz", "Feijão"])
     }
 
     @Test("Diagnostics texts match the design in Portuguese", arguments: [

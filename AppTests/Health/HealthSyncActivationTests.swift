@@ -128,14 +128,12 @@ struct HealthSyncActivationTests {
         #expect(rig.preferences.pendingDeletions.isEmpty)
     }
 
-    @Test("Only a return from the background runs the routine; the Apple Health sheet does not", arguments: [
-        (ScenePhase.background, ScenePhase.active, true),
-        (.inactive, .active, false),
-        (.active, .inactive, false),
-        (.active, .background, false)
-    ])
-    func activationRule(old: ScenePhase, new: ScenePhase, runs: Bool) {
-        #expect(HealthActivation.shouldRun(from: old, to: new) == runs)
+    @Test("Only a return from the background runs the routine; the Apple Health sheet does not")
+    func activationRule() {
+        #expect(HealthActivation.shouldRun(from: .background, to: .active))
+        #expect(!HealthActivation.shouldRun(from: .inactive, to: .active))
+        #expect(!HealthActivation.shouldRun(from: .active, to: .inactive))
+        #expect(!HealthActivation.shouldRun(from: .active, to: .background))
     }
 
     @Test("Diagnostics show the counters and the meals pending now (RN19)")

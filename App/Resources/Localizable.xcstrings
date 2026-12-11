@@ -777,6 +777,78 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Estimativas para referência, calculadas com a Tabela TACO (versão %@). O Prato não é um app médico." } }
       }
     },
+    "settings.diagnostics" : {
+      "comment" : "Settings section header with local Apple Health counters (Dev and QA builds only).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Diagnostics" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Diagnóstico" } }
+      }
+    },
+    "settings.diagnostics.backfilled" : {
+      "comment" : "Diagnostics row: meals sent after Apple Health was turned back on.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Completed after turning on" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Completadas ao religar" } }
+      }
+    },
+    "settings.diagnostics.deleted" : {
+      "comment" : "Diagnostics row: meals deleted from Apple Health.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Deleted in Apple Health" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Apagadas no Apple Saúde" } }
+      }
+    },
+    "settings.diagnostics.denied" : {
+      "comment" : "Diagnostics row: times Apple Health access was denied.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Permission denied" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Permissão negada" } }
+      }
+    },
+    "settings.diagnostics.footer" : {
+      "comment" : "Diagnostics section footer.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Counters from this iPhone only. Nothing is sent." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Contadores só deste iPhone. Nada é enviado." } }
+      }
+    },
+    "settings.diagnostics.granted" : {
+      "comment" : "Diagnostics row: times Apple Health access was granted.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Permission granted" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Permissão concedida" } }
+      }
+    },
+    "settings.diagnostics.pending" : {
+      "comment" : "Diagnostics row: meals waiting to go to Apple Health now.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Pending now" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Pendentes agora" } }
+      }
+    },
+    "settings.diagnostics.writeFailed" : {
+      "comment" : "Diagnostics row: failed writes to Apple Health.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Failed saves" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Gravações com falha" } }
+      }
+    },
+    "settings.diagnostics.written" : {
+      "comment" : "Diagnostics row: meals written to Apple Health.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Saved" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Gravações ok" } }
+      }
+    },
     "settings.speak" : {
       "comment" : "Toggle that turns the spoken result on or off.",
       "extractionState" : "manual",
