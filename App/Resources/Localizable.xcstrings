@@ -521,6 +521,66 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Legumes" } }
       }
     },
+    "health.backfill.a11y %lld" : {
+      "comment" : "VoiceOver label of the notice shown when Apple Health is turned back on (slice 2c). %lld is the number of meals sent.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : { "stringUnit" : { "state" : "translated", "value" : "Sent your meal from this week to Apple Health, with the photo time." } },
+              "other" : { "stringUnit" : { "state" : "translated", "value" : "Sent your %lld meals from this week to Apple Health, with the time of each photo." } }
+            }
+          }
+        },
+        "pt-BR" : {
+          "variations" : {
+            "plural" : {
+              "one" : { "stringUnit" : { "state" : "translated", "value" : "Mandei sua refeição desta semana para o Apple Saúde, com o horário da foto." } },
+              "other" : { "stringUnit" : { "state" : "translated", "value" : "Mandei suas %lld refeições desta semana para o Apple Saúde, com o horário de cada foto." } }
+            }
+          }
+        }
+      }
+    },
+    "health.backfill.body.many" : {
+      "comment" : "Second line of the slice 2c notice when more than one meal was sent.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "With the time of each photo." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Com o horário de cada foto." } }
+      }
+    },
+    "health.backfill.body.one" : {
+      "comment" : "Second line of the slice 2c notice when one meal was sent.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "With the photo time." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Com o horário da foto." } }
+      }
+    },
+    "health.backfill.title %lld" : {
+      "comment" : "Notice shown once when Apple Health is turned back on and the week was completed (slice 2c). %lld is the number of meals sent.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : { "stringUnit" : { "state" : "translated", "value" : "Sent your meal from this week to Apple Health." } },
+              "other" : { "stringUnit" : { "state" : "translated", "value" : "Sent your %lld meals from this week to Apple Health." } }
+            }
+          }
+        },
+        "pt-BR" : {
+          "variations" : {
+            "plural" : {
+              "one" : { "stringUnit" : { "state" : "translated", "value" : "Mandei sua refeição desta semana para o Apple Saúde." } },
+              "other" : { "stringUnit" : { "state" : "translated", "value" : "Mandei suas %lld refeições desta semana para o Apple Saúde." } }
+            }
+          }
+        }
+      }
+    },
     "macro.a11y.approximate %lld" : {
       "comment" : "VoiceOver value of a macro tile without weight. %lld is grams.",
       "extractionState" : "manual",

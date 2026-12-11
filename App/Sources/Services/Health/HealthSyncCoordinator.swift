@@ -30,10 +30,15 @@ final class HealthSyncCoordinator {
     @ObservationIgnored private let preferences: HealthSyncPreferences
     @ObservationIgnored private let foodNames: ([FoodID]) -> [String]
     @ObservationIgnored private let now: () -> Date
+    @ObservationIgnored private let calendar: Calendar
     @ObservationIgnored private let logger = Logger(subsystem: "app.prato", category: "health")
 
     /// What Apple Health answered last; `nil` before the first meal of the session.
     private(set) var lastAccess: HealthAccess?
+    /// "Mandei suas N refeições desta semana…" (2c), until the user closes it.
+    private(set) var backfillNotice: HealthBackfillNotice?
+    /// Settings shows the notice itself while it is open (the sheet covers the root screen).
+    var isSettingsOpen = false
     /// Meals inside the undo window or being written. Retries never touch them.
     private var inFlight: Set<UUID> = []
     /// Serializes `appBecameActive`.
@@ -47,13 +52,15 @@ final class HealthSyncCoordinator {
         ledger: any HealthSyncLedger,
         preferences: HealthSyncPreferences,
         foodNames: @escaping ([FoodID]) -> [String],
-        now: @escaping () -> Date
+        now: @escaping () -> Date,
+        calendar: Calendar = .current
     ) {
         self.store = store
         self.ledger = ledger
         self.preferences = preferences
         self.foodNames = foodNames
         self.now = now
+        self.calendar = calendar
     }
 
     func isInFlight(_ mealID: UUID) -> Bool {
@@ -67,7 +74,7 @@ final class HealthSyncCoordinator {
         inFlight.insert(meal.id)
         setState(.pending, for: meal.id)
         let access = await store.access()
-        lastAccess = access
+        remember(access)
         if access == .notDetermined { return .needsPermission }
         let detail = toastPolicy(justDenied: false).detailOnSave(access: access)
         if detail == .healthOff { healthOffShownThisSession = true }
@@ -78,7 +85,7 @@ final class HealthSyncCoordinator {
     /// - Returns: `.localOnly` when the user just said no; the session then counts as warned.
     func requestPermission() async -> HealthToastPolicy.Detail {
         let access = await store.requestAccess()
-        lastAccess = access
+        remember(access)
         switch access {
         case .authorized:
             preferences.increment(\.granted)
@@ -108,7 +115,7 @@ final class HealthSyncCoordinator {
         defer { inFlight.remove(meal.id) }
         guard exists(meal.id) else { return .silent }
         let access = await store.access()
-        lastAccess = access
+        remember(access)
         switch HealthSyncPolicy.afterUndoWindow(access: access) {
         case .keepPending:
             return .silent
@@ -132,15 +139,24 @@ final class HealthSyncCoordinator {
 
     /// Launch or return from the background: retry pending meals (≤ 7 days, never the ones
     /// in their undo window), abandon older ones and drain the deletion queue. Silent (RN11, RN14).
+    /// If Apple Health was turned back on after a "no", completes the week and shows the notice (RN16).
     /// Never asks for permission (RN2).
     func appBecameActive() async {
         guard !isActivating else { return }
         isActivating = true
         defer { isActivating = false }
         let access = await store.access()
-        lastAccess = access
+        remember(access)
         await retryPending(access: access)
+        if preferences.backfillDue, !access.writableNutrients.isEmpty {
+            await completeTheWeek(nutrients: access.writableNutrients)
+        }
         await drainDeletions()
+    }
+
+    /// "OK", swipe up or the 6 s timer closed the notice. It never comes back for the same change.
+    func dismissBackfillNotice() {
+        backfillNotice = nil
     }
 
     /// Numbers for the Diagnostics section (Dev and QA only, RN19).
@@ -203,6 +219,36 @@ final class HealthSyncCoordinator {
         }
     }
 
+    /// Keeps what Apple Health answered and notices a denied → on change, even when a save sees it first.
+    private func remember(_ access: HealthAccess) {
+        lastAccess = access
+        if HealthBackfillPolicy.shouldBackfill(lastKnown: preferences.lastKnownAccess, current: access) {
+            preferences.backfillDue = true
+        }
+        preferences.lastKnownAccess = access
+    }
+
+    /// Writes the skipped meals of the week one by one. Only the ones that arrived are counted
+    /// and shown; the others become pending and follow RN11 silently.
+    private func completeTheWeek(nutrients: Set<HealthNutrient>) async {
+        preferences.backfillDue = false
+        let skipped = ((try? ledger.meals(withHealthSync: .skipped)) ?? []).map(\.meal)
+        let candidates = HealthBackfillPolicy.candidates(skipped: skipped, now: now(), calendar: calendar)
+        var sent: [MealRecord] = []
+        for meal in candidates where !inFlight.contains(meal.id) {
+            inFlight.insert(meal.id)
+            if await write(meal, nutrients: nutrients) {
+                sent.append(meal)
+                preferences.increment(\.backfilled)
+            } else {
+                setState(.pending, for: meal.id)
+            }
+            inFlight.remove(meal.id)
+        }
+        guard !sent.isEmpty else { return }
+        backfillNotice = HealthBackfillNotice(meals: sent.reversed())
+    }
+
     /// Deleted or refused (no permission, unavailable) leave the queue; temporary failures stay.
     private func drainDeletions() async {
         for id in preferences.pendingDeletions {
@@ -258,6 +304,14 @@ final class HealthSyncCoordinator {
             justDenied: justDenied
         )
     }
+}
+
+/// The meals sent to Apple Health when it was turned back on (2c), newest photo first.
+struct HealthBackfillNotice: Equatable, Identifiable {
+    let id = UUID()
+    let meals: [MealRecord]
+
+    var count: Int { meals.count }
 }
 
 /// What the Diagnostics section shows.

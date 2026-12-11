@@ -9,6 +9,8 @@ final class HealthSyncPreferences {
 
     private static let confirmationsShownEntry = "health.confirmationsShown"
     private static let pendingDeletionsEntry = "health.pendingDeletions"
+    private static let lastKnownAccessEntry = "health.lastKnownAccess"
+    private static let backfillDueEntry = "health.backfillDue"
     private static let counterEntries: [(WritableKeyPath<HealthCounters, Int>, String)] = [
         (\.granted, "health.counters.granted"),
         (\.denied, "health.counters.denied"),
@@ -45,6 +47,20 @@ final class HealthSyncPreferences {
     func confirmationShown() {
         guard confirmationsShown < HealthToastPolicy.maxConfirmations else { return }
         defaults.set(confirmationsShown + 1, forKey: Self.confirmationsShownEntry)
+    }
+
+    // MARK: Turning Apple Health back on (2c)
+
+    /// What Apple Health answered last, kept between launches to notice denied → on.
+    var lastKnownAccess: HealthAccess? {
+        get { HealthAccess(storedValue: defaults.string(forKey: Self.lastKnownAccessEntry)) }
+        set { defaults.set(newValue?.storedValue, forKey: Self.lastKnownAccessEntry) }
+    }
+
+    /// The change was noticed and the week is not completed yet (survives a relaunch).
+    var backfillDue: Bool {
+        get { defaults.bool(forKey: Self.backfillDueEntry) }
+        set { defaults.set(newValue, forKey: Self.backfillDueEntry) }
     }
 
     // MARK: Deletions to retry (RN14)

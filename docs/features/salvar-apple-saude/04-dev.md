@@ -17,6 +17,14 @@ O CI não assina o app (`CODE_SIGNING_ALLOWED=NO`): nada abaixo é coberto por t
 - [ ] **A7.** Aparelho bloqueado no fim da janela → pendente → gravada ao desbloquear e abrir.
 - [ ] **B1.** Atualizar por cima de uma instalação da 1a com refeições (migração V1 → V2 real) e conferir a lista.
 
+## Checklist em aparelho (fatias 2c e 2b)
+
+Mesmas condições (build Dev, flag ligada). Nenhum item validado ainda.
+
+- [ ] **C1.** Negar no sheet, salvar 2 ou 3 refeições, ligar o Prato em Ajustes do iPhone > Privacidade e Segurança > Saúde e voltar: o aviso "Mandei suas N refeições…" aparece uma vez, as refeições aparecem no app Saúde com o horário de cada foto e "Completadas ao religar" no Diagnóstico mostra N.
+- [ ] **C2.** Animação do aviso (miniaturas entrando no coração, bounce, número rolando, haptic `.success`), com Reduce Motion (só fade) e com VoiceOver (anúncio uma vez, não some sozinho, fecha com "OK" ou com o gesto de escape).
+- [ ] **C3.** Voltar dos Ajustes do iPhone com Ajustes do Prato aberto: o aviso aparece dentro do sheet e não fica duplicado atrás dele.
+
 ## 2026-12-10 — Fatia 2a / Tarefa 2a-01 (domínio e portas do Saúde no Core)
 
 - **Branch / PR:** `feat/health-domain-and-ports` · PR #27 · CI verde (Linux + iOS) · mergeado (squash)
@@ -216,7 +224,7 @@ O CI não assina o app (`CODE_SIGNING_ALLOWED=NO`): nada abaixo é coberto por t
 
 ## 2026-12-10 — Fatia 2c / Tarefa 2c-01 (regra de completar a semana ao religar)
 
-- **Branch / PR:** `feat/health-backfill-policy` · PR #37
+- **Branch / PR:** `feat/health-backfill-policy` · PR #37 · CI verde · mergeado (squash)
 - **O que foi feito:** `HealthBackfillPolicy` no Core (puro, Linux):
   - `shouldBackfill(lastKnown:current:)`: só **negado → alguma escrita liberada** (completo ou parcial) completa a semana. `nil` (nunca registrado), não determinado, indisponível ou já ligado não completam nada.
   - `windowStart(now:calendar:)` e `candidates(skipped:now:calendar:)`: refeições `skipped` com a foto a partir da meia-noite local de 6 dias antes de hoje (7 dias de calendário, hoje incluído), a foto mais antiga primeiro.
@@ -229,4 +237,29 @@ O CI não assina o app (`CODE_SIGNING_ALLOWED=NO`): nada abaixo é coberto por t
   - `windowStart` público (não previsto): a borda vira teste próprio.
 - **Débitos criados:** nenhum.
 - **Pendências:** próxima: 2c-02 (completar no `appBecameActive` + aviso).
+
+## 2026-12-10 — Fatia 2c / Tarefa 2c-02 (completar a semana ao voltar + aviso "Mandei suas N refeições")
+
+- **Branch / PR:** `feat/health-backfill-on-return` · PR #38
+- **O que foi feito:**
+  - Coordenador: todo acesso lido (confirmar, sheet, fim da janela, abertura) passa por `remember(_:)`, que guarda o último acesso em `health.lastKnownAccess` e, se a regra `HealthBackfillPolicy.shouldBackfill` vir negado → ligado, marca `health.backfillDue` (persistido: se um salvamento perceber a mudança antes, a abertura seguinte ainda completa). `appBecameActive()` repete as pendentes como antes e, com `backfillDue` e escrita liberada, grava em série as `skipped` da semana (nunca as em voo), com versão nova (RN10/H4) e só os tipos liberados (H3). Cada sucesso vira `synced` e soma em "Completadas ao religar"; cada falha vira `pending` e segue a RN11 em silêncio. Com pelo menos 1 sucesso, publica `backfillNotice` (refeições enviadas, foto mais recente primeiro); com 0, nada aparece. `dismissBackfillNotice()` fecha; o mesmo religamento não avisa de novo.
+  - `HealthBackfillBanner` (novo, `Features/Health/`): cartão de vidro com até 5 miniaturas em leque (a 5ª vira "+N" quando há mais), `heart.fill` em `healthHeart` com bounce a cada miniatura que entra nele, número do título rolando com `numericText`, haptic `.success` no fim, "OK", arrastar para cima ou gesto de escape fecham. Some em 6 s, menos com VoiceOver (anúncio uma vez, rótulo único "…, com o horário de cada foto.", miniaturas ocultas). Reduce Motion: sem voo, sem bounce, número final direto, fade de 0,2 s. Tamanhos de acessibilidade: sem miniaturas, texto sem truncar. `HealthBackfillBannerModel` guarda a parte testável (miniaturas, "+N", número que rola, textos, 6 s).
+  - Onde aparece: `RootView` sobrepõe o aviso no topo da tela ativa (Câmera, Prato, Hoje); com Ajustes aberto, o próprio `SettingsSheet` mostra o aviso (`isSettingsOpen` no coordenador evita aviso duplicado atrás do sheet).
+  - String Catalog (en + pt-BR): `health.backfill.title %lld` e `health.backfill.a11y %lld` com plural (one/other); `health.backfill.body.one` / `.many`.
+  - `LocalizationCatalogTests` passou a entender entradas com plural (exige as formas one e other em en e pt-BR).
+- **Arquivos alterados:** `App/Sources/Services/Health/HealthSyncCoordinator.swift`, `HealthSyncPreferences.swift`; `App/Sources/Features/Health/HealthBackfillBanner.swift` (novo); `App/Sources/RootView.swift`; `App/Sources/Features/Settings/SettingsSheet.swift`; `App/Resources/Localizable.xcstrings`; `AppTests/Health/HealthSyncBackfillTests.swift`, `HealthBackfillBannerTests.swift` (novos); `AppTests/Support/HealthFakes.swift`; `AppTests/LocalizationCatalogTests.swift`; este documento.
+- **Testes adicionados (critério coberto):**
+  - `HealthSyncBackfillTests` (10, tag `acceptance` nos cenários): **"Religar o Saúde completa a semana"** (5 gravadas com o horário de cada foto, 2 antigas continuam `skipped`, aviso com 5, contador 5; a mudança é percebida depois de reabrir o app); aviso só uma vez (fechado, a ativação seguinte não grava nem avisa); **"Religar sem nada para completar"** (nenhum aviso, nada gravado); erro parcial (aviso conta só as que chegaram, a que falhou fica `pending` e é gravada em silêncio na volta seguinte); erro total (sem aviso, todas `pending`); ligado em parte (grava só os tipos liberados); negou no sheet e ligou depois; mudança vista primeiro por um salvamento; nunca pedido → nada completa; Diagnóstico "Completadas ao religar" deixa de ficar em 0.
+  - `HealthBackfillBannerTests` (7 testes, 14 casos): até 5 miniaturas e "+N"; miniatura com a foto de cada refeição; número que rola (nunca 0) e termina em N; 1 refeição não rola; some em 6 s menos com VoiceOver; textos pt-BR com plural (1 e 5) do título e do rótulo do VoiceOver; segunda linha por chave (uma/várias).
+  - `LocalizationCatalogTests`: +1 (formas de plural completas).
+- **Resultado do build/testes:** `xcodebuild test -scheme Prato-Dev` (iPhone 17, simulador, `CODE_SIGNING_ALLOWED=NO`): `TEST SUCCEEDED`, 251 testes em 44 suítes. `swift test --package-path Packages/Core`: 103 testes. `swiftlint lint --strict`: sem violações.
+- **Desvios do plano de arquitetura e do design:**
+  - `appBecameActive()` continua sem retorno; o aviso é estado observável do coordenador (`backfillNotice`), não um `BackfillResult?` devolvido: quem mostra é o `RootView`/`SettingsSheet`, que já observam o coordenador.
+  - `health.backfill.body %lld` virou duas chaves (`health.backfill.body.one` / `.many`): o Xcode local (27) recusa plural em que nenhuma forma usa o número. Mesmo texto do design.
+  - Chave nova `health.backfill.a11y %lld` (o design só descrevia o rótulo do VoiceOver).
+  - Em Ajustes o aviso aparece por cima do topo do `Form` (como nas outras telas), não como uma `Section`: mantém um componente só e a mesma animação.
+  - O número rola a partir de 1 (e não de 0): em pt-BR a forma "one" cobre 0 e 1, e "Mandei sua refeição" com 0 seria falso.
+  - Ordem do aviso: foto mais recente primeiro (as miniaturas mais reconhecíveis ficam visíveis quando há mais de 5).
+- **Débitos criados:** a animação (miniaturas entrando no coração, bounce, haptic) só foi vista em `#Preview`; conferir em aparelho (C2).
+- **Pendências:** C1–C3 do checklist em aparelho. Fatia 2c completa no código; próxima: 2b-01.
 

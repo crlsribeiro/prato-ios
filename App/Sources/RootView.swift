@@ -25,6 +25,8 @@ struct RootView: View {
             screen
                 .transition(.opacity)
         }
+        // Apple Health turned back on (2c): "Mandei suas N refeições…" on top of the current screen.
+        .healthBackfillNotice(router.today.health)
         // Dev and QA only: the badge takes its own row so it never covers a screen's top bar.
         .safeAreaInset(edge: .top, spacing: 0) {
             if let badge = environment.badgeTitle {
