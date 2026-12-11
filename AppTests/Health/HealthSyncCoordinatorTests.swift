@@ -223,4 +223,31 @@ struct HealthSyncCoordinatorTests {
         _ = await coordinator.undoWindowClosed(for: lunch)
         #expect(!coordinator.isInFlight(lunch.id))
     }
+
+    @Test("The last known access follows confirm and the sheet answer")
+    func lastAccess() async throws {
+        let rig = HealthTestRig(access: .notDetermined, afterRequest: .denied)
+        let coordinator = rig.makeCoordinator()
+        #expect(coordinator.lastAccess == nil)
+
+        _ = try await rig.confirm(rig.lunch(), with: coordinator)
+        #expect(coordinator.lastAccess == .notDetermined)
+
+        _ = await coordinator.requestPermission()
+        #expect(coordinator.lastAccess == .denied)
+    }
+
+    @Test("Leaving the app during the countdown ends the window: the meal stays pending for the next try (H9)")
+    func windowInterrupted() async throws {
+        let rig = HealthTestRig()
+        let coordinator = rig.makeCoordinator()
+        let lunch = rig.lunch()
+        _ = try await rig.confirm(lunch, with: coordinator)
+
+        coordinator.undoWindowInterrupted(mealID: lunch.id)
+
+        #expect(!coordinator.isInFlight(lunch.id))
+        #expect(try rig.repository.healthSync(for: lunch.id) == .pending)
+        #expect(rig.store.saveCalls.isEmpty)
+    }
 }
