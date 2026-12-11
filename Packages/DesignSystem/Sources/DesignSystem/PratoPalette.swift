@@ -10,4 +10,6 @@ public enum PratoPalette {
     public static let textSecondary: UInt32 = 0xA8A29A
     /// Amber for "check this" states (weight out of range, failed calculation). Never the only cue.
     public static let warning: UInt32 = 0xE8B04B
+    /// Pink of the Apple Health heart (dark mode). Icons only, never text.
+    public static let healthHeart: UInt32 = 0xFF375F
 }
