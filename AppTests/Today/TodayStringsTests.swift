@@ -24,7 +24,10 @@ struct TodayStringsTests {
         ("today.healthOff", "O Apple Saúde está desligado para o Prato."),
         ("today.settingsLink", "Ajustes"),
         ("today.healthWriteFailed", "Não consegui gravar no Apple Saúde agora; tento de novo depois."),
-        ("today.a11y.healthSaved", "Refeição gravada no Apple Saúde.")
+        ("today.a11y.healthSaved", "Refeição gravada no Apple Saúde."),
+        ("today.delete.healthMessage", "Ela também sai do Apple Saúde."),
+        ("today.deleted.healthKept.title", "Apagada no Prato."),
+        ("today.deleted.healthKept.body", "No Apple Saúde ela continua; apague por lá.")
     ])
     func portugueseText(key: String, expected: String) throws {
         let path = try #require(Bundle.main.path(forResource: "pt-BR", ofType: "lproj"))
