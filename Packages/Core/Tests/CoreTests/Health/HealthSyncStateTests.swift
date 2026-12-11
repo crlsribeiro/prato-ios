@@ -8,7 +8,10 @@ struct HealthSyncStateTests {
         #expect(HealthSyncState(storedValue: state.rawValue) == state)
     }
 
-    @Test("A meal from before slice 2 (nil) or an unknown value is read as skipped", arguments: [nil, "", "done", "SYNCED"])
+    @Test(
+        "A meal from before slice 2 (nil) or an unknown value is read as skipped",
+        arguments: [nil, "", "done", "SYNCED"]
+    )
     func unknownIsSkipped(stored: String?) {
         #expect(HealthSyncState(storedValue: stored) == .skipped)
     }
@@ -78,7 +81,8 @@ struct HealthSyncStateTests {
     func countersStartAtZero() {
         let counters = HealthCounters()
 
-        #expect(counters == HealthCounters(granted: 0, denied: 0, written: 0, writeFailed: 0, deleted: 0, backfilled: 0))
+        let zero = HealthCounters(granted: 0, denied: 0, written: 0, writeFailed: 0, deleted: 0, backfilled: 0)
+        #expect(counters == zero)
     }
 
     private func allStatuses(_ status: HealthWriteStatus) -> [HealthNutrient: HealthWriteStatus] {
