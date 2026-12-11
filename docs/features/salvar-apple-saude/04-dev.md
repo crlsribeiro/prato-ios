@@ -40,7 +40,7 @@ O CI não assina o app (`CODE_SIGNING_ALLOWED=NO`): nada abaixo é coberto por t
 
 ## 2026-12-10 — Fatia 2a / Tarefa 2a-02 (entitlement, capability e textos de uso)
 
-- **Branch / PR:** `feat/healthkit-entitlement-usage-texts` · PR #28
+- **Branch / PR:** `feat/healthkit-entitlement-usage-texts` · PR #28 · CI verde · mergeado (squash)
 - **O que foi feito:**
   - `project.yml`: `entitlements` do target `Prato` gera `App/Prato.entitlements` com `com.apple.developer.healthkit = true` (sem `healthkit.access`, sem background delivery) e `CODE_SIGN_ENTITLEMENTS` nas 3 configurações; `attributes.SystemCapabilities.com.apple.HealthKit.enabled = 1` para o signing automático.
   - `NSHealthUpdateUsageDescription` e `NSHealthShareUsageDescription` (H12) no Info.plist (en, no `project.yml`) e no `InfoPlist.xcstrings` (pt-BR igual ao design).
@@ -52,3 +52,21 @@ O CI não assina o app (`CODE_SIGNING_ALLOWED=NO`): nada abaixo é coberto por t
 - **Débitos criados:** nenhum.
 - **Ação manual do usuário (fora do código):** habilitar HealthKit nos App IDs `.dev`, `.qa` e produção no portal e regenerar os perfis de distribuição; publicar a URL da política de privacidade antes do TestFlight com a flag ligada.
 - **Pendências:** próxima: 2a-03 (adaptador HealthKit + spike).
+
+## 2026-12-10 — Fatia 2a / Tarefa 2a-03 (adaptador HealthKit + fábrica de amostras + spike)
+
+- **Branch / PR:** `feat/healthkit-store-adapter` · PR #29
+- **O que foi feito:**
+  - `HealthKitSampleFactory` (puro, sem tocar no store): tipo e unidade por nutriente (kcal / g); `correlation(for:nutrients:version:)` monta `HKCorrelation(.food)` só com os tipos liberados (nenhum liberado → `nil`), `start == end == takenAt`, valores negativos viram 0; os 4 metadados (`ExternalUUID`, `SyncIdentifier`, `SyncVersion`, `FoodType`) na correlação **e** em cada amostra (H2); `SyncIdentifier` estável por objeto (`prato.meal.<uuid>` e `prato.meal.<uuid>.<nutriente>`); nome vazio não entra no metadado; `deletionPredicate` por `ExternalUUID`; `HKError` → `HealthStoreError`; `HKAuthorizationStatus` → `HealthWriteStatus`.
+  - `HealthKitStore` (`final class`, `@unchecked Sendable`, único `HKHealthStore` do app): `access()` lê o status de escrita dos 4 tipos; `requestAccess()` pede só escrita (nunca o tipo de correlação, nunca leitura) e relê o status, sem lançar; `save` grava a correlação numa chamada; `deleteMeal` apaga a correlação e depois cada tipo autorizado. Se o HealthKit recusar apagar o tipo de correlação, segue apagando as amostras por tipo (o resultado real é o item A1).
+  - Suíte local `HealthKitIntegrationTests` (`.enabled(if:)` com `PRATO_HEALTHKIT_IT=1`), fora do CI: gravar, regravar com versão maior e apagar; apagar id inexistente.
+- **Arquivos alterados:** `App/Sources/Services/Health/HealthKitSampleFactory.swift`, `HealthKitStore.swift`; `AppTests/Health/HealthKitSampleFactoryTests.swift`, `HealthKitIntegrationTests.swift`.
+- **Testes adicionados (critério coberto):** `HealthKitSampleFactoryTests` (11 testes, 20 casos, no CI): correlação `.food` com 4 amostras, 640 kcal / 38 / 72 / 21 g na hora da foto (tag `acceptance`, "Gravação depois do Desfazer"); parcial grava só o subconjunto (H3); nenhum tipo → nada; 4 metadados em todos os 5 objetos (RN8, RN10); `SyncIdentifier` distinto por objeto e igual numa nova tentativa ("Nova tentativa não duplica", no nível do objeto); nome vazio fora do metadado; predicado por `ExternalUUID` (H5); tipos e unidades; mapeamento de erros e de status.
+- **Resultado do build/testes:** `xcodebuild test -scheme Prato-Dev` (iPhone 17, simulador, `CODE_SIGNING_ALLOWED=NO`): `TEST SUCCEEDED`, 165 testes em 32 suítes (a suíte local fica desligada sem a variável). `swiftlint lint --strict`: sem violações.
+- **Spike (simulador):** build assinado ad hoc (`CODE_SIGN_IDENTITY=-`, sem time) com o entitlement roda no simulador e a suíte local liga com `TEST_RUNNER_PRATO_HEALTHKIT_IT=1`; ela para em "Allow Apple Health…" porque o status é `notDetermined` e não há como aceitar o sheet do sistema sem toque humano (`simctl privacy` não tem serviço de Saúde). **A1–A5 não foram validados**: dependem de alguém abrir o app Dev, confirmar uma refeição e tocar em "Permitir" (simulador ou aparelho) e depois rodar a suíte local. Nenhum resultado de spike mudou o plano; o plano B de A1 (pedir leitura) continua pronto e não entrou.
+- **Desvios do plano de arquitetura:**
+  - `HealthKitStore` é `final class @unchecked Sendable` desde já (a arquitetura previa `struct` se o SDK do Xcode 16.4 marcasse `HKHealthStore` como `Sendable`): o SDK local marca, mas o do CI não é garantido; uma classe sem estado mutável compila nos dois.
+  - Apagar o tipo de correlação com erro não interrompe o apagamento das amostras (só os erros dos 4 tipos sobem).
+  - `writeStatus` e `storeError` na fábrica (testáveis no CI) em vez de dentro do adaptador.
+- **Débitos criados:** a suíte local não confere o conteúdo no Saúde (exigiria permissão de leitura); a conferência de "1 refeição só" (A4) é visual no app Saúde.
+- **Pendências:** checklist A1–A5 em aparelho/simulador com toque humano. Próxima: 2a-04 (regras de decisão).
