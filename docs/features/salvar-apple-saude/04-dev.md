@@ -55,7 +55,7 @@ O CI não assina o app (`CODE_SIGNING_ALLOWED=NO`): nada abaixo é coberto por t
 
 ## 2026-12-10 — Fatia 2a / Tarefa 2a-03 (adaptador HealthKit + fábrica de amostras + spike)
 
-- **Branch / PR:** `feat/healthkit-store-adapter` · PR #29
+- **Branch / PR:** `feat/healthkit-store-adapter` · PR #29 · CI verde · mergeado (squash)
 - **O que foi feito:**
   - `HealthKitSampleFactory` (puro, sem tocar no store): tipo e unidade por nutriente (kcal / g); `correlation(for:nutrients:version:)` monta `HKCorrelation(.food)` só com os tipos liberados (nenhum liberado → `nil`), `start == end == takenAt`, valores negativos viram 0; os 4 metadados (`ExternalUUID`, `SyncIdentifier`, `SyncVersion`, `FoodType`) na correlação **e** em cada amostra (H2); `SyncIdentifier` estável por objeto (`prato.meal.<uuid>` e `prato.meal.<uuid>.<nutriente>`); nome vazio não entra no metadado; `deletionPredicate` por `ExternalUUID`; `HKError` → `HealthStoreError`; `HKAuthorizationStatus` → `HealthWriteStatus`.
   - `HealthKitStore` (`final class`, `@unchecked Sendable`, único `HKHealthStore` do app): `access()` lê o status de escrita dos 4 tipos; `requestAccess()` pede só escrita (nunca o tipo de correlação, nunca leitura) e relê o status, sem lançar; `save` grava a correlação numa chamada; `deleteMeal` apaga a correlação e depois cada tipo autorizado. Se o HealthKit recusar apagar o tipo de correlação, segue apagando as amostras por tipo (o resultado real é o item A1).
@@ -70,3 +70,21 @@ O CI não assina o app (`CODE_SIGNING_ALLOWED=NO`): nada abaixo é coberto por t
   - `writeStatus` e `storeError` na fábrica (testáveis no CI) em vez de dentro do adaptador.
 - **Débitos criados:** a suíte local não confere o conteúdo no Saúde (exigiria permissão de leitura); a conferência de "1 refeição só" (A4) é visual no app Saúde.
 - **Pendências:** checklist A1–A5 em aparelho/simulador com toque humano. Próxima: 2a-04 (regras de decisão).
+
+## 2026-12-10 — Fatia 2a / Tarefa 2a-04 (regras de decisão: sincronização e toast)
+
+- **Branch / PR:** `feat/health-sync-toast-policies` · PR #30
+- **O que foi feito:**
+  - `HealthSyncPolicy.afterUndoWindow(access:)`: autorizado → `write(subconjunto)`; negado/indisponível → `skip`; não determinado → `keepPending` (RN2: não pede na abertura).
+  - `HealthSyncPolicy.retryPlan(pending:now:maxAge:)` com `RetryPlan` (`retry: [MealRecord]`, `abandon: [UUID]`): idade contada desde que a refeição ficou pendente (`changedAt`), não desde a foto; exatamente 7 dias já abandona; mudança "no futuro" (relógio voltou) é tentada de novo.
+  - `HealthToastPolicy` (RN9, RN11, RN18): `detailOnSave(access:)` devolve `.healthOff` (1ª refeição negada da sessão), `.localOnly` (acabou de negar no sheet: "Refeição salva no Prato." sem a segunda linha) ou `.none` (indisponível, autorizado, não determinado ou já avisado); `outcome(writeSucceeded:)` devolve `.inHealth` só enquanto `confirmationsShown < 3`, `.writeFailed` só na 1ª falha da sessão, senão `.silent`.
+- **Arquivos alterados:** `Packages/Core/Sources/Core/Health/HealthSyncPolicy.swift`, `HealthToastPolicy.swift`; `Packages/Core/Tests/CoreTests/Health/HealthSyncPolicyTests.swift`, `HealthToastPolicyTests.swift`.
+- **Testes adicionados (critério coberto):**
+  - `HealthSyncPolicyTests` (5 testes, 9 casos): tabela de `afterUndoWindow` (5 acessos); limite de 7 dias exato (6d23h tenta, 7d e 8d abandonam, ordem preservada); limite configurável; plano vazio; relógio voltado.
+  - `HealthToastPolicyTests` (6 testes, 18 casos): tabela de verdade da segunda linha (acesso × já avisado × acabou de negar, 9 linhas); cenários **"Permissão negada não bloqueia"** e **"Segundo salvamento negado na mesma sessão"** (tag `acceptance`); coração só nas 3 primeiras (0, 1, 2 → coração; 3, 10 → silêncio) e **"Gravações seguintes são silenciosas"**; falha uma vez por sessão.
+- **Resultado do build/testes:** `swift test --package-path Packages/Core`: 95 testes em 15 suítes, todos passando. `swiftlint lint --strict`: sem violações.
+- **Desvios do plano de arquitetura:**
+  - `HealthToastPolicy.Detail` ganhou `.localOnly` (além de `.none` e `.healthOff`): o design pede "Refeição salva no Prato." sem segunda linha quando o usuário acabou de negar, que é diferente do toast normal.
+  - `retryPlan` recebe `[HealthSyncedMeal]` e devolve `RetryPlan` (struct) em vez de tuplas: o coordenador precisa da refeição inteira para montar a entrada do Saúde.
+- **Débitos criados:** nenhum.
+- **Pendências:** próxima: 2a-05 (`SchemaV2` + ledger).
