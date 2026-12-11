@@ -4,6 +4,8 @@ import Foundation
 import Observation
 
 /// The day list: total, meals, empty day, other days, delete and the 5-second undo (RN17).
+/// With the Apple Health coordinator (flag `healthKitSync`), the save toast also walks through
+/// the Apple Health phases (see `TodayViewModel+HealthToast.swift`).
 @MainActor
 @Observable
 final class TodayViewModel {
@@ -13,37 +15,63 @@ final class TodayViewModel {
         let countdown: UndoCountdown
     }
 
+    /// The toast at the bottom and the meal it talks about.
+    struct SaveToast: Equatable {
+        let meal: MealRecord
+        var phase: SaveToastPhase
+    }
+
     private(set) var state: ViewState<DaySummary> = .idle
     /// Start of the day on screen.
     private(set) var day: Date
-    private(set) var undo: PendingUndo?
+    var toast: SaveToast?
     /// Bumped when a meal arrives from the plate screen; drives the success haptic.
     private(set) var savedCount = 0
-    /// Waits for the undo window to close. Exposed for tests.
-    @ObservationIgnored private(set) var undoTimer: Task<Void, Never>?
+    /// Bumped when "No Apple Saúde" appears; drives the light haptic (RN9).
+    var healthSavedCount = 0
+    /// Waits for the undo window to close (and then for Apple Health). Exposed for tests.
+    @ObservationIgnored var undoTimer: Task<Void, Never>?
+    /// From "Confirmar" to the start of the countdown (permission included). Exposed for tests.
+    @ObservationIgnored var saveFlow: Task<Void, Never>?
+    /// Hides a toast that is not counting. Exposed for tests.
+    @ObservationIgnored var dismissTimer: Task<Void, Never>?
+    @ObservationIgnored var toastDueAt: Date?
     var mealPendingDeletion: MealRecord?
     var actionError: AppError?
     /// The store could not open on disk: what is saved now is lost when the app closes.
     let storageIsTemporary: Bool
 
-    private let repository: any MealRepository
-    private let now: () -> Date
+    let repository: any MealRepository
+    /// `nil` with the flag off: the toast is exactly slice 1a (RN1).
+    let health: HealthSyncCoordinator?
+    let now: () -> Date
     private let calendar: Calendar
-    private let sleep: @Sendable (Duration) async throws -> Void
+    let sleep: @Sendable (Duration) async throws -> Void
+    let voiceOverRunning: () -> Bool
 
     init(
         repository: any MealRepository,
+        health: HealthSyncCoordinator? = nil,
         storageIsTemporary: Bool = false,
         now: @escaping () -> Date = Date.init,
         calendar: Calendar = .current,
-        sleep: @escaping @Sendable (Duration) async throws -> Void = { try await Task.sleep(for: $0) }
+        sleep: @escaping @Sendable (Duration) async throws -> Void = { try await Task.sleep(for: $0) },
+        voiceOverRunning: @escaping () -> Bool = { false }
     ) {
         self.repository = repository
+        self.health = health
         self.storageIsTemporary = storageIsTemporary
         self.now = now
         self.calendar = calendar
         self.sleep = sleep
+        self.voiceOverRunning = voiceOverRunning
         day = calendar.startOfDay(for: now())
+    }
+
+    /// The undo toast while it counts (slice 1a shape).
+    var undo: PendingUndo? {
+        guard let toast, case let .counting(countdown, _) = toast.phase else { return nil }
+        return PendingUndo(meal: toast.meal, countdown: countdown)
     }
 
     var title: DayTitle {
@@ -98,8 +126,39 @@ final class TodayViewModel {
         day = calendar.startOfDay(for: meal.takenAt)
         load()
         savedCount += 1
-        let countdown = UndoCountdown(startedAt: now())
-        undo = PendingUndo(meal: meal, countdown: countdown)
+        replaceToast()
+        guard let health else {
+            startCountdown(for: meal, detail: .none)
+            return
+        }
+        saveFlow = Task { [weak self] in
+            await self?.runHealthSave(meal, health: health)
+        }
+    }
+
+    /// Removes the meal just saved, only while the window is open.
+    func undoSave() {
+        guard let current = toast, current.phase.allowsUndo else { return }
+        if case let .counting(countdown, _) = current.phase, countdown.isExpired(at: now()) {
+            // Too late to undo: the window is over (the timer is about to close it).
+            if health == nil { dismissToast() }
+            return
+        }
+        do {
+            try repository.delete(id: current.meal.id)
+            saveFlow?.cancel()
+            health?.mealUndone(id: current.meal.id)
+            dismissToast()
+            load()
+        } catch {
+            actionError = .storageFailed
+        }
+    }
+
+    /// Starts the undo countdown now: 5 s, or 10 s with VoiceOver (design, accessibility; premise to validate).
+    func startCountdown(for meal: MealRecord, detail: HealthToastPolicy.Detail) {
+        let countdown = UndoCountdown(startedAt: now(), duration: undoDuration)
+        toast = SaveToast(meal: meal, phase: .counting(countdown, detail: detail))
         undoTimer?.cancel()
         undoTimer = Task { [weak self, sleep] in
             do {
@@ -107,29 +166,22 @@ final class TodayViewModel {
             } catch {
                 return
             }
-            self?.expireUndoIfNeeded()
+            await self?.closeUndoWindowIfExpired()
         }
     }
 
-    /// Removes the meal just saved, only while the 5 seconds last.
-    func undoSave() {
-        guard let pending = undo else { return }
-        guard !pending.countdown.isExpired(at: now()) else {
-            dismissUndo()
-            return
-        }
-        do {
-            try repository.delete(id: pending.meal.id)
-            dismissUndo()
-            load()
-        } catch {
-            actionError = .storageFailed
-        }
+    /// 10 s with VoiceOver only with Apple Health on: with the flag off the toast stays exactly slice 1a (RN1).
+    var undoDuration: TimeInterval {
+        health != nil && voiceOverRunning() ? 10 : 5
     }
 
-    func expireUndoIfNeeded() {
-        guard let pending = undo, pending.countdown.isExpired(at: now()) else { return }
-        dismissUndo()
+    func dismissToast() {
+        undoTimer?.cancel()
+        undoTimer = nil
+        dismissTimer?.cancel()
+        dismissTimer = nil
+        toastDueAt = nil
+        toast = nil
     }
 
     // MARK: Delete
@@ -143,7 +195,11 @@ final class TodayViewModel {
         mealPendingDeletion = nil
         do {
             try repository.delete(id: meal.id)
-            if undo?.meal.id == meal.id { dismissUndo() }
+            if toast?.meal.id == meal.id {
+                saveFlow?.cancel()
+                health?.mealUndone(id: meal.id)
+                dismissToast()
+            }
             load()
         } catch {
             actionError = .storageFailed
@@ -161,11 +217,5 @@ final class TodayViewModel {
     private func meals(on date: Date) throws -> [MealRecord] {
         guard let interval = calendar.dateInterval(of: .day, for: date) else { return [] }
         return try repository.meals(in: interval)
-    }
-
-    private func dismissUndo() {
-        undoTimer?.cancel()
-        undoTimer = nil
-        undo = nil
     }
 }

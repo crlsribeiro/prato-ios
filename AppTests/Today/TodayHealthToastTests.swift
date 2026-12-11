@@ -49,15 +49,18 @@ struct TodayHealthToastTests {
         viewModel.mealSaved(lunch)
         await viewModel.saveFlow?.value
         rig.clock.advance(by: 5)
-        await viewModel.undoTimer?.value
+        await viewModel.closeUndoWindowIfExpired()
 
         // Então
         #expect(viewModel.toast?.phase == .inHealth)
         #expect(viewModel.healthSavedCount == 1)
         #expect(rig.preferences.confirmationsShown == 1)
         #expect(rig.store.meals[lunch.id] != nil)
-        rig.clock.advance(by: 1.5)
-        await viewModel.dismissTimer?.value
+        rig.clock.advance(by: 1.4)
+        viewModel.dismissToastIfDue()
+        #expect(viewModel.toast?.phase == .inHealth)
+        rig.clock.advance(by: 0.1)
+        viewModel.dismissToastIfDue()
         #expect(viewModel.toast == nil)
     }
 
@@ -73,7 +76,7 @@ struct TodayHealthToastTests {
         viewModel.mealSaved(lunch)
         await viewModel.saveFlow?.value
         rig.clock.advance(by: 5)
-        await viewModel.undoTimer?.value
+        await viewModel.closeUndoWindowIfExpired()
 
         #expect(viewModel.toast == nil)
         #expect(viewModel.healthSavedCount == 0)
@@ -98,7 +101,7 @@ struct TodayHealthToastTests {
         #expect(detail(of: viewModel) == .healthOff)
         #expect(SaveToastContent(phase: try #require(viewModel.toast?.phase)).showsSettings)
         rig.clock.advance(by: 5)
-        await viewModel.undoTimer?.value
+        await viewModel.closeUndoWindowIfExpired()
         #expect(viewModel.toast?.phase == .healthOffSettings)
         #expect(try rig.repository.healthSync(for: first.id) == .skipped)
 
@@ -119,7 +122,7 @@ struct TodayHealthToastTests {
         viewModel.mealSaved(lunch)
         await viewModel.saveFlow?.value
         rig.clock.advance(by: 5)
-        await viewModel.undoTimer?.value
+        await viewModel.closeUndoWindowIfExpired()
 
         #expect(viewModel.toast?.phase == .writeFailed)
         #expect(viewModel.state.value?.meals.map(\.id) == [lunch.id])
@@ -137,7 +140,7 @@ struct TodayHealthToastTests {
 
         viewModel.appMovedToBackground()
         rig.clock.advance(by: 5)
-        await viewModel.undoTimer?.value
+        await viewModel.closeUndoWindowIfExpired()
 
         #expect(viewModel.toast == nil)
         #expect(rig.store.saveCalls.isEmpty)
@@ -175,7 +178,7 @@ struct TodayHealthToastTests {
         viewModel.mealSaved(lunch)
         await viewModel.saveFlow?.value
         rig.clock.advance(by: 5)
-        await viewModel.undoTimer?.value
+        await viewModel.closeUndoWindowIfExpired()
 
         #expect(countdown(of: viewModel)?.duration == 10)
         #expect(rig.store.saveCalls.isEmpty)
@@ -194,7 +197,7 @@ struct TodayHealthToastTests {
         #expect(SaveToastContent(phase: phase).detailKey == nil)
         #expect(!SaveToastContent(phase: phase).showsSettings)
         rig.clock.advance(by: 5)
-        await viewModel.undoTimer?.value
+        await viewModel.closeUndoWindowIfExpired()
         #expect(viewModel.toast == nil)
         #expect(rig.store.requestCount == 0)
         #expect(rig.store.saveCalls.isEmpty)

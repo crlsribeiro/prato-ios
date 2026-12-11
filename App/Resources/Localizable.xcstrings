@@ -849,6 +849,14 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Cerca de %1$lld calorias. %2$lld gramas de proteína, %3$lld de carboidrato e %4$lld de gordura." } }
       }
     },
+    "today.a11y.healthSaved" : {
+      "comment" : "VoiceOver announcement (low priority) when the meal reached Apple Health.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Meal saved to Apple Health." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Refeição gravada no Apple Saúde." } }
+      }
+    },
     "today.a11y.nextDay" : {
       "comment" : "VoiceOver label of the next day button.",
       "extractionState" : "manual",
@@ -863,6 +871,14 @@
       "localizations" : {
         "en" : { "stringUnit" : { "state" : "translated", "value" : "Previous day" } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Dia anterior" } }
+      }
+    },
+    "today.a11y.undoAvailable %lld" : {
+      "comment" : "VoiceOver announcement when the undo countdown starts. The number is the seconds of the window.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Meal saved. Undo available for %lld seconds." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Refeição salva. Desfazer disponível por %lld segundos." } }
       }
     },
     "today.backToToday" : {
@@ -919,6 +935,38 @@
       "localizations" : {
         "en" : { "stringUnit" : { "state" : "translated", "value" : "Nothing logged today." } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Nada registrado hoje." } }
+      }
+    },
+    "today.health.asking" : {
+      "comment" : "Save toast second line while the Apple Health system sheet is about to show (first save only).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Asking for access to Apple Health…" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Pedindo acesso ao Apple Saúde…" } }
+      }
+    },
+    "today.health.saved" : {
+      "comment" : "Save toast title when the meal reached Apple Health (first 3 times).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "In Apple Health" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "No Apple Saúde" } }
+      }
+    },
+    "today.healthOff" : {
+      "comment" : "Save toast second line when Apple Health is off for the app (once per session).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Apple Health is off for Prato." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "O Apple Saúde está desligado para o Prato." } }
+      }
+    },
+    "today.healthWriteFailed" : {
+      "comment" : "Save toast second line when writing to Apple Health failed (once per session).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "I couldn't save to Apple Health now; I'll try again later." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Não consegui gravar no Apple Saúde agora; tento de novo depois." } }
       }
     },
     "today.includesEstimates" : {
@@ -983,6 +1031,22 @@
       "localizations" : {
         "en" : { "stringUnit" : { "state" : "translated", "value" : "Meal saved." } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Refeição salva." } }
+      }
+    },
+    "today.savedLocalOnly" : {
+      "comment" : "Save toast title when the meal did not go to Apple Health (denied or failed).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Meal saved in Prato." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Refeição salva no Prato." } }
+      }
+    },
+    "today.settingsLink" : {
+      "comment" : "Save toast button that opens the iPhone Settings page of the app.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Settings" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Ajustes" } }
       }
     },
     "today.temporaryStorage" : {

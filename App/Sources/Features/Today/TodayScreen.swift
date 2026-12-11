@@ -9,7 +9,11 @@ struct TodayScreen: View {
     private let onOpenCamera: () -> Void
 
     @State private var showsSettings = false
+    /// Height of the toast + camera button, so the last row is never under them.
+    @State private var bottomAreaHeight: CGFloat = 140
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.openURL) private var openURL
 
     init(viewModel: TodayViewModel, catalogVersion: String, onOpenCamera: @escaping () -> Void) {
         _viewModel = State(initialValue: viewModel)
@@ -44,11 +48,19 @@ struct TodayScreen: View {
             bottomArea
                 .padding(.horizontal, 20)
                 .padding(.bottom, 8)
+                .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { bottomAreaHeight = $0 }
         }
         .foregroundStyle(PratoColor.textPrimary)
         .animation(reduceMotion ? .easeInOut(duration: 0.2) : .spring(duration: 0.4), value: viewModel.state)
-        .animation(reduceMotion ? .easeInOut(duration: 0.2) : .spring(duration: 0.4), value: viewModel.undo)
+        .animation(reduceMotion ? .easeInOut(duration: 0.2) : .spring(duration: 0.4), value: viewModel.toast)
         .sensoryFeedback(.success, trigger: viewModel.savedCount)
+        .sensoryFeedback(.impact(weight: .light), trigger: viewModel.healthSavedCount)
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .background { viewModel.appMovedToBackground() }
+        }
+        .onChange(of: viewModel.toast?.phase) { _, phase in
+            SaveToastAnnouncer.announce(phase)
+        }
         .onAppear {
             if viewModel.state == .idle { viewModel.load() }
         }
@@ -108,7 +120,7 @@ struct TodayScreen: View {
             }
             // Room so the last row is not under the camera button and the toast.
             Color.clear
-                .frame(height: 140)
+                .frame(height: max(bottomAreaHeight, 140))
                 .listRowBackground(Color.clear)
                 .listRowSeparator(.hidden)
                 .accessibilityHidden(true)
@@ -163,12 +175,12 @@ struct TodayScreen: View {
 
     private var bottomArea: some View {
         VStack(spacing: 12) {
-            if let pending = viewModel.undo {
-                UndoToast(
-                    message: Text("today.saved"),
-                    undoTitleKey: "today.undo",
-                    countdown: pending.countdown,
-                    onUndo: viewModel.undoSave
+            if let toast = viewModel.toast {
+                SaveToastView(
+                    phase: toast.phase,
+                    onUndo: viewModel.undoSave,
+                    onOpenSettings: openSettings,
+                    onTap: viewModel.toastTapped
                 )
                 .transition(.move(edge: .bottom).combined(with: .opacity))
             }
@@ -179,6 +191,11 @@ struct TodayScreen: View {
                 .buttonStyle(PrimaryActionButtonStyle())
             }
         }
+    }
+
+    private func openSettings() {
+        guard let url = URL(string: UIApplication.openSettingsURLString) else { return }
+        openURL(url)
     }
 
     // MARK: Bindings
