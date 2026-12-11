@@ -24,6 +24,8 @@ final class HealthSyncCoordinator {
     @ObservationIgnored private let now: () -> Date
     @ObservationIgnored private let logger = Logger(subsystem: "app.prato", category: "health")
 
+    /// What Apple Health answered last; `nil` before the first meal of the session.
+    private(set) var lastAccess: HealthAccess?
     /// Meals inside the undo window or being written. Retries never touch them.
     private var inFlight: Set<UUID> = []
     // Session state (not persisted).
@@ -55,6 +57,7 @@ final class HealthSyncCoordinator {
         inFlight.insert(meal.id)
         setState(.pending, for: meal.id)
         let access = await store.access()
+        lastAccess = access
         if access == .notDetermined { return .needsPermission }
         let detail = toastPolicy(justDenied: false).detailOnSave(access: access)
         if detail == .healthOff { healthOffShownThisSession = true }
@@ -65,6 +68,7 @@ final class HealthSyncCoordinator {
     /// - Returns: `.localOnly` when the user just said no; the session then counts as warned.
     func requestPermission() async -> HealthToastPolicy.Detail {
         let access = await store.requestAccess()
+        lastAccess = access
         switch access {
         case .authorized:
             preferences.increment(\.granted)
@@ -83,11 +87,19 @@ final class HealthSyncCoordinator {
         inFlight.remove(id)
     }
 
+    /// The app went to the background during the countdown: the window ends without writing (H9).
+    /// The meal stays pending and is written the next time the app becomes active.
+    func undoWindowInterrupted(mealID: UUID) {
+        inFlight.remove(mealID)
+    }
+
     /// The undo window closed with the app active (RN7): write, skip or keep pending.
     func undoWindowClosed(for meal: MealRecord) async -> HealthToastPolicy.Outcome {
         defer { inFlight.remove(meal.id) }
         guard exists(meal.id) else { return .silent }
-        switch HealthSyncPolicy.afterUndoWindow(access: await store.access()) {
+        let access = await store.access()
+        lastAccess = access
+        switch HealthSyncPolicy.afterUndoWindow(access: access) {
         case .keepPending:
             return .silent
         case .skip:
