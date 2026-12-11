@@ -74,6 +74,10 @@ struct TodayScreen: View {
         ) {
             Button("today.delete", role: .destructive, action: viewModel.confirmDelete)
             Button("action.cancel", role: .cancel) {}
+        } message: {
+            if viewModel.deletionMentionsHealth {
+                Text("today.delete.healthMessage")
+            }
         }
         .alert(Text(LocalizedStringKey(AppError.storageFailed.localizationKey)), isPresented: actionErrorIsShown) {
             Button("action.ok", role: .cancel) {}

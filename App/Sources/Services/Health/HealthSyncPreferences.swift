@@ -8,6 +8,7 @@ final class HealthSyncPreferences {
     private let defaults: UserDefaults
 
     private static let confirmationsShownEntry = "health.confirmationsShown"
+    private static let pendingDeletionsEntry = "health.pendingDeletions"
     private static let counterEntries: [(WritableKeyPath<HealthCounters, Int>, String)] = [
         (\.granted, "health.counters.granted"),
         (\.denied, "health.counters.denied"),
@@ -44,5 +45,25 @@ final class HealthSyncPreferences {
     func confirmationShown() {
         guard confirmationsShown < HealthToastPolicy.maxConfirmations else { return }
         defaults.set(confirmationsShown + 1, forKey: Self.confirmationsShownEntry)
+    }
+
+    // MARK: Deletions to retry (RN14)
+
+    /// Meals deleted in Prato that Apple Health still has because of a temporary failure.
+    var pendingDeletions: [UUID] {
+        (defaults.stringArray(forKey: Self.pendingDeletionsEntry) ?? []).compactMap(UUID.init(uuidString:))
+    }
+
+    func enqueueDeletion(_ id: UUID) {
+        guard !pendingDeletions.contains(id) else { return }
+        storeDeletions(pendingDeletions + [id])
+    }
+
+    func removeDeletion(_ id: UUID) {
+        storeDeletions(pendingDeletions.filter { $0 != id })
+    }
+
+    private func storeDeletions(_ ids: [UUID]) {
+        defaults.set(ids.map(\.uuidString), forKey: Self.pendingDeletionsEntry)
     }
 }

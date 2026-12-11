@@ -17,6 +17,8 @@ enum SaveToastPhase: Equatable {
     case inHealth
     /// First failure of the session (RN11).
     case writeFailed
+    /// Deleted in Prato, kept in Apple Health: no permission to delete (RN14).
+    case deletedHealthKept
 
     /// The meal can still be undone.
     var allowsUndo: Bool {
@@ -54,6 +56,11 @@ struct SaveToastContent: Equatable {
             self.init(
                 "today.savedLocalOnly", "today.healthWriteFailed",
                 .symbol(name: "arrow.clockwise.heart", tint: .warning, effect: .none)
+            )
+        case .deletedHealthKept:
+            self.init(
+                "today.deleted.healthKept.title", "today.deleted.healthKept.body",
+                .symbol(name: "heart.slash", tint: .textSecondary, effect: .none)
             )
         }
     }
