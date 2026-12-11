@@ -8,7 +8,7 @@ private let allNutrients = Set(HealthNutrient.allCases)
 struct HealthBackfillPolicyTests {
     private let calendar: Calendar = {
         var calendar = Calendar(identifier: .gregorian)
-        calendar.timeZone = TimeZone(identifier: "America/Sao_Paulo") ?? .gmt
+        calendar.timeZone = TimeZone(identifier: "America/Sao_Paulo") ?? TimeZone.current
         return calendar
     }()
 
@@ -44,16 +44,16 @@ struct HealthBackfillPolicyTests {
         let recent = [0, 1, 2, 4, 6].map { meal(daysAgo: $0) }
         let older = [7, 12].map { meal(daysAgo: $0) }
 
-        let candidates = HealthBackfillPolicy.candidates(skipped: older + recent.reversed(), now: now, calendar: calendar)
+        let completed = candidates(from: older + recent.reversed())
 
-        #expect(candidates.map(\.id) == recent.reversed().map(\.id))
+        #expect(completed.map(\.id) == recent.reversed().map(\.id))
     }
 
     @Test("Nothing skipped in the last 7 days gives nothing to complete")
     func emptyWeek() {
-        let candidates = HealthBackfillPolicy.candidates(skipped: [meal(daysAgo: 8)], now: now, calendar: calendar)
+        let completed = candidates(from: [meal(daysAgo: 8)])
 
-        #expect(candidates.isEmpty)
+        #expect(completed.isEmpty)
     }
 
     @Test("The week starts at local midnight 6 days before today (7 calendar days)")
@@ -63,22 +63,21 @@ struct HealthBackfillPolicyTests {
         let atMidnight = meal(at: expected)
         let justBefore = meal(at: expected.addingTimeInterval(-1))
 
-        let candidates = HealthBackfillPolicy.candidates(skipped: [justBefore, atMidnight], now: now, calendar: calendar)
+        let completed = candidates(from: [justBefore, atMidnight])
 
         #expect(start == expected)
-        #expect(candidates.map(\.id) == [atMidnight.id])
+        #expect(completed.map(\.id) == [atMidnight.id])
     }
 
     @Test("The edge follows the local time zone, not UTC")
     func localTimeZone() throws {
         // 2026-12-06 at 01:30 UTC is still 2026-12-05 at 22:30 in São Paulo: outside the week.
-        let lateEvening = try #require(
-            Calendar(identifier: .gregorian).date(
-                from: DateComponents(timeZone: .gmt, year: 2026, month: 12, day: 6, hour: 1, minute: 30)
-            )
+        let utc = DateComponents(
+            timeZone: TimeZone(secondsFromGMT: 0), year: 2026, month: 12, day: 6, hour: 1, minute: 30
         )
+        let lateEvening = try #require(Calendar(identifier: .gregorian).date(from: utc))
 
-        #expect(HealthBackfillPolicy.candidates(skipped: [meal(at: lateEvening)], now: now, calendar: calendar).isEmpty)
+        #expect(candidates(from: [meal(at: lateEvening)]).isEmpty)
     }
 
     // MARK: Stored access
@@ -105,6 +104,10 @@ struct HealthBackfillPolicyTests {
     ])
     func unknownStoredValue(stored: String?) {
         #expect(HealthAccess(storedValue: stored) == nil)
+    }
+
+    private func candidates(from skipped: [MealRecord]) -> [MealRecord] {
+        HealthBackfillPolicy.candidates(skipped: skipped, now: now, calendar: calendar)
     }
 
     private func meal(daysAgo days: Int) -> MealRecord {

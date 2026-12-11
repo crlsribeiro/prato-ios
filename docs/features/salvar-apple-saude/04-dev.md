@@ -189,7 +189,7 @@ O CI não assina o app (`CODE_SIGNING_ALLOWED=NO`): nada abaixo é coberto por t
 
 ## 2026-12-10 — Fatia 2a / Tarefa 2a-10 (repetição na abertura + Diagnóstico + ligação no app)
 
-- **Branch / PR:** `feat/health-retry-on-activation-diagnostics` · PR #36
+- **Branch / PR:** `feat/health-retry-on-activation-diagnostics` · PR #36 · CI verde · mergeado (squash)
 - **O que foi feito:**
   - Coordenador: `appBecameActive()` (serializado) relê o acesso, abandona pendentes com 7 dias ou mais (`skipped`), grava as outras em série com versão nova (nunca as que estão em voo), marca `skipped` se o acesso agora é negado/indisponível, não pede nada se não determinado (RN2) e drena a fila de apagar (apagou ou foi recusado → sai; falha temporária → fica). Sem toast. `diagnostics()` = contadores + "Pendentes agora".
   - `HealthActivation.shouldRun(from:to:)`: só `.background → .active` dispara; `.inactive → .active` (sheet do Saúde) não. `RootView` roda a rotina uma vez na partida (`.task`) e em cada volta do fundo.
@@ -213,3 +213,20 @@ O CI não assina o app (`CODE_SIGNING_ALLOWED=NO`): nada abaixo é coberto por t
 - `healthKitSync`: ligada só em Dev; **desligada em QA e Prod** (sem mudança).
 - Checklist de aparelho: A1–A7 e B1 **ainda não validados** (o spike da 2a-03 parou no toque humano "Permitir"). Ligar a flag em QA depende de A1–A5 e B1.
 - Passos manuais do usuário: capability HealthKit nos App IDs (Dev/QA/Prod) e URL da política de privacidade (H7) antes do TestFlight.
+
+## 2026-12-10 — Fatia 2c / Tarefa 2c-01 (regra de completar a semana ao religar)
+
+- **Branch / PR:** `feat/health-backfill-policy` · PR #37
+- **O que foi feito:** `HealthBackfillPolicy` no Core (puro, Linux):
+  - `shouldBackfill(lastKnown:current:)`: só **negado → alguma escrita liberada** (completo ou parcial) completa a semana. `nil` (nunca registrado), não determinado, indisponível ou já ligado não completam nada.
+  - `windowStart(now:calendar:)` e `candidates(skipped:now:calendar:)`: refeições `skipped` com a foto a partir da meia-noite local de 6 dias antes de hoje (7 dias de calendário, hoje incluído), a foto mais antiga primeiro.
+  - `HealthAccess.storedValue` / `init?(storedValue:)`: texto estável para guardar o último acesso conhecido entre aberturas (`denied`, `notDetermined`, `unavailable`, `authorized:energy,fat`...); valor ausente ou desconhecido = `nil`.
+- **Arquivos alterados:** `Packages/Core/Sources/Core/Health/HealthBackfillPolicy.swift` (novo); `Packages/Core/Tests/CoreTests/Health/HealthBackfillPolicyTests.swift` (novo); este documento.
+- **Testes adicionados (critério coberto):** `HealthBackfillPolicyTests` (8 testes, 29 casos): tabela de transições (11 linhas: `nil`/não determinado/negado/parcial/ligado/indisponível × atual); **"Religar o Saúde completa a semana"** no nível da regra (5 refeições nos 7 dias + 2 antes → 5, ordem pela foto, tag `acceptance`); **"Religar sem nada para completar"** (nada na semana → vazio); borda da meia-noite em São Paulo (00:00 entra, 23:59:59 da véspera fica fora); a borda segue o fuso local e não o UTC; ida e volta do valor guardado; valores estáveis; valores desconhecidos.
+- **Resultado do build/testes:** `swift test --package-path Packages/Core` (macOS): 103 testes em 16 suítes, todos passando. `swiftlint lint --strict`: sem violações.
+- **Desvios do plano de arquitetura:**
+  - A arquitetura citava também "não determinado depois de negar" como gatilho. Ficou de fora: o status de escrita do HealthKit não volta para "não determinado" depois de uma resposta (só com "Redefinir Localização e Privacidade", que zera tudo), e completar refeições sem uma negação registrada surpreenderia. Indisponível → ligado também não completa (RN16 fala só de negada → autorizada).
+  - `windowStart` público (não previsto): a borda vira teste próprio.
+- **Débitos criados:** nenhum.
+- **Pendências:** próxima: 2c-02 (completar no `appBecameActive` + aviso).
+
