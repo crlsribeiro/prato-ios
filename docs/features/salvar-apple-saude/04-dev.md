@@ -110,7 +110,7 @@ O CI não assina o app (`CODE_SIGNING_ALLOWED=NO`): nada abaixo é coberto por t
 
 ## 2026-12-10 — Fatia 2a / Tarefa 2a-06 (`HealthSyncCoordinator` + `HealthSyncPreferences`)
 
-- **Branch / PR:** `feat/health-sync-coordinator` · PR #32
+- **Branch / PR:** `feat/health-sync-coordinator` · PR #32 · CI verde · mergeado (squash)
 - **O que foi feito:**
   - `HealthSyncCoordinator` (`@MainActor @Observable`), só ordena os passos; as regras são do Core:
     - `mealConfirmed(_:)`: marca `pending` (a refeição nunca espera o Saúde, RN5), põe o id em voo e devolve `.ready(detail)` (texto do toast pelo `HealthToastPolicy`) ou `.needsPermission` (nunca respondido).
@@ -130,3 +130,20 @@ O CI não assina o app (`CODE_SIGNING_ALLOWED=NO`): nada abaixo é coberto por t
 - **Nota sobre a 2a-05 (PR #31):** o SonarCloud reprovou por 20,9% de duplicação: o `SchemaV2` é, por regra do SwiftData, uma cópia congelada da V1. Criei `.sonarcloud.properties` com `sonar.cpd.exclusions=App/Sources/Services/Persistence/SchemaV*.swift` (1ª tentativa de correção de CI da 2a-05).
 - **Débitos criados:** nenhum.
 - **Pendências:** próxima: 2a-07 (DesignSystem do toast).
+
+## 2026-12-10 — Fatia 2a / Tarefa 2a-07 (DesignSystem: fases do toast e `healthHeart`)
+
+- **Branch / PR:** `feat/design-system-toast-leading` · PR #33
+- **O que foi feito:**
+  - `ToastLeading` (puro, testado em Linux): `.waiting(duration:)` (anel cheio parado, mostra 5 ou 10), `.countdown(UndoCountdown)` e `.symbol(name:tint:effect:)`; `ToastTint` (só tokens da paleta) e `ToastSymbolEffect` (`.none`/`.pulse`/`.bounce`, desligados com Reduce Motion).
+  - `UndoToast` evoluído: novo `init(message:detail:leading:actions:)` com até 2 `ToastAction` à direita ("Ajustes", "Desfazer" ou nenhuma); o `init` antigo (`undoTitleKey:countdown:onUndo:`) continua e monta o anel + "Desfazer" (nenhuma tela quebrou). Anel → coração no mesmo lugar (`matchedGeometryEffect`, id `toast-leading`, mola 0,35 s; fade 0,2 s com Reduce Motion); coração com `pulse` (gravando) ou um `bounce` ao aparecer; em tamanhos de acessibilidade vira coluna (ações embaixo, largura total) e o texto nunca trunca. Ícone oculto do VoiceOver; texto como um elemento só.
+  - Token `PratoColor.healthHeart` / `PratoPalette.healthHeart` = `0xFF375F` (só ícone).
+  - `#Preview` das 5 fases e das mesmas em Dynamic Type XXXL.
+- **Arquivos alterados:** `Packages/DesignSystem/Sources/DesignSystem/Components/ToastLeading.swift` (novo), `UndoToast.swift`, `PratoPalette.swift`, `PratoColor.swift`; `Packages/DesignSystem/Tests/DesignSystemTests/Components/ToastLeadingTests.swift`, `PaletteAccessibilityTests.swift`.
+- **Testes adicionados (critério coberto):** `ToastLeadingTests` (7 testes, 16 casos): esperando = anel cheio e parado (RN7, base de "Primeiro salvamento pede a permissão"); 10 s com VoiceOver; contando segue o `UndoCountdown`; símbolo sem anel; Reduce Motion desliga pulse/bounce; cada tinta é um token; contraste de ícone ≥ 3:1 sobre `surfaceRaised`. `PaletteAccessibilityTests`: `healthHeart` ≥ 3:1 sobre `background`, `surface` e `surfaceRaised`.
+- **Resultado do build/testes:** `swift test --package-path Packages/DesignSystem`: 50 testes em 10 suítes. `xcodebuild test -scheme Prato-Dev`: `TEST SUCCEEDED`, 195 testes em 36 suítes. `swiftlint lint --strict`: sem violações.
+- **Desvios do plano de arquitetura:**
+  - `ToastLeading.waiting(duration:)` em vez de `.waiting` sem valor: com VoiceOver o anel parado mostra 10.
+  - Tintas por token (`ToastTint`) em vez de `Color` no enum: mantém a parte testável sem SwiftUI (Linux).
+- **Débitos criados:** a transição anel → coração só foi vista em `#Preview`; conferir no aparelho junto com A5.
+- **Pendências:** próxima: 2a-08 (fases do toast no Hoje).

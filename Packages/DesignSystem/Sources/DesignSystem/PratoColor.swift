@@ -18,5 +18,6 @@ public enum PratoColor {
     public static let textPrimary = Color(hex: PratoPalette.textPrimary)
     public static let textSecondary = Color(hex: PratoPalette.textSecondary)
     public static let warning = Color(hex: PratoPalette.warning)
+    public static let healthHeart = Color(hex: PratoPalette.healthHeart)
 }
 #endif
