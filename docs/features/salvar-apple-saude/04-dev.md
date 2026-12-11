@@ -171,7 +171,7 @@ O CI não assina o app (`CODE_SIGNING_ALLOWED=NO`): nada abaixo é coberto por t
 
 ## 2026-12-10 — Fatia 2a / Tarefa 2a-09 (Hoje: apagar no Saúde)
 
-- **Branch / PR:** `feat/health-delete-sync` · PR #35
+- **Branch / PR:** `feat/health-delete-sync` · PR #35 · CI verde · mergeado (squash)
 - **O que foi feito:**
   - Coordenador: `healthState(of:)` (lido antes de apagar), `deletionMentionsHealth(mealID:)` (`synced` ou `pending`), `mealDeleted(id:previousState:)` → `.done` / `.keptInHealth`. `synced` → `deleteMeal`; `pending` dentro da janela → nada (nunca chegou ao Saúde); `pending` fora da janela → apaga também (pode ter sido gravada antes de o app fechar); `skipped`/sem estado → nada. Falha temporária → fila; sem permissão ou indisponível → `.keptInHealth`, nada na fila. Contador `deleted`.
   - `HealthSyncPreferences`: fila `health.pendingDeletions` (UUIDs, sem duplicatas).
@@ -186,3 +186,30 @@ O CI não assina o app (`CODE_SIGNING_ALLOWED=NO`): nada abaixo é coberto por t
   - `unavailable` ao apagar vira `.keptInHealth` (mesmo toast de sem permissão), em vez de ir para a fila: é uma restrição do aparelho, não uma falha temporária.
 - **Débitos criados:** nenhum.
 - **Pendências:** A1 em aparelho (apagar só com escrita). Próxima: 2a-10.
+
+## 2026-12-10 — Fatia 2a / Tarefa 2a-10 (repetição na abertura + Diagnóstico + ligação no app)
+
+- **Branch / PR:** `feat/health-retry-on-activation-diagnostics` · PR #36
+- **O que foi feito:**
+  - Coordenador: `appBecameActive()` (serializado) relê o acesso, abandona pendentes com 7 dias ou mais (`skipped`), grava as outras em série com versão nova (nunca as que estão em voo), marca `skipped` se o acesso agora é negado/indisponível, não pede nada se não determinado (RN2) e drena a fila de apagar (apagou ou foi recusado → sai; falha temporária → fica). Sem toast. `diagnostics()` = contadores + "Pendentes agora".
+  - `HealthActivation.shouldRun(from:to:)`: só `.background → .active` dispara; `.inactive → .active` (sheet do Saúde) não. `RootView` roda a rotina uma vez na partida (`.task`) e em cada volta do fundo.
+  - `AppComposition`: cria o `HealthSyncCoordinator` só com `FeatureFlags.healthKitSync` (Dev: ligado; QA e Prod: desligado), com `HealthKitStore`, o `SwiftDataMealRepository` como ledger, `UserDefaults.standard` e os nomes dos alimentos do String Catalog (como nos chips); passa `UIAccessibility.isVoiceOverRunning` ao `TodayViewModel`.
+  - `DiagnosticsSection` em Ajustes (só Dev/QA **e** com o Saúde ligado): 7 linhas `LabeledContent` com números `.monospacedDigit()` e o rodapé "Contadores só deste iPhone. Nada é enviado.".
+  - String Catalog: `settings.diagnostics*` (9 chaves, en + pt-BR).
+- **Arquivos alterados:** `App/Sources/Services/Health/HealthSyncCoordinator.swift`, `HealthActivation.swift` (novo); `App/Sources/Features/Settings/DiagnosticsSection.swift` (novo), `SettingsSheet.swift`; `App/Sources/RootView.swift`, `AppComposition.swift`; `App/Sources/Features/Today/TodayScreen.swift`; `App/Resources/Localizable.xcstrings`; `AppTests/Health/HealthSyncActivationTests.swift`, `HealthWiringTests.swift`.
+- **Testes adicionados (critério coberto):** `HealthSyncActivationTests` (9, tag `acceptance` nos cenários): **"App fechado durante o Desfazer"** (gravada 1x na abertura seguinte, sem toast; 2ª ativação não regrava); **"Nova tentativa não duplica"** (gravação parcial anterior com versão 1 é substituída: 1 refeição, 4 valores, versão maior); pendente de 8 dias → `skipped`; pendente + não determinado → nada pedido; pendente + negado → `skipped`; refeição em voo é ignorada; fila de apagar drena (ok/recusado saem, falha temporária fica); regra do `scenePhase`; Diagnóstico reflete gravação ok, falha e pendentes. `HealthWiringTests` (5 testes, 15 casos): **"Flag desligada"** (sem coordenador), flag ligada cria; Diagnóstico só Dev/QA com o Saúde ligado; nomes do catálogo na ordem, desconhecido fora; textos pt-BR do Diagnóstico.
+- **Resultado do build/testes:** `xcodebuild test -scheme Prato-Dev` (iPhone 17, simulador): `TEST SUCCEEDED`, 233 testes em 42 suítes. `swiftlint lint --strict`: sem violações.
+- **Desvios do plano de arquitetura:**
+  - O nome gravado no Saúde usa os nomes **dos chips** ("Arroz, feijão, frango grelhado"), não "feijão carioca" como no exemplo do PRD: o design manda usar os nomes "como aparecem nos chips".
+  - `makeHealthCoordinator(enabled:ledger:defaults:catalog:)` e `foodNames(for:catalog:bundle:)` estáticos no `AppComposition` (testáveis sem montar câmera e voz).
+  - Diagnóstico exige também o Saúde ligado (protótipo: `flagOn && showsDiagnostics`).
+- **Ajuste de qualidade:** o SonarCloud dos PRs #34 e #35 apontou o parâmetro sem uso em `instantSleep` dos testes; renomeado para `_` aqui.
+- **Débitos criados:** o contador "Completadas ao religar" fica em 0 até a fatia 2c (é ela que completa refeições ao religar). O Diagnóstico lê os números ao abrir Ajustes (não atualiza com o sheet aberto).
+- **Pendências:** checklist A1–A7 e B1 em aparelho antes de ligar a flag em QA; fatias 2c e 2b.
+
+### Estado da fatia 2a ao fim da 2a-10
+
+- Tarefas 2a-01 a 2a-10 entregues (PRs #27 a #36, squash em `develop`).
+- `healthKitSync`: ligada só em Dev; **desligada em QA e Prod** (sem mudança).
+- Checklist de aparelho: A1–A7 e B1 **ainda não validados** (o spike da 2a-03 parou no toque humano "Permitir"). Ligar a flag em QA depende de A1–A5 e B1.
+- Passos manuais do usuário: capability HealthKit nos App IDs (Dev/QA/Prod) e URL da política de privacidade (H7) antes do TestFlight.

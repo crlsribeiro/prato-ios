@@ -10,6 +10,7 @@ struct RootView: View {
     private let catalogVersion: String
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.scenePhase) private var scenePhase
 
     init(environment: AppEnvironment, composition: AppComposition) {
         self.environment = environment
@@ -38,6 +39,14 @@ struct RootView: View {
             }
         }
         .animation(reduceMotion ? .easeInOut(duration: 0.2) : .easeInOut(duration: 0.3), value: router.screen)
+        // Apple Health (flag on only): retry pending meals and deletions at launch and on return.
+        .task {
+            await router.today.health?.appBecameActive()
+        }
+        .onChange(of: scenePhase) { old, new in
+            guard HealthActivation.shouldRun(from: old, to: new), let health = router.today.health else { return }
+            Task { await health.appBecameActive() }
+        }
     }
 
     @ViewBuilder

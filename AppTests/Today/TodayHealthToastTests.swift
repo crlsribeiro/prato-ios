@@ -208,7 +208,7 @@ struct TodayHealthToastTests {
 
     /// Tests move the injected clock themselves, so waiting returns at once.
     @Sendable
-    private static func instantSleep(_ duration: Duration) async throws {
+    private static func instantSleep(_: Duration) async throws {
         // Intentionally empty: no real waiting in unit tests.
     }
 
