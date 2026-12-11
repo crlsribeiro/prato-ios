@@ -84,10 +84,10 @@ struct HealthKitSampleFactoryTests {
         #expect(ids.contains("prato.meal.\(mealID.uuidString)"))
         #expect(ids.contains("prato.meal.\(mealID.uuidString).energy"))
 
-        let retry = try #require(
-            HealthKitSampleFactory.correlation(for: entry, nutrients: Set(HealthNutrient.allCases), version: version + 1)
-        )
-        let retryIDs = ([retry] + Array(retry.objects)).compactMap { $0.metadata?[HKMetadataKeySyncIdentifier] as? String }
+        let all = Set(HealthNutrient.allCases)
+        let retry = try #require(HealthKitSampleFactory.correlation(for: entry, nutrients: all, version: version + 1))
+        let retryObjects: [HKObject] = [retry] + Array(retry.objects)
+        let retryIDs = retryObjects.compactMap { $0.metadata?[HKMetadataKeySyncIdentifier] as? String }
         #expect(Set(retryIDs) == Set(ids))
     }
 
