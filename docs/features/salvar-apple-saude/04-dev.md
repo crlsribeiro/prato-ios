@@ -19,7 +19,7 @@ O CI não assina o app (`CODE_SIGNING_ALLOWED=NO`): nada abaixo é coberto por t
 
 ## 2026-12-10 — Fatia 2a / Tarefa 2a-01 (domínio e portas do Saúde no Core)
 
-- **Branch / PR:** `feat/health-domain-and-ports` · PR (ver abaixo)
+- **Branch / PR:** `feat/health-domain-and-ports` · PR #27 · CI verde (Linux + iOS) · mergeado (squash)
 - **O que foi feito:** domínio do Saúde no Core, só Foundation (compila em Linux):
   - `HealthNutrient` (energy, protein, carbs, fat), `HealthWriteStatus` e `HealthAccess` (`unavailable`, `notDetermined`, `denied`, `authorized(Set)`), com `make(isAvailable:statuses:)`: indisponível vence; os 4 não determinados → `notDetermined`; nenhum autorizado → `denied`; senão o subconjunto autorizado (H3). `writableNutrients` e `isPartial`.
   - `HealthSyncState` (`pending`/`synced`/`skipped`) com `init(storedValue:)`: `nil` (refeição da 1a) ou valor desconhecido → `skipped`.
@@ -37,3 +37,18 @@ O CI não assina o app (`CODE_SIGNING_ALLOWED=NO`): nada abaixo é coberto por t
   - `HealthWriteStatus` + `HealthAccess.make(isAvailable:statuses:)` no Core (não previstos): a regra "todos não determinados / nenhum autorizado / subconjunto" fica testada em Linux e o adaptador só lê o status de cada tipo.
 - **Débitos criados:** nenhum.
 - **Pendências:** próxima: 2a-02 (entitlement, capability e textos de uso).
+
+## 2026-12-10 — Fatia 2a / Tarefa 2a-02 (entitlement, capability e textos de uso)
+
+- **Branch / PR:** `feat/healthkit-entitlement-usage-texts` · PR #28
+- **O que foi feito:**
+  - `project.yml`: `entitlements` do target `Prato` gera `App/Prato.entitlements` com `com.apple.developer.healthkit = true` (sem `healthkit.access`, sem background delivery) e `CODE_SIGN_ENTITLEMENTS` nas 3 configurações; `attributes.SystemCapabilities.com.apple.HealthKit.enabled = 1` para o signing automático.
+  - `NSHealthUpdateUsageDescription` e `NSHealthShareUsageDescription` (H12) no Info.plist (en, no `project.yml`) e no `InfoPlist.xcstrings` (pt-BR igual ao design).
+  - `App/Prato.entitlements` no `.gitignore` (gerado, como o `Info.plist`).
+- **Arquivos alterados:** `project.yml`, `.gitignore`, `App/Resources/InfoPlist.xcstrings`, `AppTests/InfoPlistTests.swift`.
+- **Testes adicionados (critério coberto):** `InfoPlistTests` (+2 testes, 4 casos): as duas chaves existem no Info.plist gerado; texto pt-BR de cada uma igual ao design (sheet do sistema do cenário "Primeiro salvamento pede a permissão"). Sem teste de entitlement: o CI não assina. `LocalizationCatalogTests` passa a cobrir as duas chaves novas (en + pt-BR).
+- **Resultado do build/testes:** `xcodegen generate` + `xcodebuild test -scheme Prato-Dev` (iPhone 17, simulador, `CODE_SIGNING_ALLOWED=NO`): `TEST SUCCEEDED`, 154 testes em 30 suítes. `swiftlint lint --strict`: sem violações.
+- **Desvios do plano de arquitetura:** nenhum.
+- **Débitos criados:** nenhum.
+- **Ação manual do usuário (fora do código):** habilitar HealthKit nos App IDs `.dev`, `.qa` e produção no portal e regenerar os perfis de distribuição; publicar a URL da política de privacidade antes do TestFlight com a flag ligada.
+- **Pendências:** próxima: 2a-03 (adaptador HealthKit + spike).

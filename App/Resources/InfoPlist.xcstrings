@@ -8,6 +8,22 @@
         "en" : { "stringUnit" : { "state" : "translated", "value" : "To photograph your plate and the scale display. Photos stay on your iPhone." } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Para fotografar seu prato e o visor da balança. As fotos ficam só no seu iPhone." } }
       }
+    },
+    "NSHealthShareUsageDescription" : {
+      "comment" : "Apple Health read permission prompt. Not requested today; kept for the delete fallback (H12).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "To check and delete the meals Prato saved." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Para conferir e apagar as refeições que o Prato gravou." } }
+      }
+    },
+    "NSHealthUpdateUsageDescription" : {
+      "comment" : "Apple Health write permission prompt.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "To save to Apple Health the calories, protein, carbohydrates and fat of the meals you confirm, with the photo time." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Para gravar no Apple Saúde as calorias, proteína, carboidratos e gordura das refeições que você confirmar, com o horário da foto." } }
+      }
     }
   },
   "version" : "1.0"
