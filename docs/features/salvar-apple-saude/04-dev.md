@@ -150,7 +150,7 @@ O CI não assina o app (`CODE_SIGNING_ALLOWED=NO`): nada abaixo é coberto por t
 
 ## 2026-12-10 — Fatia 2a / Tarefa 2a-08 (Hoje: fases do toast de salvar)
 
-- **Branch / PR:** `feat/today-health-save-toast` · PR #34
+- **Branch / PR:** `feat/today-health-save-toast` · PR #34 · CI verde · mergeado (squash)
 - **O que foi feito:**
   - `SaveToastPhase` (esperando → contando → gravando → no Saúde / falhou / "Ajustes" por 3 s) e `SaveToastContent` (fase → chaves do String Catalog, anel ou ícone, "Desfazer"/"Ajustes"). O `TodayViewModel` guarda `toast: SaveToast?` (refeição + fase); `undo` continua existindo (computado) para o que já usava a forma da 1a.
   - `TodayViewModel` recebe o coordenador **opcional** (`nil` = fluxo exato da 1a, RN1) e `voiceOverRunning`. Com coordenador: confirmar → `mealConfirmed`; se nunca respondido, toast "Pedindo acesso ao Apple Saúde…" com anel cheio parado, 600 ms, sheet, e só então o contador nasce com 5 s cheios (RN7). Desfazer antes do sheet cancela a `Task` e o pedido nunca acontece. Fim da janela → "Gravando" (só se há escrita liberada; no máximo 1 s) → "No Apple Saúde" 1,5 s com haptic `.impact(.light)` (contado como visto) / "Falhou" 4 s (sem limite com VoiceOver; toque fecha) / some. Negado na 1ª refeição da sessão: "Refeição salva no Prato." + "O Apple Saúde está desligado para o Prato." + "Ajustes" (abre `openSettingsURLString`), que fica mais 3 s depois da janela. App em `.background` durante a contagem encerra a janela sem gravar (fica `pending`). Janela de 10 s com VoiceOver (premissa do design), só com o coordenador.
@@ -168,3 +168,21 @@ O CI não assina o app (`CODE_SIGNING_ALLOWED=NO`): nada abaixo é coberto por t
 - **CI (1 correção):** o Swift 6.1 do CI não compilou `let countdown = try #require(countdown(of:))` (variável local com o mesmo nome da função auxiliar; o Swift 6.4 local aceita). Renomeada para `started`. O SonarCloud apontou 20 closures vazias (`{}` no `#Preview` e `{ _ in }` nos testes): trocadas por funções nomeadas com comentário.
 - **Débitos criados:** nenhum novo. A5 (sheet real + `scenePhase` + VoiceOver 10 s) só em aparelho.
 - **Pendências:** próxima: 2a-09 (apagar).
+
+## 2026-12-10 — Fatia 2a / Tarefa 2a-09 (Hoje: apagar no Saúde)
+
+- **Branch / PR:** `feat/health-delete-sync` · PR #35
+- **O que foi feito:**
+  - Coordenador: `healthState(of:)` (lido antes de apagar), `deletionMentionsHealth(mealID:)` (`synced` ou `pending`), `mealDeleted(id:previousState:)` → `.done` / `.keptInHealth`. `synced` → `deleteMeal`; `pending` dentro da janela → nada (nunca chegou ao Saúde); `pending` fora da janela → apaga também (pode ter sido gravada antes de o app fechar); `skipped`/sem estado → nada. Falha temporária → fila; sem permissão ou indisponível → `.keptInHealth`, nada na fila. Contador `deleted`.
+  - `HealthSyncPreferences`: fila `health.pendingDeletions` (UUIDs, sem duplicatas).
+  - `TodayViewModel`: `deletionMentionsHealth` (sempre `false` com a flag desligada); `confirmDelete` apaga no Prato primeiro (sempre, RN14) e depois chama o Saúde numa `Task` (`deleteFlow`); `.keptInHealth` → toast "Apagada no Prato." / "No Apple Saúde ela continua; apague por lá." com `heart.slash`, 4 s (sem limite com VoiceOver).
+  - `TodayScreen`: `confirmationDialog` ganha `message:` só quando a refeição está no Saúde ou a caminho ("Ela também sai do Apple Saúde."); o título `today.delete.title` não mudou.
+  - String Catalog: `today.delete.healthMessage`, `today.deleted.healthKept.title`, `today.deleted.healthKept.body` (en + pt-BR).
+- **Arquivos alterados:** `App/Sources/Services/Health/HealthSyncCoordinator.swift`, `HealthSyncPreferences.swift`; `App/Sources/Features/Today/TodayViewModel.swift`, `TodayViewModel+HealthToast.swift`, `SaveToastPhase.swift`, `TodayScreen.swift`; `App/Resources/Localizable.xcstrings`; `AppTests/Health/HealthSyncCoordinatorDeleteTests.swift`, `AppTests/Today/TodayHealthDeleteTests.swift`, `TodayStringsTests.swift`.
+- **Testes adicionados (critério coberto):** `HealthSyncCoordinatorDeleteTests` (8): **"Apagar uma refeição sincronizada"** (mensagem + `deleteMeal(id)`, contador); **"Apagar uma refeição que não foi para o Saúde"** (sem mensagem, sem chamada); refeição da 1a sem mensagem; **"Apagar depois de desligar o Saúde"** (`notAuthorized` → `.keptInHealth`, fila vazia); falha temporária → id na fila; `pending` na janela não chama o Saúde; `pending` fora da janela apaga; fila sem duplicatas e persistente. `TodayHealthDeleteTests` (4, tag `acceptance`): os três cenários de apagar no nível do VM (diálogo, lista, toast "Apagada no Prato." que some em 4 s) e **"Flag desligada"** (diálogo sem Saúde, nenhuma chamada). `TodayStringsTests`: 3 chaves novas.
+- **Resultado do build/testes:** `xcodebuild test -scheme Prato-Dev` (iPhone 17, simulador): `TEST SUCCEEDED`, 219 testes em 40 suítes. `swiftlint lint --strict`: sem violações.
+- **Desvios do plano de arquitetura:**
+  - `pending` fora da janela também apaga no Saúde (a arquitetura só citava `synced`): cobre o caso "gravou, o app morreu antes de marcar `synced`" sem custo (apagar o que não existe não é erro).
+  - `unavailable` ao apagar vira `.keptInHealth` (mesmo toast de sem permissão), em vez de ir para a fila: é uma restrição do aparelho, não uma falha temporária.
+- **Débitos criados:** nenhum.
+- **Pendências:** A1 em aparelho (apagar só com escrita). Próxima: 2a-10.
