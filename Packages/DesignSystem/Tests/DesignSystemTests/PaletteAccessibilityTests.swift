@@ -27,6 +27,16 @@ struct PaletteAccessibilityTests {
         #expect(ratio >= 4.5, "\(token.name) has \(ratio):1")
     }
 
+    @Test(
+        "The Apple Health heart is visible on every dark surface (icon, non-text ≥ 3:1)",
+        arguments: backgrounds
+    )
+    func healthHeartPassesIconContrast(background: UInt32) {
+        let ratio = RGB(hex: PratoPalette.healthHeart).contrastRatio(with: RGB(hex: background))
+
+        #expect(ratio >= 3, "healthHeart has \(ratio):1")
+    }
+
     @Test("Text on the accent button passes WCAG AA")
     func textOnAccentButtonPassesContrast() {
         let ratio = RGB(hex: PratoPalette.onAccent).contrastRatio(with: RGB(hex: PratoPalette.accent))
