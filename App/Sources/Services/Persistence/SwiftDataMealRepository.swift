@@ -5,8 +5,9 @@ import SwiftData
 /// `MealRepository` on SwiftData. Runs on the main actor with the container's main context:
 /// a day has only a few meals, so reads and writes take microseconds.
 /// Every failure becomes `AppError.storageFailed`, which the screens know how to show.
+/// It also keeps the Apple Health sync state of each meal (`HealthSyncLedger`, H6).
 @MainActor
-final class SwiftDataMealRepository: MealRepository {
+final class SwiftDataMealRepository: MealRepository, HealthSyncLedger {
     private let context: ModelContext
 
     init(context: ModelContext) {
@@ -60,6 +61,40 @@ final class SwiftDataMealRepository: MealRepository {
             throw AppError.storageFailed
         }
     }
+
+    // MARK: HealthSyncLedger
+
+    func healthSync(for mealID: UUID) throws -> HealthSyncState? {
+        do {
+            return try findMeal(id: mealID).map { HealthSyncState(storedValue: $0.healthSyncRaw) }
+        } catch {
+            throw AppError.storageFailed
+        }
+    }
+
+    /// Setting the state of a meal that no longer exists does nothing.
+    func setHealthSync(_ state: HealthSyncState, for mealID: UUID, at date: Date) throws {
+        try perform {
+            guard let entity = try findMeal(id: mealID) else { return }
+            entity.healthSyncRaw = state.rawValue
+            entity.healthSyncChangedAt = date
+        }
+    }
+
+    /// Only meals explicitly in `state`: slice 1a meals (`nil`) are never listed, not even as skipped.
+    func meals(withHealthSync state: HealthSyncState) throws -> [HealthSyncedMeal] {
+        let raw: String? = state.rawValue
+        let descriptor = FetchDescriptor<MealEntity>(predicate: #Predicate { $0.healthSyncRaw == raw })
+        do {
+            return try context.fetch(descriptor)
+                .map { HealthSyncedMeal(meal: $0.record, changedAt: $0.healthSyncChangedAt ?? $0.takenAt) }
+                .sorted { $0.changedAt < $1.changedAt }
+        } catch {
+            throw AppError.storageFailed
+        }
+    }
+
+    // MARK: Private
 
     private func findMeal(id: UUID) throws -> MealEntity? {
         var descriptor = FetchDescriptor<MealEntity>(predicate: #Predicate { $0.id == id })
