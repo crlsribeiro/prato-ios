@@ -4,7 +4,7 @@ import Testing
 
 @Suite("HealthMealEntry")
 struct HealthMealEntryTests {
-    /// 12:47 in São Paulo on 2026-12-10.
+    /// 12:47 in São Paulo on 2026-12-12.
     private let takenAt = Date(timeIntervalSince1970: 1_797_090_420)
     private let id = UUID(uuidString: "6F1C2E1A-0000-4000-8000-000000000002") ?? UUID()
 
