@@ -203,12 +203,13 @@ O CI não assina o app (`CODE_SIGNING_ALLOWED=NO`): nada abaixo é coberto por t
   - O nome gravado no Saúde usa os nomes **dos chips** ("Arroz, feijão, frango grelhado"), não "feijão carioca" como no exemplo do PRD: o design manda usar os nomes "como aparecem nos chips".
   - `makeHealthCoordinator(enabled:ledger:defaults:catalog:)` e `foodNames(for:catalog:bundle:)` estáticos no `AppComposition` (testáveis sem montar câmera e voz).
   - Diagnóstico exige também o Saúde ligado (protótipo: `flagOn && showsDiagnostics`).
-- **Débitos criados:** o Diagnóstico lê os números ao abrir Ajustes (não atualiza com o sheet aberto).
+- **Ajuste de qualidade:** o SonarCloud dos PRs #34 e #35 apontou o parâmetro sem uso em `instantSleep` dos testes; renomeado para `_` aqui.
+- **Débitos criados:** o contador "Completadas ao religar" fica em 0 até a fatia 2c (é ela que completa refeições ao religar). O Diagnóstico lê os números ao abrir Ajustes (não atualiza com o sheet aberto).
 - **Pendências:** checklist A1–A7 e B1 em aparelho antes de ligar a flag em QA; fatias 2c e 2b.
 
 ### Estado da fatia 2a ao fim da 2a-10
 
-- Tarefas 2a-01 a 2a-10 entregues (PRs #27 a #__PR__, squash em `develop`).
+- Tarefas 2a-01 a 2a-10 entregues (PRs #27 a #36, squash em `develop`).
 - `healthKitSync`: ligada só em Dev; **desligada em QA e Prod** (sem mudança).
 - Checklist de aparelho: A1–A7 e B1 **ainda não validados** (o spike da 2a-03 parou no toque humano "Permitir"). Ligar a flag em QA depende de A1–A5 e B1.
 - Passos manuais do usuário: capability HealthKit nos App IDs (Dev/QA/Prod) e URL da política de privacidade (H7) antes do TestFlight.
