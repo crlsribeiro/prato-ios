@@ -1,0 +1,163 @@
+import Core
+import Foundation
+import Observation
+import OSLog
+
+/// Takes confirmed meals to Apple Health (H8). Exists only with the `healthKitSync` flag on:
+/// without it, the day list behaves exactly like slice 1a (RN1).
+/// The rules live in Core (`HealthSyncPolicy`, `HealthToastPolicy`); this type only orders the steps.
+@MainActor
+@Observable
+final class HealthSyncCoordinator {
+    /// What the save toast does right after "Confirmar".
+    enum SaveStart: Equatable {
+        /// Permission already answered (or unavailable): start the undo countdown with this text.
+        case ready(HealthToastPolicy.Detail)
+        /// Never asked: show "Pedindo acesso…", then call `requestPermission()` (RN2, RN7).
+        case needsPermission
+    }
+
+    @ObservationIgnored private let store: any HealthStore
+    @ObservationIgnored private let ledger: any HealthSyncLedger
+    @ObservationIgnored private let preferences: HealthSyncPreferences
+    @ObservationIgnored private let foodNames: ([FoodID]) -> [String]
+    @ObservationIgnored private let now: () -> Date
+    @ObservationIgnored private let logger = Logger(subsystem: "app.prato", category: "health")
+
+    /// What Apple Health answered last; `nil` before the first meal of the session.
+    private(set) var lastAccess: HealthAccess?
+    /// Meals inside the undo window or being written. Retries never touch them.
+    private var inFlight: Set<UUID> = []
+    // Session state (not persisted).
+    private var healthOffShownThisSession = false
+    private var writeFailureShownThisSession = false
+
+    init(
+        store: any HealthStore,
+        ledger: any HealthSyncLedger,
+        preferences: HealthSyncPreferences,
+        foodNames: @escaping ([FoodID]) -> [String],
+        now: @escaping () -> Date
+    ) {
+        self.store = store
+        self.ledger = ledger
+        self.preferences = preferences
+        self.foodNames = foodNames
+        self.now = now
+    }
+
+    func isInFlight(_ mealID: UUID) -> Bool {
+        inFlight.contains(mealID)
+    }
+
+    // MARK: Save
+
+    /// Right after the meal was saved in the repository: mark it pending (RN5: the meal never waits).
+    func mealConfirmed(_ meal: MealRecord) async -> SaveStart {
+        inFlight.insert(meal.id)
+        setState(.pending, for: meal.id)
+        let access = await store.access()
+        lastAccess = access
+        if access == .notDetermined { return .needsPermission }
+        let detail = toastPolicy(justDenied: false).detailOnSave(access: access)
+        if detail == .healthOff { healthOffShownThisSession = true }
+        return .ready(detail)
+    }
+
+    /// Shows the system sheet (only reached when never asked). Never asks again after an answer (RN3).
+    /// - Returns: `.localOnly` when the user just said no; the session then counts as warned.
+    func requestPermission() async -> HealthToastPolicy.Detail {
+        let access = await store.requestAccess()
+        lastAccess = access
+        switch access {
+        case .authorized:
+            preferences.increment(\.granted)
+            return .none
+        case .denied:
+            preferences.increment(\.denied)
+            healthOffShownThisSession = true
+            return toastPolicy(justDenied: true).detailOnSave(access: access)
+        case .notDetermined, .unavailable:
+            return .none
+        }
+    }
+
+    /// The user undid the save inside the window: nothing goes to Apple Health (RN12).
+    func mealUndone(id: UUID) {
+        inFlight.remove(id)
+    }
+
+    /// The app went to the background during the countdown: the window ends without writing (H9).
+    /// The meal stays pending and is written the next time the app becomes active.
+    func undoWindowInterrupted(mealID: UUID) {
+        inFlight.remove(mealID)
+    }
+
+    /// The undo window closed with the app active (RN7): write, skip or keep pending.
+    func undoWindowClosed(for meal: MealRecord) async -> HealthToastPolicy.Outcome {
+        defer { inFlight.remove(meal.id) }
+        guard exists(meal.id) else { return .silent }
+        let access = await store.access()
+        lastAccess = access
+        switch HealthSyncPolicy.afterUndoWindow(access: access) {
+        case .keepPending:
+            return .silent
+        case .skip:
+            setState(.skipped, for: meal.id)
+            return .silent
+        case let .write(nutrients):
+            let succeeded = await write(meal, nutrients: nutrients)
+            let outcome = toastPolicy(justDenied: false).outcome(writeSucceeded: succeeded)
+            if outcome == .writeFailed { writeFailureShownThisSession = true }
+            return outcome
+        }
+    }
+
+    /// The toast actually showed "No Apple Saúde" (only seen hearts count, design gap 6).
+    func healthConfirmationShown() {
+        preferences.confirmationShown()
+    }
+
+    // MARK: Private
+
+    /// Writes with a fresh version (H4), so a retry replaces an earlier copy instead of duplicating it.
+    private func write(_ meal: MealRecord, nutrients: Set<HealthNutrient>) async -> Bool {
+        let entry = HealthMealEntry(meal: meal, foodNames: foodNames(meal.items.map(\.foodID)))
+        let version = Int64((now().timeIntervalSince1970 * 1000).rounded())
+        do {
+            try await store.save(entry, nutrients: nutrients, version: version)
+        } catch {
+            preferences.increment(\.writeFailed)
+            return false
+        }
+        preferences.increment(\.written)
+        if exists(meal.id) {
+            setState(.synced, for: meal.id)
+        } else {
+            // Deleted while writing: take it back out so nothing is left behind.
+            try? await store.deleteMeal(id: meal.id)
+        }
+        return true
+    }
+
+    private func exists(_ mealID: UUID) -> Bool {
+        (try? ledger.healthSync(for: mealID)) != nil
+    }
+
+    private func setState(_ state: HealthSyncState, for mealID: UUID) {
+        do {
+            try ledger.setHealthSync(state, for: mealID, at: now())
+        } catch {
+            logger.error("Could not store the Apple Health state: \(error.localizedDescription, privacy: .public)")
+        }
+    }
+
+    private func toastPolicy(justDenied: Bool) -> HealthToastPolicy {
+        HealthToastPolicy(
+            confirmationsShown: preferences.confirmationsShown,
+            healthOffShownThisSession: healthOffShownThisSession,
+            writeFailureShownThisSession: writeFailureShownThisSession,
+            justDenied: justDenied
+        )
+    }
+}
