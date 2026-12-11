@@ -283,6 +283,7 @@ Mesmas condições (build Dev, flag ligada). Nenhum item validado ainda.
   - A linha de pendentes também aparece em "Ligado em parte" (o design só mostra em "Ligado"): as refeições esperam do mesmo jeito.
   - Chave nova `settings.health.openSettings.hint` (dica do VoiceOver descrita no design sem chave).
   - O skeleton fica até o status chegar (sem o corte fixo de 300 ms): a leitura é local, rápida e não falha (o HealthKit devolve o status de escrita sem erro), então não há estado de erro.
+- **CI (1 correção):** o Swift 6.1 do CI recusou a função auxiliar dos `#Preview` (`previewForm`) por chamar inits `@MainActor` num contexto não isolado (o Swift 6.4 local aceita). Marcada `@MainActor`.
 - **Débitos criados:** nenhum.
 - **Pendências:** C4 e C5 em aparelho.
 

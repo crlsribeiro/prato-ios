@@ -198,6 +198,7 @@ private func stayInPreview() {
     // Nothing to open in a preview.
 }
 
+@MainActor
 private func previewForm(_ model: HealthStatusModel?) -> some View {
     NavigationStack {
         Form {
