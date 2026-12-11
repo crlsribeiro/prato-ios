@@ -23,6 +23,32 @@ struct InfoPlistTests {
         #expect(text == "Para fotografar seu prato e o visor da balança. As fotos ficam só no seu iPhone.")
     }
 
+    @Test("Info.plist explains why the app writes to and reads from Apple Health (H12)", arguments: [
+        "NSHealthUpdateUsageDescription", "NSHealthShareUsageDescription"
+    ])
+    func healthUsageDescriptions(entry: String) {
+        let text = info[entry] as? String ?? ""
+
+        #expect(text.isEmpty == false)
+    }
+
+    @Test("The Apple Health prompts are translated to Portuguese as in the design", arguments: [
+        (
+            "NSHealthUpdateUsageDescription",
+            "Para gravar no Apple Saúde as calorias, proteína, carboidratos e gordura das refeições "
+                + "que você confirmar, com o horário da foto."
+        ),
+        ("NSHealthShareUsageDescription", "Para conferir e apagar as refeições que o Prato gravou.")
+    ])
+    func healthUsageDescriptionsInPortuguese(entry: String, expected: String) throws {
+        let path = try #require(Bundle.main.path(forResource: "pt-BR", ofType: "lproj"))
+        let bundle = try #require(Bundle(path: path))
+
+        let text = bundle.localizedString(forKey: entry, value: nil, table: "InfoPlist")
+
+        #expect(text == expected)
+    }
+
     @Test("Info.plist declares every feature flag", arguments: [
         "FFPlateRecognition", "FFHealthKitSync", "FFSkipWeight", "FFScaleScan"
     ])
