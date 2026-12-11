@@ -133,7 +133,7 @@ O CI não assina o app (`CODE_SIGNING_ALLOWED=NO`): nada abaixo é coberto por t
 
 ## 2026-12-10 — Fatia 2a / Tarefa 2a-07 (DesignSystem: fases do toast e `healthHeart`)
 
-- **Branch / PR:** `feat/design-system-toast-leading` · PR #33
+- **Branch / PR:** `feat/design-system-toast-leading` · PR #33 · CI verde · mergeado (squash)
 - **O que foi feito:**
   - `ToastLeading` (puro, testado em Linux): `.waiting(duration:)` (anel cheio parado, mostra 5 ou 10), `.countdown(UndoCountdown)` e `.symbol(name:tint:effect:)`; `ToastTint` (só tokens da paleta) e `ToastSymbolEffect` (`.none`/`.pulse`/`.bounce`, desligados com Reduce Motion).
   - `UndoToast` evoluído: novo `init(message:detail:leading:actions:)` com até 2 `ToastAction` à direita ("Ajustes", "Desfazer" ou nenhuma); o `init` antigo (`undoTitleKey:countdown:onUndo:`) continua e monta o anel + "Desfazer" (nenhuma tela quebrou). Anel → coração no mesmo lugar (`matchedGeometryEffect`, id `toast-leading`, mola 0,35 s; fade 0,2 s com Reduce Motion); coração com `pulse` (gravando) ou um `bounce` ao aparecer; em tamanhos de acessibilidade vira coluna (ações embaixo, largura total) e o texto nunca trunca. Ícone oculto do VoiceOver; texto como um elemento só.
@@ -147,3 +147,24 @@ O CI não assina o app (`CODE_SIGNING_ALLOWED=NO`): nada abaixo é coberto por t
   - Tintas por token (`ToastTint`) em vez de `Color` no enum: mantém a parte testável sem SwiftUI (Linux).
 - **Débitos criados:** a transição anel → coração só foi vista em `#Preview`; conferir no aparelho junto com A5.
 - **Pendências:** próxima: 2a-08 (fases do toast no Hoje).
+
+## 2026-12-10 — Fatia 2a / Tarefa 2a-08 (Hoje: fases do toast de salvar)
+
+- **Branch / PR:** `feat/today-health-save-toast` · PR #34
+- **O que foi feito:**
+  - `SaveToastPhase` (esperando → contando → gravando → no Saúde / falhou / "Ajustes" por 3 s) e `SaveToastContent` (fase → chaves do String Catalog, anel ou ícone, "Desfazer"/"Ajustes"). O `TodayViewModel` guarda `toast: SaveToast?` (refeição + fase); `undo` continua existindo (computado) para o que já usava a forma da 1a.
+  - `TodayViewModel` recebe o coordenador **opcional** (`nil` = fluxo exato da 1a, RN1) e `voiceOverRunning`. Com coordenador: confirmar → `mealConfirmed`; se nunca respondido, toast "Pedindo acesso ao Apple Saúde…" com anel cheio parado, 600 ms, sheet, e só então o contador nasce com 5 s cheios (RN7). Desfazer antes do sheet cancela a `Task` e o pedido nunca acontece. Fim da janela → "Gravando" (só se há escrita liberada; no máximo 1 s) → "No Apple Saúde" 1,5 s com haptic `.impact(.light)` (contado como visto) / "Falhou" 4 s (sem limite com VoiceOver; toque fecha) / some. Negado na 1ª refeição da sessão: "Refeição salva no Prato." + "O Apple Saúde está desligado para o Prato." + "Ajustes" (abre `openSettingsURLString`), que fica mais 3 s depois da janela. App em `.background` durante a contagem encerra a janela sem gravar (fica `pending`). Janela de 10 s com VoiceOver (premissa do design), só com o coordenador.
+  - `TodayScreen`: `SaveToastView` no lugar do `UndoToast` fixo; haptic leve; `scenePhase` → `appMovedToBackground`; reserva sob a lista acompanha a altura real do toast (`onGeometryChange`); anúncios do VoiceOver ("Refeição salva. Desfazer disponível por N segundos." e "Refeição gravada no Apple Saúde." com prioridade baixa).
+  - Temporizadores de esconder usam o relógio injetado (`dismissToastIfDue`), como o "Desfazer" da 1a: testáveis sem esperar.
+  - String Catalog (en + pt-BR): `today.savedLocalOnly`, `today.health.asking`, `today.health.saved`, `today.healthOff`, `today.settingsLink`, `today.healthWriteFailed`, `today.a11y.undoAvailable %lld`, `today.a11y.healthSaved`.
+- **Arquivos alterados:** `App/Sources/Features/Today/SaveToastPhase.swift`, `SaveToastView.swift`, `TodayViewModel+HealthToast.swift` (novos), `TodayViewModel.swift`, `TodayScreen.swift`; `App/Resources/Localizable.xcstrings`; `AppTests/Today/TodayHealthToastTests.swift`, `SaveToastContentTests.swift`, `TodayStringsTests.swift`; `AppTests/Support/HealthFakes.swift`.
+- **Testes adicionados (critério coberto):** `TodayHealthToastTests` (9, tag `acceptance` nos cenários): **"Primeiro salvamento pede a permissão"** (durante o sheet o toast está em "esperando"; o contador nasce depois, com 5 s cheios, mesmo com 8 s de sheet); **"Gravação depois do Desfazer"** (coração, haptic, contado como visto, some depois de 1,5 s); **"Gravações seguintes são silenciosas"**; **"Permissão negada não bloqueia"** + **"Segundo salvamento negado na mesma sessão"**; **"Falha ao gravar com permissão"**; ida ao fundo encerra a janela sem gravar; desfazer antes do sheet cancela o pedido; 10 s com VoiceOver; **"Flag desligada"** (fases da 1a, nada no Saúde). `SaveToastContentTests` (2 testes, 9 casos): textos, ações e ícone de cada fase. `TodayStringsTests`: 7 chaves novas + anúncio com 5 e 10 s em pt-BR. Repetido 5x seguidas sem falha intermitente.
+- **Resultado do build/testes:** `xcodebuild test -scheme Prato-Dev` (iPhone 17, simulador): `TEST SUCCEEDED`, 207 testes em 38 suítes. `swiftlint lint --strict`: sem violações.
+- **Desvios do plano de arquitetura e do design:**
+  - Fase extra `healthOffSettings` (o design descreve "Desfazer vira Ajustes por mais 3 s", sem nome de fase).
+  - A fase "Gravando" só aparece quando o último acesso conhecido tem escrita; negado/indisponível somem direto (evita um coração piscando sem gravar nada).
+  - O `TodayViewModel` foi dividido em dois arquivos (lista e toast do Saúde) para respeitar o limite de tamanho do lint.
+  - A `matchedGeometryEffect` "refeição voa para o topo" segue como débito da 1a.
+- **CI (1 correção):** o Swift 6.1 do CI não compilou `let countdown = try #require(countdown(of:))` (variável local com o mesmo nome da função auxiliar; o Swift 6.4 local aceita). Renomeada para `started`. O SonarCloud apontou 20 closures vazias (`{}` no `#Preview` e `{ _ in }` nos testes): trocadas por funções nomeadas com comentário.
+- **Débitos criados:** nenhum novo. A5 (sheet real + `scenePhase` + VoiceOver 10 s) só em aparelho.
+- **Pendências:** próxima: 2a-09 (apagar).

@@ -26,6 +26,8 @@ final class FakeHealthStore: HealthStore {
     var deleteError: HealthStoreError?
     /// Runs inside `save`, before it returns (for "delete while writing").
     var onSave: (() -> Void)?
+    /// Runs while the system sheet is "open" (for what the screen shows meanwhile).
+    var onRequest: (() -> Void)?
 
     private(set) var requestCount = 0
     private(set) var saveCalls: [SaveCall] = []
@@ -44,6 +46,7 @@ final class FakeHealthStore: HealthStore {
 
     func requestAccess() async -> HealthAccess {
         requestCount += 1
+        onRequest?()
         if currentAccess == .notDetermined {
             currentAccess = accessAfterRequest
         }

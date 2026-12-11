@@ -17,12 +17,29 @@ struct TodayStringsTests {
         ("today.undo", "Desfazer"),
         ("today.loadError.title", "Não consegui abrir suas refeições."),
         ("today.loadError.body", "Seus dados continuam no iPhone. Tente de novo."),
-        ("today.delete", "Apagar")
+        ("today.delete", "Apagar"),
+        ("today.savedLocalOnly", "Refeição salva no Prato."),
+        ("today.health.asking", "Pedindo acesso ao Apple Saúde…"),
+        ("today.health.saved", "No Apple Saúde"),
+        ("today.healthOff", "O Apple Saúde está desligado para o Prato."),
+        ("today.settingsLink", "Ajustes"),
+        ("today.healthWriteFailed", "Não consegui gravar no Apple Saúde agora; tento de novo depois."),
+        ("today.a11y.healthSaved", "Refeição gravada no Apple Saúde.")
     ])
     func portugueseText(key: String, expected: String) throws {
         let path = try #require(Bundle.main.path(forResource: "pt-BR", ofType: "lproj"))
         let bundle = try #require(Bundle(path: path))
 
         #expect(bundle.localizedString(forKey: key, value: nil, table: "Localizable") == expected)
+    }
+
+    @Test("The VoiceOver undo announcement says how long the window lasts")
+    func undoAnnouncement() throws {
+        let path = try #require(Bundle.main.path(forResource: "pt-BR", ofType: "lproj"))
+        let bundle = try #require(Bundle(path: path))
+        let format = bundle.localizedString(forKey: "today.a11y.undoAvailable %lld", value: nil, table: "Localizable")
+
+        #expect(String(format: format, 5) == "Refeição salva. Desfazer disponível por 5 segundos.")
+        #expect(String(format: format, 10) == "Refeição salva. Desfazer disponível por 10 segundos.")
     }
 }
