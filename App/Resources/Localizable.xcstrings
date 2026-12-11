@@ -905,12 +905,36 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Apagar" } }
       }
     },
+    "today.delete.healthMessage" : {
+      "comment" : "Delete dialog message, only for meals that are (or are going) in Apple Health.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "It also leaves Apple Health." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Ela também sai do Apple Saúde." } }
+      }
+    },
     "today.delete.title" : {
       "comment" : "Confirmation before deleting a meal.",
       "extractionState" : "manual",
       "localizations" : {
         "en" : { "stringUnit" : { "state" : "translated", "value" : "Delete this meal?" } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Apagar esta refeição?" } }
+      }
+    },
+    "today.deleted.healthKept.body" : {
+      "comment" : "Toast second line after deleting a meal that Apple Health kept (no permission to delete).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "It stays in Apple Health; delete it there." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "No Apple Saúde ela continua; apague por lá." } }
+      }
+    },
+    "today.deleted.healthKept.title" : {
+      "comment" : "Toast title after deleting a meal that Apple Health kept (no permission to delete).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Deleted in Prato." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Apagada no Prato." } }
       }
     },
     "today.empty.body" : {

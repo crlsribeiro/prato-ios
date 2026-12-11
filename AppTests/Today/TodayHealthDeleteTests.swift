@@ -93,6 +93,12 @@ struct TodayHealthDeleteTests {
         #expect(rig.store.deleteCalls.isEmpty)
     }
 
+    /// Tests move the injected clock themselves, so waiting returns at once.
+    @Sendable
+    private static func instantSleep(_ duration: Duration) async throws {
+        // Intentionally empty: no real waiting in unit tests.
+    }
+
     private func makeViewModel(_ rig: HealthTestRig, coordinator: HealthSyncCoordinator?) -> TodayViewModel {
         var calendar = Calendar(identifier: .gregorian)
         calendar.timeZone = TimeZone(identifier: "America/Sao_Paulo") ?? .gmt
@@ -102,7 +108,7 @@ struct TodayHealthDeleteTests {
             health: coordinator,
             now: { clock.now },
             calendar: calendar,
-            sleep: { _ in }
+            sleep: Self.instantSleep
         )
     }
 

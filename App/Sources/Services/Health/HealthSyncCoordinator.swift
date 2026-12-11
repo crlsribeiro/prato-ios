@@ -17,6 +17,14 @@ final class HealthSyncCoordinator {
         case needsPermission
     }
 
+    /// What happened in Apple Health after a delete in Prato (RN14).
+    enum DeleteOutcome: Equatable {
+        /// Deleted, nothing to delete, or queued for the next activation (temporary failure).
+        case done
+        /// No permission to delete: it stays in Apple Health ("Apagada no Prato…").
+        case keptInHealth
+    }
+
     @ObservationIgnored private let store: any HealthStore
     @ObservationIgnored private let ledger: any HealthSyncLedger
     @ObservationIgnored private let preferences: HealthSyncPreferences
@@ -116,6 +124,40 @@ final class HealthSyncCoordinator {
     /// The toast actually showed "No Apple Saúde" (only seen hearts count, design gap 6).
     func healthConfirmationShown() {
         preferences.confirmationShown()
+    }
+
+    // MARK: Delete
+
+    /// Sync state before deleting; read it before the meal leaves the repository.
+    func healthState(of mealID: UUID) -> HealthSyncState? {
+        try? ledger.healthSync(for: mealID)
+    }
+
+    /// The delete dialog adds "Ela também sai do Apple Saúde." for synced or pending meals (RN13).
+    func deletionMentionsHealth(mealID: UUID) -> Bool {
+        let state = healthState(of: mealID)
+        return state == .synced || state == .pending
+    }
+
+    /// After the meal left the repository. A pending meal inside its window never reached Apple Health;
+    /// a pending meal outside it may have (written, then the app closed before marking it), so it is deleted too.
+    func mealDeleted(id: UUID, previousState: HealthSyncState?) async -> DeleteOutcome {
+        let wasInWindow = inFlight.remove(id) != nil
+        switch previousState {
+        case .synced: break
+        case .pending where !wasInWindow: break
+        default: return .done
+        }
+        do {
+            try await store.deleteMeal(id: id)
+            preferences.increment(\.deleted)
+            return .done
+        } catch .failed {
+            preferences.enqueueDeletion(id)
+            return .done
+        } catch {
+            return .keptInHealth
+        }
     }
 
     // MARK: Private

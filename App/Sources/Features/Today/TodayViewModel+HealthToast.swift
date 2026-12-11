@@ -85,6 +85,13 @@ extension TodayViewModel {
         dismissToast()
     }
 
+    /// "Apagada no Prato. No Apple Saúde ela continua; apague por lá." for 4 s (tap closes it with VoiceOver).
+    func showKeptInHealth(_ meal: MealRecord) {
+        dismissToast()
+        toast = SaveToast(meal: meal, phase: .deletedHealthKept)
+        if !voiceOverRunning() { scheduleDismissal(after: Self.failureSeconds) }
+    }
+
     // MARK: Private
 
     private func show(_ outcome: HealthToastPolicy.Outcome, for meal: MealRecord, health: HealthSyncCoordinator) {
@@ -99,12 +106,9 @@ extension TodayViewModel {
             scheduleDismissal(after: Self.inHealthSeconds)
         case .writeFailed:
             toast?.phase = .writeFailed
-            if voiceOverRunning() {
-                dismissTimer?.cancel()
-                toastDueAt = nil
-            } else {
-                scheduleDismissal(after: Self.failureSeconds)
-            }
+            dismissTimer?.cancel()
+            toastDueAt = nil
+            if !voiceOverRunning() { scheduleDismissal(after: Self.failureSeconds) }
         }
     }
 

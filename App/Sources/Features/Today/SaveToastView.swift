@@ -67,6 +67,7 @@ enum SaveToastAnnouncer {
             SaveToastPreviewRow(phase: .writing)
             SaveToastPreviewRow(phase: .inHealth)
             SaveToastPreviewRow(phase: .writeFailed)
+            SaveToastPreviewRow(phase: .deletedHealthKept)
         }
         .padding(20)
     }

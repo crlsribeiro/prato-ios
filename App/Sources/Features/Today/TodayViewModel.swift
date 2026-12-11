@@ -35,6 +35,8 @@ final class TodayViewModel {
     @ObservationIgnored var saveFlow: Task<Void, Never>?
     /// Hides a toast that is not counting. Exposed for tests.
     @ObservationIgnored var dismissTimer: Task<Void, Never>?
+    /// Deletes the meal in Apple Health after it left the list. Exposed for tests.
+    @ObservationIgnored private(set) var deleteFlow: Task<Void, Never>?
     @ObservationIgnored var toastDueAt: Date?
     var mealPendingDeletion: MealRecord?
     var actionError: AppError?
@@ -190,19 +192,32 @@ final class TodayViewModel {
         mealPendingDeletion = meal
     }
 
+    /// The dialog adds "Ela também sai do Apple Saúde." only when it is true (RN13); never with the flag off.
+    var deletionMentionsHealth: Bool {
+        guard let health, let meal = mealPendingDeletion else { return false }
+        return health.deletionMentionsHealth(mealID: meal.id)
+    }
+
+    /// The meal always leaves Prato, whatever Apple Health answers (RN14).
     func confirmDelete() {
         guard let meal = mealPendingDeletion else { return }
         mealPendingDeletion = nil
+        let previousState = health?.healthState(of: meal.id)
         do {
             try repository.delete(id: meal.id)
             if toast?.meal.id == meal.id {
                 saveFlow?.cancel()
-                health?.mealUndone(id: meal.id)
                 dismissToast()
             }
             load()
         } catch {
             actionError = .storageFailed
+            return
+        }
+        guard let health else { return }
+        deleteFlow = Task { [weak self] in
+            let outcome = await health.mealDeleted(id: meal.id, previousState: previousState)
+            if outcome == .keptInHealth { self?.showKeptInHealth(meal) }
         }
     }
 
