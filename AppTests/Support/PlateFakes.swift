@@ -39,11 +39,18 @@ final class FakeAudioContext: AudioContextProviding {
 }
 
 @MainActor
-final class InMemoryMealRepository: MealRepository {
+final class InMemoryMealRepository: MealRepository, HealthSyncLedger {
     var failsToSave = false
     var failsToLoad = false
     var failsToDelete = false
     private(set) var saved: [MealRecord] = []
+    /// Apple Health sync state by meal id, removed with the meal (like the SwiftData ledger).
+    private(set) var healthStates: [UUID: HealthSyncedState] = [:]
+
+    struct HealthSyncedState: Equatable {
+        let state: HealthSyncState
+        let changedAt: Date
+    }
 
     func save(_ meal: MealRecord) throws {
         if failsToSave { throw AppError.storageFailed }
@@ -53,6 +60,26 @@ final class InMemoryMealRepository: MealRepository {
     func delete(id: UUID) throws {
         if failsToDelete { throw AppError.storageFailed }
         saved.removeAll { $0.id == id }
+        healthStates[id] = nil
+    }
+
+    func healthSync(for mealID: UUID) throws -> HealthSyncState? {
+        guard saved.contains(where: { $0.id == mealID }) else { return nil }
+        return healthStates[mealID]?.state ?? .skipped
+    }
+
+    func setHealthSync(_ state: HealthSyncState, for mealID: UUID, at date: Date) throws {
+        guard saved.contains(where: { $0.id == mealID }) else { return }
+        healthStates[mealID] = HealthSyncedState(state: state, changedAt: date)
+    }
+
+    func meals(withHealthSync state: HealthSyncState) throws -> [HealthSyncedMeal] {
+        saved
+            .compactMap { meal in
+                guard let stored = healthStates[meal.id], stored.state == state else { return nil }
+                return HealthSyncedMeal(meal: meal, changedAt: stored.changedAt)
+            }
+            .sorted { $0.changedAt < $1.changedAt }
     }
 
     /// Same contract as the SwiftData repository: half-open interval, oldest first.
