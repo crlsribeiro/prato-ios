@@ -165,5 +165,6 @@ O CI não assina o app (`CODE_SIGNING_ALLOWED=NO`): nada abaixo é coberto por t
   - A fase "Gravando" só aparece quando o último acesso conhecido tem escrita; negado/indisponível somem direto (evita um coração piscando sem gravar nada).
   - O `TodayViewModel` foi dividido em dois arquivos (lista e toast do Saúde) para respeitar o limite de tamanho do lint.
   - A `matchedGeometryEffect` "refeição voa para o topo" segue como débito da 1a.
+- **CI (1 correção):** o Swift 6.1 do CI não compilou `let countdown = try #require(countdown(of:))` (variável local com o mesmo nome da função auxiliar; o Swift 6.4 local aceita). Renomeada para `started`. O SonarCloud apontou 20 closures vazias (`{}` no `#Preview` e `{ _ in }` nos testes): trocadas por funções nomeadas com comentário.
 - **Débitos criados:** nenhum novo. A5 (sheet real + `scenePhase` + VoiceOver 10 s) só em aparelho.
 - **Pendências:** próxima: 2a-09 (apagar).

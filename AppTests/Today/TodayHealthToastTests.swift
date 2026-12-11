@@ -33,9 +33,9 @@ struct TodayHealthToastTests {
         #expect(viewModel.state.value?.meals.map(\.id) == [lunch.id])
         #expect(phaseWhileAsking == .waitingForPermission(duration: 5))
         #expect(rig.store.requestCount == 1)
-        let countdown = try #require(countdown(of: viewModel))
-        #expect(countdown.startedAt == rig.clock.now)
-        #expect(countdown.duration == 5)
+        let started = try #require(countdown(of: viewModel))
+        #expect(started.startedAt == rig.clock.now)
+        #expect(started.duration == 5)
     }
 
     @Test("Gravação depois do Desfazer: heart, light haptic, then the toast goes away", .tags(.acceptance))
@@ -206,10 +206,16 @@ struct TodayHealthToastTests {
 
     // MARK: Helpers
 
+    /// Tests move the injected clock themselves, so waiting returns at once.
+    @Sendable
+    private static func instantSleep(_ duration: Duration) async throws {
+        // Intentionally empty: no real waiting in unit tests.
+    }
+
     private func makeViewModel(
         _ rig: HealthTestRig,
         voiceOver: Bool = false,
-        sleep: @escaping @Sendable (Duration) async throws -> Void = { _ in }
+        sleep: @escaping @Sendable (Duration) async throws -> Void = instantSleep
     ) -> TodayViewModel {
         makeViewModel(rig, coordinator: rig.makeCoordinator(), voiceOver: voiceOver, sleep: sleep)
     }
@@ -218,7 +224,7 @@ struct TodayHealthToastTests {
         _ rig: HealthTestRig,
         coordinator: HealthSyncCoordinator?,
         voiceOver: Bool = false,
-        sleep: @escaping @Sendable (Duration) async throws -> Void = { _ in }
+        sleep: @escaping @Sendable (Duration) async throws -> Void = instantSleep
     ) -> TodayViewModel {
         var calendar = Calendar(identifier: .gregorian)
         calendar.timeZone = TimeZone(identifier: "America/Sao_Paulo") ?? .gmt

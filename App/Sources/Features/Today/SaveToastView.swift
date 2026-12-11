@@ -61,17 +61,30 @@ enum SaveToastAnnouncer {
     let countdown = UndoCountdown(startedAt: .now)
     ScrollView {
         VStack(spacing: 16) {
-            SaveToastView(phase: .waitingForPermission(duration: 5), onUndo: {}, onOpenSettings: {}, onTap: {})
-            SaveToastView(phase: .counting(countdown, detail: .none), onUndo: {}, onOpenSettings: {}, onTap: {})
-            SaveToastView(phase: .counting(countdown, detail: .healthOff), onUndo: {}, onOpenSettings: {}, onTap: {})
-            SaveToastView(phase: .writing, onUndo: {}, onOpenSettings: {}, onTap: {})
-            SaveToastView(phase: .inHealth, onUndo: {}, onOpenSettings: {}, onTap: {})
-            SaveToastView(phase: .writeFailed, onUndo: {}, onOpenSettings: {}, onTap: {})
+            SaveToastPreviewRow(phase: .waitingForPermission(duration: 5))
+            SaveToastPreviewRow(phase: .counting(countdown, detail: .none))
+            SaveToastPreviewRow(phase: .counting(countdown, detail: .healthOff))
+            SaveToastPreviewRow(phase: .writing)
+            SaveToastPreviewRow(phase: .inHealth)
+            SaveToastPreviewRow(phase: .writeFailed)
         }
         .padding(20)
     }
     .background(PratoColor.background)
     .environment(\.locale, Locale(identifier: "pt-BR"))
     .preferredColorScheme(.dark)
+}
+
+/// Preview row: the buttons do nothing on purpose (a preview has no view model).
+private struct SaveToastPreviewRow: View {
+    let phase: SaveToastPhase
+
+    var body: some View {
+        SaveToastView(phase: phase, onUndo: Self.noAction, onOpenSettings: Self.noAction, onTap: Self.noAction)
+    }
+
+    private static func noAction() {
+        // Intentionally empty: previews only show the layout.
+    }
 }
 #endif
