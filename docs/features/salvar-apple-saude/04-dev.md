@@ -91,7 +91,7 @@ O CI não assina o app (`CODE_SIGNING_ALLOWED=NO`): nada abaixo é coberto por t
 
 ## 2026-12-10 — Fatia 2a / Tarefa 2a-05 (`SchemaV2`, migração e ledger)
 
-- **Branch / PR:** `feat/schema-v2-health-sync-ledger` · PR #31
+- **Branch / PR:** `feat/schema-v2-health-sync-ledger` · PR #31 · CI verde · mergeado (squash)
 - **O que foi feito:**
   - `SchemaV2` (2.0.0): cópia da V1 com dois atributos opcionais em `MealEntity` (`healthSyncRaw: String?`, `healthSyncChangedAt: Date?`); `MealItemEntity` idêntica. `PratoMigrationPlan` com `[SchemaV1, SchemaV2]` e um estágio `.lightweight(V1 → V2)`. Os `typealias` `MealEntity`/`MealItemEntity` passam a apontar para a V2.
   - `PersistenceController` abre o store com a V2 + plano; novo `makeContainer(url:)` (store num arquivo dado, usado pelo teste de migração).
@@ -107,3 +107,26 @@ O CI não assina o app (`CODE_SIGNING_ALLOWED=NO`): nada abaixo é coberto por t
   - `meals(withHealthSync: .skipped)` não lista refeições da 1a (`nil`): é o default da pergunta em aberto 2 (refeições da 1a nunca vão ao Saúde), e evita que a 2c complete refeições antigas.
 - **Débitos criados:** nenhum novo (a janela entre `save` e `pending` já estava aceita na arquitetura).
 - **Pendências:** B1 (migração real em aparelho com dados da 1a). Próxima: 2a-06.
+
+## 2026-12-10 — Fatia 2a / Tarefa 2a-06 (`HealthSyncCoordinator` + `HealthSyncPreferences`)
+
+- **Branch / PR:** `feat/health-sync-coordinator` · PR #32
+- **O que foi feito:**
+  - `HealthSyncCoordinator` (`@MainActor @Observable`), só ordena os passos; as regras são do Core:
+    - `mealConfirmed(_:)`: marca `pending` (a refeição nunca espera o Saúde, RN5), põe o id em voo e devolve `.ready(detail)` (texto do toast pelo `HealthToastPolicy`) ou `.needsPermission` (nunca respondido).
+    - `requestPermission()`: chama o sheet do sistema (só nesse caso, RN2/RN3); conta concedida/negada; negou agora → `.localOnly` e a sessão conta como avisada.
+    - `mealUndone(id:)`, `undoWindowInterrupted(mealID:)` (app foi para o fundo durante a contagem, H9: a refeição fica `pending`).
+    - `undoWindowClosed(for:)`: relê o acesso; `write` grava com versão = ms do instante (H4) e marca `synced`; `skip` marca `skipped`; `keepPending` não faz nada. Falha → continua `pending`, contador de falhas, `.writeFailed` 1x por sessão. Refeição apagada durante a gravação → `deleteMeal` na hora (corrida 2).
+    - `healthConfirmationShown()`: só corações vistos contam para as 3 primeiras (lacuna 6 do design). `lastAccess` (último acesso conhecido) para a tela decidir se mostra "Gravando".
+  - `HealthSyncPreferences` (`UserDefaults`, chaves `health.*`): contadores da RN19 e `confirmationsShown` (para em 3).
+  - Fakes de teste: `FakeHealthStore` (respostas programáveis, registro de chamadas e **substituição por versão**, como o `SyncIdentifier`), `HealthTestRig`, e o `InMemoryMealRepository` passou a ser também `HealthSyncLedger`.
+- **Arquivos alterados:** `App/Sources/Services/Health/HealthSyncCoordinator.swift`, `HealthSyncPreferences.swift`; `AppTests/Health/HealthSyncCoordinatorTests.swift`, `HealthSyncPreferencesTests.swift`; `AppTests/Support/HealthFakes.swift` (novo), `PlateFakes.swift`.
+- **Testes adicionados (critério coberto):** `HealthSyncCoordinatorTests` (15, tag `acceptance` nos cenários): **"Primeiro salvamento pede a permissão"** (pede 1x, só se não determinado; 2ª refeição não pede); **"Gravação depois do Desfazer"** (640/38/72/21, data 12:47, "Arroz, feijão carioca, frango grelhado", versão = instante, `synced`, contador); **"Gravações seguintes são silenciosas"** (4ª sem coração) e coração não visto não conta; **"Desfazer não grava nada"**; **"Permissão negada não bloqueia"** (sem pedido, `.healthOff` 1x, `skipped`); negou agora (`.localOnly`, sessão avisada); **"Saúde indisponível"**; **"Falha ao gravar com permissão"** (`pending`, falha 1x por sessão); parcial grava só o subconjunto; não determinado no fim da janela fica `pending` sem pedir; apagar durante a gravação → `deleteMeal`; em voo do confirmar ao fim da janela; último acesso; janela interrompida. `HealthSyncPreferencesTests` (4): zero no início, contadores persistem, coração para em 3, chaves `health.*`.
+- **Resultado do build/testes:** `xcodebuild test -scheme Prato-Dev` (iPhone 17, simulador): `TEST SUCCEEDED`, 195 testes em 36 suítes. `swiftlint lint --strict`: sem violações.
+- **Desvios do plano de arquitetura:**
+  - O pedido de permissão saiu de dentro do `mealConfirmed` para `requestPermission()`: quem mostra "Pedindo acesso…" e espera os 600 ms é o `TodayViewModel` (dono do relógio e do cancelamento por "Desfazer"); assim "desfazer antes do sheet" cancela a `Task` do VM e o sheet nunca aparece (corrida 3).
+  - `SaveStart` = `.ready(detail) | .needsPermission` (em vez de `.askedNow(granted:)`); `undoWindowInterrupted(mealID:)` e `lastAccess` não estavam no contrato.
+  - `HealthSyncPreferences` é `@MainActor final class` (só a main usa).
+- **Nota sobre a 2a-05 (PR #31):** o SonarCloud reprovou por 20,9% de duplicação: o `SchemaV2` é, por regra do SwiftData, uma cópia congelada da V1. Criei `.sonarcloud.properties` com `sonar.cpd.exclusions=App/Sources/Services/Persistence/SchemaV*.swift` (1ª tentativa de correção de CI da 2a-05).
+- **Débitos criados:** nenhum.
+- **Pendências:** próxima: 2a-07 (DesignSystem do toast).
