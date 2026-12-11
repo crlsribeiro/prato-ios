@@ -7,13 +7,22 @@ enum PersistenceController {
     private static let logger = Logger(subsystem: "app.prato", category: "persistence")
 
     static func makeContainer(inMemory: Bool = false) throws -> ModelContainer {
-        let schema = Schema(versionedSchema: SchemaV1.self)
         let configuration = ModelConfiguration(
             schema: schema,
             isStoredInMemoryOnly: inMemory,
             cloudKitDatabase: .none
         )
         return try ModelContainer(for: schema, migrationPlan: PratoMigrationPlan.self, configurations: configuration)
+    }
+
+    /// Store at a given file, migrated to the latest schema. Used by the migration tests.
+    static func makeContainer(url: URL) throws -> ModelContainer {
+        let configuration = ModelConfiguration(schema: schema, url: url, cloudKitDatabase: .none)
+        return try ModelContainer(for: schema, migrationPlan: PratoMigrationPlan.self, configurations: configuration)
+    }
+
+    private static var schema: Schema {
+        Schema(versionedSchema: SchemaV2.self)
     }
 
     /// Container for the app. If the store on disk cannot open, the app still starts with

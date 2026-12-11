@@ -73,7 +73,7 @@ O CI não assina o app (`CODE_SIGNING_ALLOWED=NO`): nada abaixo é coberto por t
 
 ## 2026-12-10 — Fatia 2a / Tarefa 2a-04 (regras de decisão: sincronização e toast)
 
-- **Branch / PR:** `feat/health-sync-toast-policies` · PR #30
+- **Branch / PR:** `feat/health-sync-toast-policies` · PR #30 · CI verde · mergeado (squash)
 - **O que foi feito:**
   - `HealthSyncPolicy.afterUndoWindow(access:)`: autorizado → `write(subconjunto)`; negado/indisponível → `skip`; não determinado → `keepPending` (RN2: não pede na abertura).
   - `HealthSyncPolicy.retryPlan(pending:now:maxAge:)` com `RetryPlan` (`retry: [MealRecord]`, `abandon: [UUID]`): idade contada desde que a refeição ficou pendente (`changedAt`), não desde a foto; exatamente 7 dias já abandona; mudança "no futuro" (relógio voltou) é tentada de novo.
@@ -88,3 +88,22 @@ O CI não assina o app (`CODE_SIGNING_ALLOWED=NO`): nada abaixo é coberto por t
   - `retryPlan` recebe `[HealthSyncedMeal]` e devolve `RetryPlan` (struct) em vez de tuplas: o coordenador precisa da refeição inteira para montar a entrada do Saúde.
 - **Débitos criados:** nenhum.
 - **Pendências:** próxima: 2a-05 (`SchemaV2` + ledger).
+
+## 2026-12-10 — Fatia 2a / Tarefa 2a-05 (`SchemaV2`, migração e ledger)
+
+- **Branch / PR:** `feat/schema-v2-health-sync-ledger` · PR #31
+- **O que foi feito:**
+  - `SchemaV2` (2.0.0): cópia da V1 com dois atributos opcionais em `MealEntity` (`healthSyncRaw: String?`, `healthSyncChangedAt: Date?`); `MealItemEntity` idêntica. `PratoMigrationPlan` com `[SchemaV1, SchemaV2]` e um estágio `.lightweight(V1 → V2)`. Os `typealias` `MealEntity`/`MealItemEntity` passam a apontar para a V2.
+  - `PersistenceController` abre o store com a V2 + plano; novo `makeContainer(url:)` (store num arquivo dado, usado pelo teste de migração).
+  - `SwiftDataMealRepository` implementa `HealthSyncLedger`: `healthSync(for:)` (`nil` = refeição não existe; `nil` no campo = `skipped`), `setHealthSync(_:for:at:)` (refeição inexistente: nada acontece), `meals(withHealthSync:)` (só estados explícitos, mais antiga mudança primeiro). Salvar de novo a refeição mantém o estado; apagar apaga o estado junto. Erros viram `AppError.storageFailed`, como no resto do repositório.
+- **Arquivos alterados:** `App/Sources/Services/Persistence/SchemaV2.swift` (novo), `SchemaV1.swift` (só saíram os `typealias` e o plano, que foram para a V2), `PersistenceController.swift`, `SwiftDataMealRepository.swift`; `AppTests/Persistence/SchemaMigrationTests.swift`, `HealthSyncLedgerTests.swift`, `SwiftDataMealRepositoryTests.swift`.
+- **Testes adicionados (critério coberto):**
+  - `SchemaMigrationTests` (2): store **em disco** (pasta temporária) criado só com a V1, uma refeição com 2 itens e miniatura, reaberto com V2 + plano → refeição, itens e miniatura intactos e estado lido como `skipped` (`healthSyncRaw == nil`) — base automática de B1; forma do plano (1.0.0 → 2.0.0, 1 estágio).
+  - `HealthSyncLedgerTests` (7): ida e volta do estado; refeição salva sem estado = `skipped`; id inexistente = `nil` e `set` sem efeito; `meals(withHealthSync:)` ordenado pela mudança e filtrado pelo estado; `skipped` só explícito (refeições da 1a ficam de fora, pergunta em aberto 2); salvar de novo mantém o estado; apagar apaga o estado.
+  - `SwiftDataMealRepositoryTests`: teste de versão atualizado (V1 = 1.0.0, V2 = 2.0.0 com 2 modelos). Os 11 testes existentes seguem verdes.
+- **Resultado do build/testes:** `xcodebuild test -scheme Prato-Dev` (iPhone 17, simulador, `CODE_SIGNING_ALLOWED=NO`): `TEST SUCCEEDED`, 176 testes em 34 suítes. `swiftlint lint --strict`: sem violações.
+- **Desvios do plano de arquitetura:**
+  - `SchemaV1.swift` mudou um pouco: os `typealias` e o `PratoMigrationPlan` saíram de lá para o `SchemaV2.swift` (as classes da V1 continuam idênticas).
+  - `meals(withHealthSync: .skipped)` não lista refeições da 1a (`nil`): é o default da pergunta em aberto 2 (refeições da 1a nunca vão ao Saúde), e evita que a 2c complete refeições antigas.
+- **Débitos criados:** nenhum novo (a janela entre `save` e `pending` já estava aceita na arquitetura).
+- **Pendências:** B1 (migração real em aparelho com dados da 1a). Próxima: 2a-06.

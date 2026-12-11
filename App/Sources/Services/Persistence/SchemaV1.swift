@@ -78,17 +78,3 @@ enum SchemaV1: VersionedSchema {
         }
     }
 }
-
-typealias MealEntity = SchemaV1.MealEntity
-typealias MealItemEntity = SchemaV1.MealItemEntity
-
-/// Migrations between schema versions. Empty until `SchemaV2` (slice 2).
-enum PratoMigrationPlan: SchemaMigrationPlan {
-    static var schemas: [any VersionedSchema.Type] {
-        [SchemaV1.self]
-    }
-
-    static var stages: [MigrationStage] {
-        []
-    }
-}

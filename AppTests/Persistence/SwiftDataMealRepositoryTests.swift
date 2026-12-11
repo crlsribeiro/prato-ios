@@ -146,10 +146,11 @@ struct SwiftDataMealRepositoryTests {
         #expect(stored.items.first?.portion == .normal)
     }
 
-    @Test("The store starts at schema version 1.0.0 with meals and items")
+    @Test("The store runs on schema version 2.0.0 (slice 2); version 1.0.0 stays for the migration")
     func schemaVersion() {
         #expect(SchemaV1.versionIdentifier == Schema.Version(1, 0, 0))
-        #expect(SchemaV1.models.count == 2)
+        #expect(SchemaV2.versionIdentifier == Schema.Version(2, 0, 0))
+        #expect(SchemaV2.models.count == 2)
     }
 
     // MARK: Helpers
