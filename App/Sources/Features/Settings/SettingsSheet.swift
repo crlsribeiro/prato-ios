@@ -29,6 +29,8 @@ struct SettingsSheet: View {
                     DiagnosticsSection(diagnostics: health.diagnostics())
                 }
             }
+            // The 2c notice shows here while Settings covers the root screen.
+            .healthBackfillNotice(health, hostedBySettings: true)
             .navigationTitle(Text("settings.title"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -38,6 +40,8 @@ struct SettingsSheet: View {
             }
         }
         .presentationDragIndicator(.visible)
+        .onAppear { health?.isSettingsOpen = true }
+        .onDisappear { health?.isSettingsOpen = false }
         .preferredColorScheme(.dark)
     }
 }

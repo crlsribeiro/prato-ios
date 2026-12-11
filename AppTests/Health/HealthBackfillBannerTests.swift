@@ -58,8 +58,6 @@ struct HealthBackfillBannerTests {
     @Test("Portuguese texts follow the design, singular and plural", arguments: [
         ("health.backfill.title %lld", 1, "Mandei sua refeição desta semana para o Apple Saúde."),
         ("health.backfill.title %lld", 5, "Mandei suas 5 refeições desta semana para o Apple Saúde."),
-        ("health.backfill.body %lld", 1, "Com o horário da foto."),
-        ("health.backfill.body %lld", 5, "Com o horário de cada foto."),
         ("health.backfill.a11y %lld", 1, "Mandei sua refeição desta semana para o Apple Saúde, com o horário da foto."),
         (
             "health.backfill.a11y %lld", 5,
@@ -72,6 +70,18 @@ struct HealthBackfillBannerTests {
         let format = bundle.localizedString(forKey: key, value: nil, table: "Localizable")
 
         #expect(String(format: format, locale: Locale(identifier: "pt_BR"), count) == expected)
+    }
+
+    @Test("The second line has no number: one key for one meal, another for more (Xcode plural rule)", arguments: [
+        (1, "health.backfill.body.one", "Com o horário da foto."),
+        (5, "health.backfill.body.many", "Com o horário de cada foto.")
+    ])
+    func bodyText(count: Int, key: String, expected: String) throws {
+        let path = try #require(Bundle.main.path(forResource: "pt-BR", ofType: "lproj"))
+        let bundle = try #require(Bundle(path: path))
+
+        #expect(HealthBackfillBannerModel(notice: try notice(count: count)).bodyKey == key)
+        #expect(bundle.localizedString(forKey: key, value: nil, table: "Localizable") == expected)
     }
 
     private func notice(count: Int) throws -> HealthBackfillNotice {
