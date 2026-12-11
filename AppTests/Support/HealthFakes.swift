@@ -23,6 +23,8 @@ final class FakeHealthStore: HealthStore {
     /// What the system sheet answers.
     var accessAfterRequest: HealthAccess
     var saveError: HealthStoreError?
+    /// Meals whose save fails with `.failed` (partial errors).
+    var failingMealIDs: Set<UUID> = []
     var deleteError: HealthStoreError?
     /// Runs inside `save`, before it returns (for "delete while writing").
     var onSave: (() -> Void)?
@@ -57,6 +59,7 @@ final class FakeHealthStore: HealthStore {
         saveCalls.append(SaveCall(entry: entry, nutrients: nutrients, version: version))
         onSave?()
         if let saveError { throw saveError }
+        if failingMealIDs.contains(entry.id) { throw .failed }
         if let existing = meals[entry.id], existing.version >= version { return }
         meals[entry.id] = StoredMeal(entry: entry, nutrients: nutrients, version: version)
     }
@@ -87,6 +90,11 @@ final class HealthTestRig {
     let preferences: HealthSyncPreferences
     /// Saturday, 12 Dec 2026, 12:47:30 in São Paulo.
     let clock = TestClock(Date(timeIntervalSince1970: 1_797_090_450))
+    let calendar: Calendar = {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(identifier: "America/Sao_Paulo") ?? .gmt
+        return calendar
+    }()
 
     init(access: HealthAccess = .authorized(Set(HealthNutrient.allCases)), afterRequest: HealthAccess? = nil) {
         store = FakeHealthStore(access: access, afterRequest: afterRequest)
@@ -100,7 +108,8 @@ final class HealthTestRig {
             ledger: repository,
             preferences: preferences,
             foodNames: { ids in ids.map { HealthTestRig.names[$0] ?? $0.rawValue } },
-            now: { clock.now }
+            now: { clock.now },
+            calendar: calendar
         )
     }
 
@@ -124,6 +133,16 @@ final class HealthTestRig {
             ],
             catalogVersion: "test"
         )
+    }
+
+    /// A meal saved while Apple Health was off (`skipped`), with the photo `days` before now.
+    func skippedMeal(daysAgo days: Double, thumbnail: Data? = nil) throws -> MealRecord {
+        var meal = lunch()
+        meal.takenAt = clock.now.addingTimeInterval(-days * 24 * 60 * 60)
+        meal.thumbnailJPEG = thumbnail
+        try repository.save(meal)
+        try repository.setHealthSync(.skipped, for: meal.id, at: meal.takenAt)
+        return meal
     }
 
     /// Saves the meal like the plate screen does, then tells the coordinator.

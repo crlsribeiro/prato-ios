@@ -14,6 +14,8 @@ struct LocalizationCatalogTests {
     private struct Entry {
         let key: String
         let values: [String: String]
+        /// Plural forms ("one", "other"...) by language; empty for plain entries.
+        let pluralForms: [String: Set<String>]
     }
 
     private static func entries(of catalog: String) throws -> [Entry] {
@@ -22,14 +24,30 @@ struct LocalizationCatalogTests {
         let strings = try #require(root["strings"] as? [String: [String: Any]])
         return strings.map { key, entry in
             let localizations = entry["localizations"] as? [String: [String: Any]] ?? [:]
+            // Plural entries are checked by their "other" form (the one with the number).
             let values = localizations.compactMapValues { localization -> String? in
-                guard let unit = localization["stringUnit"] as? [String: Any],
-                      unit["state"] as? String == "translated"
-                else { return nil }
-                return unit["value"] as? String
+                translated(localization) ?? translated(plurals(of: localization)["other"])
             }
-            return Entry(key: key, values: values)
+            let pluralForms = localizations.mapValues(translatedPluralForms).filter { !$0.value.isEmpty }
+            return Entry(key: key, values: values, pluralForms: pluralForms)
         }
+    }
+
+    private static func translated(_ localization: Any?) -> String? {
+        guard let unit = (localization as? [String: Any])?["stringUnit"] as? [String: Any],
+              unit["state"] as? String == "translated"
+        else { return nil }
+        return unit["value"] as? String
+    }
+
+    private static func translatedPluralForms(of localization: [String: Any]) -> Set<String> {
+        let forms = plurals(of: localization)
+        return Set(forms.keys.filter { translated(forms[$0]) != nil })
+    }
+
+    private static func plurals(of localization: [String: Any]) -> [String: Any] {
+        let variations = localization["variations"] as? [String: Any]
+        return variations?["plural"] as? [String: Any] ?? [:]
     }
 
     /// "%1$lld", "%@", "%lld"... without positions, so "%1$lld e %2$lld" matches "%lld and %lld".
@@ -59,6 +77,16 @@ struct LocalizationCatalogTests {
             let english = Self.placeholders(in: entry.values["en"] ?? "")
             let portuguese = Self.placeholders(in: entry.values["pt-BR"] ?? "")
             #expect(english == portuguese, "\(entry.key) placeholders differ")
+        }
+    }
+
+    @Test("Plural entries have the one and other forms in en and pt-BR")
+    func pluralForms() throws {
+        for entry in try Self.entries(of: "Localizable.xcstrings") where !entry.pluralForms.isEmpty {
+            for language in ["en", "pt-BR"] {
+                let forms = entry.pluralForms[language] ?? []
+                #expect(forms.isSuperset(of: ["one", "other"]), "\(entry.key) misses a \(language) plural form")
+            }
         }
     }
 
