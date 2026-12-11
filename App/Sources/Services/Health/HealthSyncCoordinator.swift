@@ -159,10 +159,34 @@ final class HealthSyncCoordinator {
         backfillNotice = nil
     }
 
+    // MARK: Settings (2b)
+
+    /// The "Apple Saúde" row in Settings, read now (never shows UI).
+    func settingsStatus() async -> HealthStatusModel {
+        let access = await store.access()
+        remember(access)
+        return HealthStatusModel(access: access, pendingCount: pendingCount())
+    }
+
+    /// "Ligar Apple Saúde" in Settings: the system sheet only if never answered (RN2, RN3).
+    /// Turned on, meals left pending (app closed with the sheet open) go right away.
+    func turnOnFromSettings() async -> HealthStatusModel {
+        if await store.access() == .notDetermined {
+            _ = await requestPermission()
+            if lastAccess?.writableNutrients.isEmpty == false {
+                await appBecameActive()
+            }
+        }
+        return await settingsStatus()
+    }
+
     /// Numbers for the Diagnostics section (Dev and QA only, RN19).
     func diagnostics() -> HealthDiagnostics {
-        let pending = (try? ledger.meals(withHealthSync: .pending).count) ?? 0
-        return HealthDiagnostics(counters: preferences.counters, pendingNow: pending)
+        HealthDiagnostics(counters: preferences.counters, pendingNow: pendingCount())
+    }
+
+    private func pendingCount() -> Int {
+        (try? ledger.meals(withHealthSync: .pending).count) ?? 0
     }
 
     // MARK: Delete

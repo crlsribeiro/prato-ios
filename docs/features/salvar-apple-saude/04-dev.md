@@ -24,6 +24,8 @@ Mesmas condições (build Dev, flag ligada). Nenhum item validado ainda.
 - [ ] **C1.** Negar no sheet, salvar 2 ou 3 refeições, ligar o Prato em Ajustes do iPhone > Privacidade e Segurança > Saúde e voltar: o aviso "Mandei suas N refeições…" aparece uma vez, as refeições aparecem no app Saúde com o horário de cada foto e "Completadas ao religar" no Diagnóstico mostra N.
 - [ ] **C2.** Animação do aviso (miniaturas entrando no coração, bounce, número rolando, haptic `.success`), com Reduce Motion (só fade) e com VoiceOver (anúncio uma vez, não some sozinho, fecha com "OK" ou com o gesto de escape).
 - [ ] **C3.** Voltar dos Ajustes do iPhone com Ajustes do Prato aberto: o aviso aparece dentro do sheet e não fica duplicado atrás dele.
+- [ ] **C4.** Ajustes do Prato nos estados reais: instalação nova ("Desligado" + "Ligar Apple Saúde" abre o sheet do sistema uma vez), negado ("Desligado" + "Abrir Ajustes do iPhone"), ligado em parte, ligado. Voltar dos Ajustes do iPhone com o sheet aberto atualiza o status sem fechar e abrir.
+- [ ] **C5.** VoiceOver em Ajustes: a linha é lida como "Apple Saúde, Desligado", seguida do rodapé; o botão tem a dica "Abre os Ajustes do iPhone.".
 
 ## 2026-12-10 — Fatia 2a / Tarefa 2a-01 (domínio e portas do Saúde no Core)
 
@@ -240,7 +242,7 @@ Mesmas condições (build Dev, flag ligada). Nenhum item validado ainda.
 
 ## 2026-12-10 — Fatia 2c / Tarefa 2c-02 (completar a semana ao voltar + aviso "Mandei suas N refeições")
 
-- **Branch / PR:** `feat/health-backfill-on-return` · PR #38
+- **Branch / PR:** `feat/health-backfill-on-return` · PR #38 · CI verde · mergeado (squash)
 - **O que foi feito:**
   - Coordenador: todo acesso lido (confirmar, sheet, fim da janela, abertura) passa por `remember(_:)`, que guarda o último acesso em `health.lastKnownAccess` e, se a regra `HealthBackfillPolicy.shouldBackfill` vir negado → ligado, marca `health.backfillDue` (persistido: se um salvamento perceber a mudança antes, a abertura seguinte ainda completa). `appBecameActive()` repete as pendentes como antes e, com `backfillDue` e escrita liberada, grava em série as `skipped` da semana (nunca as em voo), com versão nova (RN10/H4) e só os tipos liberados (H3). Cada sucesso vira `synced` e soma em "Completadas ao religar"; cada falha vira `pending` e segue a RN11 em silêncio. Com pelo menos 1 sucesso, publica `backfillNotice` (refeições enviadas, foto mais recente primeiro); com 0, nada aparece. `dismissBackfillNotice()` fecha; o mesmo religamento não avisa de novo.
   - `HealthBackfillBanner` (novo, `Features/Health/`): cartão de vidro com até 5 miniaturas em leque (a 5ª vira "+N" quando há mais), `heart.fill` em `healthHeart` com bounce a cada miniatura que entra nele, número do título rolando com `numericText`, haptic `.success` no fim, "OK", arrastar para cima ou gesto de escape fecham. Some em 6 s, menos com VoiceOver (anúncio uma vez, rótulo único "…, com o horário de cada foto.", miniaturas ocultas). Reduce Motion: sem voo, sem bounce, número final direto, fade de 0,2 s. Tamanhos de acessibilidade: sem miniaturas, texto sem truncar. `HealthBackfillBannerModel` guarda a parte testável (miniaturas, "+N", número que rola, textos, 6 s).
@@ -262,4 +264,31 @@ Mesmas condições (build Dev, flag ligada). Nenhum item validado ainda.
   - Ordem do aviso: foto mais recente primeiro (as miniaturas mais reconhecíveis ficam visíveis quando há mais de 5).
 - **Débitos criados:** a animação (miniaturas entrando no coração, bounce, haptic) só foi vista em `#Preview`; conferir em aparelho (C2).
 - **Pendências:** C1–C3 do checklist em aparelho. Fatia 2c completa no código; próxima: 2b-01.
+
+## 2026-12-10 — Fatia 2b / Tarefa 2b-01 (status do Saúde em Ajustes)
+
+- **Branch / PR:** `feat/health-status-in-settings` · PR #39 · CI verde · mergeado (squash)
+- **O que foi feito:**
+  - `HealthStatus` (Ligado, Ligado em parte, Desligado, Ainda não pedido, Não disponível) e `HealthStatusModel` (ícone, tinta, status, rodapé, botão e linha de pendentes), puros e testados.
+  - `HealthStatusSection` em Ajustes, entre "Falar resultado" e "Sobre os valores", só com a flag ligada (RN1): linha única para o VoiceOver ("Apple Saúde, Desligado"), "Ligado" em `accent`, coração rosa só quando algo vai ao Saúde (o estado nunca é só cor: ícone `heart.fill` / `heart` / `heart.slash` + texto); "Abrir Ajustes do iPhone" (negado e parcial, com dica do VoiceOver) e "Ligar Apple Saúde" (não determinado, desabilitado enquanto o sheet está aberto); rodapé por estado + "N refeições esperando para ir ao Apple Saúde." quando há pendentes; skeleton enquanto o status é lido. O status é relido ao abrir Ajustes e quando o app volta a ficar ativo (voltando dos Ajustes do iPhone).
+  - Coordenador: `settingsStatus()` (lê o acesso sem UI, passa pelo `remember` da 2c e conta pendentes) e `turnOnFromSettings()` (sheet do sistema só se nunca respondido, RN2/RN3; contadores de concedida/negada; ligou → grava na hora as pendentes, como uma abertura).
+  - `HealthStatusContent` separado do estado, para os `#Preview` dos 5 estados + "com pendentes", "carregando" e Dynamic Type XXXL.
+  - String Catalog (en + pt-BR): `settings.health`, `.on`, `.partial`, `.off`, `.unavailable`, `.onFooter`, `.partialFooter`, `.offFooter`, `.notAskedFooter`, `.unavailableBody`, `.openSettings`, `.openSettings.hint`, `.turnOn` e `settings.health.pending %lld` (plural).
+- **Arquivos alterados:** `App/Sources/Features/Settings/HealthStatusSection.swift` (novo), `SettingsSheet.swift`; `App/Sources/Services/Health/HealthSyncCoordinator.swift`; `App/Resources/Localizable.xcstrings`; `AppTests/Settings/HealthStatusSectionTests.swift` (novo); este documento.
+- **Testes adicionados (critério coberto):** `HealthStatusSectionTests` (12 testes, 36 casos): tabela dos 5 estados (ícone, status, rodapé, botão); cores só com o Saúde ligado; linha de pendentes só quando ligado; **"Status em Ajustes"** (negado → "Desligado" + "Abrir Ajustes do iPhone", tag `acceptance`); pendentes contados na hora; "Ligar Apple Saúde" pede uma vez só (2º toque não pede, RN3) e conta a concedida; ligou em Ajustes → pendente gravada na hora; negou no sheet de Ajustes → "Desligado", contado, sem novo pedido; já respondido/indisponível nunca abre o sheet; **"Flag desligada"** (seção não existe, tag `acceptance`); textos pt-BR do design (13 chaves) e plural de pendentes (1 e 3).
+- **Resultado do build/testes:** `xcodebuild test -scheme Prato-Dev` (iPhone 17, simulador, `CODE_SIGNING_ALLOWED=NO`): `TEST SUCCEEDED`, 263 testes em 45 suítes. `swiftlint lint --strict`: sem violações.
+- **Desvios do plano de arquitetura e do design:**
+  - O coordenador expõe `settingsStatus()` / `turnOnFromSettings()` (devolvem o modelo da seção) em vez de propriedades `access` e `pendingCount`: a leitura do status é `async` e não pode ser uma propriedade observável sem um carregamento à parte.
+  - "Ligar Apple Saúde" que termina em "ligado" roda a rotina da abertura logo em seguida (grava pendentes deixadas com o sheet aberto). A arquitetura só previa isso no próximo "Confirmar".
+  - A linha de pendentes também aparece em "Ligado em parte" (o design só mostra em "Ligado"): as refeições esperam do mesmo jeito.
+  - Chave nova `settings.health.openSettings.hint` (dica do VoiceOver descrita no design sem chave).
+  - O skeleton fica até o status chegar (sem o corte fixo de 300 ms): a leitura é local, rápida e não falha (o HealthKit devolve o status de escrita sem erro), então não há estado de erro.
+- **Débitos criados:** nenhum.
+- **Pendências:** C4 e C5 em aparelho.
+
+### Estado das fatias 2c e 2b ao fim da 2b-01
+
+- Tarefas 2c-01, 2c-02 e 2b-01 entregues (PRs #37, #38 e #39, squash em `develop`). Com a 2a (PRs #27 a #36), todo o código da fatia 2 está em `develop`.
+- `healthKitSync`: ligada só em Dev; **desligada em QA e Prod** (sem mudança).
+- Checklist em aparelho: A1–A7, B1 e C1–C5 ainda não validados. Ligar a flag em QA depende deles.
 
