@@ -909,6 +909,132 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Gravações ok" } }
       }
     },
+    "settings.health" : {
+      "comment" : "Settings, Apple Health section (slice 2b). Row title: the name of the Apple app.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Apple Health" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Apple Saúde" } }
+      }
+    },
+    "settings.health.notAskedFooter" : {
+      "comment" : "Settings, Apple Health section (slice 2b). Footer when the user was never asked.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Prato asks for access when you save your first meal." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "O Prato pede acesso quando você salvar a primeira refeição." } }
+      }
+    },
+    "settings.health.off" : {
+      "comment" : "Settings, Apple Health section (slice 2b). Status: off (denied or never asked).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Off" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Desligado" } }
+      }
+    },
+    "settings.health.offFooter" : {
+      "comment" : "Settings, Apple Health section (slice 2b). Footer when denied. No public URL opens the Health permissions, so the path is spelled out.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "To turn it on: iPhone Settings > Privacy & Security > Health > Prato. What was already saved stays in Apple Health." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Para ligar: Ajustes do iPhone > Privacidade e Segurança > Saúde > Prato. O que já foi gravado continua no Apple Saúde." } }
+      }
+    },
+    "settings.health.on" : {
+      "comment" : "Settings, Apple Health section (slice 2b). Status: on.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "On" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Ligado" } }
+      }
+    },
+    "settings.health.onFooter" : {
+      "comment" : "Settings, Apple Health section (slice 2b). Footer when on.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Prato saves calories, protein, carbs and fat of each meal to Apple Health, 5 seconds after you confirm." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "O Prato grava calorias, proteína, carboidratos e gordura de cada refeição, 5 segundos depois de você confirmar." } }
+      }
+    },
+    "settings.health.openSettings" : {
+      "comment" : "Settings, Apple Health section (slice 2b). Button that opens the iPhone Settings.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Open iPhone Settings" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Abrir Ajustes do iPhone" } }
+      }
+    },
+    "settings.health.openSettings.hint" : {
+      "comment" : "Settings, Apple Health section (slice 2b). VoiceOver hint of the Open iPhone Settings button.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Opens the iPhone Settings." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Abre os Ajustes do iPhone." } }
+      }
+    },
+    "settings.health.partial" : {
+      "comment" : "Settings, Apple Health section (slice 2b). Status: only some of the four items are on.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Partly on" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Ligado em parte" } }
+      }
+    },
+    "settings.health.partialFooter" : {
+      "comment" : "Settings, Apple Health section (slice 2b). Footer when only some items are on.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Only some items are on. To send everything, turn on all 4 in iPhone Settings > Privacy & Security > Health > Prato." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Só alguns itens estão ligados. Para mandar tudo, ligue os 4 em Ajustes do iPhone > Privacidade e Segurança > Saúde > Prato." } }
+      }
+    },
+    "settings.health.pending %lld" : {
+      "comment" : "Settings, Apple Health section (slice 2b). Extra footer line while meals wait to be saved. %lld is the number of meals.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : { "stringUnit" : { "state" : "translated", "value" : "%lld meal waiting to go to Apple Health." } },
+              "other" : { "stringUnit" : { "state" : "translated", "value" : "%lld meals waiting to go to Apple Health." } }
+            }
+          }
+        },
+        "pt-BR" : {
+          "variations" : {
+            "plural" : {
+              "one" : { "stringUnit" : { "state" : "translated", "value" : "%lld refeição esperando para ir ao Apple Saúde." } },
+              "other" : { "stringUnit" : { "state" : "translated", "value" : "%lld refeições esperando para ir ao Apple Saúde." } }
+            }
+          }
+        }
+      }
+    },
+    "settings.health.turnOn" : {
+      "comment" : "Settings, Apple Health section (slice 2b). Button that shows the Apple Health system sheet when the user was never asked.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Turn on Apple Health" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Ligar Apple Saúde" } }
+      }
+    },
+    "settings.health.unavailable" : {
+      "comment" : "Settings, Apple Health section (slice 2b). Status: Apple Health is not available on this iPhone.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Not available" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Não disponível" } }
+      }
+    },
+    "settings.health.unavailableBody" : {
+      "comment" : "Settings, Apple Health section (slice 2b). Footer when Apple Health is not available.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Apple Health is not available on this iPhone." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "O Apple Saúde não está disponível neste iPhone." } }
+      }
+    },
     "settings.speak" : {
       "comment" : "Toggle that turns the spoken result on or off.",
       "extractionState" : "manual",

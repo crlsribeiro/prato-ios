@@ -1,8 +1,8 @@
 import DesignSystem
 import SwiftUI
 
-/// Settings: "Speak result", where the numbers come from and, in Dev/QA with Apple Health on,
-/// the Diagnostics counters (RN19). The Apple Health status section is slice 2b.
+/// Settings: "Speak result", the Apple Health status (flag on, slice 2b), where the numbers come from
+/// and, in Dev/QA with Apple Health on, the Diagnostics counters (RN19).
 struct SettingsSheet: View {
     let catalogVersion: String
     var health: HealthSyncCoordinator?
@@ -19,6 +19,9 @@ struct SettingsSheet: View {
                         .tint(PratoColor.accent)
                 } footer: {
                     Text("settings.speak.footer")
+                }
+                if let health, HealthStatusSection.isVisible(health: health) {
+                    HealthStatusSection(health: health)
                 }
                 Section {
                     Text("settings.about \(catalogVersion)")
