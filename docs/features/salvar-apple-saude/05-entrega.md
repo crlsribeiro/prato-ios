@@ -249,4 +249,4 @@ Data: ____ · Participantes: ____ · Fatia: 2 (2a, 2c, 2b)
 
 ## Registro
 
-- 2026-12-13 — Pilar 5, plano de entrega da fatia 2. Branch `docs/salvar-apple-saude-entrega`. PR de promoção `develop → qa`: **não aberto** (aguarda os checklists em aparelho da 1a e da fatia 2 e os passos manuais do portal).
+- 2026-12-13 — Pilar 5, plano de entrega da fatia 2. Branch `docs/salvar-apple-saude-entrega` · [PR #41](https://github.com/crlsribeiro/prato-ios/pull/41) (squash em `develop` com CI verde). PR de promoção `develop → qa`: **não aberto** (aguarda os checklists em aparelho da 1a e da fatia 2 e os passos manuais do portal).
