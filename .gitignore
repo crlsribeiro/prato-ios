@@ -54,3 +54,6 @@ App/Prato.entitlements
 
 # Personal signing settings
 Config/Local.xcconfig
+
+# Local review notes (never committed)
+docs/features/*/REVISAO.md
