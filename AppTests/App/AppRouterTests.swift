@@ -34,12 +34,17 @@ struct AppRouterTests {
     @Test("The Today pill shows today's total, or no number on an empty day")
     func pill() throws {
         let router = makeRouter()
-        #expect(router.todayKcal == nil)
+        #expect(router.todayTotal == nil)
 
         try day.repository.save(day.meal(at: day.clock.now, kcal: 588))
         router.refreshPill()
 
-        #expect(router.todayKcal == 590)
+        #expect(router.todayTotal == DayTotal(kcal: 590, isApproximate: false))
+
+        try day.repository.save(day.meal(at: day.clock.now, confidence: .photo, kcal: 641.3))
+        router.refreshPill()
+
+        #expect(router.todayTotal == DayTotal(kcal: 1_230, isApproximate: true))
     }
 
     @Test("A photo opens the plate screen; cancel goes back to the camera")
@@ -89,6 +94,6 @@ struct AppRouterTests {
         router.openCamera()
 
         #expect(router.screen == .camera)
-        #expect(router.todayKcal == 640)
+        #expect(router.todayTotal == DayTotal(kcal: 640, isApproximate: false))
     }
 }

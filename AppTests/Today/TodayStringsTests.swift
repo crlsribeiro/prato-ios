@@ -36,6 +36,19 @@ struct TodayStringsTests {
         #expect(bundle.localizedString(forKey: key, value: nil, table: "Localizable") == expected)
     }
 
+    @Test("A photo meal row reads the estimate before the range (RN10)")
+    func photoRowAccessibilityLabel() throws {
+        let path = try #require(Bundle.main.path(forResource: "pt-BR", ofType: "lproj"))
+        let bundle = try #require(Bundle(path: path))
+        let key = "today.meal.a11y.photo %@ %lld %lld"
+        let format = bundle.localizedString(forKey: key, value: nil, table: "Localizable")
+
+        #expect(
+            String(format: format, "20:15", 450, 830)
+                == "20:15, estimativa pela foto, entre 450 e 830 calorias."
+        )
+    }
+
     @Test("The VoiceOver undo announcement says how long the window lasts")
     func undoAnnouncement() throws {
         let path = try #require(Bundle.main.path(forResource: "pt-BR", ofType: "lproj"))

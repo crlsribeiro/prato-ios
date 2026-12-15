@@ -52,6 +52,24 @@ struct DaySummaryTests {
         #expect(DaySummary(meals: [weighed, photo]).includesEstimates)
     }
 
+    @Test(
+        "Total do dia com estimativa: almoço com peso 640 + jantar pela foto 450–830 dá ~1.280 kcal",
+        .tags(.acceptance)
+    )
+    func dayTotalWithPhotoEstimate() {
+        // Dado
+        let lunch = rig.meal(at: rig.date(day: 5, hour: 12), kcal: 640)
+        let dinner = rig.meal(at: rig.date(day: 5, hour: 20), confidence: .photo, kcal: 641.3, range: 448.91...833.69)
+
+        // Quando
+        let summary = DaySummary(meals: [lunch, dinner])
+
+        // Então
+        #expect(MealNumbers(dinner).kcalRange == 450...830)
+        #expect(summary.kcal == 1_280)
+        #expect(summary.includesEstimates)
+    }
+
     @Test("Day titles: today, yesterday, or the date")
     func titles() {
         let today = rig.date(day: 5, hour: 13)
