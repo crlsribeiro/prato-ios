@@ -176,11 +176,16 @@ struct PlateScreen: View {
             }
             .multilineTextAlignment(.center)
         case .idle, .loading, .empty:
-            Text(viewModel.phase == .choosing ? "plate.hint.chooseFoods" : "plate.hint.enterWeight")
+            Text(phaseHint)
                 .font(.subheadline)
                 .multilineTextAlignment(.center)
                 .foregroundStyle(PratoColor.textSecondary)
         }
+    }
+
+    private var phaseHint: LocalizedStringKey {
+        if viewModel.phase == .choosing { return "plate.hint.chooseFoods" }
+        return viewModel.estimateGoesFirst ? "plate.hint.estimateFirst" : "plate.hint.enterWeight"
     }
 
     private func resultDetails(_ result: PlateViewModel.Result) -> some View {

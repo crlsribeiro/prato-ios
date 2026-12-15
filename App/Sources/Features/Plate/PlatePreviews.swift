@@ -47,6 +47,29 @@ enum PlatePreviewFactory {
         return viewModel
     }
 
+    /// 3c: phase B after 3 photo-only meals; `firstTime` shows the habit note.
+    static func makeHabit(firstTime: Bool) -> PlateViewModel {
+        let catalog = (try? BundledFoodCatalog.load()) ?? BundledFoodCatalog(source: "", version: "", foods: [])
+        let defaults = UserDefaults(suiteName: "preview.habit") ?? .standard
+        let note = WeightHabitNoteStore(defaults: defaults)
+        note.noteShown = !firstTime
+        let viewModel = PlateViewModel(
+            photo: PlatePhoto(thumbnailJPEG: nil, takenAt: .now),
+            environment: PlateEnvironment(
+                catalog: catalog,
+                repository: PreviewMealRepository(latest: Array(repeating: .photo, count: 3)),
+                speech: SilentSpeechService(),
+                audioContext: StaticAudioContext(),
+                speakSetting: { true },
+                skipWeightEnabled: true,
+                weightHabit: note
+            )
+        )
+        viewModel.toggle("rice")
+        viewModel.toggle("beans-carioca")
+        return viewModel
+    }
+
     /// Catalog that "forgets" a food, to show the calculation error.
     private struct WithoutChicken: FoodCatalog {
         let base: BundledFoodCatalog
@@ -62,10 +85,26 @@ enum PlatePreviewFactory {
 
 @MainActor
 final class PreviewMealRepository: MealRepository {
+    /// Confidences of the latest meals, newest first (habit previews).
+    private let latest: [Confidence]
+
+    init(latest: [Confidence] = []) {
+        self.latest = latest
+    }
+
     func save(_ meal: MealRecord) throws {}
     func delete(id: UUID) throws {}
     func meals(in interval: DateInterval) throws -> [MealRecord] { [] }
-    func latestMeals(limit: Int) throws -> [MealRecord] { [] }
+
+    func latestMeals(limit: Int) throws -> [MealRecord] {
+        latest.prefix(limit).map { confidence in
+            MealRecord(
+                id: UUID(), takenAt: .now, confidence: confidence, weighedGrams: nil,
+                kcal: 640, kcalLow: 448, kcalHigh: 832, protein: 38, carbs: 72, fat: 21,
+                items: [], catalogVersion: "preview"
+            )
+        }
+    }
 }
 
 #Preview("A: choose foods") {
@@ -91,6 +130,14 @@ final class PreviewMealRepository: MealRepository {
         onSaved: { _ in }
     )
     .dynamicTypeSize(.accessibility3)
+}
+
+#Preview("B: habit, first inversion (3c)") {
+    PlateScreen(viewModel: PlatePreviewFactory.makeHabit(firstTime: true), onCancel: {}, onSaved: { _ in })
+}
+
+#Preview("B: habit (3c)") {
+    PlateScreen(viewModel: PlatePreviewFactory.makeHabit(firstTime: false), onCancel: {}, onSaved: { _ in })
 }
 
 #Preview("C: with real weight") {

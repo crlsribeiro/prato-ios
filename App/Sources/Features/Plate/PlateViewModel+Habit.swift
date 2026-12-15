@@ -31,6 +31,11 @@ extension PlateViewModel {
         return HabitStart(prompt: .estimateFirst, showsNote: showsNote)
     }
 
+    /// Phase B with the habit: "Ver estimativa" is the capsule and "Informar peso" the text.
+    var estimateGoesFirst: Bool {
+        canSkipWeight && weightPrompt == .estimateFirst
+    }
+
     /// The note goes away when any phase B button is used.
     func habitNoteSeen() {
         showsHabitNote = false

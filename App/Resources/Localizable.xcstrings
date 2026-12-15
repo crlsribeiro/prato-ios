@@ -717,6 +717,14 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Informar peso" } }
       }
     },
+    "plate.cta.seeEstimate" : {
+      "comment" : "Phase B main action when the user usually skips the weight (habit).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "See estimate" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Ver estimativa" } }
+      }
+    },
     "plate.cta.skipWeight" : {
       "comment" : "Phase B secondary text button: see the photo-only range without weight.",
       "extractionState" : "manual",
@@ -741,6 +749,14 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "No prato" } }
       }
     },
+    "plate.habit.note" : {
+      "comment" : "One-time note when the phase B order flips because the user keeps skipping the weight.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "I put the estimate first: you've been skipping the weight." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Deixei a estimativa na frente: você tem pulado o peso." } }
+      }
+    },
     "plate.hint.chooseFoods" : {
       "comment" : "Text under the empty ring in phase A.",
       "extractionState" : "manual",
@@ -755,6 +771,14 @@
       "localizations" : {
         "en" : { "stringUnit" : { "state" : "translated", "value" : "Enter the scale weight for a more accurate number." } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Informe o peso da balança para um número mais certo." } }
+      }
+    },
+    "plate.hint.estimateFirst" : {
+      "comment" : "Under the ring in phase B when the estimate goes first (habit).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Without a scale, I estimate from each food's portion." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Sem balança, eu estimo pela porção de cada alimento." } }
       }
     },
     "plate.kcal" : {
