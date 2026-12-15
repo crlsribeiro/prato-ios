@@ -637,6 +637,14 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Proteína" } }
       }
     },
+    "plate.a11y.addWeight.hint" : {
+      "comment" : "VoiceOver hint of Add weight.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Opens the scale weight for a more exact number." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Abre o peso da balança para um número mais certo." } }
+      }
+    },
     "plate.a11y.cancel" : {
       "comment" : "VoiceOver label of the close button on the plate screen.",
       "extractionState" : "manual",
@@ -845,6 +853,14 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "O que tem no prato?" } }
       }
     },
+    "plate.weight.add" : {
+      "comment" : "Link next to the photo estimate badge: open the scale weight (3b).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Add weight" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Adicionar peso" } }
+      }
+    },
     "plate.weight.enter" : {
       "comment" : "Weight row value when there is no weight yet.",
       "extractionState" : "manual",
@@ -931,6 +947,14 @@
       "localizations" : {
         "en" : { "stringUnit" : { "state" : "translated", "value" : "Diagnostics" } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Diagnóstico" } }
+      }
+    },
+    "settings.diagnostics.addWeightUsed" : {
+      "comment" : "Diagnostics row: times Add weight turned a photo range into a real weight.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Add weight used" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Adicionar peso usado" } }
       }
     },
     "settings.diagnostics.backfilled" : {

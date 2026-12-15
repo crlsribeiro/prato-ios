@@ -23,7 +23,17 @@ struct AppComposition {
         settings = SettingsInfo(
             catalogVersion: catalog.version,
             skipWeightEnabled: flags.skipWeight,
-            mealCounts: { try? repository.mealCounts() }
+            mealCounts: { try? repository.mealCounts() },
+            addWeightUsed: { plateCounters.addWeightUsed }
+        )
+        let plateEnvironment = PlateEnvironment(
+            catalog: catalog,
+            repository: repository,
+            speech: voice.speech,
+            audioContext: voice.audioContext,
+            speakSetting: { SpeechSettings.speakResult(in: .standard) },
+            skipWeightEnabled: flags.skipWeight,
+            addWeightUsed: { plateCounters.recordAddWeightUsed() }
         )
         router = AppRouter(
             camera: CameraViewModel(camera: cameraService),
@@ -38,20 +48,7 @@ struct AppComposition {
                 storageIsTemporary: store.isTemporary,
                 voiceOverRunning: { UIAccessibility.isVoiceOverRunning }
             ),
-            makePlate: { photo in
-                PlateViewModel(
-                    photo: photo,
-                    environment: PlateEnvironment(
-                        catalog: catalog,
-                        repository: repository,
-                        speech: voice.speech,
-                        audioContext: voice.audioContext,
-                        speakSetting: { SpeechSettings.speakResult(in: .standard) },
-                        skipWeightEnabled: flags.skipWeight,
-                        addWeightUsed: { plateCounters.recordAddWeightUsed() }
-                    )
-                )
-            }
+            makePlate: { photo in PlateViewModel(photo: photo, environment: plateEnvironment) }
         )
     }
 

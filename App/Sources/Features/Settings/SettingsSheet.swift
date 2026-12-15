@@ -8,6 +8,8 @@ struct SettingsInfo {
     var skipWeightEnabled = false
     /// Meals by confidence for Diagnostics; `nil` when unavailable.
     var mealCounts: @MainActor () -> MealCounts? = { nil }
+    /// Times "Add weight" was used (3b, Diagnostics).
+    var addWeightUsed: @MainActor () -> Int = { 0 }
 }
 
 /// Settings: "Speak result", the Apple Health status (flag on, slice 2b), where the numbers come from
@@ -43,7 +45,8 @@ struct SettingsSheet: View {
                 if showsDiagnostics {
                     DiagnosticsSection(
                         health: health?.diagnostics(),
-                        meals: info.skipWeightEnabled ? info.mealCounts() : nil
+                        meals: info.skipWeightEnabled ? info.mealCounts() : nil,
+                        addWeightUsed: info.skipWeightEnabled ? info.addWeightUsed() : nil
                     )
                 }
             }
@@ -84,7 +87,8 @@ struct SettingsSheet: View {
         SettingsSheet(info: SettingsInfo(
             catalogVersion: "TACO-4-2011+prato-1",
             skipWeightEnabled: true,
-            mealCounts: { MealCounts(weighed: 12, photo: 5) }
+            mealCounts: { MealCounts(weighed: 12, photo: 5) },
+            addWeightUsed: { 2 }
         ))
     }
 }

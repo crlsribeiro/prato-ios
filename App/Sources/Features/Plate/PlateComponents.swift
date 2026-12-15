@@ -131,3 +131,40 @@ struct ReplayButton: View {
         .accessibilityValue(hasUnheardResult ? Text("speech.a11y.newResult") : Text(verbatim: ""))
     }
 }
+
+/// The confidence badge and, on a photo-only result, "Adicionar peso" next to it (3b, RN7).
+/// At accessibility sizes the link goes under the badge instead of truncating.
+struct PlateBadgeRow: View {
+    let confidence: Confidence
+    let canAddWeight: Bool
+    let onAddWeight: () -> Void
+
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    var body: some View {
+        ViewThatFits(in: .horizontal) {
+            HStack(spacing: 12) { content }
+            VStack(spacing: 4) { content }
+        }
+    }
+
+    @ViewBuilder
+    private var content: some View {
+        ConfidenceBadge(confidence == .weighed ? .weighed : .photo)
+            .id(confidence)
+            // The outlined badge turns into the filled one with a small spring.
+            .transition(reduceMotion ? .opacity : .scale(scale: 0.9).combined(with: .opacity))
+        if canAddWeight {
+            Button(action: onAddWeight) {
+                Label("plate.weight.add", systemImage: "scalemass")
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(PratoColor.accent)
+                    .frame(minHeight: 44)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityHint(Text("plate.a11y.addWeight.hint"))
+            .transition(.opacity)
+        }
+    }
+}

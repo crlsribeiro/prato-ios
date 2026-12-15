@@ -9,6 +9,8 @@ struct DiagnosticsSection: View {
     var health: HealthDiagnostics?
     /// `nil` with the `skipWeight` flag off.
     var meals: MealCounts?
+    /// 3b: "Adicionar peso usado"; `nil` with the `skipWeight` flag off.
+    var addWeightUsed: Int?
 
     static func isVisible(environment: AppEnvironment, healthEnabled: Bool, skipWeightEnabled: Bool = false) -> Bool {
         (healthEnabled || skipWeightEnabled) && environment != .prod
@@ -19,6 +21,9 @@ struct DiagnosticsSection: View {
             if let meals {
                 row("settings.diagnostics.weighedMeals", meals.weighed)
                 row("settings.diagnostics.photoMeals", meals.photo)
+            }
+            if let addWeightUsed {
+                row("settings.diagnostics.addWeightUsed", addWeightUsed)
             }
             if let health {
                 row("settings.diagnostics.granted", health.counters.granted)
