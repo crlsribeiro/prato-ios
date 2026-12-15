@@ -16,6 +16,7 @@ struct AppComposition {
         let catalog = Self.loadCatalog()
         let repository = SwiftDataMealRepository(context: store.container.mainContext)
         let voice = VoiceServices()
+        let flags = FeatureFlags.current
         let cameraService = CameraService()
         previewSession = cameraService.sessionHolder.session
         catalogVersion = catalog.version
@@ -24,7 +25,7 @@ struct AppComposition {
             today: TodayViewModel(
                 repository: repository,
                 health: Self.makeHealthCoordinator(
-                    enabled: FeatureFlags.current.healthKitSync,
+                    enabled: flags.healthKitSync,
                     ledger: repository,
                     defaults: .standard,
                     catalog: catalog
@@ -40,7 +41,8 @@ struct AppComposition {
                         repository: repository,
                         speech: voice.speech,
                         audioContext: voice.audioContext,
-                        speakSetting: { SpeechSettings.speakResult(in: .standard) }
+                        speakSetting: { SpeechSettings.speakResult(in: .standard) },
+                        skipWeightEnabled: flags.skipWeight
                     )
                 )
             }
