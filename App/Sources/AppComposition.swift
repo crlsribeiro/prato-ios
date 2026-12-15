@@ -33,7 +33,8 @@ struct AppComposition {
             audioContext: voice.audioContext,
             speakSetting: { SpeechSettings.speakResult(in: .standard) },
             skipWeightEnabled: flags.skipWeight,
-            addWeightUsed: { plateCounters.recordAddWeightUsed() }
+            addWeightUsed: { plateCounters.recordAddWeightUsed() },
+            weightHabit: WeightHabitNoteStore(defaults: .standard)
         )
         router = AppRouter(
             camera: CameraViewModel(camera: cameraService),

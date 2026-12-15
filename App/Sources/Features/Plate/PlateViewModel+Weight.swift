@@ -48,6 +48,7 @@ extension PlateViewModel {
     /// "Skip weight": the photo-only range, spoken like a new result (RN4, RN5).
     func skipWeight() {
         guard canSkipWeight else { return }
+        habitNoteSeen()
         skippedWeight = true
         recalculate()
     }

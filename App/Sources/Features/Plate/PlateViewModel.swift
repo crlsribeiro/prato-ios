@@ -40,6 +40,10 @@ final class PlateViewModel {
     private(set) var successCount = 0
     private(set) var savedMeal: MealRecord?
     var saveError: AppError?
+    /// 3c: order of the phase B actions, fixed when the plate opens.
+    let weightPrompt: WeightPrompt
+    /// 3c: "Deixei a estimativa na frente…", once per inversion.
+    var showsHabitNote: Bool
 
     let environment: PlateEnvironment
     private let calculator: NutritionCalculator
@@ -48,6 +52,9 @@ final class PlateViewModel {
         self.photo = photo
         self.environment = environment
         calculator = NutritionCalculator(catalog: environment.catalog)
+        let habit = Self.habitStart(environment: environment)
+        weightPrompt = habit.prompt
+        showsHabitNote = habit.showsNote
     }
 
     var phase: Phase {

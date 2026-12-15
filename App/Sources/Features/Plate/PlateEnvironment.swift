@@ -15,4 +15,6 @@ struct PlateEnvironment {
     var skipWeightEnabled = false
     /// 3b: "Add weight" closed a range into a real weight (Diagnostics counter).
     var addWeightUsed: () -> Void = {}
+    /// 3c: remembers the habit note; `nil` = no habit (tests and previews that do not need it).
+    var weightHabit: WeightHabitNoteStore?
 }
