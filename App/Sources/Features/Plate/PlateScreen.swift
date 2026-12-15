@@ -35,7 +35,8 @@ struct PlateScreen: View {
             ScrollView {
                 content
                     .padding(.horizontal, 20)
-                    .padding(.bottom, actionBarFloats ? 120 : 24)
+                    // Room for the floating bar; taller with "Skip weight" under the capsule.
+                    .padding(.bottom, actionBarFloats ? (viewModel.canSkipWeight ? 190 : 120) : 24)
             }
             if actionBarFloats {
                 actionBar
@@ -96,7 +97,7 @@ struct PlateScreen: View {
                         .tipBackground(PratoColor.surface)
                 }
             }
-            if viewModel.phase != .choosing {
+            if viewModel.showsWeightRow {
                 weightRow
             }
             foodsSection
@@ -240,35 +241,7 @@ struct PlateScreen: View {
     // MARK: Action bar
 
     private var actionBar: some View {
-        HStack(spacing: 10) {
-            if viewModel.state.value != nil {
-                ReplayButton(
-                    isSpeaking: viewModel.isSpeaking,
-                    hasUnheardResult: viewModel.hasUnheardResult
-                ) {
-                    silentTip.invalidate(reason: .actionPerformed)
-                    viewModel.replay()
-                }
-            }
-            primaryButton
-        }
-    }
-
-    @ViewBuilder
-    private var primaryButton: some View {
-        switch viewModel.phase {
-        case .choosing:
-            PrimaryActionButton("plate.cta.chooseFirst") {}
-                .disabled(true)
-        case .needsWeight:
-            PrimaryActionButton("plate.cta.enterWeight", systemImage: "scalemass") { showsWeightSheet = true }
-        case .result:
-            if viewModel.state.error != nil {
-                PrimaryActionButton("action.tryAgain", action: viewModel.retry)
-            } else {
-                PrimaryActionButton("plate.cta.confirm", action: viewModel.confirm)
-            }
-        }
+        PlateActionBar(viewModel: viewModel, silentTip: silentTip) { showsWeightSheet = true }
     }
 
     private var saveErrorIsShown: Binding<Bool> {

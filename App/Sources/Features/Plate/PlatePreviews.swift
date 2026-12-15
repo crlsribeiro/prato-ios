@@ -13,7 +13,7 @@ enum PlatePreviewFactory {
         case calculationError
     }
 
-    static func make(_ stage: Stage) -> PlateViewModel {
+    static func make(_ stage: Stage, skipWeightEnabled: Bool = false) -> PlateViewModel {
         let catalog = (try? BundledFoodCatalog.load()) ?? BundledFoodCatalog(source: "", version: "", foods: [])
         let usable: any FoodCatalog = stage == .calculationError ? WithoutChicken(base: catalog) : catalog
         let viewModel = PlateViewModel(
@@ -23,7 +23,8 @@ enum PlatePreviewFactory {
                 repository: PreviewMealRepository(),
                 speech: SilentSpeechService(),
                 audioContext: StaticAudioContext(),
-                speakSetting: { true }
+                speakSetting: { true },
+                skipWeightEnabled: skipWeightEnabled
             )
         )
         guard stage != .choosing else { return viewModel }
@@ -60,6 +61,23 @@ final class PreviewMealRepository: MealRepository {
 
 #Preview("B: needs weight") {
     PlateScreen(viewModel: PlatePreviewFactory.make(.needsWeight), onCancel: {}, onSaved: { _ in })
+}
+
+#Preview("B: skip weight (flag on)") {
+    PlateScreen(
+        viewModel: PlatePreviewFactory.make(.needsWeight, skipWeightEnabled: true),
+        onCancel: {},
+        onSaved: { _ in }
+    )
+}
+
+#Preview("B: skip weight · AX3") {
+    PlateScreen(
+        viewModel: PlatePreviewFactory.make(.needsWeight, skipWeightEnabled: true),
+        onCancel: {},
+        onSaved: { _ in }
+    )
+    .dynamicTypeSize(.accessibility3)
 }
 
 #Preview("C: with real weight") {

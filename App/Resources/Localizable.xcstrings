@@ -629,12 +629,28 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Cancelar" } }
       }
     },
+    "plate.a11y.enterWeight.hint" : {
+      "comment" : "VoiceOver hint of Enter weight.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Opens the scale weight." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Abre o peso da balança." } }
+      }
+    },
     "plate.a11y.photo" : {
       "comment" : "VoiceOver label of the plate photo thumbnail.",
       "extractionState" : "manual",
       "localizations" : {
         "en" : { "stringUnit" : { "state" : "translated", "value" : "Plate photo" } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Foto do prato" } }
+      }
+    },
+    "plate.a11y.skipWeight.hint" : {
+      "comment" : "VoiceOver hint of Skip weight.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Shows an estimated range, without weight." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Mostra uma faixa estimada, sem peso." } }
       }
     },
     "plate.calcError.body" : {
@@ -675,6 +691,14 @@
       "localizations" : {
         "en" : { "stringUnit" : { "state" : "translated", "value" : "Enter weight" } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Informar peso" } }
+      }
+    },
+    "plate.cta.skipWeight" : {
+      "comment" : "Phase B secondary text button: see the photo-only range without weight.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Skip weight" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Pular peso" } }
       }
     },
     "plate.foods.more" : {

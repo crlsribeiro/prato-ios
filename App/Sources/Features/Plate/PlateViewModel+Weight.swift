@@ -8,6 +8,16 @@ extension PlateViewModel {
         environment.skipWeightEnabled && phase == .needsWeight
     }
 
+    /// "Peso · Informar": with the flag, hidden in phase B (the capsule opens the sheet) and in the
+    /// photo-only result; it shows whenever there is a real weight.
+    var showsWeightRow: Bool {
+        switch phase {
+        case .choosing: false
+        case .needsWeight: !environment.skipWeightEnabled
+        case .result: weighedGrams != nil
+        }
+    }
+
     /// The photo-only result shows "How much of each" (design decision 3).
     var showsPortionSection: Bool {
         state.value?.estimate.confidence == .photo
