@@ -6,7 +6,7 @@
 
 **Status: NÃO PRONTO para QA.**
 
-Todo o código da fatia 3 está em `develop` (docs #43 a #45, código #46 a #57, último `5bffdda`), com 311 testes em 52 suítes no app, 108 no Core e 56 no DesignSystem. Os 12 cenários de aceite do PRD têm teste. Cada PR passou no CI; no push de `develop`, o job iOS do #56 foi cancelado por falta de runner (não é falha de código) e o do #57 estava em execução quando este documento foi escrito (conferir antes da promoção).
+Todo o código da fatia 3 está em `develop` (docs #43 a #45, código #46 a #57, último `5bffdda`), com 311 testes em 52 suítes no app, 108 no Core e 56 no DesignSystem. Os 12 cenários de aceite do PRD têm teste. Cada PR passou no CI, e o push de `develop` em `5bffdda` (#57) terminou verde em todos os jobs; o job iOS do push do #56 tinha sido cancelado por falta de runner (não é falha de código) e fica coberto pelo do #57.
 
 O que impede a promoção não é a fatia 3, é o que vem antes dela:
 
@@ -20,7 +20,7 @@ O PR `develop → qa` **não foi aberto**. Ele só será aberto com o [gate de p
 ## Checklist de prontidão (release readiness)
 
 - [x] **Critérios de aceite da fatia cobertos por teste.** Os 12 cenários do PRD têm teste com tag `acceptance`: "Pular o peso", "Flag desligada", "Sem alimentos", "Mudar a porção recalcula a faixa", "Remover todos os alimentos" e "Erro de cálculo" (`PlateSkipWeightTests`); "Adicionar peso depois da faixa" e "Peso inválido ao adicionar depois" (`PlateAddWeightTests`); "Confirmar refeição só foto com Saúde autorizado" e "Desfazer refeição só foto" (`PhotoOnlyMealAcceptanceTests`, ponta a ponta com `FakeHealthStore`, e `HealthMealEntryTests` no Core); "Total do dia com estimativa" (`DaySummaryTests`); "Hábito de pular o peso" (`WeightHabitTests` no Core e `PlateWeightHabitTests`). Fala real, VoiceOver real, transições e HealthKit real ficam em C1–C5.
-- [x] **Build e testes verdes.** PRs #46 a #57 com todos os checks verdes (Conventional PR title, Secrets scan, SwiftLint `--strict`, Package tests Linux, iOS build and tests, SonarCloud). **Conferir** o push de `develop` do #57 verde antes do PR de promoção.
+- [x] **Build e testes verdes.** PRs #46 a #57 com todos os checks verdes (Conventional PR title, Secrets scan, SwiftLint `--strict`, Package tests Linux, iOS build and tests, SonarCloud). Push de `develop` em `5bffdda` verde. Conferir de novo se entrar commit depois deste.
 - [x] **Feature flag criada e com default seguro.** `skipWeight` (`FF_SKIP_WEIGHT`): Dev `YES`, QA `NO`, Prod `NO`. Desligada, a fase B é idêntica à 1a (teste "Flag desligada"); o app continua sabendo **mostrar** refeições só foto (Hoje, pílula, Saúde), o que importa para o rollback. Critério para ligar em [Feature flag `skipWeight`](#feature-flag-skipweight-critério-para-ligar).
 - [ ] **Estados de erro/vazio/offline conferidos.** No código e nos testes: sem alimentos (sem "Pular peso", nada calculado), erro de cálculo depois de "Pular peso", remover todos os chips no resultado, peso inválido ao adicionar depois, cancelar o sheet, falha ao ler o hábito (ordem padrão). Offline não se aplica (nada usa rede). **Falta:** passar os mesmos estados no aparelho dentro de C3.
 - [ ] **Acessibilidade (VoiceOver, Dynamic Type).** Anúncio único da faixa, `PortionSelector` ajustável (um elemento, deslizar para cima/baixo), foco no anel só quando "Adicionar peso" o fecha, nota do hábito lida antes dos botões, AX3 em `#Preview`, Reduce Motion com fade. **Falta:** C3 no aparelho (o foco que **não** vai ao anel quando a faixa aparece foi um desvio do design; confirmar que a leitura fica boa).
@@ -30,11 +30,11 @@ O PR `develop → qa` **não foi aberto**. Ele só será aberto com o [gate de p
 
 ### Gate de promoção `develop → qa`
 
-Todos os itens de 1 a 4 marcados para abrir o PR `develop → qa`. O item 5 decide só a flag `skipWeight` e **não bloqueia** a promoção. Qualquer falha vira `fix:` com teste de regressão em `develop` antes da promoção (ou risco aceito por escrito pelo usuário no PR).
+Todos os itens de 1 a 4 e o 6 marcados para abrir o PR `develop → qa`. O item 5 decide só a flag `skipWeight` e **não bloqueia** a promoção. Qualquer falha vira `fix:` com teste de regressão em `develop` antes da promoção (ou risco aceito por escrito pelo usuário no PR).
 
 **1. CI de `develop`**
 
-- [ ] Push de `develop` no último commit verde (o do #57 estava em execução; o job iOS do #56 foi cancelado por falta de runner e é coberto pelo do #57).
+- [x] Push de `develop` no último commit verde (`5bffdda`, #57, verde em 2026-12-14; refazer a conferência se entrar commit de código antes da promoção).
 
 **2. Checklist em aparelho da 1a e da fatia 2** (itens completos em [foto-prato-peso-falado/05-entrega.md](../foto-prato-peso-falado/05-entrega.md#checklist-em-iphone-físico-para-o-usuário-marcar) e [salvar-apple-saude/05-entrega.md](../salvar-apple-saude/05-entrega.md#gate-de-promoção-develop--qa))
 
@@ -322,4 +322,4 @@ Data: ____ · Participantes: ____ · Fatia: 3 (3a, 3b, 3c)
 
 ## Registro
 
-- 2026-12-14 — Pilar 5, plano de entrega da fatia 3 e plano único de promoção (1a + 2 + 3). Branch `docs/so-foto-sem-peso-entrega`. PR de promoção `develop → qa`: **não aberto** (aguarda o gate 1–4 e 6). Medição dos 50 pratos: **não feita**.
+- 2026-12-14 — Pilar 5, plano de entrega da fatia 3 e plano único de promoção (1a + 2 + 3). Branch `docs/so-foto-sem-peso-entrega` · [PR #58](https://github.com/crlsribeiro/prato-ios/pull/58) (squash em `develop` com CI verde). PR de promoção `develop → qa`: **não aberto** (aguarda o gate 1–4 e 6). Medição dos 50 pratos: **não feita**.
