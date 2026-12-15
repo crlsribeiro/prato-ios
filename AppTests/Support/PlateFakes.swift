@@ -153,6 +153,8 @@ final class PlateTestRig {
     var speakSetting = true
     /// The `skipWeight` flag (RN2).
     var skipWeightEnabled = false
+    /// Times "Add weight" turned a range into a real weight (3b, Diagnostics).
+    private(set) var addWeightUsedCount = 0
 
     func makeViewModel(catalog: BundledFoodCatalog = PlateTestCatalog.make()) -> PlateViewModel {
         let mealID = mealID
@@ -165,7 +167,8 @@ final class PlateTestRig {
                 audioContext: audio,
                 speakSetting: { [weak self] in self?.speakSetting ?? true },
                 makeID: { mealID },
-                skipWeightEnabled: skipWeightEnabled
+                skipWeightEnabled: skipWeightEnabled,
+                addWeightUsed: { [weak self] in self?.addWeightUsedCount += 1 }
             )
         )
     }
