@@ -4,6 +4,8 @@
 
 **Status: NÃO PRONTO para QA.**
 
+> **Atualização 2026-12-14:** o plano único de promoção (1a + fatia 2 + fatia 3, gate e flags de cada build) está em [so-foto-sem-peso/05-entrega.md](../so-foto-sem-peso/05-entrega.md). Os checklists deste documento continuam valendo.
+
 Todo o código da fatia 2 está em `develop` (docs #24 a #26, código #27 a #39, último `6dbdf72`), com 263 testes em 45 suítes no app e 103 no Core, CI verde no push de `develop` (CI, 2026-12-13). Nenhum cenário de aceite ficou sem teste. O que falta é o que o CI não prova, porque não assina o app (`CODE_SIGNING_ALLOWED=NO`) e não toca o HealthKit de verdade:
 
 1. **Checklist em aparelho da fatia 1a** (A1–A10, B1–B3): nenhum item marcado. Ele já bloqueava a promoção da 1a (PR #23).
