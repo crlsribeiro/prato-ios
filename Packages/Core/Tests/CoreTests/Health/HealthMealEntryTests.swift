@@ -39,6 +39,50 @@ struct HealthMealEntryTests {
         #expect(entry.foodName.isEmpty)
     }
 
+    @Test(
+        "Confirmar refeição só foto: valores centrais exatos, confiança photo e a faixa sem arredondar (RN9)",
+        .tags(.acceptance)
+    )
+    func photoMealCarriesConfidenceAndRange() {
+        let meal = MealRecord(
+            id: id,
+            takenAt: takenAt,
+            confidence: .photo,
+            weighedGrams: nil,
+            kcal: 641.3,
+            kcalLow: 448.91,
+            kcalHigh: 833.69,
+            protein: 38,
+            carbs: 72,
+            fat: 21,
+            items: [MealRecord.Item(foodID: "rice", portion: .large, grams: 180)],
+            catalogVersion: "v1"
+        )
+
+        let entry = HealthMealEntry(meal: meal, foodNames: ["Arroz"])
+
+        #expect(entry.values == [.energy: 641.3, .protein: 38, .carbs: 72, .fat: 21])
+        #expect(entry.confidence == .photo)
+        #expect(entry.kcalRange == 448.91...833.69)
+        #expect(entry.foodName == "Arroz")
+    }
+
+    @Test("A weighed meal says so and has no range")
+    func weighedMealHasNoRange() {
+        let entry = HealthMealEntry(meal: makeMeal(confidence: .weighed), foodNames: [])
+
+        #expect(entry.confidence == .weighed)
+        #expect(entry.kcalRange == nil)
+    }
+
+    @Test("The memberwise init defaults to weighed without a range")
+    func memberwiseDefaults() {
+        let entry = HealthMealEntry(id: id, date: takenAt, foodName: "", values: [:])
+
+        #expect(entry.confidence == .weighed)
+        #expect(entry.kcalRange == nil)
+    }
+
     private func makeMeal(confidence: Confidence) -> MealRecord {
         MealRecord(
             id: id,
