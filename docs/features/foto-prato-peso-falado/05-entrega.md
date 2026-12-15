@@ -4,6 +4,8 @@
 
 **Status: NÃO PRONTO para QA até o checklist de aparelho.**
 
+> **Atualização 2026-12-14:** o plano único de promoção (1a + fatia 2 + fatia 3, gate e flags de cada build) está em [so-foto-sem-peso/05-entrega.md](../so-foto-sem-peso/05-entrega.md). Os checklists deste documento continuam valendo.
+
 O código da fatia 1a está completo em `develop` (tarefas 1a-01 a 1a-14, PRs #9 a #22, mais os docs #6 a #8), com 152 testes em 30 suítes passando no CI (iOS build and tests, Package tests Linux, SwiftLint `--strict`, Secrets scan, SonarCloud). O que falta é o que o simulador não consegue provar: áudio com silencioso e fone, VoiceOver real, abertura < 1 s e câmera real. A fala é o momento uau; promover sem validar o áudio no aparelho é arriscar justamente a parte que precisa surpreender.
 
 O PR de promoção `develop → qa` (`chore(release): promote plate photo and spoken weight to qa`) **só será aberto depois do OK do usuário** com o checklist de aparelho marcado.
