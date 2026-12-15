@@ -153,6 +153,28 @@ struct SwiftDataMealRepositoryTests {
         #expect(SchemaV2.models.count == 2)
     }
 
+    // MARK: Latest meals (so-foto-sem-peso, 3c)
+
+    @Test("Latest meals come newest photo time first, limited, and a deleted meal is gone")
+    func latestMeals() throws {
+        let oldest = makeMeal(at: try date(day: 3, hour: 12, minute: 0))
+        let middle = makeMeal(at: try date(day: 4, hour: 20, minute: 0), confidence: .photo, weighedGrams: nil)
+        let newest = makeMeal(at: try date(day: 5, hour: 12, minute: 0))
+        let undone = makeMeal(at: try date(day: 5, hour: 21, minute: 0), confidence: .photo, weighedGrams: nil)
+        for meal in [middle, oldest, undone, newest] {
+            try repository.save(meal)
+        }
+        try repository.delete(id: undone.id)
+
+        #expect(try repository.latestMeals(limit: 2).map(\.id) == [newest.id, middle.id])
+        #expect(try repository.latestMeals(limit: 10).map(\.id) == [newest.id, middle.id, oldest.id])
+    }
+
+    @Test("No meals: the latest list is empty")
+    func latestMealsEmpty() throws {
+        #expect(try repository.latestMeals(limit: 3).isEmpty)
+    }
+
     // MARK: Helpers
 
     private func date(day: Int, hour: Int, minute: Int) throws -> Date {
