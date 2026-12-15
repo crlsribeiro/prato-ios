@@ -17,6 +17,7 @@ struct AppComposition {
         let repository = SwiftDataMealRepository(context: store.container.mainContext)
         let voice = VoiceServices()
         let flags = FeatureFlags.current
+        let plateCounters = PlateCounters(defaults: .standard)
         let cameraService = CameraService()
         previewSession = cameraService.sessionHolder.session
         settings = SettingsInfo(
@@ -46,7 +47,8 @@ struct AppComposition {
                         speech: voice.speech,
                         audioContext: voice.audioContext,
                         speakSetting: { SpeechSettings.speakResult(in: .standard) },
-                        skipWeightEnabled: flags.skipWeight
+                        skipWeightEnabled: flags.skipWeight,
+                        addWeightUsed: { plateCounters.recordAddWeightUsed() }
                     )
                 )
             }

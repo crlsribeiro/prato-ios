@@ -13,4 +13,6 @@ struct PlateEnvironment {
     var makeID: () -> UUID = UUID.init
     /// The `skipWeight` flag (RN2), read once by `AppComposition`. Off = exactly slice 1a.
     var skipWeightEnabled = false
+    /// 3b: "Add weight" closed a range into a real weight (Diagnostics counter).
+    var addWeightUsed: () -> Void = {}
 }
