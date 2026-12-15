@@ -15,6 +15,8 @@ struct PlateScreen: View {
     private let silentTip = SilentModeTip()
     private let portionTip = PortionTip()
     @AppStorage("plate.disclaimerSeen") private var disclaimerSeen = false
+    /// 3b: after "Add weight" the link is gone, so VoiceOver moves to the ring (no announcement, RN7).
+    @AccessibilityFocusState private var ringFocused: Bool
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.locale) private var locale
@@ -62,6 +64,9 @@ struct PlateScreen: View {
         .animation(reduceMotion ? .easeInOut(duration: 0.2) : .spring(duration: 0.5), value: viewModel.phase)
         .animation(reduceMotion ? .easeInOut(duration: 0.2) : .spring(duration: 0.5), value: viewModel.state)
         .sensoryFeedback(.success, trigger: viewModel.successCount)
+        .onChange(of: viewModel.state.value?.summary.confidence) { old, new in
+            if old == .photo, new == .weighed { ringFocused = true }
+        }
         .sheet(isPresented: $showsWeightSheet) {
             WeightSheet(initialGrams: viewModel.weighedGrams) { text in
                 viewModel.submitWeight(text)
@@ -123,6 +128,7 @@ struct PlateScreen: View {
                     .accessibilityAddTraits(.isHeader)
             }
             ConfidenceRing(ringState)
+                .accessibilityFocused($ringFocused)
             underRing
         }
     }
@@ -152,9 +158,9 @@ struct PlateScreen: View {
                     .foregroundStyle(PratoColor.textSecondary)
                     .contentTransition(reduceMotion ? .opacity : .numericText(value: Double(result.summary.kcal)))
             }
-            ConfidenceBadge(result.summary.confidence == .weighed ? .weighed : .photo)
-                .id(result.summary.confidence)
-                .transition(reduceMotion ? .opacity : .scale(scale: 0.9).combined(with: .opacity))
+            PlateBadgeRow(confidence: result.summary.confidence, canAddWeight: viewModel.canAddWeight) {
+                showsWeightSheet = true
+            }
             if result.summary.confidence == .weighed {
                 Text("plate.margin.weighed \(result.estimate.marginPercent)")
                     .font(.footnote)

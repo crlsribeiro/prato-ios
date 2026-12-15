@@ -14,13 +14,15 @@ enum PlatePreviewFactory {
         /// "Skip weight" tapped (flag on): the photo-only range.
         case photoOnly
         case photoOnlyError
+        /// 3b: "Add weight" after the range (482 g).
+        case photoThenWeighed
     }
 
     static func make(_ stage: Stage, skipWeightEnabled: Bool = false) -> PlateViewModel {
         let catalog = (try? BundledFoodCatalog.load()) ?? BundledFoodCatalog(source: "", version: "", foods: [])
         let breaks = stage == .calculationError || stage == .photoOnlyError
         let usable: any FoodCatalog = breaks ? WithoutChicken(base: catalog) : catalog
-        let isPhoto = stage == .photoOnly || stage == .photoOnlyError
+        let isPhoto = [.photoOnly, .photoOnlyError, .photoThenWeighed].contains(stage)
         let viewModel = PlateViewModel(
             photo: PlatePhoto(thumbnailJPEG: nil, takenAt: .now),
             environment: PlateEnvironment(
@@ -38,6 +40,7 @@ enum PlatePreviewFactory {
         viewModel.toggle("chicken-grilled")
         if isPhoto {
             viewModel.skipWeight()
+            if stage == .photoThenWeighed { viewModel.submitWeight("482") }
         } else if stage != .needsWeight {
             viewModel.submitWeight("482")
         }
@@ -101,6 +104,10 @@ final class PreviewMealRepository: MealRepository {
 #Preview("C: photo-only · AX3") {
     PlateScreen(viewModel: PlatePreviewFactory.make(.photoOnly), onCancel: {}, onSaved: { _ in })
         .dynamicTypeSize(.accessibility3)
+}
+
+#Preview("C: after Add weight (3b)") {
+    PlateScreen(viewModel: PlatePreviewFactory.make(.photoThenWeighed), onCancel: {}, onSaved: { _ in })
 }
 
 #Preview("C: photo-only · calculation error") {
