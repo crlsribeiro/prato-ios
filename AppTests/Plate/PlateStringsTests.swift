@@ -24,7 +24,10 @@ struct PlateStringsTests {
         ("weight.tare", "Use o peso que aparece na balança, já sem o prato."),
         ("weight.outOfRange", "Confira o peso: o Prato aceita de 50 g a 2 kg."),
         ("weight.calculate", "Calcular"),
-        ("addFood.title", "Adicionar ao prato")
+        ("addFood.title", "Adicionar ao prato"),
+        ("plate.cta.skipWeight", "Pular peso"),
+        ("plate.a11y.skipWeight.hint", "Mostra uma faixa estimada, sem peso."),
+        ("plate.a11y.enterWeight.hint", "Abre o peso da balança.")
     ])
     func portugueseText(key: String, expected: String) throws {
         let path = try #require(Bundle.main.path(forResource: "pt-BR", ofType: "lproj"))
