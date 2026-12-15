@@ -26,9 +26,9 @@ final class PlateViewModel {
     let photo: PlatePhoto
     private(set) var items: [PlateItem] = []
     /// Set only through `submitWeight` (PlateViewModel+Weight.swift).
-    internal(set) var weighedGrams: Int?
+    var weighedGrams: Int?
     /// "Skip weight" was tapped (S2): phase C with a photo-only range. Forgotten when the plate is emptied.
-    internal(set) var skippedWeight = false
+    var skippedWeight = false
     private(set) var state: ViewState<Result> = .idle
     /// The food that broke the calculation (chip with a warning).
     private(set) var problemFood: FoodID?

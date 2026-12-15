@@ -171,6 +171,38 @@ struct PlateSkipWeightTests {
         #expect(rig.speaker.utterances.count == 1)
     }
 
+    @Test(
+        "Flag desligada: a linha Peso aparece na fase B, como na 1a",
+        .tags(.acceptance)
+    )
+    func weightRowWithFlagOff() {
+        rig.skipWeightEnabled = false
+        let viewModel = rig.makeViewModel()
+        #expect(viewModel.showsWeightRow == false)
+
+        viewModel.toggle("rice")
+        #expect(viewModel.showsWeightRow)
+
+        viewModel.submitWeight("482")
+        #expect(viewModel.showsWeightRow)
+    }
+
+    @Test("Flag ligada: a linha Peso some na fase B e no resultado só foto, e volta com peso real")
+    func weightRowWithFlagOn() {
+        let viewModel = rig.makeRiceBeansChicken()
+        #expect(viewModel.showsWeightRow == false)
+
+        viewModel.skipWeight()
+        #expect(viewModel.showsWeightRow == false)
+
+        viewModel.toggle("rice")
+        viewModel.toggle("beans-carioca")
+        viewModel.toggle("chicken-grilled")
+        viewModel.toggle("rice")
+        viewModel.submitWeight("482")
+        #expect(viewModel.showsWeightRow)
+    }
+
     @Test("Com peso real a seção Quanto de cada não aparece")
     func weighedResultHasNoPortionSection() {
         let viewModel = rig.makeRiceBeansChicken()
