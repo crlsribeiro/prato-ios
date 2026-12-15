@@ -773,6 +773,14 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Deslize para cima ou para baixo para mudar." } }
       }
     },
+    "plate.portion.a11y.label %@" : {
+      "comment" : "VoiceOver label of a portion selector. %@ is the food name.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Portion of %@" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Porção de %@" } }
+      }
+    },
     "plate.portion.large" : {
       "comment" : "Portion: more than usual.",
       "extractionState" : "manual",
@@ -797,12 +805,36 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Pouco" } }
       }
     },
+    "plate.portion.tip" : {
+      "comment" : "Tip shown on the first photo-only result, above the portion selectors.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Without a scale, I use each food's typical portion. Adjust here if you have more or less." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Sem balança, eu uso a porção típica de cada alimento. Ajuste aqui se tiver mais ou menos." } }
+      }
+    },
     "plate.portion.title" : {
       "comment" : "Title of the portion menu of a chip.",
       "extractionState" : "manual",
       "localizations" : {
         "en" : { "stringUnit" : { "state" : "translated", "value" : "Portion" } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Porção" } }
+      }
+    },
+    "plate.portions.title" : {
+      "comment" : "Title of the portion section of a photo-only result.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "How much of each" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Quanto de cada" } }
+      }
+    },
+    "plate.rangeCenter %lld" : {
+      "comment" : "Under the ring of a photo-only result: the middle of the range in kcal.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "~%lld at the middle of the range" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "~%lld no centro da faixa" } }
       }
     },
     "plate.title.choose" : {
