@@ -179,6 +179,11 @@ final class PlateViewModel {
         speak(.resultAppeared)
     }
 
+    /// 3b: the range closed into a real weight. Success haptic only; the voice stays quiet (RN7).
+    func ringClosed() {
+        successCount += 1
+    }
+
     /// RN11: edits never speak; old numbers stop and the dot invites to listen again.
     private func showRecalculatedResult() {
         if environment.speech.isSpeaking { environment.speech.stop() }

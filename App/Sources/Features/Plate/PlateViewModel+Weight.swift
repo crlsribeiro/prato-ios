@@ -23,13 +23,24 @@ extension PlateViewModel {
         state.value?.estimate.confidence == .photo
     }
 
+    /// 3b: "Add weight" next to the badge, on a photo-only result without error.
+    var canAddWeight: Bool {
+        showsPortionSection
+    }
+
     /// Only a valid weight changes the plate (RN6): nothing is calculated or spoken otherwise.
+    /// From the photo-only range it becomes a real weight without speaking (RN7): the ring closes.
     @discardableResult
     func submitWeight(_ text: String) -> WeightParseResult {
         let parsed = WeightInput.parse(text)
         if case let .valid(grams) = parsed {
+            let closesRange = canAddWeight
             weighedGrams = grams
             recalculate()
+            if closesRange, state.value?.estimate.confidence == .weighed {
+                ringClosed()
+                environment.addWeightUsed()
+            }
         }
         return parsed
     }
