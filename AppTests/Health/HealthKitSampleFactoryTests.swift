@@ -72,6 +72,69 @@ struct HealthKitSampleFactoryTests {
         }
     }
 
+    @Test(
+        "Refeição só foto: confiança photo e a faixa em todos os objetos, como texto e número (RN9, S6)",
+        .tags(.acceptance)
+    )
+    func photoMetadataOnEveryObject() throws {
+        var photoEntry = entry
+        photoEntry.values = [.energy: 641.3, .protein: 38, .carbs: 72, .fat: 21]
+        photoEntry.confidence = .photo
+        photoEntry.kcalRange = 448.91...833.69
+
+        let nutrients = Set(HealthNutrient.allCases)
+        let correlation = try #require(
+            HealthKitSampleFactory.correlation(for: photoEntry, nutrients: nutrients, version: version)
+        )
+
+        let objects: [HKObject] = [correlation] + Array(correlation.objects)
+        #expect(objects.count == 5)
+        #expect(value(of: .dietaryEnergyConsumed, in: correlation, unit: .kilocalorie()) == 641.3)
+        for object in objects {
+            let metadata = object.metadata ?? [:]
+            #expect(metadata[HealthKitSampleFactory.MetadataKey.confidence] as? NSString == "photo")
+            #expect((metadata[HealthKitSampleFactory.MetadataKey.kcalLow] as? NSNumber)?.doubleValue == 448.91)
+            #expect((metadata[HealthKitSampleFactory.MetadataKey.kcalHigh] as? NSNumber)?.doubleValue == 833.69)
+        }
+    }
+
+    @Test("Refeição pesada: confiança weighed, sem as chaves da faixa (S6)")
+    func weighedMetadataHasNoRange() throws {
+        let correlation = try #require(
+            HealthKitSampleFactory.correlation(for: entry, nutrients: Set(HealthNutrient.allCases), version: version)
+        )
+
+        let objects: [HKObject] = [correlation] + Array(correlation.objects)
+        for object in objects {
+            let metadata = object.metadata ?? [:]
+            #expect(metadata[HealthKitSampleFactory.MetadataKey.confidence] as? NSString == "weighed")
+            #expect(metadata[HealthKitSampleFactory.MetadataKey.kcalLow] == nil)
+            #expect(metadata[HealthKitSampleFactory.MetadataKey.kcalHigh] == nil)
+        }
+    }
+
+    @Test("Only the official keys start with HK (HealthKit reserves the prefix)")
+    func ownKeysAreNotReserved() throws {
+        var photoEntry = entry
+        photoEntry.confidence = .photo
+        photoEntry.kcalRange = 448...832
+        let official: Set<String> = [
+            HKMetadataKeyExternalUUID, HKMetadataKeySyncIdentifier, HKMetadataKeySyncVersion, HKMetadataKeyFoodType
+        ]
+
+        let correlation = try #require(
+            HealthKitSampleFactory.correlation(for: photoEntry, nutrients: [.energy], version: version)
+        )
+
+        let keys = Set(correlation.metadata?.keys.map { $0 } ?? [])
+        #expect(keys.subtracting(official) == [
+            HealthKitSampleFactory.MetadataKey.confidence,
+            HealthKitSampleFactory.MetadataKey.kcalLow,
+            HealthKitSampleFactory.MetadataKey.kcalHigh
+        ])
+        #expect(keys.subtracting(official).allSatisfy { !$0.hasPrefix("HK") })
+    }
+
     @Test("Each object has its own stable sync id, so a new try replaces it (H4)")
     func distinctSyncIdentifiers() throws {
         let correlation = try #require(

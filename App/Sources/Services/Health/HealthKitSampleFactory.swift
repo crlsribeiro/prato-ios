@@ -8,6 +8,15 @@ enum HealthKitSampleFactory {
     /// Prefix of every sync id the app writes: `prato.meal.<uuid>` and `prato.meal.<uuid>.<nutrient>`.
     static let syncIdentifierPrefix = "prato.meal."
 
+    /// App metadata keys (S6). Never `HK*`: HealthKit reserves that prefix.
+    enum MetadataKey {
+        /// `"photo"` or `"weighed"` on every meal written from slice 3 on.
+        static let confidence = "PratoConfidence"
+        /// Photo-only meals: range ends in kcal, not rounded.
+        static let kcalLow = "PratoKcalLow"
+        static let kcalHigh = "PratoKcalHigh"
+    }
+
     static func quantityType(for nutrient: HealthNutrient) -> HKQuantityType {
         switch nutrient {
         case .energy: HKQuantityType(.dietaryEnergyConsumed)
@@ -94,6 +103,11 @@ enum HealthKitSampleFactory {
         ]
         if !entry.foodName.isEmpty {
             metadata[HKMetadataKeyFoodType] = entry.foodName
+        }
+        metadata[MetadataKey.confidence] = entry.confidence.rawValue as NSString
+        if entry.confidence == .photo, let range = entry.kcalRange {
+            metadata[MetadataKey.kcalLow] = NSNumber(value: range.lowerBound)
+            metadata[MetadataKey.kcalHigh] = NSNumber(value: range.upperBound)
         }
         return metadata
     }

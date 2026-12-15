@@ -75,12 +75,25 @@ public struct HealthMealEntry: Equatable, Sendable {
     /// Food names joined for `HKMetadataKeyFoodType`.
     public var foodName: String
     public var values: [HealthNutrient: Double]
+    /// Written as app metadata so a future reader knows the meal was an estimate (RN9, S6).
+    public var confidence: Confidence
+    /// Photo-only meals: the kcal range, not rounded. `nil` for weighed meals.
+    public var kcalRange: ClosedRange<Double>?
 
-    public init(id: UUID, date: Date, foodName: String, values: [HealthNutrient: Double]) {
+    public init(
+        id: UUID,
+        date: Date,
+        foodName: String,
+        values: [HealthNutrient: Double],
+        confidence: Confidence = .weighed,
+        kcalRange: ClosedRange<Double>? = nil
+    ) {
         self.id = id
         self.date = date
         self.foodName = foodName
         self.values = values
+        self.confidence = confidence
+        self.kcalRange = kcalRange
     }
 
     /// Uses the saved snapshot (D7). `kcal` is already the central value for photo-only meals.
@@ -90,7 +103,9 @@ public struct HealthMealEntry: Equatable, Sendable {
             id: meal.id,
             date: meal.takenAt,
             foodName: HealthFoodName.make(from: foodNames),
-            values: [.energy: meal.kcal, .protein: meal.protein, .carbs: meal.carbs, .fat: meal.fat]
+            values: [.energy: meal.kcal, .protein: meal.protein, .carbs: meal.carbs, .fat: meal.fat],
+            confidence: meal.confidence,
+            kcalRange: meal.confidence == .photo ? meal.kcalLow...meal.kcalHigh : nil
         )
     }
 }
