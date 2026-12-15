@@ -13,6 +13,7 @@ struct PlateScreen: View {
     @State private var showsWeightSheet = false
     @State private var showsAddFood = false
     private let silentTip = SilentModeTip()
+    private let portionTip = PortionTip()
     @AppStorage("plate.disclaimerSeen") private var disclaimerSeen = false
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -144,7 +145,15 @@ struct PlateScreen: View {
     private var underRing: some View {
         switch viewModel.state {
         case let .loaded(result):
+            if result.summary.confidence == .photo {
+                // RN4: the middle of the range, always with "~".
+                Text("plate.rangeCenter \(result.summary.kcal)")
+                    .font(.footnote)
+                    .foregroundStyle(PratoColor.textSecondary)
+                    .contentTransition(reduceMotion ? .opacity : .numericText(value: Double(result.summary.kcal)))
+            }
             ConfidenceBadge(result.summary.confidence == .weighed ? .weighed : .photo)
+                .id(result.summary.confidence)
                 .transition(reduceMotion ? .opacity : .scale(scale: 0.9).combined(with: .opacity))
             if result.summary.confidence == .weighed {
                 Text("plate.margin.weighed \(result.estimate.marginPercent)")
@@ -185,6 +194,11 @@ struct PlateScreen: View {
                 ),
                 spokenRange: viewModel.spokenRange
             )
+            if viewModel.showsPortionSection {
+                PortionSection(viewModel: viewModel, tip: portionTip)
+                    .padding(.top, 8)
+                    .transition(.opacity)
+            }
         }
         .transition(.opacity)
     }

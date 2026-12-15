@@ -11,11 +11,16 @@ enum PlatePreviewFactory {
         case needsWeight
         case weighed
         case calculationError
+        /// "Skip weight" tapped (flag on): the photo-only range.
+        case photoOnly
+        case photoOnlyError
     }
 
     static func make(_ stage: Stage, skipWeightEnabled: Bool = false) -> PlateViewModel {
         let catalog = (try? BundledFoodCatalog.load()) ?? BundledFoodCatalog(source: "", version: "", foods: [])
-        let usable: any FoodCatalog = stage == .calculationError ? WithoutChicken(base: catalog) : catalog
+        let breaks = stage == .calculationError || stage == .photoOnlyError
+        let usable: any FoodCatalog = breaks ? WithoutChicken(base: catalog) : catalog
+        let isPhoto = stage == .photoOnly || stage == .photoOnlyError
         let viewModel = PlateViewModel(
             photo: PlatePhoto(thumbnailJPEG: nil, takenAt: .now),
             environment: PlateEnvironment(
@@ -24,14 +29,18 @@ enum PlatePreviewFactory {
                 speech: SilentSpeechService(),
                 audioContext: StaticAudioContext(),
                 speakSetting: { true },
-                skipWeightEnabled: skipWeightEnabled
+                skipWeightEnabled: skipWeightEnabled || isPhoto
             )
         )
         guard stage != .choosing else { return viewModel }
         viewModel.toggle("rice")
         viewModel.toggle("beans-carioca")
         viewModel.toggle("chicken-grilled")
-        if stage != .needsWeight { viewModel.submitWeight("482") }
+        if isPhoto {
+            viewModel.skipWeight()
+        } else if stage != .needsWeight {
+            viewModel.submitWeight("482")
+        }
         return viewModel
     }
 
@@ -83,6 +92,19 @@ final class PreviewMealRepository: MealRepository {
 
 #Preview("C: with real weight") {
     PlateScreen(viewModel: PlatePreviewFactory.make(.weighed), onCancel: {}, onSaved: { _ in })
+}
+
+#Preview("C: photo-only range") {
+    PlateScreen(viewModel: PlatePreviewFactory.make(.photoOnly), onCancel: {}, onSaved: { _ in })
+}
+
+#Preview("C: photo-only · AX3") {
+    PlateScreen(viewModel: PlatePreviewFactory.make(.photoOnly), onCancel: {}, onSaved: { _ in })
+        .dynamicTypeSize(.accessibility3)
+}
+
+#Preview("C: photo-only · calculation error") {
+    PlateScreen(viewModel: PlatePreviewFactory.make(.photoOnlyError), onCancel: {}, onSaved: { _ in })
 }
 
 #Preview("Calculation error") {
