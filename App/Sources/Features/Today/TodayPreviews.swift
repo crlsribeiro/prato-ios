@@ -22,6 +22,10 @@ final class PreviewDayRepository: MealRepository {
         return meals.filter { $0.takenAt >= interval.start && $0.takenAt < interval.end }
     }
 
+    func latestMeals(limit: Int) throws -> [MealRecord] {
+        Array(meals.sorted { $0.takenAt > $1.takenAt }.prefix(limit))
+    }
+
     static let sampleDay: [MealRecord] = [
         sample(hour: 12, confidence: .weighed, kcal: 588),
         sample(hour: 19, confidence: .photo, kcal: 640)

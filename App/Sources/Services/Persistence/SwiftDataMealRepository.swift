@@ -62,6 +62,17 @@ final class SwiftDataMealRepository: MealRepository, HealthSyncLedger {
         }
     }
 
+    /// Newest photo time first; uses the `takenAt` index and reads at most `limit` rows.
+    func latestMeals(limit: Int) throws -> [MealRecord] {
+        var descriptor = FetchDescriptor<MealEntity>(sortBy: [SortDescriptor(\.takenAt, order: .reverse)])
+        descriptor.fetchLimit = limit
+        do {
+            return try context.fetch(descriptor).map(\.record)
+        } catch {
+            throw AppError.storageFailed
+        }
+    }
+
     // MARK: HealthSyncLedger
 
     func healthSync(for mealID: UUID) throws -> HealthSyncState? {
