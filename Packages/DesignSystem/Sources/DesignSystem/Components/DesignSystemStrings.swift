@@ -20,6 +20,10 @@ public enum DesignSystemStrings {
         "chip.a11y.suggested",
         "chip.a11y.problem",
         "chip.a11y.hint.add",
-        "chip.a11y.hint.remove"
+        "chip.a11y.hint.remove",
+        "plate.portion.small",
+        "plate.portion.normal",
+        "plate.portion.large",
+        "plate.portion.a11y.hint"
     ]
 }

@@ -725,6 +725,14 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "cerca de · ±%lld%%" } }
       }
     },
+    "plate.portion.a11y.hint" : {
+      "comment" : "VoiceOver hint of the portion selector (adjustable).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Swipe up or down to change." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Deslize para cima ou para baixo para mudar." } }
+      }
+    },
     "plate.portion.large" : {
       "comment" : "Portion: more than usual.",
       "extractionState" : "manual",
