@@ -9,7 +9,8 @@ Uma entrada por tarefa. Cada tarefa = uma branch = um PR (squash em `develop`). 
 | Tarefa | Branch | PR | CI | Status |
 |---|---|---|---|---|
 | 3a-01 | `feat/plate-skip-weight` | [#46](https://github.com/crlsribeiro/prato-ios/pull/46) | verde na 1ª | mergeado |
-| 3a-02 | `feat/design-system-portion-selector` | (este) | — | — |
+| 3a-02 | `feat/design-system-portion-selector` | [#47](https://github.com/crlsribeiro/prato-ios/pull/47) | verde na 1ª | mergeado |
+| 3a-05 | `feat/health-confidence-metadata` | (este) | — | — |
 
 ## Checklist em aparelho
 
@@ -63,3 +64,17 @@ O PRD e a arquitetura usam "641,3 kcal → 449–833 (450–830), 38/72/21 g" co
 - **Desvios do plano de arquitetura:** a aparência ficou no mesmo arquivo de `PortionOption` (as duas são puras e pequenas) em vez de um terceiro arquivo.
 - **Débitos criados:** nenhum. A pílula deslizando só foi vista em `#Preview`; 120 fps fica para C5.
 - **Pendências:** próxima: 3a-05 (metadados no Saúde, já pronta em branch) e depois 3a-03.
+
+## 2026-12-14 — Fatia 3a / Tarefa 3a-05 (Saúde: confiança e faixa nos metadados)
+
+- **O que foi feito:**
+  - `HealthMealEntry` ganhou `confidence` e `kcalRange` (só em `photo`, sem arredondar); `init(meal:foodNames:)` preenche a partir do snapshot; o `init` memberwise tem defaults (`.weighed`, `nil`), então os testes da fatia 2 não mudaram.
+  - `HealthKitSampleFactory.MetadataKey`: `PratoConfidence` (`NSString` `"photo"`/`"weighed"`) em **toda** refeição e `PratoKcalLow`/`PratoKcalHigh` (`NSNumber`) só em `photo`, na correlação e nas 4 amostras (S6). As 4 amostras continuam com os valores **centrais** (RN9).
+- **Arquivos alterados:** `Packages/Core/Sources/Core/Health/HealthDomain.swift`, `App/Sources/Services/Health/HealthKitSampleFactory.swift`; `Packages/Core/Tests/CoreTests/Health/HealthMealEntryTests.swift`, `AppTests/Health/HealthKitSampleFactoryTests.swift`.
+- **Testes adicionados (critério coberto):**
+  - `HealthMealEntryTests` (Core, Linux + macOS, +3): refeição só foto 641,3/38/72/21 → valores centrais exatos, `confidence == .photo`, `kcalRange == 448,91...833,69` (tag `acceptance`, "Confirmar refeição só foto com Saúde autorizado" no nível da regra); pesada → `kcalRange == nil`; defaults do `init` memberwise.
+  - `HealthKitSampleFactoryTests` (+3): 5 objetos com `PratoConfidence == "photo"` e faixa como `NSNumber`; pesada com `"weighed"` e sem as chaves da faixa; só as chaves oficiais começam com `HK`.
+- **Resultado do build/testes:** Core `swift test`: 106 testes verdes. `xcodebuild test -scheme Prato-Dev`: `TEST SUCCEEDED`. `swiftlint lint --strict`: sem violações.
+- **Desvios do plano de arquitetura:** nenhum.
+- **Débitos criados:** nenhum (refeições `synced` antes da 3a ficam sem `PratoConfidence`, débito já aceito na arquitetura). Gravação real com as chaves novas: caso novo na suíte local `HealthKitIntegrationTests` (3a-08) e C2 no aparelho.
+- **Pendências:** próxima: 3a-03.
