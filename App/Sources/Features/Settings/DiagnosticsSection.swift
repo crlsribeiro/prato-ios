@@ -2,23 +2,33 @@ import Core
 import DesignSystem
 import SwiftUI
 
-/// Local Apple Health counters, read only (RN19). Dev and QA builds only; nothing is sent anywhere.
+/// Local counters, read only (RN19): Apple Health (slice 2) and meals by confidence (slice 3).
+/// Dev and QA builds only; nothing is sent anywhere.
 struct DiagnosticsSection: View {
-    let diagnostics: HealthDiagnostics
+    /// `nil` with the `healthKitSync` flag off.
+    var health: HealthDiagnostics?
+    /// `nil` with the `skipWeight` flag off.
+    var meals: MealCounts?
 
-    static func isVisible(environment: AppEnvironment, healthEnabled: Bool) -> Bool {
-        healthEnabled && environment != .prod
+    static func isVisible(environment: AppEnvironment, healthEnabled: Bool, skipWeightEnabled: Bool = false) -> Bool {
+        (healthEnabled || skipWeightEnabled) && environment != .prod
     }
 
     var body: some View {
         Section {
-            row("settings.diagnostics.granted", diagnostics.counters.granted)
-            row("settings.diagnostics.denied", diagnostics.counters.denied)
-            row("settings.diagnostics.written", diagnostics.counters.written)
-            row("settings.diagnostics.writeFailed", diagnostics.counters.writeFailed)
-            row("settings.diagnostics.deleted", diagnostics.counters.deleted)
-            row("settings.diagnostics.backfilled", diagnostics.counters.backfilled)
-            row("settings.diagnostics.pending", diagnostics.pendingNow)
+            if let meals {
+                row("settings.diagnostics.weighedMeals", meals.weighed)
+                row("settings.diagnostics.photoMeals", meals.photo)
+            }
+            if let health {
+                row("settings.diagnostics.granted", health.counters.granted)
+                row("settings.diagnostics.denied", health.counters.denied)
+                row("settings.diagnostics.written", health.counters.written)
+                row("settings.diagnostics.writeFailed", health.counters.writeFailed)
+                row("settings.diagnostics.deleted", health.counters.deleted)
+                row("settings.diagnostics.backfilled", health.counters.backfilled)
+                row("settings.diagnostics.pending", health.pendingNow)
+            }
         } header: {
             Text("settings.diagnostics")
         } footer: {

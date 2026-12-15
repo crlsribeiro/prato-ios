@@ -6,6 +6,12 @@ import SwiftData
 /// a day has only a few meals, so reads and writes take microseconds.
 /// Every failure becomes `AppError.storageFailed`, which the screens know how to show.
 /// It also keeps the Apple Health sync state of each meal (`HealthSyncLedger`, H6).
+/// Saved meals by confidence, for the Diagnostics section (metric 2 of so-foto-sem-peso).
+struct MealCounts: Equatable, Sendable {
+    let weighed: Int
+    let photo: Int
+}
+
 @MainActor
 final class SwiftDataMealRepository: MealRepository, HealthSyncLedger {
     private let context: ModelContext
@@ -68,6 +74,24 @@ final class SwiftDataMealRepository: MealRepository, HealthSyncLedger {
         descriptor.fetchLimit = limit
         do {
             return try context.fetch(descriptor).map(\.record)
+        } catch {
+            throw AppError.storageFailed
+        }
+    }
+
+    /// Diagnostics (S9): meals saved now, by confidence. Undone or deleted meals are gone, so they do not count.
+    func mealCounts() throws -> MealCounts {
+        let weighed = Confidence.weighed.rawValue
+        let photo = Confidence.photo.rawValue
+        do {
+            return MealCounts(
+                weighed: try context.fetchCount(FetchDescriptor<MealEntity>(
+                    predicate: #Predicate { $0.confidenceRaw == weighed }
+                )),
+                photo: try context.fetchCount(FetchDescriptor<MealEntity>(
+                    predicate: #Predicate { $0.confidenceRaw == photo }
+                ))
+            )
         } catch {
             throw AppError.storageFailed
         }

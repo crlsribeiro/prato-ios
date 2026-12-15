@@ -51,23 +51,29 @@ final class PreviewDayRepository: MealRepository {
 }
 
 #Preview("Day with meals") {
-    TodayScreen(viewModel: TodayViewModel(repository: PreviewDayRepository()), catalogVersion: "TACO") {}
+    TodayScreen(viewModel: TodayViewModel(repository: PreviewDayRepository()), settings: .preview) {}
 }
 
 #Preview("Empty today") {
-    TodayScreen(viewModel: TodayViewModel(repository: PreviewDayRepository(meals: [])), catalogVersion: "TACO") {}
+    TodayScreen(viewModel: TodayViewModel(repository: PreviewDayRepository(meals: [])), settings: .preview) {}
 }
 
 #Preview("Temporary storage") {
     TodayScreen(
         viewModel: TodayViewModel(repository: PreviewDayRepository(), storageIsTemporary: true),
-        catalogVersion: "TACO"
+        settings: .preview
     ) {}
 }
 
 #Preview("Load error") {
     let repository = PreviewDayRepository()
     repository.failsToLoad = true
-    return TodayScreen(viewModel: TodayViewModel(repository: repository), catalogVersion: "TACO") {}
+    return TodayScreen(viewModel: TodayViewModel(repository: repository), settings: .preview) {}
+}
+
+extension SettingsInfo {
+    static var preview: SettingsInfo {
+        SettingsInfo(catalogVersion: "TACO")
+    }
 }
 #endif
