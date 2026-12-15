@@ -29,7 +29,10 @@ struct PlateStringsTests {
         ("plate.a11y.skipWeight.hint", "Mostra uma faixa estimada, sem peso."),
         ("plate.a11y.enterWeight.hint", "Abre o peso da balança."),
         ("plate.weight.add", "Adicionar peso"),
-        ("plate.a11y.addWeight.hint", "Abre o peso da balança para um número mais certo.")
+        ("plate.a11y.addWeight.hint", "Abre o peso da balança para um número mais certo."),
+        ("plate.cta.seeEstimate", "Ver estimativa"),
+        ("plate.hint.estimateFirst", "Sem balança, eu estimo pela porção de cada alimento."),
+        ("plate.habit.note", "Deixei a estimativa na frente: você tem pulado o peso.")
     ])
     func portugueseText(key: String, expected: String) throws {
         let path = try #require(Bundle.main.path(forResource: "pt-BR", ofType: "lproj"))
