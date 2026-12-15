@@ -47,6 +47,13 @@ struct DaySummary: Equatable, Sendable {
     }
 }
 
+/// Today's total for the camera pill: "Hoje · 1.280 kcal" or "Hoje · ~1.280 kcal".
+struct DayTotal: Equatable, Sendable {
+    let kcal: Int
+    /// At least one photo-only meal today.
+    let isApproximate: Bool
+}
+
 /// Title of the day bar: "Hoje", "Ontem" or the date.
 enum DayTitle: Equatable {
     case today

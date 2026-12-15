@@ -2,8 +2,9 @@ import DesignSystem
 import SwiftUI
 
 /// Glass pill on top of the camera: "Hoje · 1.240 kcal" (or "Hoje" on an empty day). Opens the day list.
+/// With a photo estimate today it says "Hoje · ~1.280 kcal", like the day summary.
 struct TodayPill: View {
-    let kcal: Int?
+    let total: DayTotal?
     let action: () -> Void
 
     var body: some View {
@@ -22,16 +23,15 @@ struct TodayPill: View {
     }
 
     private var label: Text {
-        if let kcal {
-            return Text("camera.todayPill \(kcal.formatted())")
-        }
-        return Text("camera.todayPill.empty")
+        guard let total else { return Text("camera.todayPill.empty") }
+        let kcal = total.kcal.formatted()
+        return total.isApproximate ? Text("camera.todayPill.approx \(kcal)") : Text("camera.todayPill \(kcal)")
     }
 
     private var accessibilityLabel: Text {
-        if let kcal {
-            return Text("camera.a11y.todayPill \(kcal)")
-        }
-        return Text("camera.a11y.todayPill.empty")
+        guard let total else { return Text("camera.a11y.todayPill.empty") }
+        return total.isApproximate
+            ? Text("camera.a11y.todayPill.approx \(total.kcal)")
+            : Text("camera.a11y.todayPill \(total.kcal)")
     }
 }

@@ -58,7 +58,7 @@ struct RootView: View {
             CameraScreen(
                 viewModel: router.camera,
                 previewSession: previewSession,
-                todayKcal: router.todayKcal,
+                todayTotal: router.todayTotal,
                 onOpenToday: router.openToday,
                 onPhoto: router.photoTaken
             )

@@ -9,7 +9,7 @@ import SwiftUI
 struct CameraScreen: View {
     @State private var viewModel: CameraViewModel
     private let previewSession: AVCaptureSession?
-    private let todayKcal: Int?
+    private let todayTotal: DayTotal?
     private let onOpenToday: () -> Void
     private let onPhoto: (PlatePhoto) -> Void
 
@@ -21,13 +21,13 @@ struct CameraScreen: View {
     init(
         viewModel: CameraViewModel,
         previewSession: AVCaptureSession?,
-        todayKcal: Int? = nil,
+        todayTotal: DayTotal? = nil,
         onOpenToday: @escaping () -> Void = {},
         onPhoto: @escaping (PlatePhoto) -> Void
     ) {
         _viewModel = State(initialValue: viewModel)
         self.previewSession = previewSession
-        self.todayKcal = todayKcal
+        self.todayTotal = todayTotal
         self.onOpenToday = onOpenToday
         self.onPhoto = onPhoto
     }
@@ -41,7 +41,7 @@ struct CameraScreen: View {
                     .accessibilityHidden(true)
             }
             VStack(spacing: 0) {
-                TodayPill(kcal: todayKcal, action: onOpenToday)
+                TodayPill(total: todayTotal, action: onOpenToday)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(.horizontal, 20)
                     .padding(.top, 8)

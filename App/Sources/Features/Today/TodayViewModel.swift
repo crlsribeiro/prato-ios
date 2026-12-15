@@ -116,9 +116,11 @@ final class TodayViewModel {
     }
 
     /// Total of today for the camera pill, whatever day the list shows. `nil` when nothing was logged.
-    func todayKcal() -> Int? {
+    /// Same numbers as the day summary: central values rounded, "~" with any photo meal (S10).
+    func todayTotal() -> DayTotal? {
         guard let meals = try? meals(on: now()), !meals.isEmpty else { return nil }
-        return DaySummary(meals: meals).kcal
+        let summary = DaySummary(meals: meals)
+        return DayTotal(kcal: summary.kcal, isApproximate: summary.includesEstimates)
     }
 
     // MARK: Saved and undo
