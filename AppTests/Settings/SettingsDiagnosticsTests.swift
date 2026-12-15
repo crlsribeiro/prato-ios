@@ -3,6 +3,7 @@ import Testing
 @testable import Prato
 
 /// Settings changes of slice 3a (so-foto-sem-peso): "Sobre os valores" and the meal counters.
+@MainActor
 @Suite("Settings · Photo estimate and diagnostics")
 struct SettingsDiagnosticsTests {
     @Test("Diagnostics in Dev and QA when Apple Health or Skip weight is on, never in Prod", arguments: [
@@ -37,7 +38,6 @@ struct SettingsDiagnosticsTests {
     }
 
     @Test("Settings without the flag shows no meal counters")
-    @MainActor
     func defaultsAreOff() {
         let info = SettingsInfo(catalogVersion: "TACO")
 
