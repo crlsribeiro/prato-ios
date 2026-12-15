@@ -8,7 +8,8 @@ Uma entrada por tarefa. Cada tarefa = uma branch = um PR (squash em `develop`). 
 
 | Tarefa | Branch | PR | CI | Status |
 |---|---|---|---|---|
-| 3a-01 | `feat/plate-skip-weight` | (este) | — | — |
+| 3a-01 | `feat/plate-skip-weight` | [#46](https://github.com/crlsribeiro/prato-ios/pull/46) | verde na 1ª | mergeado |
+| 3a-02 | `feat/design-system-portion-selector` | (este) | — | — |
 
 ## Checklist em aparelho
 
@@ -48,3 +49,17 @@ O PRD e a arquitetura usam "641,3 kcal → 449–833 (450–830), 38/72/21 g" co
   - Testes num arquivo novo (`PlateSkipWeightTests`) em vez de dentro de `PlateViewModelTests`, para cada arquivo de teste ficar abaixo do limite do lint.
 - **Débitos criados:** nenhum.
 - **Pendências:** próxima: 3a-02 (`PortionSelector` no DesignSystem).
+
+## 2026-12-14 — Fatia 3a / Tarefa 3a-02 (DesignSystem: `PortionSelector`)
+
+- **O que foi feito:**
+  - `PortionOption` (`small`/`normal`/`large`), espelho de `Core.Portion` sem depender do Core (S5): `more`/`less` param nas pontas (ajuste do VoiceOver) e `titleKey` (`plate.portion.*`, catálogo do app).
+  - `PortionSelectorAppearance` (puro, Linux): selecionado = pílula `accent` + texto `onAccent` semibold; não selecionado = `textPrimary` regular; segmento 36 pt + 2 × 4 pt de trilho = 44 pt.
+  - `PortionSelector` (SwiftUI, atrás de `#if canImport(SwiftUI)`): trilho `pratoGlass`, pílula que desliza com `matchedGeometryEffect` (`.snappy(0.25)`), `@ScaledMetric`, `ViewThatFits` (empilha quando as três palavras não cabem), um único elemento ajustável no VoiceOver (rótulo vem do app, valor = porção, dica `plate.portion.a11y.hint`), `.sensoryFeedback(.selection)`; com Reduce Motion a pílula troca com fade de 0,15 s. `#Preview` normal, AX3 e escala de cinza.
+  - `DesignSystemStrings.allKeys` + `plate.portion.small/.normal/.large` e `plate.portion.a11y.hint` (nova no catálogo, en + pt-BR).
+- **Arquivos alterados:** `Packages/DesignSystem/Sources/DesignSystem/Components/PortionOption.swift` (novo), `PortionSelector.swift` (novo), `DesignSystemStrings.swift`; `Packages/DesignSystem/Tests/DesignSystemTests/Components/PortionSelectorTests.swift` (novo); `App/Resources/Localizable.xcstrings`.
+- **Testes adicionados (critério coberto):** `PortionSelectorTests` (6 testes, 12 casos, Linux + macOS): `more`/`less` com parada nas pontas ("Mudar a porção", gesto do VoiceOver), ordem Pouco → Normal → Bastante, chaves de título no `allKeys`, selecionado difere por preenchimento **e** peso da fonte (nunca só cor), alvo ≥ 44 pt. `DesignSystemStringsTests` (app) passa a cobrir as 4 chaves novas em en + pt-BR.
+- **Resultado do build/testes:** `swift test` no `DesignSystem` (macOS): 56 testes em 11 suítes, verdes. `xcodebuild test -scheme Prato-Dev`: `TEST SUCCEEDED`. `swiftlint lint --strict`: sem violações.
+- **Desvios do plano de arquitetura:** a aparência ficou no mesmo arquivo de `PortionOption` (as duas são puras e pequenas) em vez de um terceiro arquivo.
+- **Débitos criados:** nenhum. A pílula deslizando só foi vista em `#Preview`; 120 fps fica para C5.
+- **Pendências:** próxima: 3a-05 (metadados no Saúde, já pronta em branch) e depois 3a-03.
