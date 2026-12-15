@@ -7,7 +7,7 @@ struct RootView: View {
     let environment: AppEnvironment
     @State private var router: AppRouter
     private let previewSession: AVCaptureSession?
-    private let catalogVersion: String
+    private let settings: SettingsInfo
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.scenePhase) private var scenePhase
@@ -16,7 +16,7 @@ struct RootView: View {
         self.environment = environment
         _router = State(initialValue: composition.router)
         previewSession = composition.previewSession
-        catalogVersion = composition.catalogVersion
+        settings = composition.settings
     }
 
     var body: some View {
@@ -67,7 +67,7 @@ struct RootView: View {
                 PlateScreen(viewModel: plate, onCancel: router.plateCancelled, onSaved: router.mealSaved)
             }
         case .today:
-            TodayScreen(viewModel: router.today, catalogVersion: catalogVersion, onOpenCamera: router.openCamera)
+            TodayScreen(viewModel: router.today, settings: settings, onOpenCamera: router.openCamera)
         }
     }
 }

@@ -917,6 +917,14 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Estimativas para referência, calculadas com a Tabela TACO (versão %@). O Prato não é um app médico." } }
       }
     },
+    "settings.about.photo" : {
+      "comment" : "Settings, About the values: how the photo-only range is made (skipWeight flag on).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Without weight, Prato shows a range based on each food's typical portion." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Sem peso, o Prato mostra uma faixa a partir da porção típica de cada alimento." } }
+      }
+    },
     "settings.diagnostics" : {
       "comment" : "Settings section header with local Apple Health counters (Dev and QA builds only).",
       "extractionState" : "manual",
@@ -971,6 +979,22 @@
       "localizations" : {
         "en" : { "stringUnit" : { "state" : "translated", "value" : "Pending now" } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Pendentes agora" } }
+      }
+    },
+    "settings.diagnostics.photoMeals" : {
+      "comment" : "Diagnostics row: photo-only meals saved.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Photo meals" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Refeições pela foto" } }
+      }
+    },
+    "settings.diagnostics.weighedMeals" : {
+      "comment" : "Diagnostics row: meals saved with the real weight.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Weighed meals" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Refeições com peso" } }
       }
     },
     "settings.diagnostics.writeFailed" : {

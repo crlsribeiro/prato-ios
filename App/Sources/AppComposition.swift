@@ -10,7 +10,7 @@ import UIKit
 struct AppComposition {
     let router: AppRouter
     let previewSession: AVCaptureSession
-    let catalogVersion: String
+    let settings: SettingsInfo
 
     init(store: AppStore) {
         let catalog = Self.loadCatalog()
@@ -19,7 +19,11 @@ struct AppComposition {
         let flags = FeatureFlags.current
         let cameraService = CameraService()
         previewSession = cameraService.sessionHolder.session
-        catalogVersion = catalog.version
+        settings = SettingsInfo(
+            catalogVersion: catalog.version,
+            skipWeightEnabled: flags.skipWeight,
+            mealCounts: { try? repository.mealCounts() }
+        )
         router = AppRouter(
             camera: CameraViewModel(camera: cameraService),
             today: TodayViewModel(

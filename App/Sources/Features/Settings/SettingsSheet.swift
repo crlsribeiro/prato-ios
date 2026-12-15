@@ -1,10 +1,19 @@
 import DesignSystem
 import SwiftUI
 
+/// What Settings shows besides Apple Health. Built once by `AppComposition` (flags read there, S8).
+struct SettingsInfo {
+    var catalogVersion: String
+    /// The `skipWeight` flag: "Sobre os valores" explains the range and Diagnostics counts meals.
+    var skipWeightEnabled = false
+    /// Meals by confidence for Diagnostics; `nil` when unavailable.
+    var mealCounts: @MainActor () -> MealCounts? = { nil }
+}
+
 /// Settings: "Speak result", the Apple Health status (flag on, slice 2b), where the numbers come from
-/// and, in Dev/QA with Apple Health on, the Diagnostics counters (RN19).
+/// and, in Dev/QA with Apple Health or Skip weight on, the Diagnostics counters (RN19).
 struct SettingsSheet: View {
-    let catalogVersion: String
+    let info: SettingsInfo
     var health: HealthSyncCoordinator?
     var environment: AppEnvironment = .current
 
@@ -24,12 +33,18 @@ struct SettingsSheet: View {
                     HealthStatusSection(health: health)
                 }
                 Section {
-                    Text("settings.about \(catalogVersion)")
-                        .font(.footnote)
-                        .foregroundStyle(PratoColor.textSecondary)
+                    Text("settings.about \(info.catalogVersion)")
+                    if info.skipWeightEnabled {
+                        Text("settings.about.photo")
+                    }
                 }
-                if let health, DiagnosticsSection.isVisible(environment: environment, healthEnabled: true) {
-                    DiagnosticsSection(diagnostics: health.diagnostics())
+                .font(.footnote)
+                .foregroundStyle(PratoColor.textSecondary)
+                if showsDiagnostics {
+                    DiagnosticsSection(
+                        health: health?.diagnostics(),
+                        meals: info.skipWeightEnabled ? info.mealCounts() : nil
+                    )
                 }
             }
             // The 2c notice shows here while Settings covers the root screen.
@@ -47,12 +62,30 @@ struct SettingsSheet: View {
         .onDisappear { health?.isSettingsOpen = false }
         .preferredColorScheme(.dark)
     }
+
+    private var showsDiagnostics: Bool {
+        DiagnosticsSection.isVisible(
+            environment: environment,
+            healthEnabled: health != nil,
+            skipWeightEnabled: info.skipWeightEnabled
+        )
+    }
 }
 
 #if DEBUG
 #Preview("Settings") {
     Color.black.sheet(isPresented: .constant(true)) {
-        SettingsSheet(catalogVersion: "TACO-4-2011+prato-1")
+        SettingsSheet(info: SettingsInfo(catalogVersion: "TACO-4-2011+prato-1"))
+    }
+}
+
+#Preview("Settings · Skip weight on") {
+    Color.black.sheet(isPresented: .constant(true)) {
+        SettingsSheet(info: SettingsInfo(
+            catalogVersion: "TACO-4-2011+prato-1",
+            skipWeightEnabled: true,
+            mealCounts: { MealCounts(weighed: 12, photo: 5) }
+        ))
     }
 }
 #endif

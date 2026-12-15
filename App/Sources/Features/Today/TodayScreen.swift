@@ -5,7 +5,7 @@ import SwiftUI
 /// What was logged on a day and its total. The main action is the camera button.
 struct TodayScreen: View {
     @State private var viewModel: TodayViewModel
-    private let catalogVersion: String
+    private let settings: SettingsInfo
     private let onOpenCamera: () -> Void
 
     @State private var showsSettings = false
@@ -15,9 +15,9 @@ struct TodayScreen: View {
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.openURL) private var openURL
 
-    init(viewModel: TodayViewModel, catalogVersion: String, onOpenCamera: @escaping () -> Void) {
+    init(viewModel: TodayViewModel, settings: SettingsInfo, onOpenCamera: @escaping () -> Void) {
         _viewModel = State(initialValue: viewModel)
-        self.catalogVersion = catalogVersion
+        self.settings = settings
         self.onOpenCamera = onOpenCamera
     }
 
@@ -65,7 +65,7 @@ struct TodayScreen: View {
             if viewModel.state == .idle { viewModel.load() }
         }
         .sheet(isPresented: $showsSettings) {
-            SettingsSheet(catalogVersion: catalogVersion, health: viewModel.health)
+            SettingsSheet(info: settings, health: viewModel.health)
         }
         .confirmationDialog(
             Text("today.delete.title"),

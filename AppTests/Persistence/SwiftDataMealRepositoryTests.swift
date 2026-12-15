@@ -175,6 +175,26 @@ struct SwiftDataMealRepositoryTests {
         #expect(try repository.latestMeals(limit: 3).isEmpty)
     }
 
+    // MARK: Diagnostics (so-foto-sem-peso, metric 2)
+
+    @Test("Meals are counted by confidence; a deleted (undone) meal does not count")
+    func countsByConfidence() throws {
+        let photo = makeMeal(at: try date(day: 5, hour: 20, minute: 0), confidence: .photo, weighedGrams: nil)
+        try repository.save(makeMeal(at: try date(day: 5, hour: 12, minute: 0)))
+        try repository.save(makeMeal(at: try date(day: 4, hour: 12, minute: 0)))
+        try repository.save(photo)
+        try repository.save(makeMeal(at: try date(day: 6, hour: 20, minute: 0), confidence: .photo, weighedGrams: nil))
+
+        try repository.delete(id: photo.id)
+
+        #expect(try repository.mealCounts() == MealCounts(weighed: 2, photo: 1))
+    }
+
+    @Test("No meals: both counters are zero")
+    func countsEmpty() throws {
+        #expect(try repository.mealCounts() == MealCounts(weighed: 0, photo: 0))
+    }
+
     // MARK: Helpers
 
     private func date(day: Int, hour: Int, minute: Int) throws -> Date {
