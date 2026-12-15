@@ -36,6 +36,19 @@ struct PlateWeightHabitTests {
         #expect(next.showsHabitNote == false)
     }
 
+    @Test("A ordem invertida só vale na fase B: sem alimentos ou com resultado, nada de Ver estimativa")
+    func estimateFirstOnlyInPhaseB() throws {
+        try savePhotoStreak()
+        let viewModel = rig.makeViewModel()
+        #expect(viewModel.estimateGoesFirst == false)
+
+        viewModel.toggle("rice")
+        #expect(viewModel.estimateGoesFirst)
+
+        viewModel.skipWeight()
+        #expect(viewModel.estimateGoesFirst == false)
+    }
+
     @Test("A nota aparece uma vez: some ao tocar num botão e não volta no prato seguinte")
     func noteOncePerInversion() throws {
         try savePhotoStreak()
