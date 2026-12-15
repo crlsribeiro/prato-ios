@@ -2,7 +2,8 @@ import Core
 import Foundation
 import Observation
 
-/// The plate screen: choose foods (phase A), give the weight (phase B), get the number (phase C).
+/// The plate screen: choose foods (phase A), give the weight or skip it (phase B), get the number (phase C).
+/// Weight and skip actions live in `PlateViewModel+Weight.swift`.
 @MainActor
 @Observable
 final class PlateViewModel {
@@ -11,7 +12,7 @@ final class PlateViewModel {
         case choosing
         /// B: foods, no weight.
         case needsWeight
-        /// C: foods and weight; the state holds the result or the calculation error.
+        /// C: foods and weight (or the weight skipped); the state holds the result or the calculation error.
         case result
     }
 
@@ -24,7 +25,10 @@ final class PlateViewModel {
 
     let photo: PlatePhoto
     private(set) var items: [PlateItem] = []
-    private(set) var weighedGrams: Int?
+    /// Set only through `submitWeight` (PlateViewModel+Weight.swift).
+    internal(set) var weighedGrams: Int?
+    /// "Skip weight" was tapped (S2): phase C with a photo-only range. Forgotten when the plate is emptied.
+    internal(set) var skippedWeight = false
     private(set) var state: ViewState<Result> = .idle
     /// The food that broke the calculation (chip with a warning).
     private(set) var problemFood: FoodID?
@@ -37,7 +41,7 @@ final class PlateViewModel {
     private(set) var savedMeal: MealRecord?
     var saveError: AppError?
 
-    private let environment: PlateEnvironment
+    let environment: PlateEnvironment
     private let calculator: NutritionCalculator
 
     init(photo: PlatePhoto, environment: PlateEnvironment) {
@@ -48,7 +52,7 @@ final class PlateViewModel {
 
     var phase: Phase {
         if items.isEmpty { return .choosing }
-        return weighedGrams == nil ? .needsWeight : .result
+        return (weighedGrams != nil || skippedWeight) ? .result : .needsWeight
     }
 
     var isSpeaking: Bool {
@@ -103,23 +107,6 @@ final class PlateViewModel {
         recalculate()
     }
 
-    // MARK: Weight
-
-    /// Only a valid weight changes the plate (RN6): nothing is calculated or spoken otherwise.
-    @discardableResult
-    func submitWeight(_ text: String) -> WeightParseResult {
-        let parsed = WeightInput.parse(text)
-        if case let .valid(grams) = parsed {
-            weighedGrams = grams
-            recalculate()
-        }
-        return parsed
-    }
-
-    func retry() {
-        recalculate()
-    }
-
     // MARK: Voice
 
     /// "Listen again": stops the voice if it is talking, otherwise says the current result.
@@ -160,14 +147,16 @@ final class PlateViewModel {
 
     // MARK: Calculation
 
-    private func recalculate() {
-        guard !items.isEmpty, let grams = weighedGrams else {
+    /// Without a weight (skipped) the calculator returns the photo-only range (RN3).
+    func recalculate() {
+        if items.isEmpty { skippedWeight = false }
+        guard !items.isEmpty, weighedGrams != nil || skippedWeight else {
             clearResult()
             return
         }
         let wasShowingResult = state.value != nil
         do throws(CalculationError) {
-            let estimate = try calculator.estimate(items: items, weighedGrams: grams)
+            let estimate = try calculator.estimate(items: items, weighedGrams: weighedGrams)
             let summary = SpokenSummary(estimate)
             state = .loaded(Result(estimate: estimate, summary: summary, spokenText: SpokenText.make(summary)))
             problemFood = nil

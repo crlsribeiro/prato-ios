@@ -145,6 +145,8 @@ final class PlateTestRig {
     let photo = PlatePhoto(thumbnailJPEG: Data([0xFF, 0xD8]), takenAt: Date(timeIntervalSince1970: 1_796_399_220))
     /// The "Speak result" setting.
     var speakSetting = true
+    /// The `skipWeight` flag (RN2).
+    var skipWeightEnabled = false
 
     func makeViewModel(catalog: BundledFoodCatalog = PlateTestCatalog.make()) -> PlateViewModel {
         let mealID = mealID
@@ -156,7 +158,8 @@ final class PlateTestRig {
                 speech: speaker,
                 audioContext: audio,
                 speakSetting: { [weak self] in self?.speakSetting ?? true },
-                makeID: { mealID }
+                makeID: { mealID },
+                skipWeightEnabled: skipWeightEnabled
             )
         )
     }

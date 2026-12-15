@@ -11,4 +11,6 @@ struct PlateEnvironment {
     /// The "Speak result" setting, read each time a result appears.
     var speakSetting: () -> Bool
     var makeID: () -> UUID = UUID.init
+    /// The `skipWeight` flag (RN2), read once by `AppComposition`. Off = exactly slice 1a.
+    var skipWeightEnabled = false
 }
