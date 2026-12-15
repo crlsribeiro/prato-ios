@@ -82,6 +82,12 @@ final class InMemoryMealRepository: MealRepository, HealthSyncLedger {
             .sorted { $0.changedAt < $1.changedAt }
     }
 
+    /// Same contract as the SwiftData repository: newest `takenAt` first, at most `limit`.
+    func latestMeals(limit: Int) throws -> [MealRecord] {
+        if failsToLoad { throw AppError.storageFailed }
+        return Array(saved.sorted { $0.takenAt > $1.takenAt }.prefix(limit))
+    }
+
     /// Same contract as the SwiftData repository: half-open interval, oldest first.
     func meals(in interval: DateInterval) throws -> [MealRecord] {
         if failsToLoad { throw AppError.storageFailed }

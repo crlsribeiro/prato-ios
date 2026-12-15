@@ -8,4 +8,6 @@ public protocol MealRepository: AnyObject {
     func delete(id: UUID) throws
     /// Meals whose `takenAt` falls inside `interval`, oldest first.
     func meals(in interval: DateInterval) throws -> [MealRecord]
+    /// The `limit` most recent meals by `takenAt`, newest first (weight habit, 3c).
+    func latestMeals(limit: Int) throws -> [MealRecord]
 }
