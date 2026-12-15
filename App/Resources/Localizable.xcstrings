@@ -97,6 +97,14 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Hoje, %lld calorias. Abre a lista do dia." } }
       }
     },
+    "camera.a11y.todayPill.approx %lld" : {
+      "comment" : "VoiceOver label of the camera pill when today's total includes photo estimates.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Today, about %lld calories, includes estimates. Opens the day list." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Hoje, cerca de %lld calorias, inclui estimativas. Abre a lista do dia." } }
+      }
+    },
     "camera.a11y.todayPill.empty" : {
       "comment" : "VoiceOver label of the Today pill on an empty day.",
       "extractionState" : "manual",
@@ -151,6 +159,14 @@
       "localizations" : {
         "en" : { "stringUnit" : { "state" : "translated", "value" : "Today · %@ kcal" } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Hoje · %@ kcal" } }
+      }
+    },
+    "camera.todayPill.approx %@" : {
+      "comment" : "Camera pill with today's total when it includes photo estimates. %@ is the formatted kcal.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Today · ~%@ kcal" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Hoje · ~%@ kcal" } }
       }
     },
     "camera.todayPill.empty" : {
@@ -1287,8 +1303,8 @@
       "comment" : "VoiceOver label of a photo meal: time, low and high calories.",
       "extractionState" : "manual",
       "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "%1$@, between %2$lld and %3$lld calories, from the photo." } },
-        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "%1$@, entre %2$lld e %3$lld calorias, pela foto." } }
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "%1$@, photo estimate, between %2$lld and %3$lld calories." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "%1$@, estimativa pela foto, entre %2$lld e %3$lld calorias." } }
       }
     },
     "today.meal.a11y.weighed %@ %lld" : {

@@ -16,7 +16,7 @@ final class AppRouter {
     /// The plate being built; only while on the plate screen.
     private(set) var plateViewModel: PlateViewModel?
     /// Today's total for the camera pill. `nil` on an empty day.
-    private(set) var todayKcal: Int?
+    private(set) var todayTotal: DayTotal?
 
     let camera: CameraViewModel
     let today: TodayViewModel
@@ -58,6 +58,6 @@ final class AppRouter {
     }
 
     func refreshPill() {
-        todayKcal = today.todayKcal()
+        todayTotal = today.todayTotal()
     }
 }

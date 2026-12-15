@@ -234,11 +234,29 @@ struct TodayNavigationTests {
         let viewModel = rig.makeViewModel()
         viewModel.showPreviousDay()
 
-        #expect(viewModel.todayKcal() == 590)
+        #expect(viewModel.todayTotal() == DayTotal(kcal: 590, isApproximate: false))
+    }
+
+    @Test("A photo meal today makes the pill total approximate (~)")
+    func todayTotalApproximate() throws {
+        try rig.repository.save(rig.meal(at: rig.date(day: 5, hour: 12), kcal: 640))
+        try rig.repository.save(
+            rig.meal(at: rig.date(day: 5, hour: 20), confidence: .photo, kcal: 641.3, range: 448.91...833.69)
+        )
+
+        #expect(rig.makeViewModel().todayTotal() == DayTotal(kcal: 1_280, isApproximate: true))
+    }
+
+    @Test("A photo meal on another day does not make today's pill approximate")
+    func photoMealYesterdayKeepsTodayExact() throws {
+        try rig.repository.save(rig.meal(at: rig.date(day: 5, hour: 12), kcal: 640))
+        try rig.repository.save(rig.meal(at: rig.date(day: 4, hour: 20), confidence: .photo, kcal: 641.3))
+
+        #expect(rig.makeViewModel().todayTotal() == DayTotal(kcal: 640, isApproximate: false))
     }
 
     @Test("No meals today: the pill has no number")
     func todayTotalEmpty() {
-        #expect(rig.makeViewModel().todayKcal() == nil)
+        #expect(rig.makeViewModel().todayTotal() == nil)
     }
 }
