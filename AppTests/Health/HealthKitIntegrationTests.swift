@@ -36,6 +36,23 @@ struct HealthKitIntegrationTests {
         try await store.deleteMeal(id: entry.id)
     }
 
+    @Test("A photo-only meal with the confidence and range metadata is accepted (so-foto-sem-peso, S6)")
+    func savePhotoOnlyWithMetadata() async throws {
+        let nutrients = await store.access().writableNutrients
+        try #require(!nutrients.isEmpty, "Allow Apple Health for the app before running this suite.")
+        let entry = HealthMealEntry(
+            id: UUID(),
+            date: Date().addingTimeInterval(-60),
+            foodName: "Arroz, feijão carioca",
+            values: [.energy: 641.3, .protein: 38, .carbs: 72, .fat: 21],
+            confidence: .photo,
+            kcalRange: 448.91...833.69
+        )
+
+        try await store.save(entry, nutrients: nutrients, version: Int64(Date().timeIntervalSince1970 * 1000))
+        try await store.deleteMeal(id: entry.id)
+    }
+
     @Test("Deleting a meal that was never saved is not an error")
     func deleteUnknown() async throws {
         try #require(!(await store.access()).writableNutrients.isEmpty)
