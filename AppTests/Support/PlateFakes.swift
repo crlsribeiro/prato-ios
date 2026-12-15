@@ -155,6 +155,8 @@ final class PlateTestRig {
     var skipWeightEnabled = false
     /// Times "Add weight" turned a range into a real weight (3b, Diagnostics).
     private(set) var addWeightUsedCount = 0
+    /// Where the habit note remembers it was shown (3c); shared by every plate of the test.
+    let habitDefaults = TestDefaults.make()
 
     func makeViewModel(catalog: BundledFoodCatalog = PlateTestCatalog.make()) -> PlateViewModel {
         let mealID = mealID
@@ -168,9 +170,28 @@ final class PlateTestRig {
                 speakSetting: { [weak self] in self?.speakSetting ?? true },
                 makeID: { mealID },
                 skipWeightEnabled: skipWeightEnabled,
-                addWeightUsed: { [weak self] in self?.addWeightUsedCount += 1 }
+                addWeightUsed: { [weak self] in self?.addWeightUsedCount += 1 },
+                weightHabit: WeightHabitNoteStore(defaults: habitDefaults)
             )
         )
+    }
+
+    /// A confirmed meal, `minutesAgo` before the photo of the plate (habit, 3c).
+    func saveMeal(_ confidence: Confidence, minutesAgo: Double) throws {
+        try repository.save(MealRecord(
+            id: UUID(),
+            takenAt: photo.takenAt.addingTimeInterval(-minutesAgo * 60),
+            confidence: confidence,
+            weighedGrams: confidence == .weighed ? 482 : nil,
+            kcal: 640,
+            kcalLow: 448,
+            kcalHigh: 832,
+            protein: 38,
+            carbs: 72,
+            fat: 21,
+            items: [.init(foodID: "rice", portion: .normal, grams: 120)],
+            catalogVersion: PlateTestCatalog.version
+        ))
     }
 
     /// Rice, carioca beans and grilled chicken: the plate of the happy path.
