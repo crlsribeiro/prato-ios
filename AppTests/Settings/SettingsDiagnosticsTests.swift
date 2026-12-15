@@ -28,7 +28,8 @@ struct SettingsDiagnosticsTests {
     @Test("Texts match the design in Portuguese", arguments: [
         ("settings.about.photo", "Sem peso, o Prato mostra uma faixa a partir da porção típica de cada alimento."),
         ("settings.diagnostics.weighedMeals", "Refeições com peso"),
-        ("settings.diagnostics.photoMeals", "Refeições pela foto")
+        ("settings.diagnostics.photoMeals", "Refeições pela foto"),
+        ("settings.diagnostics.addWeightUsed", "Adicionar peso usado")
     ])
     func portugueseText(key: String, expected: String) throws {
         let path = try #require(Bundle.main.path(forResource: "pt-BR", ofType: "lproj"))
@@ -43,5 +44,6 @@ struct SettingsDiagnosticsTests {
 
         #expect(info.skipWeightEnabled == false)
         #expect(info.mealCounts() == nil)
+        #expect(info.addWeightUsed() == 0)
     }
 }
