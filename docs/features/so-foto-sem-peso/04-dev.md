@@ -235,3 +235,11 @@ O PRD e a arquitetura usam "641,3 kcal → 449–833 (450–830), 38/72/21 g" co
 - **Desvios do plano de arquitetura:** a nota é marcada como mostrada quando aparece (no `init` do prato), não quando a pessoa toca num botão: se ela cancelar o prato, a nota não volta (o design pede "uma vez por inversão"). `estimateGoesFirst` (não previsto) junta flag + fase B + hábito num lugar testável.
 - **Débitos criados:** nenhum novo (ordem pela hora da foto, S7, já aceito).
 - **Pendências:** fatias 3a, 3b e 3c completas em código. Falta o checklist em aparelho (C1–C5) e a medição dos 50 pratos antes de ligar a flag em QA (Pilar 5).
+
+## 2026-12-19 — Correção: linhas de "Quanto de cada" desiguais
+
+- **Problema (visto no simulador, iPhone 17, pt-BR):** "Bastante" aparecia cortado ("Basta…") e nomes longos ("Frango grelhado") empilhavam as opções só na linha deles.
+- **Causa:** nome e seletor dividiam a mesma linha, com o seletor limitado a 260 pt em três partes iguais.
+- **Correção:** `PortionRow` com o nome em cima e o seletor embaixo na largura toda; os títulos do `PortionSelector` não são mais cortados (sem espaço, as opções empilham).
+- **Teste:** `PortionRowRegressionTests` (tag `regression`), que falhava antes: nome longo e nome curto dão a mesma altura de linha. O corte do texto foi conferido no simulador.
+- **Branch:** `fix/portion-selector-truncation`.

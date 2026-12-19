@@ -22,7 +22,7 @@
 | A. Ciclo no próprio chip (Normal → Bastante → Pouco) | Tocar no chip selecionado troca a porção | O toque no chip selecionado já **remove** o alimento (fatia 1, cenário "Remover todos os chips"). Mudar o significado do toque quebra o hábito e o VoiceOver ("toque duas vezes para remover"). A porção fica escondida num rótulo pequeno do chip. | Rejeitada |
 | B. Um segmentado único sob a grade, para "o chip ativo" | Toca no chip para torná-lo ativo, depois na porção | São **dois** toques e um conceito novo ("chip ativo") que conflita de novo com tocar = remover. | Rejeitada |
 | C. Toque longo no chip (como hoje) | `contextMenu` com Pouco/Normal/Bastante | Invisível. É exatamente o risco apontado no 3S do PRD: ninguém acha e a faixa fica sempre no Normal. | Mantida só como atalho |
-| **D. Seção "Quanto de cada"** | No resultado só foto, entre a legenda e a grade: uma linha por alimento escolhido com `Pouco · Normal · Bastante` | Ocupa ~52 pt por alimento (3 alimentos ≈ 160 pt). Repete o nome do alimento (que também está no chip). Aceitável: é ali que a faixa se decide, e fica perto do número. | **Escolhida** |
+| **D. Seção "Quanto de cada"** | No resultado só foto, entre a legenda e a grade: uma linha por alimento escolhido com `Pouco · Normal · Bastante` | Ocupa ~96 pt por alimento (3 alimentos ≈ 300 pt; eram ~52 pt com o nome ao lado, layout corrigido depois de ver no simulador). Repete o nome do alimento (que também está no chip). Aceitável: é ali que a faixa se decide, e fica perto do número. | **Escolhida** |
 
 Detalhes da opção D:
 - **Só no resultado só foto.** Com peso real a porção só redistribui os gramas entre os alimentos (D4); o total não muda e a seção seria ruído. Com peso, o toque longo e as ações do VoiceOver no chip continuam valendo.
@@ -91,7 +91,7 @@ Com o hábito (3c): **foto → chips → Ver estimativa → Confirmar**, mesma c
   4. **Linha do selo:** `ConfidenceBadge(.photo)` vazado ("Estimativa pela foto", `camera.viewfinder`) e, ao lado, o link **"Adicionar peso"** (`scalemass`, `accent`, `.subheadline.semibold`, 44 pt) — **fatia 3b**. Na 3a a linha tem só o selo.
   5. **Macros:** `MacroTileStack(isApproximate: true)` → "~38 g", "~72 g", "~21 g".
   6. **Legenda da fala:** `SpokenCaption` com "Entre 450 e 830 calorias. Cerca de 38 gramas de proteína, 72 de carboidrato e 21 de gordura."
-  7. **Quanto de cada (novo):** título `.headline` "Quanto de cada"; na primeira vez, a dica (ver estados); depois, uma linha por alimento em cartão `surface` (canto 16): nome à esquerda (`.body`), `PortionSelector` à direita (até 260 pt).
+  7. **Quanto de cada (novo):** título `.headline` "Quanto de cada"; na primeira vez, a dica (ver estados); depois, uma linha por alimento em cartão `surface` (canto 16): nome em cima (`.body`), `PortionSelector` embaixo na largura toda, igual para todos os alimentos (lado a lado, "Bastante" era cortado e nomes longos empilhavam as opções).
   8. **No prato:** grade de chips igual (tocar remove/adiciona; toque longo continua oferecendo a porção).
   9. **Nota de primeiro uso** ("Os valores são estimativas…"): regra da fatia 1, inalterada.
   10. **Barra de ação:** `ReplayButton` (Ouvir de novo) + cápsula **Confirmar**.

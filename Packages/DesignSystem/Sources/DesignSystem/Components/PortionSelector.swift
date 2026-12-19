@@ -3,7 +3,7 @@ import SwiftUI
 
 /// Pouco · Normal · Bastante in a glass track; the accent pill slides to the chosen option.
 /// VoiceOver sees one adjustable element ("Porção de arroz, Normal"; swipe up or down).
-/// At accessibility text sizes the options stack instead of truncating.
+/// The titles are never cut: without room side by side (accessibility text sizes) the options stack.
 public struct PortionSelector: View {
     @Binding private var selection: PortionOption
     private let accessibilityLabel: Text
@@ -59,6 +59,7 @@ public struct PortionSelector: View {
                 .font(.subheadline.weight(appearance.isSemibold ? .semibold : .regular))
                 .foregroundStyle(Color(hex: appearance.foregroundHex))
                 .lineLimit(1)
+                .fixedSize()
                 .padding(.horizontal, 12)
                 .frame(maxWidth: .infinity, minHeight: segmentHeight)
                 .background {

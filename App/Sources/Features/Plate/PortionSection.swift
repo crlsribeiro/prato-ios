@@ -48,31 +48,24 @@ struct PortionSection: View {
     }
 }
 
+/// Food name on top, options below in the full width: every row looks the same whatever the name.
 struct PortionRow: View {
     let name: Text
     @Binding var selection: PortionOption
     let accessibilityLabel: Text
 
-    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
-
     var body: some View {
-        let isLarge = dynamicTypeSize.isAccessibilitySize
-        let layout = isLarge
-            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 8))
-            : AnyLayout(HStackLayout(spacing: 12))
-        return layout {
+        VStack(alignment: .leading, spacing: 8) {
             name
                 .font(.body)
                 .fixedSize(horizontal: false, vertical: true)
-                .frame(maxWidth: isLarge ? .infinity : nil, alignment: .leading)
                 .accessibilityHidden(true)
-            if !isLarge { Spacer(minLength: 0) }
             PortionSelector(selection: $selection, accessibilityLabel: accessibilityLabel)
-                .frame(maxWidth: isLarge ? .infinity : 260)
         }
-        .padding(.leading, 14)
-        .padding(.trailing, 6)
-        .padding(.vertical, 6)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(.horizontal, 14)
+        .padding(.top, 10)
+        .padding(.bottom, 12)
         .background(PratoColor.surface, in: RoundedRectangle(cornerRadius: 16))
     }
 }
