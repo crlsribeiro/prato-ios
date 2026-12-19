@@ -9,8 +9,6 @@ struct PortionSection: View {
     let viewModel: PlateViewModel
     let tip: PortionTip
 
-    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
-
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             Text("plate.portions.title")
@@ -28,27 +26,11 @@ struct PortionSection: View {
     }
 
     private func row(_ food: Food) -> some View {
-        let isLarge = dynamicTypeSize.isAccessibilitySize
-        let layout = isLarge
-            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 8))
-            : AnyLayout(HStackLayout(spacing: 12))
-        return layout {
-            Text(LocalizedStringKey(food.nameKey))
-                .font(.body)
-                .fixedSize(horizontal: false, vertical: true)
-                .frame(maxWidth: isLarge ? .infinity : nil, alignment: .leading)
-                .accessibilityHidden(true)
-            if !isLarge { Spacer(minLength: 0) }
-            PortionSelector(
-                selection: portion(of: food.id),
-                accessibilityLabel: Text("plate.portion.a11y.label \(Self.localizedName(food))")
-            )
-            .frame(maxWidth: isLarge ? .infinity : 260)
-        }
-        .padding(.leading, 14)
-        .padding(.trailing, 6)
-        .padding(.vertical, 6)
-        .background(PratoColor.surface, in: RoundedRectangle(cornerRadius: 16))
+        PortionRow(
+            name: Text(LocalizedStringKey(food.nameKey)),
+            selection: portion(of: food.id),
+            accessibilityLabel: Text("plate.portion.a11y.label \(Self.localizedName(food))")
+        )
     }
 
     private func portion(of id: FoodID) -> Binding<PortionOption> {
@@ -63,6 +45,35 @@ struct PortionSection: View {
 
     private static func localizedName(_ food: Food) -> String {
         Bundle.main.localizedString(forKey: food.nameKey, value: nil, table: "Localizable")
+    }
+}
+
+struct PortionRow: View {
+    let name: Text
+    @Binding var selection: PortionOption
+    let accessibilityLabel: Text
+
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
+    var body: some View {
+        let isLarge = dynamicTypeSize.isAccessibilitySize
+        let layout = isLarge
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 8))
+            : AnyLayout(HStackLayout(spacing: 12))
+        return layout {
+            name
+                .font(.body)
+                .fixedSize(horizontal: false, vertical: true)
+                .frame(maxWidth: isLarge ? .infinity : nil, alignment: .leading)
+                .accessibilityHidden(true)
+            if !isLarge { Spacer(minLength: 0) }
+            PortionSelector(selection: $selection, accessibilityLabel: accessibilityLabel)
+                .frame(maxWidth: isLarge ? .infinity : 260)
+        }
+        .padding(.leading, 14)
+        .padding(.trailing, 6)
+        .padding(.vertical, 6)
+        .background(PratoColor.surface, in: RoundedRectangle(cornerRadius: 16))
     }
 }
 
