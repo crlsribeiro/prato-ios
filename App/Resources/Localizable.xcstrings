@@ -105,6 +105,14 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Conta apagada do Prato" } }
       }
     },
+    "account.footer.noName" : {
+      "comment" : "Footer of the account section with a session without a name (RN5). Quotes the account.name row",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "I don't have a name for you yet. Choose one in “What to Call You”. Meals belong to this iPhone, not to the account." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Ainda não tenho um nome para chamar você. Escolha um em “Como chamar você”. As refeições são deste iPhone, não da conta." } }
+      }
+    },
     "account.footer.signedIn" : {
       "comment" : "Footer of the account section with a session (RN9).",
       "extractionState" : "manual",
@@ -127,6 +135,62 @@
       "localizations" : {
         "en" : { "stringUnit" : { "state" : "translated", "value" : "Using Sign in with Apple" } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Usando Iniciar sessão com a Apple" } }
+      }
+    },
+    "account.name" : {
+      "comment" : "Settings > Account: row that changes the name",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "What to Call You" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Como chamar você" } }
+      }
+    },
+    "account.name.failed.body" : {
+      "comment" : "Alert when the iPhone could not save the name",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Nothing changed. Try again." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Nada mudou. Tente de novo." } }
+      }
+    },
+    "account.name.failed.title" : {
+      "comment" : "Alert when the iPhone could not save the name",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "I couldn't save the name." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Não consegui guardar o nome." } }
+      }
+    },
+    "account.name.message" : {
+      "comment" : "Alert with a text field",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "I say this name with your first plate of the day. It stays only on this iPhone." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Falo esse nome no primeiro prato do dia. Ele fica só neste iPhone." } }
+      }
+    },
+    "account.name.placeholder" : {
+      "comment" : "Empty name field",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Name or nickname" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Nome ou apelido" } }
+      }
+    },
+    "account.name.save" : {
+      "comment" : "Saves the name",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Save" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Salvar" } }
+      }
+    },
+    "account.name.title" : {
+      "comment" : "Alert with a text field",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "What should I call you?" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Como chamo você?" } }
       }
     },
     "account.noName" : {

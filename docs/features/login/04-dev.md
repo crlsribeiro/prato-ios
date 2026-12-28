@@ -129,7 +129,7 @@ O CI não assina o app e o simulador não prova o login real. Nenhum item foi va
 
 ## 2026-12-27 — Fatia 1 / PR 1g (apagar conta e o passo na Apple)
 
-- **Branch / PR:** `feat/login-delete-account` · PR #70
+- **Branch / PR:** `feat/login-delete-account` · PR #70 · CI verde · mergeado (squash)
 - **O que foi feito:**
   - Ajustes > Conta > "Apagar conta", com confirmação, aviso "Nada foi apagado" e "Tentar de novo" (RN11).
   - `AccountDeletedSheet`: três passos para parar de usar o Prato na Conta Apple, "Entendi" e "Abrir account.apple.com". O texto nunca diz que o acesso foi revogado (RN12).
@@ -142,3 +142,17 @@ O CI não assina o app e o simulador não prova o login real. Nenhum item foi va
 - **Desvios do plano:** no iOS 26 a confirmação do sistema é um balão, sem o botão "Cancelar"; tocar fora desiste.
 - **Débitos criados:** nenhum.
 - **Pendências:** 1h (escolher como ser chamado).
+
+## 2026-12-27 — Fatia 3 / PR 1h (escolher como ser chamado)
+
+- **Branch / PR:** `feat/login-choose-name` · PR #71
+- **O que foi feito:**
+  - Ajustes > Conta > "Como chamar você": alerta do sistema com um campo, "Salvar" e "Cancelar" (RN17). Se não der para guardar, o nome anterior continua e o aviso oferece "Tentar de novo", com o texto já digitado.
+  - Sem nome, o rodapé passa a dizer onde escolher um (`account.footer.noName`, a pendência do 1f).
+- **Arquivos:** `AccountNameEditor` e `AccountNameButton` (novos), `AccountSection`, `Localizable.xcstrings`; `AccountNameEditorTests`, `AccountSectionTests`.
+- **Testes (critério coberto):** cenários 20 a 24 com a tag `acceptance`; rodapé sem nome; textos em pt-BR e en.
+- **Resultado:** app com 407 testes em 66 suítes, todos passando; lint limpo.
+- **Conferido no simulador** (iPhone 17, iOS 26.5; login e falha do Keychain simulados por um build descartável): sem nome, digitar "  Aninha " e ver "Aninha", falha com nova tentativa, desistir, e o alerta no maior tamanho de texto.
+- **Desvios do plano:** nenhum.
+- **Débitos criados:** nenhum.
+- **Pendências:** 1i (`PlateMark` e `CutleryShape`).
