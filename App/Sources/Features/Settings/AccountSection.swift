@@ -59,15 +59,18 @@ extension LoginFailure {
     }
 }
 
-/// "Conta" in Settings: sign in with Apple, or who is signed in and "Sair".
+/// "Conta" in Settings: sign in with Apple, or who is signed in, "Sair" and "Apagar conta".
 struct AccountSection: View {
     let session: AccountSession
+    let deletion: AccountDeletion
 
     var body: some View {
         AccountSectionContent(
             model: AccountSectionModel(state: session.state),
             onSignIn: { Task { await session.signIn() } },
-            onSignOut: session.signOut
+            onSignOut: session.signOut,
+            deletion: deletion,
+            onDelete: session.deleteAccount
         )
     }
 }
@@ -78,6 +81,9 @@ struct AccountSectionContent: View {
     let onSignIn: () -> Void
     /// `false`: nothing changed, and the person can try again.
     let onSignOut: () async -> Bool
+    let deletion: AccountDeletion
+    /// `false`: nothing was deleted.
+    let onDelete: () async -> Bool
 
     private enum FocusTarget: Hashable {
         case person
@@ -99,6 +105,7 @@ struct AccountSectionContent: View {
             case let .signedIn(name):
                 personRow(name)
                 signOutButton
+                AccountDeleteButton(deletion: deletion, onDelete: onDelete)
             }
         } header: {
             Text("account.title")
@@ -274,7 +281,13 @@ struct AccountRing: View {
 private func previewForm(_ state: AccountState) -> some View {
     NavigationStack {
         Form {
-            AccountSectionContent(model: AccountSectionModel(state: state), onSignIn: {}, onSignOut: { true })
+            AccountSectionContent(
+                model: AccountSectionModel(state: state),
+                onSignIn: {},
+                onSignOut: { true },
+                deletion: AccountDeletion(),
+                onDelete: { true }
+            )
         }
         .navigationTitle(Text("settings.title"))
         .navigationBarTitleDisplayMode(.inline)

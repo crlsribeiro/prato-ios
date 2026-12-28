@@ -15,6 +15,7 @@ O CI não assina o app e o simulador não prova o login real. Nenhum item foi va
 - [ ] **L5.** Primeiro prato do dia falado com o nome; o segundo, sem. Repetir com VoiceOver, com fone e no silencioso.
 - [ ] **L6.** Apagar o app e instalar de novo: começa sem sessão.
 - [ ] **L7.** Fechar e abrir o app (e reiniciar o iPhone): a sessão continua, também sem internet.
+- [ ] **L8.** Apagar a conta em modo avião e seguir os três passos na Conta Apple: os nomes das telas dos Ajustes batem com o texto, e entrar de novo pede o nome outra vez.
 
 ## 2026-12-27 — Fatia 1 / PR 1a (domínio, regras e portas)
 
@@ -102,7 +103,7 @@ O CI não assina o app e o simulador não prova o login real. Nenhum item foi va
 
 ## 2026-12-27 — Fatia 1 / PR 1f (flag, composição e Ajustes > Conta)
 
-- **Branch / PR:** `feat/login-settings-account` · PR #69
+- **Branch / PR:** `feat/login-settings-account` · PR #69 · CI verde · mergeado (squash)
 - **O que foi feito:**
   - Flag `login` (`FF_LOGIN` → `FFLogin`): Dev `YES`, QA e Prod `NO`. Desligada, `AccountSession` é `nil`: sem seção Conta, sem Keychain e com a fala de hoje.
   - `AppComposition` cria a sessão e a liga à fala do prato; `RootView` a inicia depois do primeiro quadro e a confere na volta do segundo plano.
@@ -125,3 +126,19 @@ O CI não assina o app e o simulador não prova o login real. Nenhum item foi va
   - `AccountRing` desenha o anel de 44 pt; trocar por `PlateMark` quando ele existir (1i).
   - Com a flag ligada em Dev, ainda **não dá para apagar a conta** pelo app, só sair. A flag não pode ir para QA nem Prod antes do 1g.
 - **Pendências:** 1g (apagar conta e o passo na Apple).
+
+## 2026-12-27 — Fatia 1 / PR 1g (apagar conta e o passo na Apple)
+
+- **Branch / PR:** `feat/login-delete-account` · PR #70
+- **O que foi feito:**
+  - Ajustes > Conta > "Apagar conta", com confirmação, aviso "Nada foi apagado" e "Tentar de novo" (RN11).
+  - `AccountDeletedSheet`: três passos para parar de usar o Prato na Conta Apple, "Entendi" e "Abrir account.apple.com". O texto nunca diz que o acesso foi revogado (RN12).
+  - `AccountDeletion`: os passos do pedido, guardados em Ajustes, porque as linhas da conta somem assim que ela é apagada.
+  - Cor `destructive` `#FF6961` na paleta.
+- **Arquivos:** `AccountDeletion`, `AccountDeleteButton` e `AccountDeletedSheet` (novos), `AccountSection`, `SettingsSheet`, `PratoPalette`, `PratoColor`, `Localizable.xcstrings`; `AccountDeletionTests`, `PaletteAccessibilityTests`.
+- **Testes (critério coberto):** cenários 12 (sem internet) e 13 com a tag `acceptance`; falha e nova tentativa; confirmação dupla; contraste sobre a célula `#2C2C2E`; textos em pt-BR e en.
+- **Resultado:** app com 401 testes em 65 suítes e DesignSystem com 57 em 11, todos passando; lint limpo.
+- **Conferido no simulador** (iPhone 17, iOS 26.5; login e falha do Keychain simulados por um build descartável): confirmação, falha, conta apagada e a volta a "Sem sessão", no texto padrão e no maior tamanho.
+- **Desvios do plano:** no iOS 26 a confirmação do sistema é um balão, sem o botão "Cancelar"; tocar fora desiste.
+- **Débitos criados:** nenhum.
+- **Pendências:** 1h (escolher como ser chamado).

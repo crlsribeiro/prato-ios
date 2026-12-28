@@ -1,6 +1,110 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "account.delete" : {
+      "comment" : "Settings > Account: button that deletes the account",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Delete Account" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Apagar conta" } }
+      }
+    },
+    "account.delete.failed.body" : {
+      "comment" : "Alert when the iPhone could not delete the account",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Nothing was deleted. Try again." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Nada foi apagado. Tente de novo." } }
+      }
+    },
+    "account.delete.failed.title" : {
+      "comment" : "Alert when the iPhone could not delete the account",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "I couldn't delete your account." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Não consegui apagar sua conta." } }
+      }
+    },
+    "account.delete.message" : {
+      "comment" : "Confirmation message. The meals stay",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Your name and identifier leave this iPhone. Your meals aren't part of the account and stay here." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "O nome e o identificador saem deste iPhone. Suas refeições não fazem parte da conta e continuam aqui." } }
+      }
+    },
+    "account.delete.title" : {
+      "comment" : "Confirmation title",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Delete your account?" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Apagar sua conta?" } }
+      }
+    },
+    "account.deleted.body" : {
+      "comment" : "The app cannot remove the access at Apple; never say that it did",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "One step left, and only you can do it: stop using Prato with your Apple Account." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Falta um passo, que só você pode fazer: parar de usar o Prato na sua Conta Apple." } }
+      }
+    },
+    "account.deleted.gotIt" : {
+      "comment" : "Closes the sheet after deleting the account",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Got It" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Entendi" } }
+      }
+    },
+    "account.deleted.mealsStay" : {
+      "comment" : "Last line of the sheet after deleting the account",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Your meals stay on this iPhone." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Suas refeições continuam neste iPhone." } }
+      }
+    },
+    "account.deleted.openWeb" : {
+      "comment" : "Opens the Apple Account website",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Open account.apple.com" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Abrir account.apple.com" } }
+      }
+    },
+    "account.deleted.step1" : {
+      "comment" : "Step 1 in iPhone Settings",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Open iPhone Settings and tap your name." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Abra os Ajustes do iPhone e toque no seu nome." } }
+      }
+    },
+    "account.deleted.step2" : {
+      "comment" : "Step 2. Same name as in iPhone Settings",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Tap Sign in with Apple." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Toque em Iniciar sessão com a Apple." } }
+      }
+    },
+    "account.deleted.step3" : {
+      "comment" : "Step 3. Same button name as in iPhone Settings",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Choose Prato and tap Delete." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Escolha Prato e toque em Apagar." } }
+      }
+    },
+    "account.deleted.title" : {
+      "comment" : "Sheet after deleting the account",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Account deleted from Prato" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Conta apagada do Prato" } }
+      }
+    },
     "account.footer.signedIn" : {
       "comment" : "Footer of the account section with a session (RN9).",
       "extractionState" : "manual",

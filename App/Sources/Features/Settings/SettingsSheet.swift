@@ -22,13 +22,14 @@ struct SettingsSheet: View {
     var environment: AppEnvironment = .current
 
     @AppStorage(SpeechSettings.speakResultEntry) private var speakResult = SpeechSettings.speakResultDefault
+    @State private var accountDeletion = AccountDeletion()
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
         NavigationStack {
             Form {
                 if let account = info.account {
-                    AccountSection(session: account)
+                    AccountSection(session: account, deletion: accountDeletion)
                 }
                 Section {
                     Toggle("settings.speak", isOn: $speakResult)
@@ -65,6 +66,7 @@ struct SettingsSheet: View {
                 }
             }
         }
+        .sheet(isPresented: $accountDeletion.showsNextStep) { AccountDeletedSheet() }
         .presentationDragIndicator(.visible)
         .onAppear { health?.isSettingsOpen = true }
         .onDisappear { health?.isSettingsOpen = false }
