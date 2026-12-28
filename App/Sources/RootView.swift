@@ -2,7 +2,7 @@ import AVFoundation
 import DesignSystem
 import SwiftUI
 
-/// Shows the screen the router is on (camera, plate or today) and the DEV/QA badge on top.
+/// Shows the screen the router is on (entry, camera, plate or today) and the DEV/QA badge on top.
 struct RootView: View {
     let environment: AppEnvironment
     @State private var router: AppRouter
@@ -61,6 +61,10 @@ struct RootView: View {
     @ViewBuilder
     private var screen: some View {
         switch router.screen {
+        case .login:
+            if let account {
+                LoginScreen(session: account, onFinish: router.loginFinished)
+            }
         case .camera:
             CameraScreen(
                 viewModel: router.camera,

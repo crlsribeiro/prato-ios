@@ -10,6 +10,8 @@ final class MainFlowScreenshots: XCTestCase {
     override func setUp() async throws {
         continueAfterFailure = false
         app.launchArguments += ["-AppleLanguages", "(pt-BR)", "-AppleLocale", "pt_BR"]
+        // Read as `UserDefaults`: the entry was already decided. To photograph it, use "NO".
+        app.launchArguments += ["-account.entryDecided", "YES"]
         app.launch()
     }
 

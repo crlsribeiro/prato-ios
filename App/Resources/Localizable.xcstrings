@@ -845,6 +845,38 @@
         }
       }
     },
+    "login.a11y.signedIn" : {
+      "comment" : "VoiceOver after signing in without a name",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "You're signed in." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Sessão iniciada." } }
+      }
+    },
+    "login.a11y.welcome %@" : {
+      "comment" : "VoiceOver after signing in, with the name",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Hi, %@. You're signed in." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Olá, %@. Sessão iniciada." } }
+      }
+    },
+    "login.benefit" : {
+      "comment" : "Entry screen: what the account is for",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "With an account, I call you by name." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Com a conta, eu chamo você pelo nome." } }
+      }
+    },
+    "login.continueWithout" : {
+      "comment" : "Entry screen: skips the login",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Continue without an account" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Continuar sem conta" } }
+      }
+    },
     "login.error.failed" : {
       "comment" : "Sign in failed for any other reason.",
       "extractionState" : "manual",
@@ -869,12 +901,36 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Sem internet para iniciar a sessão. Confira a conexão." } }
       }
     },
+    "login.headline" : {
+      "comment" : "Entry screen: what the app does",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Snap your plate and I'll say the calories." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Fotografe o prato e eu falo as calorias." } }
+      }
+    },
+    "login.mealsStay" : {
+      "comment" : "Entry screen. Never mention backup, sync or cloud (RN3)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Signing in doesn't send your meals anywhere." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Entrar não envia suas refeições para lugar nenhum." } }
+      }
+    },
     "login.signingIn" : {
       "comment" : "While Apple answers.",
       "extractionState" : "manual",
       "localizations" : {
         "en" : { "stringUnit" : { "state" : "translated", "value" : "Signing in…" } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Iniciando sessão…" } }
+      }
+    },
+    "login.welcome" : {
+      "comment" : "Above the name, inside the ring",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Hi," } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Olá," } }
       }
     },
     "macro.a11y.approximate %lld" : {

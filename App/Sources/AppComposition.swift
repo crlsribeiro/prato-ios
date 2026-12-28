@@ -23,8 +23,7 @@ struct AppComposition {
         let health = Self.makeHealthCoordinator(
             enabled: flags.healthKitSync, ledger: repository, defaults: .standard, catalog: catalog
         )
-        let account = Self.makeAccountSession(enabled: flags.login, defaults: .standard)
-        self.account = account
+        account = Self.makeAccountSession(enabled: flags.login, defaults: .standard)
         let cameraService = CameraService()
         previewSession = cameraService.sessionHolder.session
         settings = SettingsInfo(
@@ -43,7 +42,7 @@ struct AppComposition {
             skipWeightEnabled: flags.skipWeight,
             addWeightUsed: { plateCounters.recordAddWeightUsed() },
             weightHabit: WeightHabitNoteStore(defaults: .standard),
-            takeNameForAutomaticSpeech: { account?.takeNameForAutomaticSpeech() }
+            takeNameForAutomaticSpeech: { [account] in account?.takeNameForAutomaticSpeech() }
         )
         router = AppRouter(
             camera: CameraViewModel(camera: cameraService),
@@ -53,6 +52,7 @@ struct AppComposition {
                 storageIsTemporary: store.isTemporary,
                 voiceOverRunning: { UIAccessibility.isVoiceOverRunning }
             ),
+            account: account,
             makePlate: { photo in PlateViewModel(photo: photo, environment: plateEnvironment) }
         )
     }
