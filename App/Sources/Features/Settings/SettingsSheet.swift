@@ -15,7 +15,7 @@ struct SettingsInfo {
 }
 
 /// Settings: the account (`login` flag on), "Speak result", the Apple Health status (flag on, slice 2b), where the numbers come from
-/// and, in Dev/QA with Apple Health or Skip weight on, the Diagnostics counters (RN19).
+/// and, in Dev/QA with Apple Health, Skip weight or the login on, the Diagnostics counters (RN19).
 struct SettingsSheet: View {
     let info: SettingsInfo
     var health: HealthSyncCoordinator?
@@ -52,7 +52,8 @@ struct SettingsSheet: View {
                     DiagnosticsSection(
                         health: health?.diagnostics(),
                         meals: info.skipWeightEnabled ? info.mealCounts() : nil,
-                        addWeightUsed: info.skipWeightEnabled ? info.addWeightUsed() : nil
+                        addWeightUsed: info.skipWeightEnabled ? info.addWeightUsed() : nil,
+                        login: info.account?.counters
                     )
                 }
             }
@@ -84,7 +85,8 @@ struct SettingsSheet: View {
         DiagnosticsSection.isVisible(
             environment: environment,
             healthEnabled: health != nil,
-            skipWeightEnabled: info.skipWeightEnabled
+            skipWeightEnabled: info.skipWeightEnabled,
+            loginEnabled: info.account != nil
         )
     }
 }

@@ -120,6 +120,11 @@ final class AccountSession {
         }
     }
 
+    /// Local counters for Diagnostics. Never sent anywhere.
+    var counters: LoginCounters {
+        preferences.counters
+    }
+
     /// The entry is on screen (Diagnostics).
     func entryShown() {
         preferences.increment(\.seen)

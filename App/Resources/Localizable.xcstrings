@@ -1373,6 +1373,62 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Permissão concedida" } }
       }
     },
+    "settings.diagnostics.login.canceled" : {
+      "comment" : "Diagnostics counter (Dev and QA)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Canceled" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Cancelou" } }
+      }
+    },
+    "settings.diagnostics.login.deleted" : {
+      "comment" : "Diagnostics counter (Dev and QA)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Account deleted" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Apagou a conta" } }
+      }
+    },
+    "settings.diagnostics.login.failed" : {
+      "comment" : "Diagnostics counter (Dev and QA)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Sign-in failed" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Erro ao entrar" } }
+      }
+    },
+    "settings.diagnostics.login.seen" : {
+      "comment" : "Diagnostics counter (Dev and QA)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Entry seen" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Entrada vista" } }
+      }
+    },
+    "settings.diagnostics.login.signedIn" : {
+      "comment" : "Diagnostics counter (Dev and QA)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Signed in" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Entrou" } }
+      }
+    },
+    "settings.diagnostics.login.signedOut" : {
+      "comment" : "Diagnostics counter (Dev and QA)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Signed out" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Saiu" } }
+      }
+    },
+    "settings.diagnostics.login.skipped" : {
+      "comment" : "Diagnostics counter (Dev and QA)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Continued without an account" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Continuou sem conta" } }
+      }
+    },
     "settings.diagnostics.pending" : {
       "comment" : "Diagnostics row: meals waiting to go to Apple Health now.",
       "extractionState" : "manual",
