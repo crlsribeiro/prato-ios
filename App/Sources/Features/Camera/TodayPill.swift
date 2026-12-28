@@ -5,20 +5,19 @@ import SwiftUI
 /// same 12 pt that separates the parts of a card. The pill grows with the text size.
 enum NoticePlacement {
     static let gap: CGFloat = 12
+    static let pillTop: CGFloat = 8
+    static let pillMinHeight: CGFloat = 44
     /// Line height of the pill text (`.subheadline`) at the default size.
     static let pillLineHeight: CGFloat = 20
 
     static func top(pillLineHeight: CGFloat) -> CGFloat {
-        TodayPill.topPadding + max(TodayPill.minHeight, pillLineHeight) + gap
+        pillTop + max(pillMinHeight, pillLineHeight) + gap
     }
 }
 
 /// Glass pill on top of the camera: "Hoje · 1.240 kcal" (or "Hoje" on an empty day). Opens the day list.
 /// With a photo estimate today it says "Hoje · ~1.280 kcal", like the day summary.
 struct TodayPill: View {
-    static let topPadding: CGFloat = 8
-    static let minHeight: CGFloat = 44
-
     let total: DayTotal?
     let action: () -> Void
 
@@ -29,7 +28,7 @@ struct TodayPill: View {
                 .foregroundStyle(PratoColor.textPrimary)
                 .shadow(color: .black.opacity(0.5), radius: 3)
                 .padding(.horizontal, 16)
-                .frame(minHeight: Self.minHeight)
+                .frame(minHeight: NoticePlacement.pillMinHeight)
                 .pratoGlass()
                 .contentShape(Capsule())
         }
