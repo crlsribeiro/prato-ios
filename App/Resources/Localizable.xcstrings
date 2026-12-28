@@ -61,24 +61,24 @@
       "comment" : "What leaves and what stays, when Prato can delete from Apple Health. The quoted names are the two buttons.",
       "extractionState" : "manual",
       "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "“Delete Account Only” removes your name and identifier from this iPhone; your meals stay here and in Apple Health. “Delete Account and Meals” also removes every meal on this iPhone and what Prato saved to Apple Health. Data from other apps stays. This can't be undone." } },
-        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "“Apagar só a conta” tira deste iPhone o nome e o identificador; suas refeições continuam aqui e no Apple Saúde. “Apagar conta e refeições” também remove todas as refeições deste iPhone e o que o Prato gravou no Apple Saúde. Dados de outros apps ficam. Não dá para desfazer." } }
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "This can't be undone.\n\n“Delete Account Only” removes your name and identifier. Your meals stay here and in Apple Health.\n\n“Delete Account and Meals” also removes every meal on this iPhone and what Prato saved to Apple Health. Data from other apps stays." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Não dá para desfazer.\n\n“Apagar só a conta” tira o nome e o identificador. Suas refeições continuam aqui e no Apple Saúde.\n\n“Apagar conta e refeições” também remove todas as refeições deste iPhone e o que o Prato gravou no Apple Saúde. Dados de outros apps ficam." } }
       }
     },
     "account.delete.withMeals.message.healthStays" : {
       "comment" : "Same confirmation, when Prato has no permission to delete everything from Apple Health.",
       "extractionState" : "manual",
       "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "“Delete Account Only” removes your name and identifier from this iPhone; your meals stay here. “Delete Account and Meals” also removes every meal on this iPhone. Prato doesn't have permission to delete everything from Apple Health, so what it saved may stay there. This can't be undone." } },
-        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "“Apagar só a conta” tira deste iPhone o nome e o identificador; suas refeições continuam aqui. “Apagar conta e refeições” também remove todas as refeições deste iPhone. O Prato está sem permissão para apagar tudo no Apple Saúde: o que ele gravou pode continuar lá. Não dá para desfazer." } }
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "This can't be undone.\n\n“Delete Account Only” removes your name and identifier. Your meals stay here.\n\n“Delete Account and Meals” also removes every meal on this iPhone. Prato doesn't have permission to delete everything from Apple Health: what it saved may stay there." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Não dá para desfazer.\n\n“Apagar só a conta” tira o nome e o identificador. Suas refeições continuam aqui.\n\n“Apagar conta e refeições” também remove todas as refeições deste iPhone. O Prato está sem permissão para apagar tudo no Apple Saúde: o que ele gravou pode continuar lá." } }
       }
     },
     "account.delete.withMeals.message.onlyPrato" : {
       "comment" : "Same confirmation, when no meal is in Apple Health.",
       "extractionState" : "manual",
       "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "“Delete Account Only” removes your name and identifier from this iPhone; your meals stay here. “Delete Account and Meals” also removes every meal on this iPhone. This can't be undone." } },
-        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "“Apagar só a conta” tira deste iPhone o nome e o identificador; suas refeições continuam aqui. “Apagar conta e refeições” também remove todas as refeições deste iPhone. Não dá para desfazer." } }
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "This can't be undone.\n\n“Delete Account Only” removes your name and identifier. Your meals stay here.\n\n“Delete Account and Meals” also removes every meal on this iPhone." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Não dá para desfazer.\n\n“Apagar só a conta” tira o nome e o identificador. Suas refeições continuam aqui.\n\n“Apagar conta e refeições” também remove todas as refeições deste iPhone." } }
       }
     },
     "account.deleted.body" : {
