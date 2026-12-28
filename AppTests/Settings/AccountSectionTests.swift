@@ -39,7 +39,7 @@ struct AccountSectionTests {
         ),
         ExpectedAccountSection(
             state: .signedIn(Account(name: nil)),
-            content: .signedIn(name: nil), footerKey: "account.footer.signedIn"
+            content: .signedIn(name: nil), footerKey: "account.footer.noName"
         )
     ])
     func contentByState(expected: ExpectedAccountSection) {
@@ -85,6 +85,13 @@ struct AccountSectionTests {
             "account.footer.signedIn",
             "As refeições são deste iPhone, não da conta. Quem entrar aqui vê as mesmas.",
             "Meals belong to this iPhone, not to the account. Anyone who signs in here sees the same ones."
+        ),
+        (
+            "account.footer.noName",
+            "Ainda não tenho um nome para chamar você. Escolha um em “Como chamar você”. "
+                + "As refeições são deste iPhone, não da conta.",
+            "I don't have a name for you yet. Choose one in “What to Call You”. "
+                + "Meals belong to this iPhone, not to the account."
         ),
         ("account.noName", "Conta Apple", "Apple Account"),
         ("account.method", "Usando Iniciar sessão com a Apple", "Using Sign in with Apple"),
