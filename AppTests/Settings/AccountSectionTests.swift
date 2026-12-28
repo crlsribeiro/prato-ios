@@ -59,6 +59,14 @@ struct AccountSectionTests {
         #expect(failure.messageKey == key)
     }
 
+    @Test("Status rows only while signing in or after a failure", arguments: [
+        (AccountState.loading, false), (.signedOut, false), (.signingIn, true), (.failed(.apple), true),
+        (.signedIn(Account(name: nil)), false)
+    ])
+    func statusRows(state: AccountState, visible: Bool) {
+        #expect(AccountSectionModel(state: state).hasStatusRows == visible)
+    }
+
     @Test("The ring shows the first letter in upper case, or a person without a name", arguments: [
         ("Ana", "A"), ("érica", "É"), (nil, nil)
     ])
