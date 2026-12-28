@@ -5,6 +5,8 @@ import SwiftUI
 /// The layout of the entry, from a model: ring, texts and the two buttons fixed at the bottom.
 struct LoginContent: View {
     let model: LoginScreenModel
+    var hidesRing = false
+    var onRingFrame: (CGRect) -> Void = { _ in }
     let onSignIn: () -> Void
     let onContinue: () -> Void
 
@@ -12,6 +14,9 @@ struct LoginContent: View {
 
     @ScaledMetric(relativeTo: .headline) private var buttonHeight: CGFloat = 56
     @Environment(\.dynamicTypeSize) private var typeSize
+    /// The ring draws itself and the texts come with it. The buttons do not wait.
+    @State private var hasArrived = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @AccessibilityFocusState private var isNoticeFocused: Bool
 
     private var isLargeText: Bool { typeSize.isAccessibilitySize }
@@ -24,10 +29,13 @@ struct LoginContent: View {
                     VStack(spacing: spacing) {
                         LoginHeader(
                             phase: model.phase,
-                            diameter: LoginLayout.ringDiameter(availableHeight: proxy.size.height)
+                            diameter: LoginLayout.ringDiameter(availableHeight: proxy.size.height),
+                            hasArrived: hasArrived,
+                            hidesRing: hidesRing,
+                            onRingFrame: onRingFrame
                         )
                         texts(spacing: spacing)
-                            .opacity(model.isWelcome ? 0 : 1)
+                            .opacity(model.isWelcome || !hasArrived ? 0 : 1)
                             .accessibilityHidden(model.isWelcome)
                     }
                     .padding(.horizontal, 24)
@@ -44,6 +52,10 @@ struct LoginContent: View {
         }
         .safeAreaInset(edge: .bottom, spacing: 0) { buttons }
         .background { LoginBackground() }
+        .animation(.easeInOut(duration: LoginTiming.fade.seconds), value: model.phase)
+        .onAppear {
+            withAnimation(reduceMotion ? nil : .easeOut(duration: LoginTiming.arrival.seconds)) { hasArrived = true }
+        }
     }
 
     private func texts(spacing: CGFloat) -> some View {

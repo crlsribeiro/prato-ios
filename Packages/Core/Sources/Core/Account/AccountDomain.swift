@@ -38,6 +38,10 @@ public enum AccountState: Equatable, Sendable {
     case signingIn
     case failed(LoginFailure)
     case signedIn(Account)
+
+    public var isSignedIn: Bool {
+        if case .signedIn = self { true } else { false }
+    }
 }
 
 /// Local counters for Diagnostics. Never sent anywhere.

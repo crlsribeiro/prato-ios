@@ -10,6 +10,9 @@ struct RootView: View {
     private let settings: SettingsInfo
     private let account: AccountSession?
 
+    /// The ring of the entry on its way to the shutter.
+    @State private var handoff: PlateHandoff?
+
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.scenePhase) private var scenePhase
 
@@ -27,6 +30,13 @@ struct RootView: View {
             screen
                 .transition(.opacity)
         }
+        .overlay {
+            if let handoff {
+                PlateHandoffView(handoff: handoff) { self.handoff = nil }
+                    .transition(.asymmetric(insertion: .identity, removal: .opacity))
+            }
+        }
+        .animation(.easeOut(duration: LoginTiming.fade.seconds), value: handoff == nil)
         // Apple Health turned back on (2c): "Mandei suas N refeições…" on top of the current screen.
         .healthBackfillNotice(router.today.health)
         // Dev and QA only: the badge takes its own row so it never covers a screen's top bar.
@@ -58,18 +68,36 @@ struct RootView: View {
         }
     }
 
+    /// The ring moves above both screens, so first it takes the place of the one in the entry.
+    private func leaveEntry(ringFrame: CGRect?) {
+        handoff = PlateHandoff(ring: ringFrame, isClosed: account?.state.isSignedIn == true, reduceMotion: reduceMotion)
+        guard handoff != nil else {
+            router.loginFinished()
+            return
+        }
+        Task {
+            try? await Task.sleep(for: LoginTiming.oneFrame)
+            router.loginFinished()
+        }
+    }
+
     @ViewBuilder
     private var screen: some View {
         switch router.screen {
         case .login:
             if let account {
-                LoginScreen(session: account, onFinish: router.loginFinished)
+                LoginScreen(session: account, hidesRing: handoff != nil, onFinish: leaveEntry)
+                    // Fades out over the camera that is already there.
+                    .transition(.opacity)
+                    .zIndex(1)
             }
         case .camera:
             CameraScreen(
                 viewModel: router.camera,
                 previewSession: previewSession,
                 todayTotal: router.todayTotal,
+                startDelay: router.cameraStartDelay,
+                onShutterFrame: { handoff?.shutter = $0 },
                 onOpenToday: router.openToday,
                 onPhoto: router.photoTaken
             )

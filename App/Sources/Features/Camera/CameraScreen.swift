@@ -10,6 +10,8 @@ struct CameraScreen: View {
     @State private var viewModel: CameraViewModel
     private let previewSession: AVCaptureSession?
     private let todayTotal: DayTotal?
+    private let startDelay: Duration
+    private let onShutterFrame: (CGRect) -> Void
     private let onOpenToday: () -> Void
     private let onPhoto: (PlatePhoto) -> Void
 
@@ -22,12 +24,16 @@ struct CameraScreen: View {
         viewModel: CameraViewModel,
         previewSession: AVCaptureSession?,
         todayTotal: DayTotal? = nil,
+        startDelay: Duration = .zero,
+        onShutterFrame: @escaping (CGRect) -> Void = { _ in },
         onOpenToday: @escaping () -> Void = {},
         onPhoto: @escaping (PlatePhoto) -> Void
     ) {
         _viewModel = State(initialValue: viewModel)
         self.previewSession = previewSession
         self.todayTotal = todayTotal
+        self.startDelay = startDelay
+        self.onShutterFrame = onShutterFrame
         self.onOpenToday = onOpenToday
         self.onPhoto = onPhoto
     }
@@ -53,7 +59,7 @@ struct CameraScreen: View {
             }
         }
         .photosPicker(isPresented: $showsLibrary, selection: $libraryItem, matching: .images)
-        .task { await viewModel.start() }
+        .task { await start() }
         .task(id: libraryItem) { await loadLibraryItem() }
         .task(id: viewModel.state) { await hideHintAfterDelay() }
         .onChange(of: viewModel.photo) { _, photo in
@@ -169,9 +175,19 @@ struct CameraScreen: View {
         .opacity(viewModel.state.error == nil ? 1 : 0.4)
         .skeleton(isActive: viewModel.state.isLoading)
         .accessibilityLabel(Text("camera.a11y.shutter"))
+        .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { onShutterFrame($0) }
     }
 
     // MARK: Actions
+
+    /// `startDelay` keeps the camera request away from the transition that brings this screen.
+    private func start() async {
+        if startDelay > .zero {
+            try? await Task.sleep(for: startDelay)
+            guard !Task.isCancelled else { return }
+        }
+        await viewModel.start()
+    }
 
     private func openSettings() {
         guard let url = URL(string: UIApplication.openSettingsURLString) else { return }

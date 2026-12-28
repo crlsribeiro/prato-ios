@@ -6,10 +6,15 @@ import SwiftUI
 struct LoginHeader: View {
     let phase: LoginScreenModel.Phase
     let diameter: CGFloat
+    let hasArrived: Bool
+    let hidesRing: Bool
+    let onRingFrame: (CGRect) -> Void
 
     private static let glyphDiameter: CGFloat = 56
 
-    @State private var showsProgress = false
+    @State private var isLoading = false
+    @State private var turns = 0.0
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.dynamicTypeSize) private var typeSize
 
     private var isWelcome: Bool {
@@ -28,15 +33,20 @@ struct LoginHeader: View {
                 stacked
             }
         }
-        .task(id: phase) { await showProgressAfterDelay() }
+        .task(id: phase) { await showLoadingAfterDelay() }
     }
 
-    private func showProgressAfterDelay() async {
-        showsProgress = false
+    private func showLoadingAfterDelay() async {
+        isLoading = false
         guard phase == .signingIn else { return }
         try? await Task.sleep(for: LoginTiming.loadingDelay)
         guard !Task.isCancelled else { return }
-        showsProgress = true
+        isLoading = true
+        // Always whole turns: when Apple answers, the last one ends where the ring rests.
+        while !Task.isCancelled, !reduceMotion {
+            withAnimation(.linear(duration: LoginTiming.turn.seconds)) { turns += 1 }
+            try? await Task.sleep(for: LoginTiming.turn)
+        }
     }
 
     // MARK: Layouts
@@ -94,23 +104,42 @@ struct LoginHeader: View {
 
     // MARK: Ring
 
+    private var progress: Double {
+        guard hasArrived else { return 0 }
+        return isWelcome ? PlateMarkGeometry.closedProgress : PlateMarkGeometry.openProgress
+    }
+
+    /// While Apple answers, the ring turns slowly. Reduce Motion: a system spinner in the middle and,
+    /// signed in, the closed ring fades in over the open one.
     private func ring(diameter: CGFloat, glows: Bool, @ViewBuilder welcome: () -> some View) -> some View {
         let welcome = welcome()
-        return PlateMark(
-            diameter: diameter,
-            progress: isWelcome ? PlateMarkGeometry.closedProgress : PlateMarkGeometry.openProgress,
-            glows: glows
-        ) {
+        return PlateMark(diameter: diameter, progress: progress, rotation: .degrees(turns * 360), glows: glows) {
+            EmptyView()
+        }
+        // Only the ring goes to the shutter; what is inside fades out with this screen.
+        .opacity(hidesRing ? 0 : 1)
+        .animation(nil, value: hidesRing)
+        .overlay {
             if isWelcome {
-                welcome
-            } else if showsProgress {
+                welcome.transition(.opacity)
+            } else if isLoading, reduceMotion {
                 ProgressView()
                     .controlSize(glows ? .large : .regular)
                     .tint(PratoColor.textPrimary)
             } else {
-                PlateCutlery(diameter: diameter)
+                PlateCutlery(diameter: diameter).transition(.opacity)
             }
         }
+        // Decorative: the screen says the same thing in words.
+        .accessibilityHidden(true)
+        // Reduce Motion: a new ring, so it cross-fades instead of closing.
+        .id(reduceMotion && isWelcome)
+        .transition(.opacity)
+        .animation(
+            .easeOut(duration: (reduceMotion ? LoginTiming.fade : LoginTiming.closing).seconds),
+            value: isWelcome
+        )
+        .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { onRingFrame($0) }
     }
 
     private var nameSizeInsideRing: CGFloat? {
