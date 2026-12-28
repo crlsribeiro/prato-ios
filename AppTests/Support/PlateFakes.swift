@@ -43,6 +43,7 @@ final class InMemoryMealRepository: MealRepository, HealthSyncLedger {
     var failsToSave = false
     var failsToLoad = false
     var failsToDelete = false
+    var failsToReadLedger = false
     private(set) var saved: [MealRecord] = []
     /// Apple Health sync state by meal id, removed with the meal (like the SwiftData ledger).
     private(set) var healthStates: [UUID: HealthSyncedState] = [:]
@@ -63,7 +64,15 @@ final class InMemoryMealRepository: MealRepository, HealthSyncLedger {
         healthStates[id] = nil
     }
 
+    /// All or nothing, like the SwiftData repository.
+    func deleteAll() throws {
+        if failsToDelete { throw AppError.storageFailed }
+        saved = []
+        healthStates = [:]
+    }
+
     func healthSync(for mealID: UUID) throws -> HealthSyncState? {
+        if failsToReadLedger { throw AppError.storageFailed }
         guard saved.contains(where: { $0.id == mealID }) else { return nil }
         return healthStates[mealID]?.state ?? .skipped
     }
@@ -80,6 +89,11 @@ final class InMemoryMealRepository: MealRepository, HealthSyncLedger {
                 return HealthSyncedMeal(meal: meal, changedAt: stored.changedAt)
             }
             .sorted { $0.changedAt < $1.changedAt }
+    }
+
+    func mealIDs(withHealthSync state: HealthSyncState) throws -> [UUID] {
+        if failsToReadLedger { throw AppError.storageFailed }
+        return try meals(withHealthSync: state).map(\.meal.id)
     }
 
     /// Same contract as the SwiftData repository: newest `takenAt` first, at most `limit`.

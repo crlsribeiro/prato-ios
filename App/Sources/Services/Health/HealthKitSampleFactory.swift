@@ -62,9 +62,13 @@ enum HealthKitSampleFactory {
         )
     }
 
-    /// Matches the correlation and the samples of one meal, with write access only (H5).
-    static func deletionPredicate(mealID: UUID) -> NSPredicate {
-        HKQuery.predicateForObjects(withMetadataKey: HKMetadataKeyExternalUUID, allowedValues: [mealID.uuidString])
+    /// Matches the correlations and the samples of these meals, with write access only (H5).
+    /// Never an open filter: only what Prato wrote with the id of one of its meals.
+    static func deletionPredicate(mealIDs: [UUID]) -> NSPredicate {
+        HKQuery.predicateForObjects(
+            withMetadataKey: HKMetadataKeyExternalUUID,
+            allowedValues: mealIDs.map(\.uuidString)
+        )
     }
 
     static func syncIdentifier(mealID: UUID, nutrient: HealthNutrient?) -> String {

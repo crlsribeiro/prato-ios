@@ -19,6 +19,7 @@ O CI não assina o app e o simulador não prova o login real. Nenhum item foi va
 - [ ] **L9.** Primeira abertura em aparelho, nos dois caminhos: o anel vira o obturador, o haptic vem com o anel fechado e o pedido da câmera só aparece depois. Repetir com Reduzir Movimento.
 - [ ] **L10.** Remover o Prato na Conta Apple com o app aberto e com o app fechado: a sessão termina com o cartão e as refeições ficam. Anotar se a resposta da Apple vem como `revoked` ou `notFound`.
 - [ ] **L11.** Entrada, "Olá, Ana", falha, conta apagada e cartão de sessão encerrada com VoiceOver: ordem da leitura, anúncios e foco; a câmera só abre depois do anúncio.
+- [ ] **L12.** Com refeições gravadas no Apple Saúde real, apagar conta e refeições: as do Prato somem do app Saúde e os dados de outros apps ficam. Repetir com a permissão desligada em Ajustes > Saúde.
 
 ## 2026-12-27 — Fatia 1 / PR 1a (domínio, regras e portas)
 
@@ -246,6 +247,27 @@ O CI não assina o app e o simulador não prova o login real. Nenhum item foi va
 - **Desvios do plano:** os testes de aceite ficaram junto de cada parte, com a tag `acceptance`, em vez de arquivos `*AcceptanceTests`.
 - **Débitos criados:** nenhum.
 - **Pendências:** checklist em aparelho; ações A1 a A3 da arquitetura; fatia 2 (2a e 2b), antes do envio à App Store.
+
+## 2026-12-28 — Fatia 2 / PR 2a (apagar todas as refeições e enfileirar o Apple Saúde)
+
+- **Branch / PR:** `feat/login-delete-all-meals` · PR #77
+- **O que foi feito:** a base do "Apagar conta e refeições", ainda sem botão no app:
+  - `MealRepository.deleteAll()`: refeições, alimentos e miniaturas saem em uma única gravação. Se ela falhar, nada saiu.
+  - `HealthSyncCoordinator.deleteAllMeals(in:)`: põe os ids na fila do Saúde **antes** de apagar no Prato. Se o Prato não conseguir apagar, os ids saem da fila.
+  - `finishDeletingAllMeals()`: esvazia a fila na hora e diz o que aconteceu: nada havia lá, saiu, ficou para depois ou pode continuar lá (sem permissão, ou permissão só para alguns tipos).
+  - Entram na fila só as refeições `synced`, as `pending` e a que estiver sendo gravada. Nunca as `skipped`, as antigas sem estado nem a que ainda está na janela de desfazer.
+  - A remoção no Saúde vai em lotes de 100 ids, sempre pelos ids das refeições do Prato.
+- **Arquivos:** `MealRepository`, `HealthPorts`, `SwiftDataMealRepository`, `HealthSyncCoordinator`, `HealthSyncCoordinator+Delete` (novo), `HealthSyncPreferences`, `HealthKitStore`, `HealthKitSampleFactory`; `HealthDeleteAllTests` e `DeleteAllMealsTests` (novos).
+- **Testes (critério coberto):** cenários 14 e 15 com fakes e a tag `acceptance`; app fechado com a fila pendente e fechado antes de apagar; falha ao gravar e ao ler; sem permissão, permissão parcial e nunca perguntado; janela de desfazer; apagar durante uma gravação e durante o envio da semana; zero refeições; 1.050 refeições com um lote falhando; em disco real, miniaturas em arquivo próprio, falha de gravação e 2.000 refeições (cerca de 1 s no simulador).
+- **Resultado:** app com 468 testes em 72 suítes, Core com 122, todos passando; lint limpo.
+- **Não conferido:** remoção no Apple Saúde real (item L12 do checklist).
+- **Desvios do plano:**
+  - `deleteAll` usa um contexto só dele. O teste em disco mostrou que, depois de um `rollback()`, a primeira leitura do contexto principal volta vazia: a tela diria que as refeições sumiram, com todas ainda no disco.
+  - Antes de apagar algo da fila no Saúde, o app confere se a refeição já saiu do Prato. Sem isso, fechar o app entre a fila e a gravação tiraria do Saúde refeições que continuam no Prato.
+  - `HealthStore.deleteMeals(ids:)` no lugar de um pedido por refeição.
+- **Correções junto:** uma refeição apagada enquanto espera a vez de ser gravada não vai mais para o Saúde; apagada durante a gravação, se o Saúde falhar, ela fica na fila (antes, era esquecida).
+- **Débitos criados:** nenhum.
+- **Pendências:** 2b (a opção em Ajustes > Conta).
 
 ### Cenário → teste
 

@@ -121,7 +121,7 @@ struct HealthSyncCoordinatorDeleteTests {
         rig.preferences.enqueueDeletion(id)
 
         #expect(HealthSyncPreferences(defaults: rig.defaults).pendingDeletions == [id])
-        rig.preferences.removeDeletion(id)
+        rig.preferences.removeDeletions([id])
         #expect(rig.preferences.pendingDeletions.isEmpty)
     }
 

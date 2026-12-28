@@ -46,8 +46,9 @@ final class HealthKitStore: HealthStore, @unchecked Sendable {
         }
     }
 
-    /// Correlation first, then each allowed type, so no sample is left behind (H5).
-    func deleteMeal(id: UUID) async throws(HealthStoreError) {
+    /// Correlations first, then each allowed type, so no sample is left behind (H5).
+    func deleteMeals(ids: [UUID]) async throws(HealthStoreError) {
+        guard !ids.isEmpty else { return }
         let current = await access()
         switch current {
         case .unavailable: throw .unavailable
@@ -57,13 +58,13 @@ final class HealthKitStore: HealthStore, @unchecked Sendable {
         // The correlation type cannot be authorized on its own; if HealthKit refuses it,
         // the samples below are still deleted by type (checklist item A1).
         do {
-            try await delete(HKCorrelationType(.food), mealID: id)
+            try await delete(HKCorrelationType(.food), mealIDs: ids)
         } catch {
             logger.error("Apple Health correlation delete failed: \(error.localizedDescription, privacy: .public)")
         }
         for nutrient in HealthNutrient.allCases where current.writableNutrients.contains(nutrient) {
             do {
-                try await delete(HealthKitSampleFactory.quantityType(for: nutrient), mealID: id)
+                try await delete(HealthKitSampleFactory.quantityType(for: nutrient), mealIDs: ids)
             } catch {
                 logger.error("Apple Health delete failed: \(error.localizedDescription, privacy: .public)")
                 throw HealthKitSampleFactory.storeError(from: error)
@@ -71,7 +72,8 @@ final class HealthKitStore: HealthStore, @unchecked Sendable {
         }
     }
 
-    private func delete(_ type: HKObjectType, mealID: UUID) async throws {
-        _ = try await store.deleteObjects(of: type, predicate: HealthKitSampleFactory.deletionPredicate(mealID: mealID))
+    private func delete(_ type: HKObjectType, mealIDs: [UUID]) async throws {
+        let predicate = HealthKitSampleFactory.deletionPredicate(mealIDs: mealIDs)
+        _ = try await store.deleteObjects(of: type, predicate: predicate)
     }
 }

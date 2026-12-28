@@ -168,10 +168,12 @@ struct HealthKitSampleFactoryTests {
 
     @Test("Deleting filters by the meal id in the external UUID (H5)")
     func deletionPredicate() {
-        let predicate = HealthKitSampleFactory.deletionPredicate(mealID: mealID)
+        let another = UUID()
+        let predicate = HealthKitSampleFactory.deletionPredicate(mealIDs: [mealID, another])
 
         #expect(predicate.predicateFormat.contains(HKMetadataKeyExternalUUID))
         #expect(predicate.predicateFormat.contains(mealID.uuidString))
+        #expect(predicate.predicateFormat.contains(another.uuidString))
     }
 
     @Test("Each nutrient maps to its HealthKit type and unit", arguments: [

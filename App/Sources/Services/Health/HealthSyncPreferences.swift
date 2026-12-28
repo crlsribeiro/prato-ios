@@ -33,9 +33,9 @@ final class HealthSyncPreferences {
         return counters
     }
 
-    func increment(_ counter: WritableKeyPath<HealthCounters, Int>) {
+    func increment(_ counter: WritableKeyPath<HealthCounters, Int>, by amount: Int = 1) {
         guard let entry = Self.counterEntries.first(where: { $0.0 == counter })?.1 else { return }
-        defaults.set(defaults.integer(forKey: entry) + 1, forKey: entry)
+        defaults.set(defaults.integer(forKey: entry) + amount, forKey: entry)
     }
 
     /// How many times "No Apple Saúde" was actually seen (RN9, design gap 6).
@@ -71,12 +71,22 @@ final class HealthSyncPreferences {
     }
 
     func enqueueDeletion(_ id: UUID) {
-        guard !pendingDeletions.contains(id) else { return }
-        storeDeletions(pendingDeletions + [id])
+        enqueueDeletions([id])
     }
 
-    func removeDeletion(_ id: UUID) {
-        storeDeletions(pendingDeletions.filter { $0 != id })
+    /// In one write, keeping the order and without repeating ids.
+    func enqueueDeletions(_ ids: [UUID]) {
+        let queued = pendingDeletions
+        var known = Set(queued)
+        let new = ids.filter { known.insert($0).inserted }
+        guard !new.isEmpty else { return }
+        storeDeletions(queued + new)
+    }
+
+    func removeDeletions(_ ids: [UUID]) {
+        guard !ids.isEmpty else { return }
+        let removed = Set(ids)
+        storeDeletions(pendingDeletions.filter { !removed.contains($0) })
     }
 
     private func storeDeletions(_ ids: [UUID]) {

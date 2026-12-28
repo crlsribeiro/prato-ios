@@ -53,6 +53,20 @@ final class SwiftDataMealRepository: MealRepository, HealthSyncLedger {
         }
     }
 
+    /// In a context of its own, with a single save. If it fails, that context is thrown away and the main one
+    /// never saw the change: after a `rollback()` its first fetch comes back empty, as if the meals were gone.
+    /// One by one because a batch delete (`delete(model:)`) does not follow the cascade to the items.
+    func deleteAll() throws {
+        let work = ModelContext(context.container)
+        work.autosaveEnabled = false
+        do {
+            try work.fetch(FetchDescriptor<MealEntity>()).forEach(work.delete)
+            try work.save()
+        } catch {
+            throw AppError.storageFailed
+        }
+    }
+
     func meals(in interval: DateInterval) throws -> [MealRecord] {
         let start = interval.start
         let end = interval.end
@@ -124,6 +138,17 @@ final class SwiftDataMealRepository: MealRepository, HealthSyncLedger {
             return try context.fetch(descriptor)
                 .map { HealthSyncedMeal(meal: $0.record, changedAt: $0.healthSyncChangedAt ?? $0.takenAt) }
                 .sorted { $0.changedAt < $1.changedAt }
+        } catch {
+            throw AppError.storageFailed
+        }
+    }
+
+    func mealIDs(withHealthSync state: HealthSyncState) throws -> [UUID] {
+        let raw: String? = state.rawValue
+        var descriptor = FetchDescriptor<MealEntity>(predicate: #Predicate { $0.healthSyncRaw == raw })
+        descriptor.propertiesToFetch = [\.id]
+        do {
+            return try context.fetch(descriptor).map(\.id)
         } catch {
             throw AppError.storageFailed
         }
