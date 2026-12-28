@@ -50,7 +50,7 @@ struct CameraScreen: View {
                 TodayPill(total: todayTotal, action: onOpenToday)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(.horizontal, 20)
-                    .padding(.top, 8)
+                    .padding(.top, TodayPill.topPadding)
                 center
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                 bottomBar

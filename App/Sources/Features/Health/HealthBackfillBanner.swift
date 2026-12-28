@@ -164,6 +164,7 @@ struct HealthBackfillOverlay: ViewModifier {
     var hostedBySettings = false
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @ScaledMetric(relativeTo: .subheadline) private var pillLineHeight = NoticePlacement.pillLineHeight
 
     private var notice: HealthBackfillNotice? {
         guard let health, health.isSettingsOpen == hostedBySettings else { return nil }
@@ -176,7 +177,7 @@ struct HealthBackfillOverlay: ViewModifier {
                 if let notice, let health {
                     HealthBackfillBanner(notice: notice, onDismiss: health.dismissBackfillNotice)
                         .padding(.horizontal, 20)
-                        .padding(.top, hostedBySettings ? 8 : 52)
+                        .padding(.top, hostedBySettings ? 8 : NoticePlacement.top(pillLineHeight: pillLineHeight))
                         .transition(reduceMotion ? .opacity : .move(edge: .top).combined(with: .opacity))
                 }
             }
