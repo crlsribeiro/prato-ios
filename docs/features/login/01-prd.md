@@ -115,13 +115,15 @@ Textos conferidos no site da Apple em 27/12/2026.
 
 - **RN1 — Sempre opcional.** Todas as funções do diário funcionam sem conta. Nenhuma tela, número, fala ou gravação no Apple Saúde é bloqueada por falta de login.
 - **RN2 — A tela aparece uma vez.** A tela de entrada aparece antes da câmera na primeira abertura com a feature ligada, inclusive para quem já usava o app. Depois de entrar ou de "Continuar sem conta", não aparece mais sozinha. Fechar o app sem decidir não conta como decisão. O login fica sempre disponível em Ajustes > Conta.
-- **RN3 — O que a tela tem.** Logo, uma frase, o botão oficial da Apple e **"Continuar sem conta"**, visível sem rolar no tamanho de texto padrão e alcançável em qualquer tamanho. Uma linha diz: "Suas refeições continuam só neste iPhone." A tela não cita backup, sincronização nem nuvem. O pedido de câmera só vem depois dela.
+- **RN3 — O que a tela tem.** Logo, uma frase, o botão oficial da Apple e **"Continuar sem conta"**, visível sem rolar no tamanho de texto padrão e alcançável em qualquer tamanho. Uma linha diz: "Entrar não envia suas refeições para lugar nenhum." (o Apple Saúde pode sincronizar pelo iCloud, então "só neste iPhone" seria impreciso). A tela não cita backup, sincronização nem nuvem. O pedido de câmera só vem depois dela.
 - **RN4 — Dados pedidos.** Só o nome. O app guarda no aparelho o identificador da Apple e o primeiro nome, em armazenamento seguro que não sincroniza com outros aparelhos. Nada é enviado ao desenvolvedor nem escrito em log.
-- **RN5 — Sem nome.** O nome pode não vir, por exemplo quando a pessoa já autorizou o Prato antes. O login vale do mesmo jeito: Ajustes mostra "Conta Apple" e a fala não usa nome.
+- **RN5 — Sem nome.** O nome pode não vir, por exemplo quando a pessoa já autorizou o Prato antes. O login vale do mesmo jeito: Ajustes mostra "Conta Apple", a fala não usa nome e a pessoa pode escolher um (RN17).
 
 **Uso do nome**
 
 - **RN6 — Fala com o nome.** Com conta e nome, a **primeira fala automática do dia** começa pelo primeiro nome: "Ana, cerca de 640 calorias…" ou "Ana, entre 450 e 830 calorias…". As demais falas do dia não mudam. Continuam valendo as regras de silencioso, fone e VoiceOver (RN10 do produto).
+
+- **RN17 — Escolher como ser chamado.** Com sessão, Ajustes > Conta permite trocar o nome por outro nome ou apelido, de até 30 caracteres, sem internet. Vale a partir da próxima primeira fala do dia. Espaços sobrando são removidos; nome vazio é aceito e a fala fica sem nome. O nome escolhido fica no mesmo lugar seguro do nome da Apple e sai com "Sair" e "Apagar conta". Se não der para guardar, o nome anterior continua e a pessoa é avisada.
 
 **Falhas**
 
@@ -178,6 +180,36 @@ Funcionalidade: Login
     Então o login é concluído
     E Ajustes > Conta mostra "Conta Apple"
     E a fala continua sem nome
+
+  Cenário: Escolher um nome quando a Apple não entregou
+    Dado que entrei na conta e Ajustes > Conta mostra "Conta Apple"
+    Quando escolho ser chamado de "Ana" e salvo
+    Então Ajustes > Conta mostra "Ana"
+    E o primeiro resultado falado do próximo dia começa por "Ana"
+
+  Cenário: Trocar o nome por um apelido
+    Dado que entrei com o nome "Ana"
+    Quando troco para "  Aninha " e salvo, mesmo sem internet
+    Então Ajustes > Conta mostra "Aninha"
+    E a fala seguinte com nome usa "Aninha"
+
+  Cenário: Apagar o nome e continuar com a conta
+    Dado que entrei com o nome "Ana"
+    Quando apago o texto do nome e salvo
+    Então continuo com a conta ativa
+    E Ajustes > Conta mostra "Conta Apple"
+    E a fala continua sem nome
+
+  Cenário: Desistir de trocar o nome
+    Dado que estou editando o nome "Ana"
+    Quando cancelo
+    Então o nome continua "Ana"
+
+  Cenário: O nome novo não pôde ser guardado (erro)
+    Dado que entrei com o nome "Ana"
+    Quando troco para "Aninha" e o iPhone não consegue guardar
+    Então o nome continua "Ana"
+    E vejo uma mensagem para tentar de novo
 
   Cenário: Cancelar
     Dado que abri a folha da Apple a partir da tela de entrada
@@ -267,9 +299,10 @@ Funcionalidade: Login
 |---|---|---|---|---|
 | 1 | **Entrar e ser chamado pelo nome:** tela de entrada, login com a Apple, "Continuar sem conta", fala com o nome no primeiro prato do dia, Ajustes > Conta com sair e apagar conta. | A tela pedida, com o momento "ele falou meu nome". | M | — |
 | 2 | **Apagar conta e refeições:** a segunda opção na confirmação, com limpeza do Apple Saúde. | Sair sem deixar rastro, em um passo. | P | 1 |
-| 3 | **Escolher como ser chamado:** editar o nome em Ajustes > Conta; útil para apelido ou quando a Apple não entrega o nome. | O app fala do jeito que a pessoa quer. | P | 1 |
+| 3 | **Escolher como ser chamado:** editar o nome em Ajustes > Conta; útil para apelido ou quando a Apple não entrega o nome. **Entra na primeira entrega, junto com a fatia 1** [DECISÃO REVERSÍVEL]. | O app fala do jeito que a pessoa quer. | P | 1 |
 
 Notas:
+- **A fatia 3 vai com a fatia 1** [DECISÃO REVERSÍVEL, 27/12/2026]: a Apple só manda o nome na primeira autorização. Sem a edição, quem sai e entra de novo perde o nome e não ouve mais o momento uau.
 - Sair e apagar entram na fatia 1 porque a App Store exige a exclusão de quem permite criar conta.
 - **Fazer a fatia 2 antes do envio à App Store** reduz o risco de o revisor entender as refeições como dado da conta.
 - Se a fatia 1 crescer no Pilar 3, a fala com o nome pode vir logo em seguida, mas a frase da tela não pode prometê-la antes.
@@ -290,6 +323,8 @@ Notas:
 - **Decidido em 27/12/2026, não é mais premissa:** finalidade A, sem servidor e sem dado enviado ao desenvolvedor.
 - A tela aparece uma vez, também para quem já usa o app.
 - O nome é falado só na primeira fala automática do dia (dia local).
+- **[DECISÃO REVERSÍVEL]** A fatia 3 entra na primeira entrega (RN17).
+- **[DECISÃO REVERSÍVEL]** A tela de entrada diz "Entrar não envia suas refeições para lugar nenhum." em vez de "Suas refeições continuam só neste iPhone." (RN3).
 - As refeições pertencem ao iPhone; o schema atual não tem dono e não precisa mudar na opção A.
 - O diário pode voltar numa troca de iPhone pelo backup do próprio iOS, sem ação do Prato. A conferir em aparelho; não prometer na interface.
 - Metas numéricas são chutes iniciais, a revisar no TestFlight.

@@ -1,10 +1,10 @@
 # Login — Design
 
-> Slug: `login` · Pilar 2 (Design UX/UI & Prototipação) · Base: [01-prd.md](01-prd.md) (PR #61) · Fatia 1 (foco), 2 e 3 · iPhone, retrato, iOS 18+ · Tema escuro (o app força `UIUserInterfaceStyle: Dark`)
+> Slug: `login` · Pilar 2 (Design UX/UI & Prototipação) · Base: [01-prd.md](01-prd.md) (PR #61) · Fatias 1 e 3 (primeira entrega) e 2 · iPhone, retrato, iOS 18+ · Tema escuro (o app força `UIUserInterfaceStyle: Dark`)
 >
 > Herda a linguagem visual dos designs anteriores ([fatia 1 do produto](../foto-prato-peso-falado/02-design.md), [Apple Saúde](../salvar-apple-saude/02-design.md)): `PratoColor`, `pratoGlass()`, `PrimaryActionButton`, `SettingsSheet`, aviso no topo no estilo de `HealthBackfillBanner`.
 >
-> **Decisão de 27/12/2026:** a conta é **só identidade no iPhone, sem servidor** (opção A do PRD). Se um dia virar conta com servidor (opção C), a estrutura das telas fica e mudam estas chaves: `login.benefit`, `login.mealsStay`, `account.footer.*`, `account.signOut.message`, `account.delete.message` e `account.deleted.*`.
+> **Decisão de 27/12/2026:** a conta é **só identidade no iPhone, sem servidor** (opção A do PRD). Se um dia virar conta com servidor (opção C), a estrutura das telas fica e mudam estas chaves: `login.benefit`, `login.mealsStay`, `account.footer.*`, `account.name.message`, `account.signOut.message`, `account.delete.message` e `account.deleted.*`.
 >
 > Os layouts foram conferidos em um protótipo SwiftUI descartável, no simulador (iPhone 17 e iPhone SE, iOS 26.5, texto padrão e no maior tamanho). Ele não entra no repositório.
 
@@ -15,7 +15,7 @@
 3. **Uma ação cheia, uma ação em texto.** Botão oficial da Apple em branco e "Continuar sem conta" em texto verde, logo abaixo, sempre visíveis. Nenhuma cápsula verde nesta tela, para não competir.
 4. **Sem conta não é um estado de falha.** Nada de "Agora não" ou "Você vai perder…". O anel vai para a câmera do mesmo jeito.
 5. **Erro na própria tela, sem alerta.** O aviso entra no lugar da linha de benefício e os botões não saem do lugar.
-6. **Conta fica dentro da `SettingsSheet`, sem tela nova.** Uma seção com três linhas; "Apagar conta" visível sem navegar.
+6. **Conta fica dentro da `SettingsSheet`, sem tela nova.** Uma seção com quatro linhas; "Apagar conta" visível sem navegar.
 
 ## Regras da Apple aplicadas
 
@@ -52,13 +52,14 @@ flowchart LR
 flowchart LR
     A[Ajustes: Conta sem sessão] -- "Iniciar sessão com a Apple" --> S{{Folha da Apple}}
     S -- "autoriza" --> B[Conta com sessão]
+    B -- "Como chamar você" --> N{{Editar nome}} -- "Salvar ou Cancelar" --> B
     B -- "Sair" --> D{{Confirmação}} -- "Sair" --> A
     B -- "Apagar conta" --> F{{Confirmação}} -- "Apagar conta" --> G[Conta apagada: falta um passo na Apple]
     G -- "Entendi" --> A
     R[Acesso removido na Conta Apple] -- "o app fica sabendo" --> V[Aviso no topo] --> A
 ```
 
-Toques: 1 para continuar sem conta; 1 mais a folha da Apple para entrar. Zero campos de texto.
+Toques: 1 para continuar sem conta; 1 mais a folha da Apple para entrar. Zero campos de texto na entrada.
 
 ## Telas
 
@@ -72,13 +73,13 @@ Toques: 1 para continuar sem conta; 1 mais a folha da Apple para entrar. Zero ca
   3. **"Prato"** em `.largeTitle` arredondado, negrito.
   4. **Frase** em `.title2` semibold, `textPrimary`: "Fotografe o prato e eu falo as calorias."
   5. **Benefício** em `.body`, `textSecondary`: "Com a conta, eu chamo você pelo nome." Em erro, o aviso ocupa este lugar.
-  6. **Refeições** em `.footnote`, com `iphone`: "Suas refeições continuam só neste iPhone."
+  6. **Refeições** em `.footnote`, com `iphone`: "Entrar não envia suas refeições para lugar nenhum."
   7. **Base fixa:** botão da Apple (56 pt, largura total até 375 pt) e "Continuar sem conta" (`.headline`, `accent`, 44 pt ou mais).
 - **Chegada:** o arco se desenha de 0 a 80% em 0,7 s e o texto surge junto. Os botões funcionam desde o primeiro instante.
 
 | Estado | O que aparece | Texto exato | Ação disponível |
 |---|---|---|---|
-| Padrão (também é o "vazio") | Layout acima | "Fotografe o prato e eu falo as calorias." / "Com a conta, eu chamo você pelo nome." / "Suas refeições continuam só neste iPhone." | **Iniciar sessão com a Apple**, Continuar sem conta |
+| Padrão (também é o "vazio") | Layout acima | "Fotografe o prato e eu falo as calorias." / "Com a conta, eu chamo você pelo nome." / "Entrar não envia suas refeições para lugar nenhum." | **Iniciar sessão com a Apple**, Continuar sem conta |
 | Carregando (folha abrindo ou Apple respondendo) | Depois de 0,3 s, o arco gira devagar. O botão da Apple não responde a um segundo toque. "Continuar sem conta" segue ativo e cancela o pedido | VoiceOver: "Iniciando sessão…" | Continuar sem conta |
 | Cancelado (RN7) | O arco volta aos 80%. Nada mais muda | — | As duas |
 | Sem internet (RN8) | Aviso em vidro com `wifi.exclamationmark` âmbar | "Sem internet para iniciar a sessão. Confira a conexão." | **Tentar de novo**, botão da Apple, Continuar sem conta |
@@ -106,23 +107,38 @@ Nome longo: reduz até 60% dentro do anel; se ainda não couber, vai para baixo 
 
 ### 2. Ajustes > Conta
 
-- **Objetivo:** ver se há uma conta, entrar, sair ou apagar.
-- **Ação principal:** sem sessão, **Iniciar sessão com a Apple**; com sessão, nenhuma (é consulta).
+- **Objetivo:** ver se há uma conta, entrar, escolher o nome, sair ou apagar.
+- **Ação principal:** sem sessão, **Iniciar sessão com a Apple**; com sessão, nenhuma (é consulta e ajuste do nome).
 - **Layout:** primeira seção do `Form` da `SettingsSheet`, com cabeçalho "Conta". As demais seções não mudam.
   - **Sem sessão:** o botão oficial ocupa a linha inteira (50 pt, sem fundo de célula) e um rodapé.
-  - **Com sessão:** linha com anel **fechado** de 44 pt e a inicial, nome (`.headline`) e "Usando Iniciar sessão com a Apple" (`.footnote`); linha **Sair** (`accent`); linha **Apagar conta** (`destructive`); rodapé.
+  - **Com sessão:** linha com anel **fechado** de 44 pt e a inicial, nome (`.headline`) e "Usando Iniciar sessão com a Apple" (`.footnote`); linha **Como chamar você** (`accent`); linha **Sair** (`accent`); linha **Apagar conta** (`destructive`); rodapé.
 
 | Estado | O que aparece | Texto exato | Ação disponível |
 |---|---|---|---|
-| Sem sessão (vazio) | Botão da Apple e rodapé | "Com a conta, eu chamo você pelo nome. Suas refeições continuam só neste iPhone." | **Iniciar sessão com a Apple** |
+| Sem sessão (vazio) | Botão da Apple e rodapé | "Com a conta, eu chamo você pelo nome. Entrar não envia suas refeições para lugar nenhum." | **Iniciar sessão com a Apple** |
 | Carregando | `ProgressView` na linha, abaixo do botão; o botão não responde | "Iniciando sessão…" | Fechar Ajustes |
 | Cancelado | Volta ao estado sem sessão, sem mensagem | — | — |
 | Sem internet ou falha | Linha com ícone âmbar, texto e "Tentar de novo" | Os mesmos da entrada | **Tentar de novo** |
 | Acabou de entrar | O botão vira a linha da pessoa; o anel de 44 pt se fecha; haptic `.success`. Continua em Ajustes | "Ana" | — |
-| Com sessão | Três linhas e rodapé | "As refeições são deste iPhone, não da conta. Quem entrar aqui vê as mesmas." | Sair, Apagar conta |
-| Com sessão, sem nome (RN5) | "Conta Apple" no lugar do nome e `person.fill` no anel | Rodapé: "A Apple não enviou seu nome, então eu falo sem ele. As refeições são deste iPhone, não da conta." | Sair, Apagar conta |
-| Offline com sessão (RN8) | Igual. Sair e apagar funcionam | — | — |
+| Com sessão | Quatro linhas e rodapé | "As refeições são deste iPhone, não da conta. Quem entrar aqui vê as mesmas." | Como chamar você, Sair, Apagar conta |
+| Com sessão, sem nome (RN5) | "Conta Apple" no lugar do nome e `person.fill` no anel | Rodapé: "Ainda não tenho um nome para chamar você. Escolha um em “Como chamar você”. As refeições são deste iPhone, não da conta." | Como chamar você, Sair, Apagar conta |
+| Offline com sessão (RN8) | Igual. Trocar o nome, sair e apagar funcionam | — | — |
 | Flag desligada (RN16) | A seção não existe | — | — |
+
+#### Como chamar você (RN17)
+
+`alert` do sistema com um campo de texto, o caminho mais curto: nenhuma tela nova.
+
+| Estado | O que aparece | Texto exato | Ação disponível |
+|---|---|---|---|
+| Padrão | Campo com o nome atual, primeira letra maiúscula, sem correção automática | Título "Como chamo você?" / "Falo esse nome no primeiro prato do dia. Ele fica só neste iPhone." | **Salvar**, Cancelar |
+| Sem nome (vazio) | Campo vazio com a dica | "Nome ou apelido" | **Salvar**, Cancelar |
+| Salvo | A linha da pessoa mostra o nome novo. Campo vazio volta a "Conta Apple" | "Aninha" | — |
+| Cancelado | Nada muda | — | — |
+| Falha ao guardar | Alerta; o nome anterior continua | "Não consegui guardar o nome." / "Nada mudou. Tente de novo." | **Tentar de novo**, Cancelar |
+| Offline | Igual ao padrão | — | — |
+
+O nome aceita até 30 caracteres; o excesso é cortado ao salvar.
 
 #### Sair
 
@@ -217,7 +233,7 @@ Tom: o mesmo do app, em primeira pessoa ("eu falo", "eu chamo"). Nunca citar bac
 |---|---|---|
 | `login.headline` | Fotografe o prato e eu falo as calorias. | Snap your plate and I'll say the calories. |
 | `login.benefit` | Com a conta, eu chamo você pelo nome. | With an account, I call you by name. |
-| `login.mealsStay` | Suas refeições continuam só neste iPhone. | Your meals stay only on this iPhone. |
+| `login.mealsStay` | Entrar não envia suas refeições para lugar nenhum. | Signing in doesn't send your meals anywhere. |
 | `login.continueWithout` | Continuar sem conta | Continue without an account |
 | `login.signingIn` | Iniciando sessão… | Signing in… |
 | `login.error.offline` | Sem internet para iniciar a sessão. Confira a conexão. | No internet to sign in. Check your connection. |
@@ -227,9 +243,16 @@ Tom: o mesmo do app, em primeira pessoa ("eu falo", "eu chamo"). Nunca citar bac
 | `login.a11y.signedIn` | Sessão iniciada. | You're signed in. |
 | `action.tryAgain`, `action.cancel`, `action.ok` (existem) | Tentar de novo / Cancelar / OK | Try Again / Cancel / OK |
 | `account.title` | Conta | Account |
-| `account.footer.signedOut` | Com a conta, eu chamo você pelo nome. Suas refeições continuam só neste iPhone. | With an account, I call you by name. Your meals stay only on this iPhone. |
+| `account.footer.signedOut` | Com a conta, eu chamo você pelo nome. Entrar não envia suas refeições para lugar nenhum. | With an account, I call you by name. Signing in doesn't send your meals anywhere. |
 | `account.footer.signedIn` | As refeições são deste iPhone, não da conta. Quem entrar aqui vê as mesmas. | Meals belong to this iPhone, not to the account. Anyone who signs in here sees the same ones. |
-| `account.footer.noName` | A Apple não enviou seu nome, então eu falo sem ele. As refeições são deste iPhone, não da conta. | Apple didn't send your name, so I speak without it. Meals belong to this iPhone, not to the account. |
+| `account.footer.noName` | Ainda não tenho um nome para chamar você. Escolha um em “Como chamar você”. As refeições são deste iPhone, não da conta. | I don't have a name for you yet. Choose one in “What to Call You”. Meals belong to this iPhone, not to the account. |
+| `account.name` | Como chamar você | What to Call You |
+| `account.name.title` | Como chamo você? | What should I call you? |
+| `account.name.message` | Falo esse nome no primeiro prato do dia. Ele fica só neste iPhone. | I say this name with your first plate of the day. It stays only on this iPhone. |
+| `account.name.placeholder` | Nome ou apelido | Name or nickname |
+| `account.name.save` | Salvar | Save |
+| `account.name.failed.title` | Não consegui guardar o nome. | I couldn't save the name. |
+| `account.name.failed.body` | Nada mudou. Tente de novo. | Nothing changed. Try again. |
 | `account.noName` | Conta Apple | Apple Account |
 | `account.method` | Usando Iniciar sessão com a Apple | Using Sign in with Apple |
 | `account.signOut` | Sair | Sign Out |
@@ -290,7 +313,7 @@ Tom: o mesmo do app, em primeira pessoa ("eu falo", "eu chamo"). Nunca citar bac
 **Outros**
 - Alvos de 44 pt ou mais. No SE, tudo cabe sem rolar no texto padrão, inclusive com o aviso de erro.
 - Erro tem ícone e texto, nunca só a cor âmbar.
-- Voice Control: "Continuar sem conta", "Tentar de novo", "Sair", "Apagar conta" são os próprios rótulos.
+- Voice Control: "Continuar sem conta", "Tentar de novo", "Como chamar você", "Sair", "Apagar conta" são os próprios rótulos.
 
 ## Pontos de integração Apple
 
@@ -316,7 +339,7 @@ Perfil: 5 adultos que comem fora; pelo menos 2 que nunca viram o app e 1 que usa
 |---|---|---|
 | 1. "Abra o app e registre este prato." | Entra ou pula? Quanto demora para decidir? | 5 de 5 chegam à câmera sem ajuda, decisão em até 10 s |
 | 2. "O que acontece se você não entrar?" | Acha que perde algo? | 4 de 5 dizem que o app funciona igual |
-| 3. "Onde ficam suas refeições?" | Supõe backup ou nuvem? | 4 de 5 respondem "neste iPhone". Com 2 erros, reescrever a linha |
+| 3. "Entrar na conta faz o que com suas refeições?" | Supõe backup, envio ou nuvem? | 4 de 5 respondem que nada muda ou nada é enviado. Com 2 erros, reescrever a linha |
 | 4. Ouvir o primeiro resultado com o nome | Reação sem pergunta nossa | 3 de 5 reagem ou comentam |
 | 5. "Apague sua conta." | Acha em Ajustes? Entende que falta um passo na Apple? | 4 de 5 apagam em até 20 s e explicam o passo restante |
 
@@ -343,14 +366,19 @@ Perfil: 5 adultos que comem fora; pelo menos 2 que nunca viram o app e 1 que usa
 | 17 | Reinstalar o app | Entrada "Padrão", sem sessão | 1 |
 | 18 | VoiceOver e texto grande | Acessibilidade | 1 |
 | 19 | Flag desligada | Entrada e Conta não existem | 1 |
+| 20 | Escolher um nome quando a Apple não entregou | Como chamar você "Sem nome" → "Salvo" | 3 |
+| 21 | Trocar o nome por um apelido | Como chamar você "Salvo" | 3 |
+| 22 | Apagar o nome e continuar com a conta | Como chamar você "Salvo" com campo vazio; Conta "sem nome" | 3 |
+| 23 | Desistir de trocar o nome | Como chamar você "Cancelado" | 3 |
+| 24 | O nome novo não pôde ser guardado | Como chamar você "Falha ao guardar" | 3 |
 
-Todos os 19 cenários estão cobertos.
+Todos os 24 cenários estão cobertos.
 
 ### Lacunas e desvios em relação ao PRD
 
-1. **Quem sai e entra de novo pode perder o nome.** A Apple só manda o nome na primeira autorização, e "Sair" o apaga (RN10). Sem revogar o acesso na Conta Apple, a pessoa volta como "Conta Apple" e não ouve mais o nome. O PRD resolve isso só na fatia 3. **Recomendação:** trazer "Escolher como ser chamado" para a fatia 1.
+1. **Quem sai e entra de novo pode perder o nome.** A Apple só manda o nome na primeira autorização, e "Sair" o apaga (RN10). Sem revogar o acesso na Conta Apple, a pessoa volta como "Conta Apple" e não ouve mais o nome. **Resolvido** [DECISÃO REVERSÍVEL]: "Escolher como ser chamado" (fatia 3) entra na primeira entrega.
 2. **Uma linha a mais que "uma frase" (RN3).** A linha de benefício foi acrescentada porque a HIG pede explicar o valor do login.
-3. **"Só neste iPhone" e o Apple Saúde.** Quem liga o Saúde grava nele calorias e macros, e o Saúde pode sincronizar pelo iCloud. A frase do PRD foi mantida; uma alternativa mais exata é "Entrar não envia suas refeições para lugar nenhum."
+3. **"Só neste iPhone" e o Apple Saúde.** Quem liga o Saúde grava nele calorias e macros, e o Saúde pode sincronizar pelo iCloud. **Resolvido** [DECISÃO REVERSÍVEL]: a frase passa a "Entrar não envia suas refeições para lugar nenhum."
 4. **iPhone sem Conta Apple.** Não há cenário no PRD; tratado como "Outra falha".
 5. **Modo silencioso.** O iOS não informa a chave lateral, então a primeira fala do dia pode ser gasta sem som. Por isso o nome aparece também na legenda.
 6. **Falha ao apagar os dados locais.** Sem cenário no PRD; o design acrescenta o alerta.
@@ -364,6 +392,6 @@ Todos os 19 cenários estão cobertos.
 
 ## Perguntas em aberto
 
-1. **Editar o nome já na fatia 1?** Recomendado (lacuna 1).
+1. ~~Editar o nome já na fatia 1?~~ **Sim** [DECISÃO REVERSÍVEL] (lacuna 1).
 2. **A entrada na abertura ou depois da primeira refeição?** O design serve aos dois casos; mudar só troca o momento em que ela aparece (pergunta 3 do PRD).
-3. **"Suas refeições continuam só neste iPhone" ou a alternativa da lacuna 3?** Decidir antes do envio à App Store.
+3. ~~"Só neste iPhone" ou a alternativa da lacuna 3?~~ **A alternativa** [DECISÃO REVERSÍVEL].
