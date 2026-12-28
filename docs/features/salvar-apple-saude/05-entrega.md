@@ -131,7 +131,7 @@ Para a primeira versão da loja (1a + fatia 2 juntas), o texto "Novidades" não 
 **Nota para o revisor (App Review Information):**
 > Prato logs meals locally. To try it: take or pick any photo, choose a few foods, type 482 as the weight and tap Calculate, then Confirm. On the first meal iOS asks for Apple Health access (write only: energy, protein, carbohydrates, fat). 5 seconds after confirming (after the Undo window) the meal appears in Health > Browse > Nutrition. Deleting the meal in Prato also removes it from Health. No data leaves the device; there is no account and no server.
 
-Com a flag `login` ligada em Prod, a última frase e o item 1 abaixo ficam falsos: usar os [textos do login](../login/04-dev.md#textos-para-a-app-store).
+Com a flag `login` ligada em Prod, a última frase e o item 1 abaixo ficam falsos: usar os [textos do login](../login/05-entrega.md#nota-ao-revisor).
 
 **Conteúdo mínimo da política de privacidade** (página estática, pt-BR + en):
 1. O Prato não tem conta, servidor nem SDK de terceiros; fotos e refeições ficam só no iPhone.
