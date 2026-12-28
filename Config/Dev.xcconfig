@@ -4,6 +4,9 @@ APP_ENV = dev
 APP_DISPLAY_NAME = Prato Dev
 PRODUCT_BUNDLE_IDENTIFIER = $(BASE_BUNDLE_ID).dev
 
+// The simulator needs no provisioning profile, so login can be tested there right away.
+APP_ENTITLEMENTS[sdk=iphonesimulator*] = App/PratoSignIn.entitlements
+
 // Feature flags (D14). Missing = off. Remove each one when its slice ships.
 FF_PLATE_RECOGNITION = YES
 FF_HEALTHKIT_SYNC = YES
