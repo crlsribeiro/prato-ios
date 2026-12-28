@@ -250,7 +250,7 @@ O CI não assina o app e o simulador não prova o login real. Nenhum item foi va
 
 ## 2026-12-28 — Fatia 2 / PR 2a (apagar todas as refeições e enfileirar o Apple Saúde)
 
-- **Branch / PR:** `feat/login-delete-all-meals` · PR #PRNUM
+- **Branch / PR:** `feat/login-delete-all-meals` · PR #77
 - **O que foi feito:** a base do "Apagar conta e refeições", ainda sem botão no app:
   - `MealRepository.deleteAll()`: refeições, alimentos e miniaturas saem em uma única gravação. Se ela falhar, nada saiu.
   - `HealthSyncCoordinator.deleteAllMeals(in:)`: põe os ids na fila do Saúde **antes** de apagar no Prato. Se o Prato não conseguir apagar, os ids saem da fila.
