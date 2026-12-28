@@ -83,7 +83,8 @@ struct AccountRevocationTests {
     @Test("A released session stops listening")
     func release() async {
         var session: AccountSession? = await rig.makeSignedInSession()
-        weak let released = session
+        weak var released: AccountSession?
+        released = session
         session = nil
 
         rig.notificationCenter.post(name: Notification.Name("any"), object: nil)

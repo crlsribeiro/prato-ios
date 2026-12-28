@@ -225,7 +225,7 @@ O CI não assina o app e o simulador não prova o login real. Nenhum item foi va
   - `NotificationObservation` saiu do `AudioContextProvider` para um arquivo próprio.
 - **Arquivos:** `AccountEndedBanner` e `NotificationObservation` (novos), `AccountSession`, `RootView`, `SettingsSheet`, `AudioContextProvider`, `Localizable.xcstrings`; `AccountRevocationTests`, `AccountFakes`.
 - **Testes (critério coberto):** cenários 8 e 16 com a tag `acceptance`; `revoked`, `notFound`, sem resposta e ainda autorizado depois do aviso; sem aviso depois de apagar; visibilidade do cartão; textos.
-- **Resultado:** app com 442 testes em 70 suítes, todos passando; lint limpo.
+- **Resultado:** app com 442 testes em 70 suítes, todos passando; lint limpo. A primeira execução do CI não compilou: um teste usava `weak let`, que não existe no Swift 6.1 do Xcode 16.4. Corrigido no teste, sem mudar o que ele verifica.
 - **Conferido no simulador** (iPhone 17, iOS 26.5; resposta "revogado" simulada por um build descartável): cartão na câmera, em Ajustes e no maior tamanho de texto; some sozinho e no OK.
 - **Não conferido:** revogação real (item L10 do checklist). O simulador não é confiável para isso.
 - **Desvios do plano:** nenhum.
