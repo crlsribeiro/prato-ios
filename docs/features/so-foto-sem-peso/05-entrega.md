@@ -36,7 +36,7 @@ Todos os itens de 1 a 4 e o 6 marcados para abrir o PR `develop → qa`. O item 
 
 **1. CI de `develop`**
 
-- [ ] Push de `develop` no último commit verde. Era `5bffdda` (#57); entrou código depois (#59 a #78, último `605c6a4`), então a conferência precisa ser refeita antes da promoção.
+- [x] Push de `develop` no último commit de código verde (`605c6a4`, #78, verde em 2026-12-28; refazer a conferência se entrar commit de código antes da promoção).
 
 **2. Checklist em aparelho da 1a e da fatia 2** (itens completos em [foto-prato-peso-falado/05-entrega.md](../foto-prato-peso-falado/05-entrega.md#checklist-em-iphone-físico-para-o-usuário-marcar) e [salvar-apple-saude/05-entrega.md](../salvar-apple-saude/05-entrega.md#gate-de-promoção-develop--qa))
 

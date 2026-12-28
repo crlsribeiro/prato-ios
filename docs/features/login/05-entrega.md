@@ -21,7 +21,7 @@ Nenhum PR para `qa` ou `main` foi aberto.
 ## Checklist de prontidão (release readiness)
 
 - [x] **Critérios de aceite cobertos por teste.** Os 24 cenários estão no [mapa cenário → teste](04-dev.md#cenário--teste). O 18 (VoiceOver e texto grande) é teste de UI local mais L11.
-- [x] **Build e testes verdes.** O PR #78 passou nos 6 checks, com o mesmo conteúdo de `605c6a4`. Em 28/12/2026, o job iOS do push em `develop` ainda esperava máquina: conferir antes da promoção.
+- [x] **Build e testes verdes.** O PR #78 passou nos 6 checks, com o mesmo conteúdo de `605c6a4`. O push de `develop` nesse commit também terminou verde (28/12/2026). Conferir de novo se entrar código antes da promoção.
 - [x] **Feature flag com default seguro.** `FF_LOGIN`: Dev `YES`, QA e Prod `NO`; valor ausente conta como desligado.
 - [ ] **Erro, vazio e offline.** Testados no código e no simulador. Faltam L4, L8, L10 e L12.
 - [ ] **Acessibilidade.** Faltam L5, L9, L11 e L13.
