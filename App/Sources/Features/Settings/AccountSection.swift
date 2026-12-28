@@ -240,43 +240,35 @@ struct AccountSectionContent: View {
 /// The ring of the app icon, closed around the person: the initial, or a person without a name.
 struct AccountRing: View {
     let initial: String?
-    /// Starts open as in the icon (80%) and closes; otherwise already closed.
+    /// Starts open as in the icon and closes; otherwise already closed.
     let closesOnAppear: Bool
 
-    private static let size: CGFloat = 44
-    private static let lineWidth: CGFloat = size * 0.078
-
-    @State private var progress: CGFloat
+    @State private var progress: Double
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     init(initial: String?, closesOnAppear: Bool) {
         self.initial = initial
         self.closesOnAppear = closesOnAppear
-        _progress = State(initialValue: closesOnAppear ? 0.8 : 1)
+        let start = closesOnAppear ? PlateMarkGeometry.openProgress : PlateMarkGeometry.closedProgress
+        _progress = State(initialValue: start)
     }
 
     var body: some View {
-        ZStack {
-            Circle()
-                .inset(by: Self.lineWidth / 2)
-                .stroke(PratoColor.accent.opacity(0.22), lineWidth: Self.lineWidth)
-            Circle()
-                .inset(by: Self.lineWidth / 2)
-                .trim(from: 0, to: progress)
-                .stroke(PratoColor.accent, style: StrokeStyle(lineWidth: Self.lineWidth, lineCap: .round))
-                .rotationEffect(.degrees(-90))
-            if let initial {
-                Text(verbatim: initial)
-            } else {
-                Image(systemName: "person.fill")
+        PlateMark(diameter: 44, progress: progress, glows: false) {
+            Group {
+                if let initial {
+                    Text(verbatim: initial)
+                } else {
+                    Image(systemName: "person.fill")
+                }
             }
+            // Fixed size, like the ring: it is a drawing, and the name is written next to it.
+            .font(.system(size: 18, weight: .semibold, design: .rounded))
         }
-        // Fixed size, like the ring: it is a drawing, and the name is written next to it.
-        .font(.system(size: 18, weight: .semibold, design: .rounded))
-        .frame(width: Self.size, height: Self.size)
-        .accessibilityHidden(true)
         .onAppear {
-            withAnimation(reduceMotion ? nil : .easeOut(duration: 0.45)) { progress = 1 }
+            withAnimation(reduceMotion ? nil : .easeOut(duration: 0.45)) {
+                progress = PlateMarkGeometry.closedProgress
+            }
         }
     }
 }

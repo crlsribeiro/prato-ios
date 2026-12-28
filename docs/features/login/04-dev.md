@@ -145,7 +145,7 @@ O CI não assina o app e o simulador não prova o login real. Nenhum item foi va
 
 ## 2026-12-27 — Fatia 3 / PR 1h (escolher como ser chamado)
 
-- **Branch / PR:** `feat/login-choose-name` · PR #71
+- **Branch / PR:** `feat/login-choose-name` · PR #71 · CI verde · mergeado (squash)
 - **O que foi feito:**
   - Ajustes > Conta > "Como chamar você": alerta do sistema com um campo, "Salvar" e "Cancelar" (RN17). Se não der para guardar, o nome anterior continua e o aviso oferece "Tentar de novo", com o texto já digitado.
   - Sem nome, o rodapé passa a dizer onde escolher um (`account.footer.noName`, a pendência do 1f).
@@ -156,3 +156,19 @@ O CI não assina o app e o simulador não prova o login real. Nenhum item foi va
 - **Desvios do plano:** nenhum.
 - **Débitos criados:** nenhum.
 - **Pendências:** 1i (`PlateMark` e `CutleryShape`).
+
+## 2026-12-27 — Fatia 1 / PR 1i (`PlateMark` e `CutleryShape`)
+
+- **Branch / PR:** `feat/login-plate-mark` · PR #72
+- **O que foi feito:**
+  - `PlateMark` no DesignSystem: o anel do ícone, com `progress` e rotação animáveis e qualquer conteúdo no centro. Decorativo, oculto do VoiceOver.
+  - `CutleryShape` e `PlateCutlery`: garfo e faca do ícone em vetor.
+  - `PlateMarkGeometry`: as proporções (arco de 80%, traço de 60/772 do diâmetro), só Swift, testadas também em Linux.
+  - `AccountRing`, em Ajustes, passa a usar `PlateMark` (débito do 1f quitado).
+- **Arquivos:** `DesignSystem/Components/{PlateMark,PlateMarkGeometry,CutleryShape}.swift`, `AccountSection`; `PlateMarkTests`.
+- **Testes:** proporções em vários tamanhos, limites do progresso, talheres dentro do anel, centrados e sem esticar.
+- **Resultado:** DesignSystem com 62 testes em 12 suítes, todos passando; lint limpo.
+- **Conferido:** desenho sobreposto ao `AppIcon.png`: anel, talheres e pontas coincidem.
+- **Desvios do plano:** nenhum.
+- **Débitos criados:** nenhum.
+- **Pendências:** 1j (tela de entrada).
