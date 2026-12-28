@@ -8,7 +8,8 @@ struct PaletteAccessibilityTests {
         ("textPrimary", PratoPalette.textPrimary),
         ("textSecondary", PratoPalette.textSecondary),
         ("accent", PratoPalette.accent),
-        ("warning", PratoPalette.warning)
+        ("warning", PratoPalette.warning),
+        ("destructive", PratoPalette.destructive)
     ]
 
     static let backgrounds: [UInt32] = [
@@ -35,6 +36,15 @@ struct PaletteAccessibilityTests {
         let ratio = RGB(hex: PratoPalette.healthHeart).contrastRatio(with: RGB(hex: background))
 
         #expect(ratio >= 3, "healthHeart has \(ratio):1")
+    }
+
+    @Test("Account actions pass WCAG AA on a cell of a sheet (#2C2C2E)", arguments: [
+        PratoPalette.accent, PratoPalette.destructive
+    ])
+    func actionsPassOnSheetCells(hex: UInt32) {
+        let ratio = RGB(hex: hex).contrastRatio(with: RGB(hex: 0x2C2C2E))
+
+        #expect(ratio >= 4.5, "\(ratio):1")
     }
 
     @Test("Text on the accent button passes WCAG AA")
