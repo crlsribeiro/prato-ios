@@ -146,7 +146,7 @@ Sugestão de capturas da App Store (em ordem): 1. Resultado com o anel verde e a
 Preparação: iPhone com o build QA, silencioso **desligado**, AirPods no bolso, um prato de verdade (ou foto de prato na galeria), dia de hoje vazio.
 
 1. **(0:00–0:30) O problema.** "No restaurante por quilo, o número mais preciso do almoço aparece no visor da balança e é jogado fora. O Prato usa esse número."
-2. **(0:30–1:00) Abertura.** Abrir o app a frio: cai direto na câmera, com a pílula "Hoje". Mostrar que não há login nem onboarding longo.
+2. **(0:30–1:00) Abertura.** Abrir o app a frio: cai direto na câmera, com a pílula "Hoje". Mostrar que dá para usar sem conta e que não há onboarding longo. (Com a flag `login` ligada, a primeira abertura mostra a entrada: tocar em "Continuar sem conta".)
 3. **(1:00–2:30) Momento uau.** Fotografar o prato → escolher arroz, feijão e frango nos chips → "Peso" → digitar `0,482` e mostrar "= 482 g" → Calcular. Ficar em silêncio: o anel fecha, o número rola, haptic, e o app **fala** "Cerca de ... calorias...". Mostrar o selo "Com peso real".
 4. **(2:30–3:15) Correção sem retrabalho.** Remover um chip e adicionar "batata": números recalculam e o app **não** fala de novo. Tocar "Ouvir de novo".
 5. **(3:15–4:00) Respeito ao contexto.** Ligar o silencioso e refazer: sem som, legenda + haptic + dica. Colocar os AirPods: fala só no fone. (Se houver tempo: VoiceOver, uma leitura só.)

@@ -47,7 +47,7 @@ O usuário fotografa o prato, informa o peso da balança do restaurante por quil
 - Leitura de preço (R$) ou do cupom do restaurante.
 - Balanças Bluetooth/inteligentes e integração com sistemas de restaurante.
 - Gráficos, tendências e histórico além da lista do dia e da navegação por dias anteriores.
-- Conta, login, sincronização em nuvem ou envio de fotos para servidor.
+- Sincronização em nuvem ou envio de fotos para servidor. (Conta e login entraram depois, opcionais e só no iPhone: [login](../login/01-prd.md).)
 - Apple Watch, iPad, Mac e visionOS.
 - Água, micronutrientes (fibra, sódio etc.) e álcool.
 - Importar refeições do Apple Saúde gravadas por outros apps.
@@ -222,7 +222,7 @@ Notas:
 
 - Público principal brasileiro, interface em pt-BR; código, chaves e idioma base em inglês (String Catalog en + pt-BR).
 - Só iPhone, retrato, modo escuro (como no `project.yml` atual). Deployment target iOS 18.
-- Tudo no aparelho: sem servidor, sem conta, sem envio de fotos.
+- Tudo no aparelho: sem servidor, [conta opcional](../login/01-prd.md), sem envio de fotos.
 - Persistência local da lista do dia (SwiftData, conforme o README); decisão final no Pilar 3.
 - Tabela nutricional TACO embarcada, valores por 100 g.
 - O peso da balança é peso líquido da comida (tara já descontada).

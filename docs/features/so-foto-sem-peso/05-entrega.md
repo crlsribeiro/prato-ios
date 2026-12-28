@@ -197,6 +197,8 @@ Riscos da 1a e da fatia 2 continuam valendo ([fatia 2, R1–R10](../salvar-apple
 **Nota para o revisor (substitui a da fatia 2 quando `skipWeight = YES` em Prod):**
 > Prato logs meals locally. To try it: take or pick any photo and choose a few foods. Without a scale, tap "Skip weight" to get a calorie range; with one, tap "Enter weight", type 482 and tap Calculate. Then Confirm. On the first meal iOS asks for Apple Health access (write only: energy, protein, carbohydrates, fat). 5 seconds after confirming (after the Undo window) the meal appears in Health > Browse > Nutrition. Estimated meals are written with the centre of the range and marked as an estimate in the sample metadata. Deleting the meal in Prato also removes it from Health. No data leaves the device; there is no account and no server.
 
+Com a flag `login` ligada em Prod, trocar a última frase pela dos [textos do login](../login/04-dev.md#textos-para-a-app-store).
+
 ## Política de privacidade e App Privacy
 
 **Política de privacidade:** acrescentar à seção do Apple Saúde (conteúdo mínimo da [fatia 2](../salvar-apple-saude/05-entrega.md#revisão-de-app-store-healthkit)) o item:
