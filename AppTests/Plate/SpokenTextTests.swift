@@ -39,6 +39,34 @@ struct SpokenTextTests {
         #expect(text == "Entre 520 e 760 calorias. Cerca de 38 gramas de proteína, 72 de carboidrato e 21 de gordura.")
     }
 
+    @Test("Com o nome, a frase começa por ele (login, RN6)")
+    func namedSentences() throws {
+        let bundle = try portuguese()
+
+        #expect(SpokenText.make(summary(.weighed), name: "Ana", bundle: bundle)
+            == "Ana, cerca de 640 calorias. 38 gramas de proteína, 72 de carboidrato e 21 de gordura.")
+        #expect(SpokenText.make(summary(.photo), name: "Ana", bundle: bundle)
+            == "Ana, entre 520 e 760 calorias. Cerca de 38 gramas de proteína, 72 de carboidrato e 21 de gordura.")
+    }
+
+    @Test("In English the name also comes first")
+    func namedSentencesInEnglish() throws {
+        let path = try #require(Bundle.main.path(forResource: "en", ofType: "lproj"))
+        let bundle = try #require(Bundle(path: path))
+
+        #expect(SpokenText.make(summary(.weighed), name: "Ana", bundle: bundle)
+            == "Ana, about 640 calories. 38 grams of protein, 72 of carbs and 21 of fat.")
+        #expect(SpokenText.make(summary(.photo), name: "Ana", bundle: bundle)
+            == "Ana, between 520 and 760 calories. About 38 grams of protein, 72 of carbs and 21 of fat.")
+    }
+
+    @Test("The name is text, never part of the format", arguments: ["100%", "%@ %d", "%1$lld"])
+    func nameWithPercent(name: String) throws {
+        let text = SpokenText.make(summary(.weighed), name: name, bundle: try portuguese())
+
+        #expect(text == "\(name), cerca de 640 calorias. 38 gramas de proteína, 72 de carboidrato e 21 de gordura.")
+    }
+
     @Test("Em inglês a frase também sai do catálogo")
     func englishSentence() throws {
         let path = try #require(Bundle.main.path(forResource: "en", ofType: "lproj"))

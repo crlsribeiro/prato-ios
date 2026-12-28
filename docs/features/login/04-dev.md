@@ -85,3 +85,17 @@ O CI não assina o app e o simulador não prova o login real. Nenhum item foi va
   - A conferência de credencial na abertura já entra aqui; o aviso do sistema e o cartão na tela continuam no 1l.
 - **Débitos criados:** nenhum.
 - **Pendências:** 1e (fala com o nome).
+
+## 2026-12-27 — Fatia 1 / PR 1e (fala com o nome)
+
+- **Branch / PR:** `feat/login-named-speech` · PR #68
+- **O que foi feito:** a primeira fala automática do dia pode começar pelo nome (RN6):
+  - `SpokenText.make(_:name:)` com `speech.weighed.named` e `speech.photo.named` (pt-BR e en). O nome entra como argumento, nunca no formato.
+  - `PlateEnvironment.takeNameForAutomaticSpeech`, com padrão `{ nil }`: sem sessão, a fala é a de hoje.
+  - `PlateViewModel` decide primeiro **se** vai falar; só então pede o nome. Voz, legenda, VoiceOver e "Ouvir de novo" usam o mesmo texto.
+- **Arquivos:** `App/Sources/Features/Plate/{SpokenText,PlateEnvironment,PlateViewModel}.swift`, `App/Resources/Localizable.xcstrings`, `AppTests/Plate/PlateNamedSpeechTests.swift`, `AppTests/Plate/SpokenTextTests.swift`, `AppTests/Support/PlateFakes.swift`. O app ainda não liga a sessão ao prato.
+- **Testes (critério coberto):** cenário 4 com a sessão real (tag `acceptance`); com peso e só foto, segunda fala, repetir, recalcular, completar com peso, fala desligada, em ligação, VoiceOver, erro de cálculo e nomes como "100%" e "%@ %d".
+- **Resultado:** app com 384 testes em 62 suítes, todos passando; os testes de prato que já existiam não mudaram. Lint limpo.
+- **Desvios do plano:** nenhum.
+- **Débitos criados:** nenhum.
+- **Pendências:** 1f (flag, composição e Ajustes > Conta).

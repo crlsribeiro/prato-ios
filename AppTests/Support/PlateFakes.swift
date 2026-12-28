@@ -157,6 +157,9 @@ final class PlateTestRig {
     private(set) var addWeightUsedCount = 0
     /// Where the habit note remembers it was shown (3c); shared by every plate of the test.
     let habitDefaults = TestDefaults.make()
+    /// The name for the first automatic speech of the day (login, RN6); `nil` = no account.
+    var takeName: () -> String? = { nil }
+    private(set) var takeNameCalls = 0
 
     func makeViewModel(catalog: BundledFoodCatalog = PlateTestCatalog.make()) -> PlateViewModel {
         let mealID = mealID
@@ -171,7 +174,11 @@ final class PlateTestRig {
                 makeID: { mealID },
                 skipWeightEnabled: skipWeightEnabled,
                 addWeightUsed: { [weak self] in self?.addWeightUsedCount += 1 },
-                weightHabit: WeightHabitNoteStore(defaults: habitDefaults)
+                weightHabit: WeightHabitNoteStore(defaults: habitDefaults),
+                takeNameForAutomaticSpeech: { [weak self] in
+                    self?.takeNameCalls += 1
+                    return self?.takeName()
+                }
             )
         )
     }

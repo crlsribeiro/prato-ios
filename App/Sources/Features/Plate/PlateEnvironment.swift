@@ -17,4 +17,7 @@ struct PlateEnvironment {
     var addWeightUsed: () -> Void = {}
     /// 3c: remembers the habit note; `nil` = no habit (tests and previews that do not need it).
     var weightHabit: WeightHabitNoteStore?
+    /// Login (RN6): marks today's first automatic speech and returns the name only for it.
+    /// `nil` name = speech as without an account.
+    var takeNameForAutomaticSpeech: () -> String? = { nil }
 }
