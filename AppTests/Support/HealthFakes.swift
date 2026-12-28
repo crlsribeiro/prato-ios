@@ -23,7 +23,7 @@ final class FakeHealthStore: HealthStore {
     /// What the system sheet answers.
     var accessAfterRequest: HealthAccess
     var saveError: HealthStoreError?
-    /// Meals whose save fails with `.failed` (partial errors).
+    /// Meals whose save or delete fails with `.failed` (partial errors).
     var failingMealIDs: Set<UUID> = []
     var deleteError: HealthStoreError?
     /// Runs inside `save`, before it returns (for "delete while writing").
@@ -34,6 +34,7 @@ final class FakeHealthStore: HealthStore {
     private(set) var requestCount = 0
     private(set) var saveCalls: [SaveCall] = []
     private(set) var deleteCalls: [UUID] = []
+    private(set) var deleteRequests = 0
     /// What Apple Health holds now, by meal id.
     private(set) var meals: [UUID: StoredMeal] = [:]
 
@@ -64,10 +65,12 @@ final class FakeHealthStore: HealthStore {
         meals[entry.id] = StoredMeal(entry: entry, nutrients: nutrients, version: version)
     }
 
-    func deleteMeal(id: UUID) async throws(HealthStoreError) {
-        deleteCalls.append(id)
+    func deleteMeals(ids: [UUID]) async throws(HealthStoreError) {
+        deleteRequests += 1
+        deleteCalls += ids
         if let deleteError { throw deleteError }
-        meals[id] = nil
+        if ids.contains(where: failingMealIDs.contains) { throw .failed }
+        for id in ids { meals[id] = nil }
     }
 }
 
