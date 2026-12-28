@@ -18,7 +18,7 @@ O CI não assina o app e o simulador não prova o login real. Nenhum item foi va
 
 ## 2026-12-27 — Fatia 1 / PR 1a (domínio, regras e portas)
 
-- **Branch / PR:** `feat/login-domain-and-ports` · PR #64
+- **Branch / PR:** `feat/login-domain-and-ports` · PR #64 · CI verde · mergeado (squash)
 - **O que foi feito:** `Core/Account`, só Foundation (compila em Linux):
   - `DisplayName`: apara, junta espaços e quebras de linha, tira caracteres de controle, corta em 30 caracteres visíveis; vazio = `nil`.
   - `StoredAccount`, `Account`, `AccountState`, `LoginFailure`, `LoginCounters`.
@@ -33,7 +33,7 @@ O CI não assina o app e o simulador não prova o login real. Nenhum item foi va
 
 ## 2026-12-27 — Fatia 1 / PR 1b (Keychain, preferências e conectividade)
 
-- **Branch / PR:** `feat/login-keychain-and-preferences` · PR #65
+- **Branch / PR:** `feat/login-keychain-and-preferences` · PR #65 · CI verde na segunda execução (na primeira, o GitHub não achou máquina macOS livre; nada mudou no código) · mergeado (squash)
 - **O que foi feito:**
   - `KeychainAccountStore` (`actor`): um item só, em JSON, `WhenUnlockedThisDeviceOnly` e sem sincronizar (L4). Gravar tenta atualizar e, sem item, cria. Apagar o que não existe dá sucesso.
   - `AccountPreferences`: `account.*` em `UserDefaults` (`installID`, `entryDecided`, `lastAutomaticSpeechAt` e 7 contadores). Nunca o nome nem o identificador.
@@ -47,7 +47,7 @@ O CI não assina o app e o simulador não prova o login real. Nenhum item foi va
 
 ## 2026-12-27 — Fatia 1 / PR 1c (pedido à Apple, botão e entitlements por configuração)
 
-- **Branch / PR:** `feat/login-apple-request` · PR #66
+- **Branch / PR:** `feat/login-apple-request` · PR #66 · CI verde · mergeado (squash)
 - **O que foi feito:**
   - `AppleIDAuthorizer`: abre a folha do sistema pedindo só o nome, um pedido por vez. `cancel()` responde na hora e o resultado atrasado do sistema é ignorado. Os tokens não são lidos.
   - `AppleSignInButton`: botão oficial, branco, em cápsula, com largura até 375 pt. Só chama uma ação; `.disabled` para os toques sem mudar a aparência.
@@ -71,7 +71,7 @@ O CI não assina o app e o simulador não prova o login real. Nenhum item foi va
 
 ## 2026-12-27 — Fatia 1 / PR 1d (`AccountSession` e máquina de estados)
 
-- **Branch / PR:** `feat/login-account-session` · PR #67
+- **Branch / PR:** `feat/login-account-session` · PR #67 · CI verde · mergeado (squash)
 - **O que foi feito:** `AccountSession` (`@MainActor`, `@Observable`), com as três portas, preferências, relógio e calendário pelo `init`:
   - Entrar, cancelar, falhar (`offline`, `apple`, `notSaved`), tentar de novo e continuar sem conta. Cada tentativa tem um número; a resposta de uma tentativa abandonada é ignorada.
   - Abertura: lê o Keychain, descarta item de outra instalação (RN14) e confere a credencial. Keychain ilegível continua em `loading` e tenta na próxima ativação.
@@ -88,7 +88,7 @@ O CI não assina o app e o simulador não prova o login real. Nenhum item foi va
 
 ## 2026-12-27 — Fatia 1 / PR 1e (fala com o nome)
 
-- **Branch / PR:** `feat/login-named-speech` · PR #68
+- **Branch / PR:** `feat/login-named-speech` · PR #68 · CI verde · mergeado (squash)
 - **O que foi feito:** a primeira fala automática do dia pode começar pelo nome (RN6):
   - `SpokenText.make(_:name:)` com `speech.weighed.named` e `speech.photo.named` (pt-BR e en). O nome entra como argumento, nunca no formato.
   - `PlateEnvironment.takeNameForAutomaticSpeech`, com padrão `{ nil }`: sem sessão, a fala é a de hoje.
