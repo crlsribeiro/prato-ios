@@ -53,6 +53,7 @@ targets:
         FFHealthKitSync: $(FF_HEALTHKIT_SYNC)
         FFSkipWeight: $(FF_SKIP_WEIGHT)
         FFScaleScan: $(FF_SCALE_SCAN)
+        FFLogin: $(FF_LOGIN)
         UILaunchScreen:
           UIColorName: LaunchBackground
         UIApplicationSceneManifest:

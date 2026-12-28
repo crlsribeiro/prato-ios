@@ -1,6 +1,86 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "account.footer.signedIn" : {
+      "comment" : "Footer of the account section with a session (RN9).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Meals belong to this iPhone, not to the account. Anyone who signs in here sees the same ones." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "As refeições são deste iPhone, não da conta. Quem entrar aqui vê as mesmas." } }
+      }
+    },
+    "account.footer.signedOut" : {
+      "comment" : "Footer of the account section without a session.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "With an account, I call you by name. Signing in doesn't send your meals anywhere." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Com a conta, eu chamo você pelo nome. Entrar não envia suas refeições para lugar nenhum." } }
+      }
+    },
+    "account.method" : {
+      "comment" : "Under the name: how the person signed in.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Using Sign in with Apple" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Usando Iniciar sessão com a Apple" } }
+      }
+    },
+    "account.noName" : {
+      "comment" : "Shown in place of the name when there is none (RN5).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Apple Account" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Conta Apple" } }
+      }
+    },
+    "account.signOut" : {
+      "comment" : "Button that signs out.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Sign Out" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Sair" } }
+      }
+    },
+    "account.signOut.failed.body" : {
+      "comment" : "Alert message when signing out failed.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Nothing changed. Try again." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Nada mudou. Tente de novo." } }
+      }
+    },
+    "account.signOut.failed.title" : {
+      "comment" : "Alert title when signing out failed.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "I couldn't sign you out." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Não consegui sair da conta." } }
+      }
+    },
+    "account.signOut.message" : {
+      "comment" : "Message of the sign out confirmation.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Your meals stay on this iPhone." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Suas refeições continuam neste iPhone." } }
+      }
+    },
+    "account.signOut.title" : {
+      "comment" : "Title of the sign out confirmation.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Sign out?" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Sair da conta?" } }
+      }
+    },
+    "account.title" : {
+      "comment" : "Header of the account section in Settings.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Account" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Conta" } }
+      }
+    },
     "action.cancel" : {
       "comment" : "Cancels a confirmation.",
       "extractionState" : "manual",
@@ -595,6 +675,38 @@
             }
           }
         }
+      }
+    },
+    "login.error.failed" : {
+      "comment" : "Sign in failed for any other reason.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "I couldn't sign you in. Check your Apple Account in iPhone Settings and try again." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Não consegui iniciar sua sessão. Confira sua Conta Apple nos Ajustes do iPhone e tente de novo." } }
+      }
+    },
+    "login.error.notSaved" : {
+      "comment" : "Apple answered, but the account could not be saved.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "I couldn't save your account on this iPhone. Try again." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Não consegui guardar sua conta neste iPhone. Tente de novo." } }
+      }
+    },
+    "login.error.offline" : {
+      "comment" : "Sign in failed without internet.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "No internet to sign in. Check your connection." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Sem internet para iniciar a sessão. Confira a conexão." } }
+      }
+    },
+    "login.signingIn" : {
+      "comment" : "While Apple answers.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Signing in…" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Iniciando sessão…" } }
       }
     },
     "macro.a11y.approximate %lld" : {

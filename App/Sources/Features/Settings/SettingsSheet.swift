@@ -10,9 +10,11 @@ struct SettingsInfo {
     var mealCounts: @MainActor () -> MealCounts? = { nil }
     /// Times "Add weight" was used (3b, Diagnostics).
     var addWeightUsed: @MainActor () -> Int = { 0 }
+    /// `nil` with the `login` flag off: no account section (RN16).
+    var account: AccountSession?
 }
 
-/// Settings: "Speak result", the Apple Health status (flag on, slice 2b), where the numbers come from
+/// Settings: the account (`login` flag on), "Speak result", the Apple Health status (flag on, slice 2b), where the numbers come from
 /// and, in Dev/QA with Apple Health or Skip weight on, the Diagnostics counters (RN19).
 struct SettingsSheet: View {
     let info: SettingsInfo
@@ -25,6 +27,9 @@ struct SettingsSheet: View {
     var body: some View {
         NavigationStack {
             Form {
+                if let account = info.account {
+                    AccountSection(session: account)
+                }
                 Section {
                     Toggle("settings.speak", isOn: $speakResult)
                         .tint(PratoColor.accent)

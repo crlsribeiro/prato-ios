@@ -12,6 +12,8 @@ struct FeatureFlags: Equatable, Sendable {
     var skipWeight: Bool
     /// Slice 4: read the scale display from a photo.
     var scaleScan: Bool
+    /// Login: optional account with Sign in with Apple, only on this iPhone.
+    var login: Bool
 
     /// Info.plist entries that hold the flags.
     enum InfoEntry: String, CaseIterable {
@@ -19,6 +21,7 @@ struct FeatureFlags: Equatable, Sendable {
         case healthKitSync = "FFHealthKitSync"
         case skipWeight = "FFSkipWeight"
         case scaleScan = "FFScaleScan"
+        case login = "FFLogin"
     }
 
     static var current: FeatureFlags {
@@ -37,7 +40,8 @@ struct FeatureFlags: Equatable, Sendable {
             plateRecognition: isOn(.plateRecognition),
             healthKitSync: isOn(.healthKitSync),
             skipWeight: isOn(.skipWeight),
-            scaleScan: isOn(.scaleScan)
+            scaleScan: isOn(.scaleScan),
+            login: isOn(.login)
         )
     }
 }
