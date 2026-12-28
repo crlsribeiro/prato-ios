@@ -17,6 +17,7 @@ O CI não assina o app e o simulador não prova o login real. Nenhum item foi va
 - [ ] **L7.** Fechar e abrir o app (e reiniciar o iPhone): a sessão continua, também sem internet.
 - [ ] **L8.** Apagar a conta em modo avião e seguir os três passos na Conta Apple: os nomes das telas dos Ajustes batem com o texto, e entrar de novo pede o nome outra vez.
 - [ ] **L9.** Primeira abertura em aparelho, nos dois caminhos: o anel vira o obturador, o haptic vem com o anel fechado e o pedido da câmera só aparece depois. Repetir com Reduzir Movimento.
+- [ ] **L10.** Remover o Prato na Conta Apple com o app aberto e com o app fechado: a sessão termina com o cartão e as refeições ficam. Anotar se a resposta da Apple vem como `revoked` ou `notFound`.
 
 ## 2026-12-27 — Fatia 1 / PR 1a (domínio, regras e portas)
 
@@ -197,7 +198,7 @@ O CI não assina o app e o simulador não prova o login real. Nenhum item foi va
 
 ## 2026-12-27 — Fatia 1 / PR 1k (o anel fecha e vira o obturador)
 
-- **Branch / PR:** `feat/login-ring-to-shutter` · PR #74
+- **Branch / PR:** `feat/login-ring-to-shutter` · PR #74 · CI verde · mergeado (squash)
 - **O que foi feito:**
   - Chegada: o arco se desenha até 80% em 0,7 s, com os textos; os botões funcionam desde o começo.
   - Carregando: depois de 0,3 s o arco gira devagar, sempre em voltas inteiras, e descansa no lugar de origem.
@@ -213,3 +214,20 @@ O CI não assina o app e o simulador não prova o login real. Nenhum item foi va
 - **Desvios do plano:** o anel vai ao obturador em uma camada acima das duas telas, e não com `matchedGeometryEffect`, que exigiria as duas telas ligadas durante a troca.
 - **Débitos criados:** nenhum.
 - **Pendências:** 1l (acesso revogado).
+
+## 2026-12-27 — Fatia 1 / PR 1l (acesso revogado)
+
+- **Branch / PR:** `feat/login-access-removed` · PR #75
+- **O que foi feito:**
+  - Cartão "Sua sessão foi encerrada." no topo da tela atual ou de Ajustes (RN13). Some em 6 s, no OK ou arrastando para cima; com VoiceOver, fica até o OK.
+  - Vem depois do cartão do Apple Saúde e nunca durante a leitura de um resultado.
+  - A sessão também escuta o aviso de revogação do sistema enquanto o app roda e pergunta à Apple antes de encerrar.
+  - `NotificationObservation` saiu do `AudioContextProvider` para um arquivo próprio.
+- **Arquivos:** `AccountEndedBanner` e `NotificationObservation` (novos), `AccountSession`, `RootView`, `SettingsSheet`, `AudioContextProvider`, `Localizable.xcstrings`; `AccountRevocationTests`, `AccountFakes`.
+- **Testes (critério coberto):** cenários 8 e 16 com a tag `acceptance`; `revoked`, `notFound`, sem resposta e ainda autorizado depois do aviso; sem aviso depois de apagar; visibilidade do cartão; textos.
+- **Resultado:** app com 442 testes em 70 suítes, todos passando; lint limpo.
+- **Conferido no simulador** (iPhone 17, iOS 26.5; resposta "revogado" simulada por um build descartável): cartão na câmera, em Ajustes e no maior tamanho de texto; some sozinho e no OK.
+- **Não conferido:** revogação real (item L10 do checklist). O simulador não é confiável para isso.
+- **Desvios do plano:** nenhum.
+- **Débitos criados:** o cartão repete parte do `HealthBackfillBanner` (previsto na arquitetura).
+- **Pendências:** 1m (Diagnóstico, aceite e textos).
