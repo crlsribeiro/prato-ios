@@ -11,6 +11,8 @@ struct AppComposition {
     let router: AppRouter
     let previewSession: AVCaptureSession
     let settings: SettingsInfo
+    /// `nil` with the `login` flag off (RN16).
+    let account: AccountSession?
 
     init(store: AppStore) {
         let catalog = Self.loadCatalog()
@@ -18,13 +20,19 @@ struct AppComposition {
         let voice = VoiceServices()
         let flags = FeatureFlags.current
         let plateCounters = PlateCounters(defaults: .standard)
+        let health = Self.makeHealthCoordinator(
+            enabled: flags.healthKitSync, ledger: repository, defaults: .standard, catalog: catalog
+        )
+        let account = Self.makeAccountSession(enabled: flags.login, defaults: .standard)
+        self.account = account
         let cameraService = CameraService()
         previewSession = cameraService.sessionHolder.session
         settings = SettingsInfo(
             catalogVersion: catalog.version,
             skipWeightEnabled: flags.skipWeight,
             mealCounts: { try? repository.mealCounts() },
-            addWeightUsed: { plateCounters.addWeightUsed }
+            addWeightUsed: { plateCounters.addWeightUsed },
+            account: account
         )
         let plateEnvironment = PlateEnvironment(
             catalog: catalog,
@@ -34,18 +42,14 @@ struct AppComposition {
             speakSetting: { SpeechSettings.speakResult(in: .standard) },
             skipWeightEnabled: flags.skipWeight,
             addWeightUsed: { plateCounters.recordAddWeightUsed() },
-            weightHabit: WeightHabitNoteStore(defaults: .standard)
+            weightHabit: WeightHabitNoteStore(defaults: .standard),
+            takeNameForAutomaticSpeech: { account?.takeNameForAutomaticSpeech() }
         )
         router = AppRouter(
             camera: CameraViewModel(camera: cameraService),
             today: TodayViewModel(
                 repository: repository,
-                health: Self.makeHealthCoordinator(
-                    enabled: flags.healthKitSync,
-                    ledger: repository,
-                    defaults: .standard,
-                    catalog: catalog
-                ),
+                health: health,
                 storageIsTemporary: store.isTemporary,
                 voiceOverRunning: { UIAccessibility.isVoiceOverRunning }
             ),
@@ -67,6 +71,18 @@ struct AppComposition {
             preferences: HealthSyncPreferences(defaults: defaults),
             foodNames: { ids in foodNames(for: ids, catalog: catalog, bundle: .main) },
             now: Date.init
+        )
+    }
+
+    /// The account only with the `login` flag on (RN16). `nil` = the app without login: nothing reads the
+    /// Keychain, Settings has no account section and the speech has no name.
+    static func makeAccountSession(enabled: Bool, defaults: UserDefaults) -> AccountSession? {
+        guard enabled else { return nil }
+        return AccountSession(
+            authorizer: AppleIDAuthorizer(),
+            store: KeychainAccountStore(),
+            connectivity: NetworkConnectivity(),
+            preferences: AccountPreferences(defaults: defaults)
         )
     }
 

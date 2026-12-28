@@ -46,6 +46,11 @@ struct SigningConfigurationTests {
         #expect(try Self.settings(of: "Prod")[simulator] == nil)
     }
 
+    @Test("The login flag is on only in Dev", arguments: [("Dev", "YES"), ("QA", "NO"), ("Prod", "NO")])
+    func loginFlag(environment: String, expected: String) throws {
+        #expect(try Self.settings(of: environment)["FF_LOGIN"] == expected)
+    }
+
     @Test("The login flag in QA or Prod needs the login entitlement in the same change", arguments: ["QA", "Prod"])
     func flagNeedsEntitlement(environment: String) throws {
         let settings = try Self.settings(of: environment)

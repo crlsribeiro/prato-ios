@@ -9,3 +9,5 @@ FF_PLATE_RECOGNITION = NO
 FF_HEALTHKIT_SYNC = NO
 FF_SKIP_WEIGHT = NO
 FF_SCALE_SCAN = NO
+// Turning login on also needs APP_ENTITLEMENTS = App/PratoSignIn.entitlements here.
+FF_LOGIN = NO

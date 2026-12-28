@@ -18,7 +18,7 @@ O CI não assina o app e o simulador não prova o login real. Nenhum item foi va
 
 ## 2026-12-27 — Fatia 1 / PR 1a (domínio, regras e portas)
 
-- **Branch / PR:** `feat/login-domain-and-ports` · PR #64
+- **Branch / PR:** `feat/login-domain-and-ports` · PR #64 · CI verde · mergeado (squash)
 - **O que foi feito:** `Core/Account`, só Foundation (compila em Linux):
   - `DisplayName`: apara, junta espaços e quebras de linha, tira caracteres de controle, corta em 30 caracteres visíveis; vazio = `nil`.
   - `StoredAccount`, `Account`, `AccountState`, `LoginFailure`, `LoginCounters`.
@@ -33,7 +33,7 @@ O CI não assina o app e o simulador não prova o login real. Nenhum item foi va
 
 ## 2026-12-27 — Fatia 1 / PR 1b (Keychain, preferências e conectividade)
 
-- **Branch / PR:** `feat/login-keychain-and-preferences` · PR #65
+- **Branch / PR:** `feat/login-keychain-and-preferences` · PR #65 · CI verde na segunda execução (na primeira, o GitHub não achou máquina macOS livre; nada mudou no código) · mergeado (squash)
 - **O que foi feito:**
   - `KeychainAccountStore` (`actor`): um item só, em JSON, `WhenUnlockedThisDeviceOnly` e sem sincronizar (L4). Gravar tenta atualizar e, sem item, cria. Apagar o que não existe dá sucesso.
   - `AccountPreferences`: `account.*` em `UserDefaults` (`installID`, `entryDecided`, `lastAutomaticSpeechAt` e 7 contadores). Nunca o nome nem o identificador.
@@ -47,7 +47,7 @@ O CI não assina o app e o simulador não prova o login real. Nenhum item foi va
 
 ## 2026-12-27 — Fatia 1 / PR 1c (pedido à Apple, botão e entitlements por configuração)
 
-- **Branch / PR:** `feat/login-apple-request` · PR #66
+- **Branch / PR:** `feat/login-apple-request` · PR #66 · CI verde · mergeado (squash)
 - **O que foi feito:**
   - `AppleIDAuthorizer`: abre a folha do sistema pedindo só o nome, um pedido por vez. `cancel()` responde na hora e o resultado atrasado do sistema é ignorado. Os tokens não são lidos.
   - `AppleSignInButton`: botão oficial, branco, em cápsula, com largura até 375 pt. Só chama uma ação; `.disabled` para os toques sem mudar a aparência.
@@ -71,7 +71,7 @@ O CI não assina o app e o simulador não prova o login real. Nenhum item foi va
 
 ## 2026-12-27 — Fatia 1 / PR 1d (`AccountSession` e máquina de estados)
 
-- **Branch / PR:** `feat/login-account-session` · PR #67
+- **Branch / PR:** `feat/login-account-session` · PR #67 · CI verde · mergeado (squash)
 - **O que foi feito:** `AccountSession` (`@MainActor`, `@Observable`), com as três portas, preferências, relógio e calendário pelo `init`:
   - Entrar, cancelar, falhar (`offline`, `apple`, `notSaved`), tentar de novo e continuar sem conta. Cada tentativa tem um número; a resposta de uma tentativa abandonada é ignorada.
   - Abertura: lê o Keychain, descarta item de outra instalação (RN14) e confere a credencial. Keychain ilegível continua em `loading` e tenta na próxima ativação.
@@ -88,7 +88,7 @@ O CI não assina o app e o simulador não prova o login real. Nenhum item foi va
 
 ## 2026-12-27 — Fatia 1 / PR 1e (fala com o nome)
 
-- **Branch / PR:** `feat/login-named-speech` · PR #68
+- **Branch / PR:** `feat/login-named-speech` · PR #68 · CI verde · mergeado (squash)
 - **O que foi feito:** a primeira fala automática do dia pode começar pelo nome (RN6):
   - `SpokenText.make(_:name:)` com `speech.weighed.named` e `speech.photo.named` (pt-BR e en). O nome entra como argumento, nunca no formato.
   - `PlateEnvironment.takeNameForAutomaticSpeech`, com padrão `{ nil }`: sem sessão, a fala é a de hoje.
@@ -99,3 +99,29 @@ O CI não assina o app e o simulador não prova o login real. Nenhum item foi va
 - **Desvios do plano:** nenhum.
 - **Débitos criados:** nenhum.
 - **Pendências:** 1f (flag, composição e Ajustes > Conta).
+
+## 2026-12-27 — Fatia 1 / PR 1f (flag, composição e Ajustes > Conta)
+
+- **Branch / PR:** `feat/login-settings-account` · PR #69
+- **O que foi feito:**
+  - Flag `login` (`FF_LOGIN` → `FFLogin`): Dev `YES`, QA e Prod `NO`. Desligada, `AccountSession` é `nil`: sem seção Conta, sem Keychain e com a fala de hoje.
+  - `AppComposition` cria a sessão e a liga à fala do prato; `RootView` a inicia depois do primeiro quadro e a confere na volta do segundo plano.
+  - Ajustes > Conta: botão oficial, "Iniciando sessão…", falhas com "Tentar de novo", linha da pessoa com o anel fechado e "Sair" com confirmação e aviso de falha. Ao entrar por ali, o anel se fecha, com haptic e foco do VoiceOver na linha.
+- **Arquivos:** `FeatureFlags`, `AppComposition`, `RootView`, `SettingsSheet`, `AccountSection` (novo), `Localizable.xcstrings`, `project.yml`, `Config/*`; `AccountSectionTests`, `AccountWiringTests`, `FeatureFlagsTests`, `InfoPlistTests`, `SigningConfigurationTests`.
+- **Testes (critério coberto):** cenários 9, 11 e 19 com a tag `acceptance` (o 10 já está na sessão); modelo da seção por estado; textos em pt-BR e en; flag por ambiente.
+- **Resultado:** app com 395 testes em 64 suítes, todos passando; lint limpo; QA e Prod compilam com `FFLogin = NO`.
+- **Conferido no simulador** (iPhone 17, iOS 26.5, build assinado localmente, com um roteiro de UI descartável; [imagens](screenshots/)):
+  - Sem sessão, no texto padrão e no maior tamanho.
+  - Tocar no botão sem Conta Apple no iPhone: "Iniciando sessão…", alerta do sistema e, ao fechar, o aviso de falha com "Tentar de novo".
+  - Com uma conta gravada por teste no Keychain real: "Ana" e "Conta Apple", sair com confirmação e continuar fora ao reabrir.
+  - Desinstalar e instalar com a conta ainda no Keychain: volta sem sessão.
+  - Primeiro prato do dia com a legenda "Ana, cerca de 590 calorias…" e o segundo, depois de reabrir o app, sem o nome.
+- **Não conferido:** login real com autorização da Apple, voz, haptic e VoiceOver em aparelho (checklist no topo).
+- **Desvios do plano:**
+  - Sem nome, o rodapé é o mesmo de quem tem nome. O texto do design manda usar "Como chamar você", que só existe no 1h; `account.footer.noName` entra junto com ele.
+  - "Iniciando sessão…" e a falha ficam em um cartão próprio, logo abaixo do botão: colados na cápsula, perdiam os cantos de cima.
+  - A sessão chega a Ajustes por `SettingsInfo.account`, sem mudar a `TodayScreen`.
+- **Débitos criados:**
+  - `AccountRing` desenha o anel de 44 pt; trocar por `PlateMark` quando ele existir (1i).
+  - Com a flag ligada em Dev, ainda **não dá para apagar a conta** pelo app, só sair. A flag não pode ir para QA nem Prod antes do 1g.
+- **Pendências:** 1g (apagar conta e o passo na Apple).

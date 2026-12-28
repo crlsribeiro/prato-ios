@@ -8,6 +8,7 @@ struct RootView: View {
     @State private var router: AppRouter
     private let previewSession: AVCaptureSession?
     private let settings: SettingsInfo
+    private let account: AccountSession?
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.scenePhase) private var scenePhase
@@ -17,6 +18,7 @@ struct RootView: View {
         _router = State(initialValue: composition.router)
         previewSession = composition.previewSession
         settings = composition.settings
+        account = composition.account
     }
 
     var body: some View {
@@ -45,9 +47,14 @@ struct RootView: View {
         .task {
             await router.today.health?.appBecameActive()
         }
+        // Account (flag on only): read after the first frame, checked again on return.
+        .task {
+            await account?.start()
+        }
         .onChange(of: scenePhase) { old, new in
-            guard HealthActivation.shouldRun(from: old, to: new), let health = router.today.health else { return }
-            Task { await health.appBecameActive() }
+            guard HealthActivation.shouldRun(from: old, to: new) else { return }
+            Task { await router.today.health?.appBecameActive() }
+            Task { await account?.appBecameActive() }
         }
     }
 

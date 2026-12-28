@@ -50,7 +50,7 @@ struct InfoPlistTests {
     }
 
     @Test("Info.plist declares every feature flag", arguments: [
-        "FFPlateRecognition", "FFHealthKitSync", "FFSkipWeight", "FFScaleScan"
+        "FFPlateRecognition", "FFHealthKitSync", "FFSkipWeight", "FFScaleScan", "FFLogin"
     ])
     func declaresFeatureFlag(entry: String) {
         #expect(info[entry] is String)
