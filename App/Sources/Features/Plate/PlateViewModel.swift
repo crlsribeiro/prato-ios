@@ -123,7 +123,7 @@ final class PlateViewModel {
             return
         }
         hasUnheardResult = false
-        speak(.replayTapped)
+        perform(speechAction(for: .replayTapped))
     }
 
     // MARK: Confirm and cancel
@@ -183,7 +183,19 @@ final class PlateViewModel {
     private func showNewResult() {
         hasUnheardResult = false
         successCount += 1
-        speak(.resultAppeared)
+        let action = speechAction(for: .resultAppeared)
+        // Nothing spoken (setting off, call): no name, and the day is not used (login, RN6).
+        if action != .none, let name = environment.takeNameForAutomaticSpeech() {
+            addToSpokenText(name)
+        }
+        perform(action)
+    }
+
+    /// Voice, caption and "Listen again" read the same text, so they always match.
+    private func addToSpokenText(_ name: String) {
+        guard let result = state.value else { return }
+        let text = SpokenText.make(result.summary, name: name)
+        state = .loaded(Result(estimate: result.estimate, summary: result.summary, spokenText: text))
     }
 
     /// 3b: the range closed into a real weight. Success haptic only; the voice stays quiet (RN7).
@@ -204,8 +216,7 @@ final class PlateViewModel {
         hasUnheardResult = false
     }
 
-    private func speak(_ trigger: SpeechTrigger) {
-        guard let text = state.value?.spokenText else { return }
+    private func speechAction(for trigger: SpeechTrigger) -> SpeechAction {
         let audio = environment.audioContext
         let context = SpeechContext(
             speakSetting: environment.speakSetting(),
@@ -213,7 +224,11 @@ final class PlateViewModel {
             headphonesConnected: audio.headphonesConnected,
             inCall: audio.inCall
         )
-        let action = SpeechPolicy.action(for: trigger, in: context)
+        return SpeechPolicy.action(for: trigger, in: context)
+    }
+
+    private func perform(_ action: SpeechAction) {
+        guard let text = state.value?.spokenText else { return }
         lastSpeechAction = action
         switch action {
         case .none:

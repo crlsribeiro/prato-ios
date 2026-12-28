@@ -1227,6 +1227,14 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Entre %1$lld e %2$lld calorias. Cerca de %3$lld gramas de proteína, %4$lld de carboidrato e %5$lld de gordura." } }
       }
     },
+    "speech.photo.named" : {
+      "comment" : "First spoken result of the day without weight (login, RN6). 1: first name, 2: low kcal, 3: high kcal, 4: protein g, 5: carbs g, 6: fat g.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "%1$@, between %2$lld and %3$lld calories. About %4$lld grams of protein, %5$lld of carbs and %6$lld of fat." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "%1$@, entre %2$lld e %3$lld calorias. Cerca de %4$lld gramas de proteína, %5$lld de carboidrato e %6$lld de gordura." } }
+      }
+    },
     "speech.replay" : {
       "comment" : "Button that says the result again.",
       "extractionState" : "manual",
@@ -1257,6 +1265,14 @@
       "localizations" : {
         "en" : { "stringUnit" : { "state" : "translated", "value" : "About %1$lld calories. %2$lld grams of protein, %3$lld of carbs and %4$lld of fat." } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Cerca de %1$lld calorias. %2$lld gramas de proteína, %3$lld de carboidrato e %4$lld de gordura." } }
+      }
+    },
+    "speech.weighed.named" : {
+      "comment" : "First spoken result of the day with real weight (login, RN6). 1: first name, 2: kcal rounded to tens, 3: protein g, 4: carbs g, 5: fat g.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "%1$@, about %2$lld calories. %3$lld grams of protein, %4$lld of carbs and %5$lld of fat." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "%1$@, cerca de %2$lld calorias. %3$lld gramas de proteína, %4$lld de carboidrato e %5$lld de gordura." } }
       }
     },
     "today.a11y.healthSaved" : {
