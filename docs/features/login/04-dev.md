@@ -159,7 +159,7 @@ O CI não assina o app e o simulador não prova o login real. Nenhum item foi va
 
 ## 2026-12-27 — Fatia 1 / PR 1i (`PlateMark` e `CutleryShape`)
 
-- **Branch / PR:** `feat/login-plate-mark` · PR #72
+- **Branch / PR:** `feat/login-plate-mark` · PR #72 · CI verde · mergeado (squash)
 - **O que foi feito:**
   - `PlateMark` no DesignSystem: o anel do ícone, com `progress` e rotação animáveis e qualquer conteúdo no centro. Decorativo, oculto do VoiceOver.
   - `CutleryShape` e `PlateCutlery`: garfo e faca do ícone em vetor.
@@ -172,3 +172,24 @@ O CI não assina o app e o simulador não prova o login real. Nenhum item foi va
 - **Desvios do plano:** nenhum.
 - **Débitos criados:** nenhum.
 - **Pendências:** 1j (tela de entrada).
+
+## 2026-12-27 — Fatia 1 / PR 1j (tela de entrada e rota)
+
+- **Branch / PR:** `feat/login-entry-screen` · PR #73
+- **O que foi feito:**
+  - Rota `.login` antes de `.camera`, só enquanto a pessoa não decidiu (RN2). Com a flag desligada, a rota nunca aparece.
+  - `LoginScreen`: anel do ícone, "Prato", frase, benefício, linha das refeições, botão oficial da Apple e "Continuar sem conta" fixos na base (RN3).
+  - Falha no lugar da linha de benefício, com "Tentar de novo" (`LoginErrorNotice`); cancelar não mostra nada.
+  - Depois de entrar: "Olá, Ana" no anel fechado. Nome longo diminui até 60% e, se não couber, vai para baixo do anel; sem nome, um sinal de visto. Tocar adianta.
+  - VoiceOver: anúncios de carregando e de boas-vindas, e a câmera espera o fim do anúncio; o foco vai para o aviso de falha.
+  - Contador "entrada vista". `MainFlowScreenshots` pula a entrada com `-account.entryDecided YES`.
+- **Arquivos:** `Features/Login/{LoginScreen,LoginContent,LoginHeader,LoginScreenModel,LoginErrorNotice}.swift` (novos), `AppRouter`, `RootView`, `AppComposition`, `AccountSession`, `Localizable.xcstrings`, `MainFlowScreenshots`; `LoginScreenModelTests`, `LoginEntryTests`.
+- **Testes (critério coberto):** cenários 1, 2, 3, 5, 6, 7, 17 e 19 com a tag `acceptance`, da sessão à rota; modelo por estado, tamanhos, anúncios e textos em pt-BR e en.
+- **Resultado:** app com 425 testes em 68 suítes, todos passando; lint limpo.
+- **Conferido no simulador** (iPhone 17 e iPhone SE, iOS 26.5; respostas da Apple simuladas por um build descartável): entrada em pt-BR e en, carregando, sem internet, falha, cancelar, "Olá" com nome curto, longo e sem nome, continuar sem conta, segunda abertura direto na câmera e o maior tamanho de texto.
+- **Não conferido:** VoiceOver falando (checklist em aparelho).
+- **Desvios do plano:**
+  - O nome dentro do anel é medido antes de desenhar, em vez de só encolher: assim dá para saber quando ele precisa ir para baixo.
+  - A tela já abre com o anel desenhado; o desenho, o giro e a passagem para o obturador ficam no 1k.
+- **Débitos criados:** nenhum.
+- **Pendências:** 1k (animação).

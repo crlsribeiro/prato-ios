@@ -97,6 +97,11 @@ final class AccountSession {
         }
     }
 
+    /// The entry is on screen (Diagnostics).
+    func entryShown() {
+        preferences.increment(\.seen)
+    }
+
     /// Never waits: a sign in under way is cancelled and its late answer ignored.
     func continueWithoutAccount() {
         attempt += 1

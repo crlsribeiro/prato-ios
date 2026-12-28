@@ -2,17 +2,19 @@ import Core
 import Foundation
 import Observation
 
-/// Camera → Plate → Today (design "Fluxo principal"). The app opens on the camera.
+/// Camera → Plate → Today (design "Fluxo principal"). The app opens on the camera; before it, only once,
+/// the entry of the `login` flag (RN2).
 @MainActor
 @Observable
 final class AppRouter {
     enum Screen: Equatable {
+        case login
         case camera
         case plate
         case today
     }
 
-    private(set) var screen: Screen = .camera
+    private(set) var screen: Screen
     /// The plate being built; only while on the plate screen.
     private(set) var plateViewModel: PlateViewModel?
     /// Today's total for the camera pill. `nil` on an empty day.
@@ -22,11 +24,24 @@ final class AppRouter {
     let today: TodayViewModel
     private let makePlate: (PlatePhoto) -> PlateViewModel
 
-    init(camera: CameraViewModel, today: TodayViewModel, makePlate: @escaping (PlatePhoto) -> PlateViewModel) {
+    /// `account` is `nil` with the `login` flag off: straight to the camera (RN16).
+    init(
+        camera: CameraViewModel,
+        today: TodayViewModel,
+        account: AccountSession? = nil,
+        makePlate: @escaping (PlatePhoto) -> PlateViewModel
+    ) {
+        screen = account?.needsEntry == true ? .login : .camera
         self.camera = camera
         self.today = today
         self.makePlate = makePlate
         refreshPill()
+    }
+
+    /// Signed in, or continued without an account.
+    func loginFinished() {
+        guard screen == .login else { return }
+        openCamera()
     }
 
     func photoTaken(_ photo: PlatePhoto) {
