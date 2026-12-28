@@ -272,7 +272,7 @@ O CI não assina o app e o simulador não prova o login real. Nenhum item foi va
 
 ## 2026-12-28 — Fatia 2 / PR 2b (apagar conta e refeições)
 
-- **Branch / PR:** `feat/login-delete-account-and-meals` · PR #78
+- **Branch / PR:** `feat/login-delete-account-and-meals` · PR #78 · mergeado (squash) só com os 6 checks verdes
 - **O que foi feito:**
   - Com refeições salvas, a confirmação de "Apagar conta" tem dois botões: "Apagar só a conta" e "Apagar conta e refeições". O texto diz o que some e o que fica, e muda conforme o Apple Saúde: pode apagar, está sem permissão, ou nenhuma refeição foi para lá.
   - "Apagar só a conta" nunca toca nas refeições. "Tentar de novo" repete a escolha feita.
