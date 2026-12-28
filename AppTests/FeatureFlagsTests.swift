@@ -36,20 +36,25 @@ struct FeatureFlagsTests {
             "FFPlateRecognition": "YES",
             "FFHealthKitSync": "NO",
             "FFSkipWeight": "YES",
-            "FFScaleScan": "NO"
+            "FFScaleScan": "NO",
+            "FFLogin": "YES"
         ])
 
-        #expect(flags == FeatureFlags(plateRecognition: true, healthKitSync: false, skipWeight: true, scaleScan: false))
+        #expect(flags == FeatureFlags(
+            plateRecognition: true, healthKitSync: false, skipWeight: true, scaleScan: false, login: true
+        ))
     }
 
     @Test("The Dev build turns every flag on")
     func devBuildHasEveryFlagOn() {
         #expect(FeatureFlags.current == FeatureFlags(
-            plateRecognition: true, healthKitSync: true, skipWeight: true, scaleScan: true
+            plateRecognition: true, healthKitSync: true, skipWeight: true, scaleScan: true, login: true
         ))
     }
 }
 
 private extension FeatureFlags {
-    static let allOff = FeatureFlags(plateRecognition: false, healthKitSync: false, skipWeight: false, scaleScan: false)
+    static let allOff = FeatureFlags(
+        plateRecognition: false, healthKitSync: false, skipWeight: false, scaleScan: false, login: false
+    )
 }
