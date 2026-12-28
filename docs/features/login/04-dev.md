@@ -68,3 +68,20 @@ O CI não assina o app e o simulador não prova o login real. Nenhum item foi va
   - Quem mostra a folha é um objeto à parte (`SheetPresenter`), com a janela já encontrada; sem janela, o pedido falha em vez de abrir em uma janela vazia.
 - **Débitos criados:** dois arquivos de entitlement até o login chegar a Prod (previsto na arquitetura).
 - **Pendências:** ação A1 do usuário para o login real em aparelho; 1d (sessão).
+
+## 2026-12-27 — Fatia 1 / PR 1d (`AccountSession` e máquina de estados)
+
+- **Branch / PR:** `feat/login-account-session` · PR #67
+- **O que foi feito:** `AccountSession` (`@MainActor`, `@Observable`), com as três portas, preferências, relógio e calendário pelo `init`:
+  - Entrar, cancelar, falhar (`offline`, `apple`, `notSaved`), tentar de novo e continuar sem conta. Cada tentativa tem um número; a resposta de uma tentativa abandonada é ignorada.
+  - Abertura: lê o Keychain, descarta item de outra instalação (RN14) e confere a credencial. Keychain ilegível continua em `loading` e tenta na próxima ativação.
+  - Sair, apagar, trocar o nome e a primeira fala do dia. O Keychain é apagado antes de a sessão mudar.
+- **Arquivos:** `App/Sources/Services/Account/AccountSession.swift`, `AppTests/Account/AccountSession{SignIn,Launch,Manage}Tests.swift`, `AppTests/Support/AccountFakes.swift`. Nada disso é usado pelo app ainda.
+- **Testes (critério coberto, no nível da sessão):** cenários 1, 2, 5, 6, 7, 8, 10, 12 e 17 e a regra do cenário 4 com a tag `acceptance`; mais corridas (segundo toque, desistir durante o pedido e durante a gravação, leitura atrasada, conferência de outra conta), `notSaved` sem novo pedido à Apple, falha ao sair e ao apagar, revogação com Keychain que não apaga.
+- **Resultado:** app com 371 testes em 61 suítes, todos passando; lint limpo.
+- **Desvios do plano:**
+  - Limpezas do Keychain (item antigo, revogação, desistência durante a gravação) rodam em uma tarefa que o próximo login espera. Sem isso, uma limpeza atrasada poderia apagar a conta nova.
+  - Uma sessão válida encontrada na abertura também marca a entrada como decidida (app encerrado entre gravar a conta e gravar a decisão).
+  - A conferência de credencial na abertura já entra aqui; o aviso do sistema e o cartão na tela continuam no 1l.
+- **Débitos criados:** nenhum.
+- **Pendências:** 1e (fala com o nome).
