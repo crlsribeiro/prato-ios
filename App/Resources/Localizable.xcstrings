@@ -201,6 +201,22 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Conta Apple" } }
       }
     },
+    "account.revoked.body" : {
+      "comment" : "Card when the access was removed in the Apple Account (RN13)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Prato's access was removed in your Apple Account. Your meals are still here." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "O acesso do Prato foi removido na sua Conta Apple. Suas refeições continuam aqui." } }
+      }
+    },
+    "account.revoked.title" : {
+      "comment" : "Card when the access was removed in the Apple Account (RN13)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "You were signed out." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Sua sessão foi encerrada." } }
+      }
+    },
     "account.signOut" : {
       "comment" : "Button that signs out.",
       "extractionState" : "manual",

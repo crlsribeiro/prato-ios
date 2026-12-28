@@ -39,6 +39,12 @@ struct RootView: View {
         .animation(.easeOut(duration: LoginTiming.fade.seconds), value: handoff == nil)
         // Apple Health turned back on (2c): "Mandei suas N refeições…" on top of the current screen.
         .healthBackfillNotice(router.today.health)
+        // The access was removed in the Apple Account (RN13).
+        .accountEndedNotice(
+            account,
+            after: router.today.health,
+            isSpeaking: router.plateViewModel?.isSpeaking == true
+        )
         // Dev and QA only: the badge takes its own row so it never covers a screen's top bar.
         .safeAreaInset(edge: .top, spacing: 0) {
             if let badge = environment.badgeTitle {
