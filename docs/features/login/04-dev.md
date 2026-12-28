@@ -20,6 +20,7 @@ O CI não assina o app e o simulador não prova o login real. Nenhum item foi va
 - [ ] **L10.** Remover o Prato na Conta Apple com o app aberto e com o app fechado: a sessão termina com o cartão e as refeições ficam. Anotar se a resposta da Apple vem como `revoked` ou `notFound`.
 - [ ] **L11.** Entrada, "Olá, Ana", falha, conta apagada e cartão de sessão encerrada com VoiceOver: ordem da leitura, anúncios e foco; a câmera só abre depois do anúncio.
 - [ ] **L12.** Com refeições gravadas no Apple Saúde real, apagar conta e refeições: as do Prato somem do app Saúde e os dados de outros apps ficam. Repetir com a permissão desligada em Ajustes > Saúde.
+- [ ] **L13.** Confirmação com dois botões e tela final com VoiceOver e com o maior tamanho de texto: o texto inteiro é alcançado antes dos botões, e a linha do Apple Saúde é anunciada quando muda.
 
 ## 2026-12-27 — Fatia 1 / PR 1a (domínio, regras e portas)
 
@@ -236,7 +237,7 @@ O CI não assina o app e o simulador não prova o login real. Nenhum item foi va
 
 ## 2026-12-27 — Fatia 1 / PR 1m (Diagnóstico, aceite e textos)
 
-- **Branch / PR:** `feat/login-diagnostics-and-texts` · PR #76
+- **Branch / PR:** `feat/login-diagnostics-and-texts` · PR #76 · CI verde · mergeado (squash)
 - **O que foi feito:**
   - Diagnóstico (Dev e QA) mostra os 7 contadores do login; em Prod a seção continua sem existir.
   - `EntryScreenshots`, teste de UI local: ordem e alcance da frase, do botão da Apple e de "Continuar sem conta", no texto padrão e no maior.
@@ -250,7 +251,7 @@ O CI não assina o app e o simulador não prova o login real. Nenhum item foi va
 
 ## 2026-12-28 — Fatia 2 / PR 2a (apagar todas as refeições e enfileirar o Apple Saúde)
 
-- **Branch / PR:** `feat/login-delete-all-meals` · PR #77
+- **Branch / PR:** `feat/login-delete-all-meals` · PR #77 · CI verde · mergeado (squash)
 - **O que foi feito:** a base do "Apagar conta e refeições", ainda sem botão no app:
   - `MealRepository.deleteAll()`: refeições, alimentos e miniaturas saem em uma única gravação. Se ela falhar, nada saiu.
   - `HealthSyncCoordinator.deleteAllMeals(in:)`: põe os ids na fila do Saúde **antes** de apagar no Prato. Se o Prato não conseguir apagar, os ids saem da fila.
@@ -269,6 +270,39 @@ O CI não assina o app e o simulador não prova o login real. Nenhum item foi va
 - **Débitos criados:** nenhum.
 - **Pendências:** 2b (a opção em Ajustes > Conta).
 
+## 2026-12-28 — Fatia 2 / PR 2b (apagar conta e refeições)
+
+- **Branch / PR:** `feat/login-delete-account-and-meals` · PR #78 · mergeado (squash) só com os 6 checks verdes
+- **O que foi feito:**
+  - Com refeições salvas, a confirmação de "Apagar conta" tem dois botões: "Apagar só a conta" e "Apagar conta e refeições". O texto diz o que some e o que fica, e muda conforme o Apple Saúde: pode apagar, está sem permissão, ou nenhuma refeição foi para lá.
+  - "Apagar só a conta" nunca toca nas refeições. "Tentar de novo" repete a escolha feita.
+  - Tela final com título e última linha próprios: saiu dos dois lugares, só deste iPhone, na fila do Saúde, pode continuar no Saúde (sem permissão) ou refeições que não puderam ser apagadas. A tela abre sem esperar o Saúde e mostra "Apagando no Apple Saúde…".
+  - Depois de apagar: toast de desfazer, lista do dia e total da câmera zerados.
+  - Correção: os cartões "Sua sessão foi encerrada" e "Mandei suas N refeições" ficam 12 pt abaixo do botão "Hoje", também com texto grande.
+- **Se algo falha no meio:**
+
+  | Falha | O que acontece | O que a pessoa vê |
+  |---|---|---|
+  | O Keychain não apaga | Nada muda | "Nada foi apagado", com "Tentar de novo" |
+  | As refeições não apagam | A conta volta como era e a fila do Saúde é desfeita | O mesmo aviso |
+  | As refeições não apagam e a conta não volta | Só a conta saiu | "Conta apagada do Prato" e "Não consegui apagar suas refeições…" |
+  | O Apple Saúde falha | A remoção fica na fila e é tentada a cada ativação do app | "…tento de novo depois." |
+  | O Prato está sem permissão no Saúde | As refeições saem do Prato; o Saúde não muda | "O que ele gravou pode continuar lá; apague pelo app Saúde." |
+
+- **Arquivos:** `AccountDeletion`, `AccountDeleteButton`, `AccountDeletedSheet`, `AccountSection`, `SettingsSheet`, `AccountSession`, `TodayViewModel+DeleteAll` (novo), `HealthSyncCoordinator+Delete`, `TodayScreen`, `TodayPill`, `CameraScreen`, `AccountEndedBanner`, `HealthBackfillBanner`, `Localizable.xcstrings`; `AccountAndMealsDeletionTests` e `NoticePlacementTests` (novos).
+- **Testes (critério coberto):** cenários 12, 14 e 15 com a tag `acceptance`, da confirmação ao texto final; cada linha da tabela acima; total da câmera e Hoje zerados; janela de desfazer; zero refeições; armazenamento temporário; textos em pt-BR e en. O espaçamento tem a tag `regression`.
+- **Resultado:** app com 487 testes em 75 suítes, Core com 122 e DesignSystem com 62, todos passando; lint limpo.
+- **Conferido no simulador** (iPhone 17 e iPhone SE, iOS 26.5; login, falhas e refeições simulados por um build descartável; [imagens](screenshots/) 24 a 33): as duas confirmações, os cinco resultados, a volta a Hoje, inglês e o maior tamanho de texto.
+- **Conferido no Apple Saúde real do simulador:** 250 refeições gravadas pelo Prato (1.250 registros, em 4 nutrientes mais a refeição). Depois de "Apagar conta e refeições", nenhum registro ativo sobrou no banco do Saúde. Feito duas vezes, a segunda comparando antes e depois.
+- **Não conferido:** iPhone de verdade, VoiceOver e dados de outros apps no Saúde (itens L12 e L13 do checklist).
+- **Desvios do plano:**
+  - A janela de desfazer não é fechada antes: apagar e fechar o toast acontecem no mesmo passo. Se a gravação falhar, o "Desfazer" continua valendo.
+  - O texto da confirmação é maior que o do design, para dizer também o que fica. "Não dá para desfazer." vem primeiro, porque no maior tamanho de texto só o começo aparece sem rolar.
+  - Sem refeições, ou com o armazenamento temporário (o banco não abriu), só existe "Apagar conta", como na fatia 1. No segundo caso, as refeições do disco estão fora de alcance e dizer "apagadas" seria falso.
+  - `AppRouter` não mudou: o total da câmera já é relido ao voltar para ela.
+- **Débitos criados:** se o iOS encerrar o app no instante entre apagar a conta e apagar as refeições, a conta sai e as refeições ficam, sem aviso. É um intervalo de milissegundos; o caminho é entrar de novo e apagar.
+- **Pendências:** checklist em aparelho; ações A1 a A3 da arquitetura antes do envio à App Store.
+
 ### Cenário → teste
 
 | # | Cenário | Teste (tag `acceptance`) |
@@ -284,9 +318,10 @@ O CI não assina o app e o simulador não prova o login real. Nenhum item foi va
 | 9 | Entrar com refeições já salvas | `AccountWiringTests.signInKeepsMeals` |
 | 10 | Sair | `AccountSessionManageTests.signOut` |
 | 11 | Outra pessoa entra no mesmo iPhone | `AccountWiringTests.anotherPersonSeesTheSameMeals` |
-| 12 | Apagar só a conta | `AccountDeletionTests.confirm` |
+| 12 | Apagar só a conta | `AccountDeletionTests.confirm`, `AccountAndMealsDeletionTests.onlyAccount` |
 | 13 | Desistir de apagar | `AccountDeletionTests.cancel` |
-| 14, 15 | Apagar conta e refeições | Fatia 2 |
+| 14 | Apagar conta e refeições | `AccountAndMealsDeletionTests.everythingLeaves`, `HealthDeleteAllTests.deletesEverywhere`, `DeleteAllMealsTests.leavesNothingOnDisk` |
+| 15 | Apple Saúde não apaga na hora | `AccountAndMealsDeletionTests.healthFailsForNow`, `HealthDeleteAllTests.temporaryFailure` |
 | 16 | Acesso revogado na Conta Apple | `AccountRevocationTests.revokedAtLaunch` |
 | 17 | Reinstalar o app | `LoginEntryTests.reinstall` |
 | 18 | VoiceOver e texto grande | `EntryScreenshots` (local) e item L11 em aparelho |

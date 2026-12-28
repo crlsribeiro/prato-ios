@@ -33,12 +33,52 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "O nome e o identificador saem deste iPhone. Suas refeições não fazem parte da conta e continuam aqui." } }
       }
     },
+    "account.delete.onlyAccount" : {
+      "comment" : "Deletes the account and keeps the meals.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Delete Account Only" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Apagar só a conta" } }
+      }
+    },
     "account.delete.title" : {
       "comment" : "Confirmation title",
       "extractionState" : "manual",
       "localizations" : {
         "en" : { "stringUnit" : { "state" : "translated", "value" : "Delete your account?" } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Apagar sua conta?" } }
+      }
+    },
+    "account.delete.withMeals" : {
+      "comment" : "Deletes the account and every meal.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Delete Account and Meals" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Apagar conta e refeições" } }
+      }
+    },
+    "account.delete.withMeals.message" : {
+      "comment" : "What leaves and what stays, when Prato can delete from Apple Health. The quoted names are the two buttons.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "This can't be undone.\n\n“Delete Account Only” removes your name and identifier. Your meals stay here and in Apple Health.\n\n“Delete Account and Meals” also removes every meal on this iPhone and what Prato saved to Apple Health. Data from other apps stays." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Não dá para desfazer.\n\n“Apagar só a conta” tira o nome e o identificador. Suas refeições continuam aqui e no Apple Saúde.\n\n“Apagar conta e refeições” também remove todas as refeições deste iPhone e o que o Prato gravou no Apple Saúde. Dados de outros apps ficam." } }
+      }
+    },
+    "account.delete.withMeals.message.healthStays" : {
+      "comment" : "Same confirmation, when Prato has no permission to delete everything from Apple Health.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "This can't be undone.\n\n“Delete Account Only” removes your name and identifier. Your meals stay here.\n\n“Delete Account and Meals” also removes every meal on this iPhone. Prato doesn't have permission to delete everything from Apple Health: what it saved may stay there." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Não dá para desfazer.\n\n“Apagar só a conta” tira o nome e o identificador. Suas refeições continuam aqui.\n\n“Apagar conta e refeições” também remove todas as refeições deste iPhone. O Prato está sem permissão para apagar tudo no Apple Saúde: o que ele gravou pode continuar lá." } }
+      }
+    },
+    "account.delete.withMeals.message.onlyPrato" : {
+      "comment" : "Same confirmation, when no meal is in Apple Health.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "This can't be undone.\n\n“Delete Account Only” removes your name and identifier. Your meals stay here.\n\n“Delete Account and Meals” also removes every meal on this iPhone." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Não dá para desfazer.\n\n“Apagar só a conta” tira o nome e o identificador. Suas refeições continuam aqui.\n\n“Apagar conta e refeições” também remove todas as refeições deste iPhone." } }
       }
     },
     "account.deleted.body" : {
@@ -55,6 +95,38 @@
       "localizations" : {
         "en" : { "stringUnit" : { "state" : "translated", "value" : "Got It" } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Entendi" } }
+      }
+    },
+    "account.deleted.healthMayStay" : {
+      "comment" : "After deleting account and meals without permission for everything in Apple Health.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Prato doesn't have permission to delete everything from Apple Health. What it saved may still be there; delete it in the Health app." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "O Prato está sem permissão para apagar tudo no Apple Saúde. O que ele gravou pode continuar lá; apague pelo app Saúde." } }
+      }
+    },
+    "account.deleted.healthPending" : {
+      "comment" : "After deleting account and meals: Apple Health failed for now and Prato tries again.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "I couldn't delete from Apple Health now; I'll try again later." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Não consegui apagar no Apple Saúde agora; tento de novo depois." } }
+      }
+    },
+    "account.deleted.healthWorking" : {
+      "comment" : "While the meals leave Apple Health.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Deleting from Apple Health…" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Apagando no Apple Saúde…" } }
+      }
+    },
+    "account.deleted.mealsFailed" : {
+      "comment" : "The account was deleted, but the meals could not be.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "I couldn't delete your meals. They're still on this iPhone; you can delete them one by one in the day list." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Não consegui apagar suas refeições. Elas continuam neste iPhone; você pode apagar uma a uma na lista do dia." } }
       }
     },
     "account.deleted.mealsStay" : {
@@ -103,6 +175,30 @@
       "localizations" : {
         "en" : { "stringUnit" : { "state" : "translated", "value" : "Account deleted from Prato" } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Conta apagada do Prato" } }
+      }
+    },
+    "account.deleted.withMeals.body" : {
+      "comment" : "After deleting account and meals, also in Apple Health.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Your meals left this iPhone and Apple Health." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "As refeições saíram deste iPhone e do Apple Saúde." } }
+      }
+    },
+    "account.deleted.withMeals.onlyPrato" : {
+      "comment" : "After deleting account and meals, when none was in Apple Health.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Your meals left this iPhone." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "As refeições saíram deste iPhone." } }
+      }
+    },
+    "account.deleted.withMeals.title" : {
+      "comment" : "Title after deleting account and meals.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Account and meals deleted" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Conta e refeições apagadas" } }
       }
     },
     "account.footer.noName" : {

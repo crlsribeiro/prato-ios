@@ -220,10 +220,15 @@ final class AccountSession {
         } catch {
             return false
         }
+        endSession(counting: counter)
+        return true
+    }
+
+    private func endSession(counting counter: WritableKeyPath<LoginCounters, Int>) {
+        guard userID != nil else { return }
         userID = nil
         state = .signedOut
         preferences.increment(counter)
-        return true
     }
 
     /// Marks today's first automatic speech, with or without an account (L10).
@@ -287,5 +292,49 @@ final class AccountSession {
             await previous?.value
             try? await store.delete()
         }
+    }
+}
+
+// MARK: Deleting with the meals
+
+extension AccountSession {
+    /// The account goes first because it can be put back; the meals cannot. `deleteMeals` is all or nothing.
+    /// The session only changes at the end, so a failure leaves the person where they were.
+    func deleteAccount(andMeals deleteMeals: () throws -> Void) async -> AccountDeletionOutcome {
+        let copy = currentAccount
+        if copy != nil {
+            do {
+                try await store.delete()
+            } catch {
+                return .nothingDeleted
+            }
+        }
+        do {
+            try deleteMeals()
+        } catch {
+            if let copy, await putBack(copy) { return .nothingDeleted }
+            endSession(counting: \.deleted)
+            return .onlyAccount
+        }
+        endSession(counting: \.deleted)
+        // If the access was removed meanwhile, its card would say that the meals are still here.
+        showsEndedNotice = false
+        return .accountAndMeals
+    }
+
+    private var currentAccount: StoredAccount? {
+        guard let userID, case let .signedIn(account) = state else { return nil }
+        return StoredAccount(userID: userID, name: account.name?.value, installID: preferences.installID)
+    }
+
+    /// `false`: the session ended meanwhile, or the Keychain did not take the account back.
+    private func putBack(_ account: StoredAccount) async -> Bool {
+        guard userID == account.userID else { return false }
+        do {
+            try await store.save(account)
+        } catch {
+            return false
+        }
+        return userID == account.userID
     }
 }

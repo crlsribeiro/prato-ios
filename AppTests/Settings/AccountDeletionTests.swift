@@ -17,7 +17,7 @@ struct AccountDeletionTests {
 
         deletion.ask()
         #expect(deletion.isConfirming)
-        await deletion.confirm(session.deleteAccount)
+        await deletion.deleteOnlyAccount(AccountDeletionActions(onlyAccount: session.deleteAccount))
 
         #expect(session.state == .signedOut)
         #expect(rig.store.item == nil)
@@ -43,7 +43,7 @@ struct AccountDeletionTests {
         let session = await rig.makeSignedInSession()
         rig.store.failsToDelete = true
 
-        await deletion.confirm(session.deleteAccount)
+        await deletion.deleteOnlyAccount(AccountDeletionActions(onlyAccount: session.deleteAccount))
 
         #expect(deletion.didFail)
         #expect(!deletion.showsNextStep)
@@ -51,7 +51,7 @@ struct AccountDeletionTests {
 
         deletion.didFail = false
         rig.store.failsToDelete = false
-        await deletion.confirm(session.deleteAccount)
+        await deletion.deleteOnlyAccount(AccountDeletionActions(onlyAccount: session.deleteAccount))
 
         #expect(deletion.showsNextStep)
         #expect(!deletion.didFail)
@@ -61,14 +61,14 @@ struct AccountDeletionTests {
     func onlyOneAtATime() async {
         var calls = 0
 
-        await deletion.confirm {
+        await deletion.deleteOnlyAccount(AccountDeletionActions(onlyAccount: {
             calls += 1
-            await deletion.confirm {
+            await deletion.deleteOnlyAccount(AccountDeletionActions(onlyAccount: {
                 calls += 1
                 return true
-            }
+            }))
             return true
-        }
+        }))
 
         #expect(calls == 1)
     }

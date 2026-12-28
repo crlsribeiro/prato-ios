@@ -64,6 +64,8 @@ extension LoginFailure {
 struct AccountSection: View {
     let session: AccountSession
     let deletion: AccountDeletion
+    /// Owns the meals, for "Apagar conta e refeições".
+    var today: TodayViewModel?
 
     var body: some View {
         AccountSectionContent(
@@ -72,7 +74,7 @@ struct AccountSection: View {
             onRename: session.rename,
             onSignOut: session.signOut,
             deletion: deletion,
-            onDelete: session.deleteAccount
+            deletionActions: AccountDeletionActions(session: session, today: today)
         )
     }
 }
@@ -86,8 +88,7 @@ struct AccountSectionContent: View {
     /// `false`: nothing changed, and the person can try again.
     let onSignOut: () async -> Bool
     let deletion: AccountDeletion
-    /// `false`: nothing was deleted.
-    let onDelete: () async -> Bool
+    let deletionActions: AccountDeletionActions
 
     private enum FocusTarget: Hashable {
         case person
@@ -110,7 +111,7 @@ struct AccountSectionContent: View {
                 personRow(name)
                 AccountNameButton(name: name, onRename: onRename)
                 signOutButton
-                AccountDeleteButton(deletion: deletion, onDelete: onDelete)
+                AccountDeleteButton(deletion: deletion, actions: deletionActions)
             }
         } header: {
             Text("account.title")
@@ -284,7 +285,7 @@ private func previewForm(_ state: AccountState) -> some View {
                 onRename: { _ in true },
                 onSignOut: { true },
                 deletion: AccountDeletion(),
-                onDelete: { true }
+                deletionActions: AccountDeletionActions(onlyAccount: { true })
             )
         }
         .navigationTitle(Text("settings.title"))

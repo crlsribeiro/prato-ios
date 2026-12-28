@@ -65,7 +65,7 @@ struct TodayScreen: View {
             if viewModel.state == .idle { viewModel.load() }
         }
         .sheet(isPresented: $showsSettings) {
-            SettingsSheet(info: settings, health: viewModel.health)
+            SettingsSheet(info: settings, today: viewModel)
         }
         .confirmationDialog(
             Text("today.delete.title"),

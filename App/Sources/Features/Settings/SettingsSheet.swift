@@ -18,7 +18,8 @@ struct SettingsInfo {
 /// and, in Dev/QA with Apple Health, Skip weight or the login on, the Diagnostics counters (RN19).
 struct SettingsSheet: View {
     let info: SettingsInfo
-    var health: HealthSyncCoordinator?
+    /// The day list below, which owns the meals and Apple Health.
+    var today: TodayViewModel?
     var environment: AppEnvironment = .current
 
     @AppStorage(SpeechSettings.speakResultEntry) private var speakResult = SpeechSettings.speakResultDefault
@@ -29,7 +30,7 @@ struct SettingsSheet: View {
         NavigationStack {
             Form {
                 if let account = info.account {
-                    AccountSection(session: account, deletion: accountDeletion)
+                    AccountSection(session: account, deletion: accountDeletion, today: today)
                 }
                 Section {
                     Toggle("settings.speak", isOn: $speakResult)
@@ -68,7 +69,7 @@ struct SettingsSheet: View {
                 }
             }
         }
-        .sheet(isPresented: $accountDeletion.showsNextStep) { AccountDeletedSheet() }
+        .sheet(isPresented: $accountDeletion.showsNextStep) { AccountDeletedSheet(model: accountDeletion.summary) }
         .presentationDragIndicator(.visible)
         .onAppear { settingsOpened(true) }
         .onDisappear { settingsOpened(false) }
@@ -80,6 +81,8 @@ struct SettingsSheet: View {
         health?.isSettingsOpen = isOpen
         info.account?.isSettingsOpen = isOpen
     }
+
+    private var health: HealthSyncCoordinator? { today?.health }
 
     private var showsDiagnostics: Bool {
         DiagnosticsSection.isVisible(

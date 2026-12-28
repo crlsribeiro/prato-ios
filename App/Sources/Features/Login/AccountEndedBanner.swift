@@ -96,6 +96,7 @@ struct AccountEndedOverlay: ViewModifier {
     let hostedBySettings: Bool
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @ScaledMetric(relativeTo: .subheadline) private var pillLineHeight = NoticePlacement.pillLineHeight
 
     private var isVisible: Bool {
         AccountEndedBannerModel(
@@ -113,7 +114,7 @@ struct AccountEndedOverlay: ViewModifier {
                 if isVisible, let session {
                     AccountEndedBanner(onDismiss: session.dismissEndedNotice)
                         .padding(.horizontal, 20)
-                        .padding(.top, hostedBySettings ? 8 : 52)
+                        .padding(.top, hostedBySettings ? 8 : NoticePlacement.top(pillLineHeight: pillLineHeight))
                         .transition(reduceMotion ? .opacity : .move(edge: .top).combined(with: .opacity))
                 }
             }
