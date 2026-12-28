@@ -25,7 +25,8 @@ struct AccountSectionModel: Equatable {
     var footerKey: String {
         switch content {
         case .signIn: "account.footer.signedOut"
-        case .signedIn: "account.footer.signedIn"
+        case .signedIn(name: .some): "account.footer.signedIn"
+        case .signedIn(name: .none): "account.footer.noName"
         }
     }
 
@@ -59,7 +60,7 @@ extension LoginFailure {
     }
 }
 
-/// "Conta" in Settings: sign in with Apple, or who is signed in, "Sair" and "Apagar conta".
+/// "Conta" in Settings: sign in with Apple, or who is signed in and what can be done.
 struct AccountSection: View {
     let session: AccountSession
     let deletion: AccountDeletion
@@ -68,6 +69,7 @@ struct AccountSection: View {
         AccountSectionContent(
             model: AccountSectionModel(state: session.state),
             onSignIn: { Task { await session.signIn() } },
+            onRename: session.rename,
             onSignOut: session.signOut,
             deletion: deletion,
             onDelete: session.deleteAccount
@@ -79,6 +81,8 @@ struct AccountSection: View {
 struct AccountSectionContent: View {
     let model: AccountSectionModel
     let onSignIn: () -> Void
+    /// `false`: the old name stays.
+    let onRename: (String) async -> Bool
     /// `false`: nothing changed, and the person can try again.
     let onSignOut: () async -> Bool
     let deletion: AccountDeletion
@@ -104,6 +108,7 @@ struct AccountSectionContent: View {
                 appleButton(isWorking: isWorking)
             case let .signedIn(name):
                 personRow(name)
+                AccountNameButton(name: name, onRename: onRename)
                 signOutButton
                 AccountDeleteButton(deletion: deletion, onDelete: onDelete)
             }
@@ -284,6 +289,7 @@ private func previewForm(_ state: AccountState) -> some View {
             AccountSectionContent(
                 model: AccountSectionModel(state: state),
                 onSignIn: {},
+                onRename: { _ in true },
                 onSignOut: { true },
                 deletion: AccountDeletion(),
                 onDelete: { true }
