@@ -54,6 +54,20 @@ extension HealthSyncCoordinator {
 
     // MARK: Every meal
 
+    /// Some meal of Prato may be in Apple Health. Unknown counts as yes.
+    var mayHoldMeals: Bool {
+        (try? mealsThatMayBeInHealth().isEmpty) != true
+    }
+
+    /// What Apple Health answered last. Never asked or not known yet does not count as refused.
+    var canDeleteEverything: Bool {
+        switch lastAccess {
+        case .denied, .unavailable: false
+        case let access?: !access.isPartial
+        case nil: true
+        }
+    }
+
     /// Every meal leaves Prato, or none does. The ids go to the queue first: if the app closes right after,
     /// the next activation still takes them out of Apple Health.
     func deleteAllMeals(in repository: any MealRepository) throws {
