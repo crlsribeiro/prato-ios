@@ -44,3 +44,27 @@ O CI não assina o app e o simulador não prova o login real. Nenhum item foi va
 - **Desvios do plano:** um item com conteúdo que não dá para decodificar conta como "sem item"; se fosse erro, a sessão ficaria em `loading` para sempre.
 - **Débitos criados:** nenhum. `NetworkConnectivity` não tem teste automático: depende da rede real.
 - **Pendências:** 1c (pedido à Apple, botão e entitlements).
+
+## 2026-12-27 — Fatia 1 / PR 1c (pedido à Apple, botão e entitlements por configuração)
+
+- **Branch / PR:** `feat/login-apple-request` · PR #66
+- **O que foi feito:**
+  - `AppleIDAuthorizer`: abre a folha do sistema pedindo só o nome, um pedido por vez. `cancel()` responde na hora e o resultado atrasado do sistema é ignorado. Os tokens não são lidos.
+  - `AppleSignInButton`: botão oficial, branco, em cápsula, com largura até 375 pt. Só chama uma ação; `.disabled` para os toques sem mudar a aparência.
+  - Entitlements por configuração e SDK (L11): `App/PratoSignIn.entitlements` novo, `APP_ENTITLEMENTS` nos `.xcconfig` e `CODE_SIGN_ENTITLEMENTS: $(APP_ENTITLEMENTS)` no `project.yml`. `App/Prato.entitlements` deixa de ser gerado e sai do `.gitignore`.
+- **Conferido com `-showBuildSettings`:**
+
+  | Build | Entitlements |
+  |---|---|
+  | Dev, simulador | `App/PratoSignIn.entitlements` |
+  | Dev, aparelho | `App/Prato.entitlements` (como antes) |
+  | Dev, aparelho, com a linha no `Local.xcconfig` | `App/PratoSignIn.entitlements` |
+  | QA e Prod, simulador e aparelho | `App/Prato.entitlements` (como antes) |
+
+- **Testes (critério coberto):** `AppleIDAuthorizerTests` (RN7, RN8 e RN13: erro → resultado, estado → situação), `SigningConfigurationTests` (tabela acima; flag ligada em QA ou Prod exige o arquivo com login; os dois arquivos têm HealthKit).
+- **Resultado:** app com 337 testes em 58 suítes, todos passando; lint limpo.
+- **Desvios do plano:**
+  - A Apple documenta que `.notFound` sempre vem com erro. Por isso, erro não vira "não verificável" nesse caso (senão a revogação pelo aviso nunca encerraria a sessão). Já `.revoked` **com** erro não encerra.
+  - Quem mostra a folha é um objeto à parte (`SheetPresenter`), com a janela já encontrada; sem janela, o pedido falha em vez de abrir em uma janela vazia.
+- **Débitos criados:** dois arquivos de entitlement até o login chegar a Prod (previsto na arquitetura).
+- **Pendências:** ação A1 do usuário para o login real em aparelho; 1d (sessão).

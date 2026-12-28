@@ -6,5 +6,11 @@ CURRENT_PROJECT_VERSION = 1
 // Minimum iOS version for every target (ADR 0005).
 IPHONEOS_DEPLOYMENT_TARGET = 18.0
 
+// App entitlements (login, L11). This file: Apple Health only (write only, no clinical records, no
+// background delivery). App/PratoSignIn.entitlements adds Sign in with Apple, which needs the capability
+// in the App ID. To use it on an iPhone, after turning it on for the Dev App ID, add to Local.xcconfig:
+// APP_ENTITLEMENTS[config=Dev] = App/PratoSignIn.entitlements
+APP_ENTITLEMENTS = App/Prato.entitlements
+
 // Signing team is personal: put DEVELOPMENT_TEAM = XXXXXXXXXX in Config/Local.xcconfig (git-ignored).
 #include? "Local.xcconfig"
