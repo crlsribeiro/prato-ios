@@ -10,8 +10,15 @@ public protocol HealthStore: Sendable {
     /// Writes the meal with only `nutrients` (the authorized subset).
     /// A later call with the same meal id and a greater `version` replaces the earlier one (H4).
     func save(_ entry: HealthMealEntry, nutrients: Set<HealthNutrient>, version: Int64) async throws(HealthStoreError)
-    /// Deletes the meal and its values with this id. Deleting what does not exist is not an error.
-    func deleteMeal(id: UUID) async throws(HealthStoreError)
+    /// Deletes the meals and their values with these ids, and nothing else. Deleting what does not exist
+    /// is not an error. If it throws, some may be gone: asking again is safe.
+    func deleteMeals(ids: [UUID]) async throws(HealthStoreError)
+}
+
+extension HealthStore {
+    public func deleteMeal(id: UUID) async throws(HealthStoreError) {
+        try await deleteMeals(ids: [id])
+    }
 }
 
 /// A meal waiting in a given sync state, with the moment it entered that state.
@@ -33,4 +40,6 @@ public protocol HealthSyncLedger: AnyObject {
     func setHealthSync(_ state: HealthSyncState, for mealID: UUID, at date: Date) throws
     /// Meals in `state`, oldest change first.
     func meals(withHealthSync state: HealthSyncState) throws -> [HealthSyncedMeal]
+    /// Only the ids of the meals in `state`, without loading foods and thumbnails.
+    func mealIDs(withHealthSync state: HealthSyncState) throws -> [UUID]
 }

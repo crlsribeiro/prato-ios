@@ -25,9 +25,9 @@ final class HealthSyncCoordinator {
         case keptInHealth
     }
 
-    @ObservationIgnored private let store: any HealthStore
-    @ObservationIgnored private let ledger: any HealthSyncLedger
-    @ObservationIgnored private let preferences: HealthSyncPreferences
+    @ObservationIgnored let store: any HealthStore
+    @ObservationIgnored let ledger: any HealthSyncLedger
+    @ObservationIgnored let preferences: HealthSyncPreferences
     @ObservationIgnored private let foodNames: ([FoodID]) -> [String]
     @ObservationIgnored private let now: () -> Date
     @ObservationIgnored private let calendar: Calendar
@@ -40,7 +40,9 @@ final class HealthSyncCoordinator {
     /// Settings shows the notice itself while it is open (the sheet covers the root screen).
     var isSettingsOpen = false
     /// Meals inside the undo window or being written. Retries never touch them.
-    private var inFlight: Set<UUID> = []
+    var inFlight: Set<UUID> = []
+    /// Meals being written to Apple Health right now.
+    private(set) var writing: Set<UUID> = []
     /// Serializes `appBecameActive`.
     private var isActivating = false
     // Session state (not persisted).
@@ -151,7 +153,7 @@ final class HealthSyncCoordinator {
         if preferences.backfillDue, !access.writableNutrients.isEmpty {
             await completeTheWeek(nutrients: access.writableNutrients)
         }
-        await drainDeletions()
+        _ = await drainDeletions()
     }
 
     /// "OK", swipe up or the 6 s timer closed the notice. It never comes back for the same change.
@@ -187,40 +189,6 @@ final class HealthSyncCoordinator {
 
     private func pendingCount() -> Int {
         (try? ledger.meals(withHealthSync: .pending).count) ?? 0
-    }
-
-    // MARK: Delete
-
-    /// Sync state before deleting; read it before the meal leaves the repository.
-    func healthState(of mealID: UUID) -> HealthSyncState? {
-        try? ledger.healthSync(for: mealID)
-    }
-
-    /// The delete dialog adds "Ela também sai do Apple Saúde." for synced or pending meals (RN13).
-    func deletionMentionsHealth(mealID: UUID) -> Bool {
-        let state = healthState(of: mealID)
-        return state == .synced || state == .pending
-    }
-
-    /// After the meal left the repository. A pending meal inside its window never reached Apple Health;
-    /// a pending meal outside it may have (written, then the app closed before marking it), so it is deleted too.
-    func mealDeleted(id: UUID, previousState: HealthSyncState?) async -> DeleteOutcome {
-        let wasInWindow = inFlight.remove(id) != nil
-        switch previousState {
-        case .synced: break
-        case .pending where !wasInWindow: break
-        default: return .done
-        }
-        do {
-            try await store.deleteMeal(id: id)
-            preferences.increment(\.deleted)
-            return .done
-        } catch .failed {
-            preferences.enqueueDeletion(id)
-            return .done
-        } catch {
-            return .keptInHealth
-        }
     }
 
     // MARK: Private
@@ -269,27 +237,18 @@ final class HealthSyncCoordinator {
             }
             inFlight.remove(meal.id)
         }
+        // Deleted meanwhile: the notice never talks about a meal that is gone.
+        sent.removeAll { !exists($0.id) }
         guard !sent.isEmpty else { return }
         backfillNotice = HealthBackfillNotice(meals: sent.reversed())
     }
 
-    /// Deleted or refused (no permission, unavailable) leave the queue; temporary failures stay.
-    private func drainDeletions() async {
-        for id in preferences.pendingDeletions {
-            do {
-                try await store.deleteMeal(id: id)
-                preferences.increment(\.deleted)
-                preferences.removeDeletion(id)
-            } catch .failed {
-                continue
-            } catch {
-                preferences.removeDeletion(id)
-            }
-        }
-    }
-
     /// Writes with a fresh version (H4), so a retry replaces an earlier copy instead of duplicating it.
     private func write(_ meal: MealRecord, nutrients: Set<HealthNutrient>) async -> Bool {
+        // Deleted while waiting for its turn (retry or week in progress).
+        guard exists(meal.id) else { return false }
+        writing.insert(meal.id)
+        defer { writing.remove(meal.id) }
         let entry = HealthMealEntry(meal: meal, foodNames: foodNames(meal.items.map(\.foodID)))
         let version = Int64((now().timeIntervalSince1970 * 1000).rounded())
         do {
@@ -302,8 +261,9 @@ final class HealthSyncCoordinator {
         if exists(meal.id) {
             setState(.synced, for: meal.id)
         } else {
-            // Deleted while writing: take it back out so nothing is left behind.
-            try? await store.deleteMeal(id: meal.id)
+            // Deleted while writing: take it back out. Queued first, so a failure is not forgotten.
+            preferences.enqueueDeletion(meal.id)
+            await deleteFromHealth([meal.id])
         }
         return true
     }

@@ -17,6 +17,8 @@ final class PreviewDayRepository: MealRepository {
 
     func delete(id: UUID) throws { meals.removeAll { $0.id == id } }
 
+    func deleteAll() throws { meals = [] }
+
     func meals(in interval: DateInterval) throws -> [MealRecord] {
         if failsToLoad { throw AppError.storageFailed }
         return meals.filter { $0.takenAt >= interval.start && $0.takenAt < interval.end }

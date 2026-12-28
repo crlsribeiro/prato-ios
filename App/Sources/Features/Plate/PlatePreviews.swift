@@ -94,6 +94,7 @@ final class PreviewMealRepository: MealRepository {
 
     func save(_ meal: MealRecord) throws {}
     func delete(id: UUID) throws {}
+    func deleteAll() throws {}
     func meals(in interval: DateInterval) throws -> [MealRecord] { [] }
 
     func latestMeals(limit: Int) throws -> [MealRecord] {
