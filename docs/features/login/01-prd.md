@@ -4,7 +4,7 @@
 >
 > Este documento **muda uma decisão** do PRD do produto [`foto-prato-peso-falado`](../foto-prato-peso-falado/01-prd.md), que colocava "Conta, login, sincronização em nuvem" fora do escopo e assumia "sem servidor, sem conta". O que muda e o que continua valendo está em [O que muda nas promessas atuais](#o-que-muda-nas-promessas-atuais).
 >
-> **Pedido original:** "uma tela de login com aquela tela padrão". A finalidade da conta não foi definida. "Tela padrão" é lida aqui como **logo + uma frase + botões de entrar** [PREMISSA].
+> **Pedido original:** "uma tela de login com aquela tela padrão". Finalidade da conta: **identidade só no iPhone, sem servidor (opção A), decidida em 27/12/2026**. "Tela padrão" é lida aqui como **logo + uma frase + botões de entrar** [PREMISSA].
 >
 > **Nome do botão:** em pt-BR, o nome oficial de Sign in with Apple é **"Iniciar sessão com a Apple"**. O texto do botão é o do sistema.
 
@@ -25,7 +25,7 @@ Na primeira abertura, a pessoa vê a tela do Prato, toca em **"Iniciar sessão c
 
 ## Para que serve a conta: opções
 
-| | A. Identidade só no iPhone (**recomendada agora**) | B. Sincronizar pelo iCloud (CloudKit) | C. Conta em servidor próprio |
+| | A. Identidade só no iPhone (**decidida em 27/12/2026**) | B. Sincronizar pelo iCloud (CloudKit) | C. Conta em servidor próprio |
 |---|---|---|---|
 | **O que é** | Iniciar sessão com a Apple; nome e identificador ficam no aparelho | Refeições no banco privado do iCloud da pessoa | Refeições no servidor, ligadas à conta (backend próprio ou gerenciado) |
 | **Valor** | Pequeno e real: o app fala com a pessoa pelo nome; tela de entrada e conta em Ajustes | Médio: diário em outro iPhone | Alto: backup, troca de aparelho, vários aparelhos |
@@ -35,16 +35,16 @@ Na primeira abertura, a pessoa vê a tela do Prato, toca em **"Iniciar sessão c
 | **App Store** | Risco baixo a médio: exclusão de conta e revogação (RN12) | **Risco alto:** a 5.1.3(ii) proíbe guardar "personal health information in iCloud"; um diário de calorias ligado ao Apple Saúde pode ser lido assim | Risco médio: exclusão no servidor, revogação de token, política completa |
 | **O que não pode prometer** | Backup, sincronização, recuperar refeições | Funcionar para quem não usa iCloud | Nada antes de o servidor existir |
 
-**Recomendação: A agora, desenhada para não impedir a C.** É a única que entrega o login pedido sem servidor e sem quebrar "a foto fica só no seu iPhone". A **B** fica descartada: não precisa de login e tem o maior risco de reprovação.
+**Decisão (27/12/2026): A, desenhada para não impedir a C.** É a única que entrega o login pedido sem servidor e sem quebrar "a foto fica só no seu iPhone". A **B** fica descartada: não precisa de login e tem o maior risco de reprovação.
 
 **Limite honesto da A:** o nome também poderia vir de um campo de texto, sem conta. O login da A vale pela entrada sem formulário, pela identidade do app e por preparar a C; **não resolve a perda do diário**. Se o objetivo for backup ou vários aparelhos, a resposta certa é a C, com PRD próprio.
 
 ### A escolha bloqueia os próximos pilares?
 
-**[BLOQUEANTE] para os Pilares 3 e 4. Não bloqueia o Pilar 2.**
+**Resolvido em 27/12/2026: opção A.** Os Pilares 3 e 4 estão liberados deste ponto. Fica o registro de por que a escolha importava:
 
-- **Por que bloqueia a arquitetura e o código:** A e C diferem no que é difícil de desfazer: existir ou não servidor, onde as refeições moram, a quem pertencem, o rótulo de privacidade e o que "apagar conta" apaga.
-- **O que pode avançar já (Pilar 2):** tela de entrada, botão da Apple, "Continuar sem conta", cancelamento, sem internet, seção Conta em Ajustes, sair e apagar. A estrutura é a mesma em A e C; mudam a frase de benefício e os textos de sair e apagar. O design segue a A.
+- **Por que bloqueava a arquitetura e o código:** A e C diferem no que é difícil de desfazer: existir ou não servidor, onde as refeições moram, a quem pertencem, o rótulo de privacidade e o que "apagar conta" apaga.
+- **O que é igual nas duas (Pilar 2):** tela de entrada, botão da Apple, "Continuar sem conta", cancelamento, sem internet, seção Conta em Ajustes, sair e apagar. A estrutura é a mesma em A e C; mudam a frase de benefício e os textos de sair e apagar. O design segue a A.
 
 ## O que muda nas promessas atuais
 
@@ -265,7 +265,7 @@ Funcionalidade: Login
 
 | # | Fatia | Valor para o usuário | Tamanho (P/M/G) | Depende de |
 |---|---|---|---|---|
-| 1 | **Entrar e ser chamado pelo nome:** tela de entrada, login com a Apple, "Continuar sem conta", fala com o nome no primeiro prato do dia, Ajustes > Conta com sair e apagar conta. | A tela pedida, com o momento "ele falou meu nome". | M | Pergunta 1 |
+| 1 | **Entrar e ser chamado pelo nome:** tela de entrada, login com a Apple, "Continuar sem conta", fala com o nome no primeiro prato do dia, Ajustes > Conta com sair e apagar conta. | A tela pedida, com o momento "ele falou meu nome". | M | — |
 | 2 | **Apagar conta e refeições:** a segunda opção na confirmação, com limpeza do Apple Saúde. | Sair sem deixar rastro, em um passo. | P | 1 |
 | 3 | **Escolher como ser chamado:** editar o nome em Ajustes > Conta; útil para apelido ou quando a Apple não entrega o nome. | O app fala do jeito que a pessoa quer. | P | 1 |
 
@@ -277,7 +277,7 @@ Notas:
 
 ## Perguntas em aberto
 
-1. **[BLOQUEANTE para os Pilares 3 e 4] Para que serve a conta?** (A) identidade no iPhone, recomendada, ou (C) backup e vários aparelhos, com servidor? O Pilar 2 avança com a A.
+1. ~~Para que serve a conta?~~ **Decidida em 27/12/2026: (A) identidade só no iPhone, sem servidor.** Backup e vários aparelhos (C) ficam fora e, se voltarem, pedem PRD próprio.
 2. **"Tela padrão" inclui Google e e-mail?** A recomendação é só Apple. Os outros dois só fazem sentido com a C.
 3. **A tela aparece na abertura ou só depois?** Este PRD propõe uma vez na abertura, com pulo em um toque. A Apple sugere adiar; a alternativa é convidar depois da primeira refeição confirmada.
 4. **Aceitar a revogação manual na fatia 1?** A alternativa é um serviço mínimo só para revogar, o que já quebra "sem servidor".
@@ -287,7 +287,7 @@ Notas:
 
 - "Tela padrão" = logo + frase + botões de entrar, com só um método (Apple) na primeira versão.
 - O login é desejado; este PRD discute a finalidade, não a existência.
-- Finalidade A até a resposta da pergunta 1: sem servidor e sem dado enviado ao desenvolvedor.
+- **Decidido em 27/12/2026, não é mais premissa:** finalidade A, sem servidor e sem dado enviado ao desenvolvedor.
 - A tela aparece uma vez, também para quem já usa o app.
 - O nome é falado só na primeira fala automática do dia (dia local).
 - As refeições pertencem ao iPhone; o schema atual não tem dono e não precisa mudar na opção A.
