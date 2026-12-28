@@ -118,7 +118,7 @@ struct AccountSessionManageTests {
         #expect(session.takeNameForAutomaticSpeech() == "Ana")
         #expect(session.takeNameForAutomaticSpeech() == nil)
 
-        rig.clock.now.addTimeInterval(24 * 60 * 60)
+        rig.clock.advance(by: 24 * 60 * 60)
         #expect(session.takeNameForAutomaticSpeech() == "Ana")
     }
 
