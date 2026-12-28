@@ -313,4 +313,4 @@ Os fatos abaixo vêm do repositório e do CI. Notas e ações são do dono, depo
 
 ## Registro
 
-- 2026-12-28 — Pilar 5, plano de entrega do login. Branch `docs/login-delivery`. PR `develop → qa`: **não aberto** (aguarda os checklists em aparelho e o OK do dono).
+- 2026-12-28 — Pilar 5, plano de entrega do login. Branch `docs/login-delivery` · [PR #79](https://github.com/crlsribeiro/prato-ios/pull/79). PR `develop → qa`: **não aberto** (aguarda os checklists em aparelho e o OK do dono).
