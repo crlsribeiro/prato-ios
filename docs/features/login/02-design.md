@@ -154,7 +154,7 @@ O nome aceita até 30 caracteres; o excesso é cortado ao salvar.
 | Fatia | Título | Mensagem | Botões |
 |---|---|---|---|
 | 1 | "Apagar sua conta?" | "O nome e o identificador saem deste iPhone. Suas refeições não fazem parte da conta e continuam aqui." | **Apagar conta** (destrutivo), Cancelar |
-| 2 | "Apagar sua conta?" | "“Apagar conta e refeições” também remove todas as refeições deste iPhone e o que o Prato gravou no Apple Saúde. Não dá para desfazer." | **Apagar só a conta**, **Apagar conta e refeições** (destrutivos), Cancelar |
+| 2 | "Apagar sua conta?" | Três versões, conforme o Apple Saúde: `account.delete.withMeals.message`, `.healthStays` e `.onlyPrato`. Sem refeições, vale a linha da fatia 1 | **Apagar só a conta**, **Apagar conta e refeições** (destrutivos), Cancelar |
 
 Cancelar não muda nada. Se a remoção local falhar, a sessão continua e aparece um alerta: "Não consegui apagar sua conta. Nada foi apagado. Tente de novo." com **Tentar de novo** e Cancelar.
 
@@ -265,7 +265,9 @@ Tom: o mesmo do app, em primeira pessoa ("eu falo", "eu chamo"). Nunca citar bac
 | `account.delete.failed.body` | Nada foi apagado. Tente de novo. | Nothing was deleted. Try again. |
 | `account.delete.onlyAccount` (fatia 2) | Apagar só a conta | Delete Account Only |
 | `account.delete.withMeals` (fatia 2) | Apagar conta e refeições | Delete Account and Meals |
-| `account.delete.withMeals.message` (fatia 2) | “Apagar conta e refeições” também remove todas as refeições deste iPhone e o que o Prato gravou no Apple Saúde. Não dá para desfazer. | “Delete Account and Meals” also removes every meal on this iPhone and what Prato saved to Apple Health. This can't be undone. |
+| `account.delete.withMeals.message` (fatia 2) | Não dá para desfazer. “Apagar só a conta” tira o nome e o identificador. Suas refeições continuam aqui e no Apple Saúde. “Apagar conta e refeições” também remove todas as refeições deste iPhone e o que o Prato gravou no Apple Saúde. Dados de outros apps ficam. | This can't be undone. “Delete Account Only” removes your name and identifier. Your meals stay here and in Apple Health. “Delete Account and Meals” also removes every meal on this iPhone and what Prato saved to Apple Health. Data from other apps stays. |
+| `account.delete.withMeals.message.healthStays` (fatia 2) | Não dá para desfazer. “Apagar só a conta” tira o nome e o identificador. Suas refeições continuam aqui. “Apagar conta e refeições” também remove todas as refeições deste iPhone. O Prato está sem permissão para apagar tudo no Apple Saúde: o que ele gravou pode continuar lá. | This can't be undone. “Delete Account Only” removes your name and identifier. Your meals stay here. “Delete Account and Meals” also removes every meal on this iPhone. Prato doesn't have permission to delete everything from Apple Health: what it saved may stay there. |
+| `account.delete.withMeals.message.onlyPrato` (fatia 2) | Não dá para desfazer. “Apagar só a conta” tira o nome e o identificador. Suas refeições continuam aqui. “Apagar conta e refeições” também remove todas as refeições deste iPhone. | This can't be undone. “Delete Account Only” removes your name and identifier. Your meals stay here. “Delete Account and Meals” also removes every meal on this iPhone. |
 | `account.deleted.title` | Conta apagada do Prato | Account deleted from Prato |
 | `account.deleted.body` | Falta um passo, que só você pode fazer: parar de usar o Prato na sua Conta Apple. | One step left, and only you can do it: stop using Prato with your Apple Account. |
 | `account.deleted.step1` | Abra os Ajustes do iPhone e toque no seu nome. | Open iPhone Settings and tap your name. |
@@ -277,6 +279,10 @@ Tom: o mesmo do app, em primeira pessoa ("eu falo", "eu chamo"). Nunca citar bac
 | `account.deleted.withMeals.title` (fatia 2) | Conta e refeições apagadas | Account and meals deleted |
 | `account.deleted.withMeals.body` (fatia 2) | As refeições saíram deste iPhone e do Apple Saúde. | Your meals left this iPhone and Apple Health. |
 | `account.deleted.healthPending` (fatia 2) | Não consegui apagar no Apple Saúde agora; tento de novo depois. | I couldn't delete from Apple Health now; I'll try again later. |
+| `account.deleted.healthMayStay` (fatia 2) | O Prato está sem permissão para apagar tudo no Apple Saúde. O que ele gravou pode continuar lá; apague pelo app Saúde. | Prato doesn't have permission to delete everything from Apple Health. What it saved may still be there; delete it in the Health app. |
+| `account.deleted.healthWorking` (fatia 2) | Apagando no Apple Saúde… | Deleting from Apple Health… |
+| `account.deleted.mealsFailed` (fatia 2) | Não consegui apagar suas refeições. Elas continuam neste iPhone; você pode apagar uma a uma na lista do dia. | I couldn't delete your meals. They're still on this iPhone; you can delete them one by one in the day list. |
+| `account.deleted.withMeals.onlyPrato` (fatia 2) | As refeições saíram deste iPhone. | Your meals left this iPhone. |
 | `account.revoked.title` | Sua sessão foi encerrada. | You were signed out. |
 | `account.revoked.body` | O acesso do Prato foi removido na sua Conta Apple. Suas refeições continuam aqui. | Prato's access was removed in your Apple Account. Your meals are still here. |
 | `speech.weighed.named` | %1$@, cerca de %2$lld calorias. %3$lld gramas de proteína, %4$lld de carboidrato e %5$lld de gordura. | %1$@, about %2$lld calories. %3$lld grams of protein, %4$lld of carbs and %5$lld of fat. |
