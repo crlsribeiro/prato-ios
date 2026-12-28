@@ -18,6 +18,7 @@ O CI não assina o app e o simulador não prova o login real. Nenhum item foi va
 - [ ] **L8.** Apagar a conta em modo avião e seguir os três passos na Conta Apple: os nomes das telas dos Ajustes batem com o texto, e entrar de novo pede o nome outra vez.
 - [ ] **L9.** Primeira abertura em aparelho, nos dois caminhos: o anel vira o obturador, o haptic vem com o anel fechado e o pedido da câmera só aparece depois. Repetir com Reduzir Movimento.
 - [ ] **L10.** Remover o Prato na Conta Apple com o app aberto e com o app fechado: a sessão termina com o cartão e as refeições ficam. Anotar se a resposta da Apple vem como `revoked` ou `notFound`.
+- [ ] **L11.** Entrada, "Olá, Ana", falha, conta apagada e cartão de sessão encerrada com VoiceOver: ordem da leitura, anúncios e foco; a câmera só abre depois do anúncio.
 
 ## 2026-12-27 — Fatia 1 / PR 1a (domínio, regras e portas)
 
@@ -217,7 +218,7 @@ O CI não assina o app e o simulador não prova o login real. Nenhum item foi va
 
 ## 2026-12-27 — Fatia 1 / PR 1l (acesso revogado)
 
-- **Branch / PR:** `feat/login-access-removed` · PR #75
+- **Branch / PR:** `feat/login-access-removed` · PR #75 · CI verde · mergeado (squash)
 - **O que foi feito:**
   - Cartão "Sua sessão foi encerrada." no topo da tela atual ou de Ajustes (RN13). Some em 6 s, no OK ou arrastando para cima; com VoiceOver, fica até o OK.
   - Vem depois do cartão do Apple Saúde e nunca durante a leitura de um resultado.
@@ -231,3 +232,50 @@ O CI não assina o app e o simulador não prova o login real. Nenhum item foi va
 - **Desvios do plano:** nenhum.
 - **Débitos criados:** o cartão repete parte do `HealthBackfillBanner` (previsto na arquitetura).
 - **Pendências:** 1m (Diagnóstico, aceite e textos).
+
+## 2026-12-27 — Fatia 1 / PR 1m (Diagnóstico, aceite e textos)
+
+- **Branch / PR:** `feat/login-diagnostics-and-texts` · PR #76
+- **O que foi feito:**
+  - Diagnóstico (Dev e QA) mostra os 7 contadores do login; em Prod a seção continua sem existir.
+  - `EntryScreenshots`, teste de UI local: ordem e alcance da frase, do botão da Apple e de "Continuar sem conta", no texto padrão e no maior.
+  - Mapa de cenários e textos para a App Store (abaixo). Os documentos dos outros PRDs dizem o que muda quando a flag ligar.
+- **Arquivos:** `DiagnosticsSection`, `SettingsSheet`, `AccountSession`, `Localizable.xcstrings`, `EntryScreenshots`; `SettingsDiagnosticsTests`; documentos de `foto-prato-peso-falado`, `salvar-apple-saude` e `so-foto-sem-peso`.
+- **Resultado:** app com 445 testes em 70 suítes, Core com 122 e DesignSystem com 62, todos passando; `EntryScreenshots` com 3 de 3 no simulador; lint limpo.
+- **Conferido:** `PrivacyInfo.xcprivacy` sem mudança (nada coletado, `CA92.1` cobre as chaves novas); `InfoPlistTests` confere. Contadores vistos no simulador.
+- **Desvios do plano:** os testes de aceite ficaram junto de cada parte, com a tag `acceptance`, em vez de arquivos `*AcceptanceTests`.
+- **Débitos criados:** nenhum.
+- **Pendências:** checklist em aparelho; ações A1 a A3 da arquitetura; fatia 2 (2a e 2b), antes do envio à App Store.
+
+### Cenário → teste
+
+| # | Cenário | Teste (tag `acceptance`) |
+|---|---|---|
+| 1 | Entrar na primeira abertura | `LoginEntryTests.signIn` |
+| 2 | Continuar sem conta | `LoginEntryTests.continueWithoutAccount`, `LoginMotionTests.continueWithoutAccountIsFast` |
+| 3 | Fechar o app sem decidir | `LoginEntryTests.closeWithoutDeciding` |
+| 4 | Ouvir o resultado com o nome | `PlateNamedSpeechTests` |
+| 5 | O nome não vem | `LoginEntryTests.noName` |
+| 6 | Cancelar | `LoginEntryTests.cancel` |
+| 7 | Sem internet ao entrar | `LoginEntryTests.offline` |
+| 8 | Sem internet já com conta | `AccountSessionLaunchTests.offlineKeepsSession`, `AccountRevocationTests.offline` |
+| 9 | Entrar com refeições já salvas | `AccountWiringTests.signInKeepsMeals` |
+| 10 | Sair | `AccountSessionManageTests.signOut` |
+| 11 | Outra pessoa entra no mesmo iPhone | `AccountWiringTests.anotherPersonSeesTheSameMeals` |
+| 12 | Apagar só a conta | `AccountDeletionTests.confirm` |
+| 13 | Desistir de apagar | `AccountDeletionTests.cancel` |
+| 14, 15 | Apagar conta e refeições | Fatia 2 |
+| 16 | Acesso revogado na Conta Apple | `AccountRevocationTests.revokedAtLaunch` |
+| 17 | Reinstalar o app | `LoginEntryTests.reinstall` |
+| 18 | VoiceOver e texto grande | `EntryScreenshots` (local) e item L11 em aparelho |
+| 19 | Flag desligada | `LoginEntryTests.flagOff`, `AccountWiringTests.flagOffHasNoSession` |
+| 20 a 24 | Escolher, trocar, apagar, desistir e falha do nome | `AccountNameEditorTests` |
+
+### Textos para a App Store
+
+Só valem quando `FF_LOGIN` for `YES` em Prod. Até lá, os textos atuais continuam corretos.
+
+- **Política de privacidade, item 1:** "A conta é opcional. O nome e o identificador que a Apple entrega ficam só no iPhone. O Prato não tem servidor nem SDK de terceiros. Para apagar: Ajustes > Conta > Apagar conta."
+- **Privacy policy, item 1:** "The account is optional. The name and the identifier that Apple provides stay only on the iPhone. Prato has no server and no third-party SDK. To delete it: Settings > Account > Delete Account."
+- **Nota ao revisor**, no lugar de "there is no account and no server": "Sign in with Apple is optional; the app works fully without it. There is no server: the name and the Apple user identifier are stored only in the device Keychain. To delete the account: Today > Settings > Account > Delete Account. Because no token ever leaves the device, the app then shows how to stop using Sign in with Apple in the Apple Account settings."
+- **Rótulo de privacidade:** "Dados não coletados" continua. Conferir de novo antes do envio.
