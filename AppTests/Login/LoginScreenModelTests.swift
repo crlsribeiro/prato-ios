@@ -62,12 +62,6 @@ struct LoginScreenModelTests {
         #expect(LoginLayout.nameSizeInsideRing("Maximiliano Wolfeschlegel", diameter: 236) == nil)
     }
 
-    @Test("With VoiceOver the camera waits for the announcement; otherwise 0.45 s + 0.9 s")
-    func welcomeTime() {
-        #expect(LoginTiming.welcome(voiceOver: false) == .milliseconds(1_350))
-        #expect(LoginTiming.welcome(voiceOver: true) == .seconds(5))
-    }
-
     // MARK: Texts
 
     @Test("Texts match the design in Portuguese and English", arguments: [

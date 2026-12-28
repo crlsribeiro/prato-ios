@@ -19,6 +19,8 @@ final class AppRouter {
     private(set) var plateViewModel: PlateViewModel?
     /// Today's total for the camera pill. `nil` on an empty day.
     private(set) var todayTotal: DayTotal?
+    /// Zero, except right after the entry: the camera request waits for the transition.
+    private(set) var cameraStartDelay: Duration = .zero
 
     let camera: CameraViewModel
     let today: TodayViewModel
@@ -42,6 +44,7 @@ final class AppRouter {
     func loginFinished() {
         guard screen == .login else { return }
         openCamera()
+        cameraStartDelay = LoginTiming.cameraStartDelay
     }
 
     func photoTaken(_ photo: PlatePhoto) {
@@ -69,6 +72,7 @@ final class AppRouter {
 
     func openCamera() {
         refreshPill()
+        cameraStartDelay = .zero
         screen = .camera
     }
 

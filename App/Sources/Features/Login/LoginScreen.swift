@@ -6,19 +6,28 @@ import UIKit
 /// The entry (RN2, RN3), shown once before the camera: sign in with Apple or continue without an account.
 struct LoginScreen: View {
     let session: AccountSession
-    /// Time to go to the camera. Called once.
-    let onFinish: () -> Void
+    /// The ring is already on its way to the shutter, drawn above this screen.
+    var hidesRing = false
+    /// Time to go to the camera, with the place of the ring. Called once.
+    let onFinish: (CGRect?) -> Void
 
     /// With a session that was already there, nobody asked for a welcome.
     @State private var askedHere = false
     @State private var hasFinished = false
-    @State private var welcomeCount = 0
+    @State private var closedRingCount = 0
+    @State private var ringFrame: CGRect?
     @Environment(\.accessibilityVoiceOverEnabled) private var voiceOver
 
     private var model: LoginScreenModel { LoginScreenModel(state: session.state) }
 
     var body: some View {
-        LoginContent(model: model, onSignIn: signIn, onContinue: continueWithoutAccount)
+        LoginContent(
+            model: model,
+            hidesRing: hidesRing,
+            onRingFrame: { ringFrame = $0 },
+            onSignIn: signIn,
+            onContinue: continueWithoutAccount
+        )
             .overlay {
                 // A tap anywhere skips the welcome.
                 if model.isWelcome {
@@ -28,7 +37,7 @@ struct LoginScreen: View {
                         .accessibilityHidden(true)
                 }
             }
-            .sensoryFeedback(.success, trigger: welcomeCount)
+            .sensoryFeedback(.success, trigger: closedRingCount)
             .onAppear(perform: session.entryShown)
             .onChange(of: model.phase) { announce() }
             .task(id: model.isWelcome) { await welcomeThenFinish() }
@@ -63,9 +72,10 @@ struct LoginScreen: View {
             finish()
             return
         }
-        welcomeCount += 1
         do {
-            try await Task.sleep(for: LoginTiming.welcome(voiceOver: voiceOver))
+            try await Task.sleep(for: LoginTiming.closing)
+            closedRingCount += 1
+            try await Task.sleep(for: LoginTiming.greeting(voiceOver: voiceOver))
             finish()
         } catch {
             // Cancelled: the screen left before the timer.
@@ -75,18 +85,6 @@ struct LoginScreen: View {
     private func finish() {
         guard !hasFinished else { return }
         hasFinished = true
-        onFinish()
+        onFinish(ringFrame)
     }
-}
-
-/// How long each part of the entry takes.
-enum LoginTiming {
-    /// The ring closes, and "Olá, Ana" stays for 0.9 s. With VoiceOver the camera waits for the end of the
-    /// announcement; this is only the limit.
-    static func welcome(voiceOver: Bool) -> Duration {
-        voiceOver ? .seconds(5) : .milliseconds(1_350)
-    }
-
-    /// Shorter waits show nothing, so a fast answer does not blink.
-    static let loadingDelay: Duration = .milliseconds(300)
 }

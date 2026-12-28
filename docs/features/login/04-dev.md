@@ -16,6 +16,7 @@ O CI não assina o app e o simulador não prova o login real. Nenhum item foi va
 - [ ] **L6.** Apagar o app e instalar de novo: começa sem sessão.
 - [ ] **L7.** Fechar e abrir o app (e reiniciar o iPhone): a sessão continua, também sem internet.
 - [ ] **L8.** Apagar a conta em modo avião e seguir os três passos na Conta Apple: os nomes das telas dos Ajustes batem com o texto, e entrar de novo pede o nome outra vez.
+- [ ] **L9.** Primeira abertura em aparelho, nos dois caminhos: o anel vira o obturador, o haptic vem com o anel fechado e o pedido da câmera só aparece depois. Repetir com Reduzir Movimento.
 
 ## 2026-12-27 — Fatia 1 / PR 1a (domínio, regras e portas)
 
@@ -175,7 +176,7 @@ O CI não assina o app e o simulador não prova o login real. Nenhum item foi va
 
 ## 2026-12-27 — Fatia 1 / PR 1j (tela de entrada e rota)
 
-- **Branch / PR:** `feat/login-entry-screen` · PR #73
+- **Branch / PR:** `feat/login-entry-screen` · PR #73 · CI verde · mergeado (squash)
 - **O que foi feito:**
   - Rota `.login` antes de `.camera`, só enquanto a pessoa não decidiu (RN2). Com a flag desligada, a rota nunca aparece.
   - `LoginScreen`: anel do ícone, "Prato", frase, benefício, linha das refeições, botão oficial da Apple e "Continuar sem conta" fixos na base (RN3).
@@ -193,3 +194,22 @@ O CI não assina o app e o simulador não prova o login real. Nenhum item foi va
   - A tela já abre com o anel desenhado; o desenho, o giro e a passagem para o obturador ficam no 1k.
 - **Débitos criados:** nenhum.
 - **Pendências:** 1k (animação).
+
+## 2026-12-27 — Fatia 1 / PR 1k (o anel fecha e vira o obturador)
+
+- **Branch / PR:** `feat/login-ring-to-shutter` · PR #74
+- **O que foi feito:**
+  - Chegada: o arco se desenha até 80% em 0,7 s, com os textos; os botões funcionam desde o começo.
+  - Carregando: depois de 0,3 s o arco gira devagar, sempre em voltas inteiras, e descansa no lugar de origem.
+  - Sucesso: o anel se fecha em 0,45 s, haptic com o anel fechado, "Olá, Ana" por 0,9 s.
+  - Saída, nos dois caminhos: em 0,35 s o anel encolhe até o obturador e se enche de verde enquanto a câmera surge (`PlateHandoff`).
+  - Reduzir Movimento: anel já desenhado, `ProgressView` no lugar do giro e só cruzamento de opacidade.
+  - `CameraScreen` ganha `startDelay` (padrão zero): vindo da entrada, a câmera só é pedida 0,6 s depois, com a transição terminada.
+- **Arquivos:** `LoginMotion` (novo), `LoginScreen`, `LoginContent`, `LoginHeader`, `RootView`, `AppRouter`, `CameraScreen`, `AccountDomain`; `LoginMotionTests`.
+- **Testes (critério coberto):** cenário 2 (menos de 1 s) com a tag `acceptance`; tempos, Reduzir Movimento, origem e destino do anel, espera da câmera só depois da entrada.
+- **Resultado:** app com 432 testes em 69 suítes, todos passando; lint limpo.
+- **Conferido no simulador** (iPhone 17, iOS 26.5; respostas da Apple simuladas), em vídeo quadro a quadro: chegada, giro, fechamento e passagem ao obturador, com e sem Reduzir Movimento.
+- **Não conferido:** haptic e o pedido real da câmera (o simulador não tem câmera): item L9 do checklist.
+- **Desvios do plano:** o anel vai ao obturador em uma camada acima das duas telas, e não com `matchedGeometryEffect`, que exigiria as duas telas ligadas durante a troca.
+- **Débitos criados:** nenhum.
+- **Pendências:** 1l (acesso revogado).
