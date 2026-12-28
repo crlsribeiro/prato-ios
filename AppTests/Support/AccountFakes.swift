@@ -1,3 +1,4 @@
+import AuthenticationServices
 import Core
 import Foundation
 @testable import Prato
@@ -84,6 +85,7 @@ final class AccountTestRig {
     let store = FakeAccountStore()
     let defaults = TestDefaults.make()
     let preferences: AccountPreferences
+    let notificationCenter = NotificationCenter()
     var online = true
     /// Sunday, 27 Dec 2026, 12:47 in São Paulo.
     let clock = TestClock(Date(timeIntervalSince1970: 1_798_386_420))
@@ -106,8 +108,15 @@ final class AccountTestRig {
             connectivity: FakeConnectivity(online: online),
             preferences: preferences,
             now: { clock.now },
-            calendar: calendar
+            calendar: calendar,
+            notificationCenter: notificationCenter
         )
+    }
+
+    /// The system notice, and the question to Apple that follows it.
+    func postRevocation(to session: AccountSession) async {
+        notificationCenter.post(name: ASAuthorizationAppleIDProvider.credentialRevokedNotification, object: nil)
+        await session.revocationCheck?.value
     }
 
     /// A session already signed in, after the launch routine.

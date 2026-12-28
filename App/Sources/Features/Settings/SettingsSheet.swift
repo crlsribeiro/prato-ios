@@ -58,6 +58,7 @@ struct SettingsSheet: View {
             }
             // The 2c notice shows here while Settings covers the root screen.
             .healthBackfillNotice(health, hostedBySettings: true)
+            .accountEndedNotice(info.account, after: health, hostedBySettings: true)
             .navigationTitle(Text("settings.title"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -68,9 +69,15 @@ struct SettingsSheet: View {
         }
         .sheet(isPresented: $accountDeletion.showsNextStep) { AccountDeletedSheet() }
         .presentationDragIndicator(.visible)
-        .onAppear { health?.isSettingsOpen = true }
-        .onDisappear { health?.isSettingsOpen = false }
+        .onAppear { settingsOpened(true) }
+        .onDisappear { settingsOpened(false) }
         .preferredColorScheme(.dark)
+    }
+
+    /// Notices show here while Settings covers the screen below.
+    private func settingsOpened(_ isOpen: Bool) {
+        health?.isSettingsOpen = isOpen
+        info.account?.isSettingsOpen = isOpen
     }
 
     private var showsDiagnostics: Bool {

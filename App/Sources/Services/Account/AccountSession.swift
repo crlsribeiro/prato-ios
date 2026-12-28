@@ -1,3 +1,4 @@
+import AuthenticationServices
 import Core
 import Foundation
 import Observation
@@ -14,6 +15,11 @@ final class AccountSession {
     /// "You were signed out.", until dismissed (RN13).
     private(set) var showsEndedNotice = false
 
+    /// Settings covers the screen below and shows the notice itself.
+    var isSettingsOpen = false
+
+    /// The question to Apple after a revocation notice. Exposed for tests.
+    @ObservationIgnored private(set) var revocationCheck: Task<Void, Never>?
     /// The deletion of an item that no longer counts. A new account waits for it. Exposed for tests.
     @ObservationIgnored private(set) var cleanup: Task<Void, Never>?
 
@@ -24,6 +30,7 @@ final class AccountSession {
     @ObservationIgnored private let now: () -> Date
     @ObservationIgnored private let calendar: Calendar
 
+    @ObservationIgnored private var revocationObservation: NotificationObservation?
     /// The Apple identifier of the current session; it never leaves this class.
     @ObservationIgnored private var userID: String?
     /// Authorized by Apple but not saved yet. The name only comes once, so it waits here (L8).
@@ -37,7 +44,8 @@ final class AccountSession {
         connectivity: any ConnectivityChecking,
         preferences: AccountPreferences,
         now: @escaping () -> Date = Date.init,
-        calendar: Calendar = .autoupdatingCurrent
+        calendar: Calendar = .autoupdatingCurrent,
+        notificationCenter: NotificationCenter = .default
     ) {
         self.authorizer = authorizer
         self.store = store
@@ -46,13 +54,14 @@ final class AccountSession {
         self.now = now
         self.calendar = calendar
         needsEntry = !preferences.entryDecided
+        observeRevocation(in: notificationCenter)
     }
 
     // MARK: Launch and return
 
     func start() async {
         await loadAccount()
-        await checkCredential()
+        await checkCredential(trigger: .appActive)
     }
 
     /// Tries again what the launch could not do: read the Keychain or ask Apple.
@@ -62,6 +71,20 @@ final class AccountSession {
 
     func dismissEndedNotice() {
         showsEndedNotice = false
+    }
+
+    /// The system says, while the app runs, that the access may have been removed. Apple still has to confirm.
+    private func observeRevocation(in center: NotificationCenter) {
+        let token = center.addObserver(
+            forName: ASAuthorizationAppleIDProvider.credentialRevokedNotification,
+            object: nil,
+            queue: .main
+        ) { [weak self] _ in
+            MainActor.assumeIsolated {
+                self?.revocationCheck = Task { await self?.checkCredential(trigger: .revocationNotice) }
+            }
+        }
+        revocationObservation = NotificationObservation(center: center, token: token)
     }
 
     // MARK: Signing in
@@ -153,6 +176,7 @@ final class AccountSession {
 
     private func activate(_ account: StoredAccount) {
         userID = account.userID
+        showsEndedNotice = false
         state = .signedIn(Account(name: DisplayName(account.name)))
     }
 
@@ -239,10 +263,10 @@ final class AccountSession {
     }
 
     /// RN13: ends the session only with a sure answer, and only if it is still the same person.
-    private func checkCredential() async {
+    private func checkCredential(trigger: CredentialCheckTrigger) async {
         guard let checked = userID else { return }
         let status = await authorizer.credentialStatus(forUserID: checked)
-        guard userID == checked, CredentialPolicy.endsSession(status: status, trigger: .appActive) else { return }
+        guard userID == checked, CredentialPolicy.endsSession(status: status, trigger: trigger) else { return }
         userID = nil
         state = .signedOut
         showsEndedNotice = true
