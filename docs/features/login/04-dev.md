@@ -99,3 +99,29 @@ O CI não assina o app e o simulador não prova o login real. Nenhum item foi va
 - **Desvios do plano:** nenhum.
 - **Débitos criados:** nenhum.
 - **Pendências:** 1f (flag, composição e Ajustes > Conta).
+
+## 2026-12-27 — Fatia 1 / PR 1f (flag, composição e Ajustes > Conta)
+
+- **Branch / PR:** `feat/login-settings-account` · PR #69
+- **O que foi feito:**
+  - Flag `login` (`FF_LOGIN` → `FFLogin`): Dev `YES`, QA e Prod `NO`. Desligada, `AccountSession` é `nil`: sem seção Conta, sem Keychain e com a fala de hoje.
+  - `AppComposition` cria a sessão e a liga à fala do prato; `RootView` a inicia depois do primeiro quadro e a confere na volta do segundo plano.
+  - Ajustes > Conta: botão oficial, "Iniciando sessão…", falhas com "Tentar de novo", linha da pessoa com o anel fechado e "Sair" com confirmação e aviso de falha. Ao entrar por ali, o anel se fecha, com haptic e foco do VoiceOver na linha.
+- **Arquivos:** `FeatureFlags`, `AppComposition`, `RootView`, `SettingsSheet`, `AccountSection` (novo), `Localizable.xcstrings`, `project.yml`, `Config/*`; `AccountSectionTests`, `AccountWiringTests`, `FeatureFlagsTests`, `InfoPlistTests`, `SigningConfigurationTests`.
+- **Testes (critério coberto):** cenários 9, 11 e 19 com a tag `acceptance` (o 10 já está na sessão); modelo da seção por estado; textos em pt-BR e en; flag por ambiente.
+- **Resultado:** app com 395 testes em 64 suítes, todos passando; lint limpo; QA e Prod compilam com `FFLogin = NO`.
+- **Conferido no simulador** (iPhone 17, iOS 26.5, build assinado localmente, com um roteiro de UI descartável; [imagens](screenshots/)):
+  - Sem sessão, no texto padrão e no maior tamanho.
+  - Tocar no botão sem Conta Apple no iPhone: "Iniciando sessão…", alerta do sistema e, ao fechar, o aviso de falha com "Tentar de novo".
+  - Com uma conta gravada por teste no Keychain real: "Ana" e "Conta Apple", sair com confirmação e continuar fora ao reabrir.
+  - Desinstalar e instalar com a conta ainda no Keychain: volta sem sessão.
+  - Primeiro prato do dia com a legenda "Ana, cerca de 590 calorias…" e o segundo, depois de reabrir o app, sem o nome.
+- **Não conferido:** login real com autorização da Apple, voz, haptic e VoiceOver em aparelho (checklist no topo).
+- **Desvios do plano:**
+  - Sem nome, o rodapé é o mesmo de quem tem nome. O texto do design manda usar "Como chamar você", que só existe no 1h; `account.footer.noName` entra junto com ele.
+  - "Iniciando sessão…" e a falha ficam em um cartão próprio, logo abaixo do botão: colados na cápsula, perdiam os cantos de cima.
+  - A sessão chega a Ajustes por `SettingsInfo.account`, sem mudar a `TodayScreen`.
+- **Débitos criados:**
+  - `AccountRing` desenha o anel de 44 pt; trocar por `PlateMark` quando ele existir (1i).
+  - Com a flag ligada em Dev, ainda **não dá para apagar a conta** pelo app, só sair. A flag não pode ir para QA nem Prod antes do 1g.
+- **Pendências:** 1g (apagar conta e o passo na Apple).
