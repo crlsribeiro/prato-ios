@@ -3,6 +3,8 @@
 > Slug: `so-foto-sem-peso` · Pilar 5 (Entrega, Métricas & Feedback) · Fatia **3** do produto (3a, 3b e 3c) · Base: [01-prd.md](01-prd.md), [02-design.md](02-design.md), [03-arquitetura.md](03-arquitetura.md), [04-dev.md](04-dev.md) · Entregas anteriores: [foto-prato-peso-falado/05-entrega.md](../foto-prato-peso-falado/05-entrega.md) (fatia 1a), [salvar-apple-saude/05-entrega.md](../salvar-apple-saude/05-entrega.md) (fatia 2)
 >
 > **Este documento é o plano único de promoção** da 1a, da fatia 2 e da fatia 3. Os checklists completos continuam nos documentos de origem; aqui ficam o gate, a ordem e as flags de cada build.
+>
+> **Atualização 2026-12-28:** o código do [login](../login/05-entrega.md) (#64 a #78) também está em `develop` e vai junto na primeira promoção, com a flag **desligada**. Ele não muda a ordem abaixo; o que é só dele está no documento dele.
 
 **Status: NÃO PRONTO para QA.**
 
@@ -34,7 +36,7 @@ Todos os itens de 1 a 4 e o 6 marcados para abrir o PR `develop → qa`. O item 
 
 **1. CI de `develop`**
 
-- [x] Push de `develop` no último commit verde (`5bffdda`, #57, verde em 2026-12-14; refazer a conferência se entrar commit de código antes da promoção).
+- [ ] Push de `develop` no último commit verde. Era `5bffdda` (#57); entrou código depois (#59 a #78, último `605c6a4`), então a conferência precisa ser refeita antes da promoção.
 
 **2. Checklist em aparelho da 1a e da fatia 2** (itens completos em [foto-prato-peso-falado/05-entrega.md](../foto-prato-peso-falado/05-entrega.md#checklist-em-iphone-físico-para-o-usuário-marcar) e [salvar-apple-saude/05-entrega.md](../salvar-apple-saude/05-entrega.md#gate-de-promoção-develop--qa))
 
@@ -56,6 +58,7 @@ O Dev liga todas as flags; o testador de QA vai ver outra combinação. Instalar
 
 - [ ] 3-R1. Com `skipWeight = NO`: fase B sem "Pular peso", com a linha "Peso · Informar", igual à 1a; Ajustes sem a frase da estimativa e, se `healthKitSync` também estiver `NO`, sem Diagnóstico.
 - [ ] 3-R2. Com `skipWeight = YES` (se o item 5 estiver pronto): "Pular peso" aparece, Diagnóstico mostra "Refeições com peso", "Refeições pela foto" e "Adicionar peso usado".
+- [ ] 3-R3. Com `login = NO`: instalar do zero abre direto na câmera, Ajustes não tem a seção Conta e a fala não usa nome.
 
 **5. Só para ligar `skipWeight` em QA** (não bloqueia a promoção)
 
@@ -64,12 +67,12 @@ O Dev liga todas as flags; o testador de QA vai ver outra combinação. Instalar
 
 **6. Passos manuais do usuário** (herdados da fatia 2, sem mudança de escopo)
 
-- [ ] Capability **HealthKit** nos App IDs `app.carlosribeiro.prato.dev`, `.qa` e `app.carlosribeiro.prato` e perfis regenerados (sem isso o archive de QA e Prod falha na assinatura).
-- [ ] App criado no App Store Connect e nome reservado.
+- [ ] Capability **HealthKit** nos App IDs `app.carlosribeiro.prato.dev`, `.qa` e `app.carlosribeiro.prato` e perfis regenerados (sem isso o archive de QA e Prod falha na assinatura). Na mesma visita, ligar **Sign in with Apple** nos 3, para refazer os perfis uma vez só ([login](../login/05-entrega.md#parte-1-dev-no-seu-iphone)); a flag continua desligada.
+- [ ] Dois apps criados no App Store Connect: `app.carlosribeiro.prato.qa` (TestFlight de QA) e `app.carlosribeiro.prato` (loja, com o nome reservado).
 - [ ] Política de privacidade publicada **com a seção do Apple Saúde e o parágrafo da estimativa** (abaixo) e URL preenchida no app e no TestFlight.
 - [ ] App Privacy: "Dados não coletados".
 
-Ordem sugerida numa mesma sessão com o mesmo iPhone: 2-B1 (instalar a 1a, usar, atualizar para `develop`) → 2-A1 → resto da 1a e da fatia 2 → 3-C1 a 3-C5 → 3-R1/3-R2 com `Prato-QA`. Os 50 pratos correm em paralelo, nas refeições reais da semana. Anotar modelo do iPhone e versão do iOS no PR de promoção.
+Ordem sugerida numa mesma sessão com o mesmo iPhone: 2-B1 (instalar a 1a, usar, atualizar para `develop`) → 2-A1 → resto da 1a e da fatia 2 → 3-C1 a 3-C5 → 3-R1 a 3-R3 com `Prato-QA`. O Dev já tem o login ligado: os itens dele entram na [ordem do login](../login/05-entrega.md#checklist-em-aparelho-ordem-prática), com o L12 por último, porque apaga as refeições. Os 50 pratos correm em paralelo, nas refeições reais da semana. Anotar modelo do iPhone e versão do iOS no PR de promoção.
 
 ### O que entra na primeira promoção e com quais flags
 
@@ -77,6 +80,7 @@ Ordem sugerida numa mesma sessão com o mesmo iPhone: 2-B1 (instalar a 1a, usar,
 |---|---|---|---|---|
 | `healthKitSync` | `YES` | **`YES`** (recomendação da fatia 2: liga junto) | `YES` | `YES` (obrigatório pelo R1 da fatia 2: entitlement no binário) |
 | `skipWeight` | `YES` | **`YES` se 3-M e 3-C estiverem prontos na data da promoção; senão `NO`** | `YES` assim que 3-M e 3-C fecharem | `YES` se o TestFlight externo aprovar a fatia 3 ([critério](#feature-flag-skipweight-critério-para-ligar)); senão `NO` e a fatia 3 sai numa atualização com phased release |
+| `login` | `YES` | `NO` | `NO` (liga em um build próprio, depois de L1 a L13) | `NO` (chega em uma atualização; [critério](../login/05-entrega.md#plano-da-flag)) |
 | `plateRecognition` | `YES` | `NO` | `NO` | `NO` (fatia 1b, não iniciada) |
 | `scaleScan` | `YES` | `NO` | `NO` | `NO` (fatia 4, não iniciada) |
 
@@ -191,13 +195,13 @@ Riscos da 1a e da fatia 2 continuam valendo ([fatia 2, R1–R10](../salvar-apple
 |---|---|---|---|---|
 | R5 (fatia 2, agora real) | Gravar dado impreciso no HealthKit | 5.1.3(ii) | Refeição só foto grava o **valor central** de uma faixa ±30% como se fosse a energia ingerida. A UI marca estimativa (faixa, tracejado, selo, "~"), mas o app Saúde mostra só o número | Mitigação já no código: `PratoConfidence = photo` e a faixa nos metadados. **Acrescentar:** frase na descrição da loja e na nota para o revisor ("estimated meals are written with the centre of the range and marked as an estimate in the sample metadata"). Plano B pronto se a Apple questionar: não gravar refeições `photo` no Saúde (uma condição no `HealthSyncCoordinator`, PR `fix(health): …`), sem mudar UI |
 | R11 | Estimativa lida como conselho nutricional ou dado médico | 1.4.1 | Faixa larga, "cerca de", aviso "O Prato não é um app médico" da 1a; nenhum texto de saúde novo | Nada além de manter RN20 nos textos da loja |
-| R12 | Funcionalidade escondida ou desligada no binário | 2.3.1 | Se a 1.0.0 sair com `skipWeight = NO`, o código está no binário mas não é alcançável e **não** é ligável remotamente (flag de build no `Info.plist`) | Aceitável. Nunca transformar a flag em remota sem declarar; a flag sai do código na versão seguinte à estável (D14) |
+| R12 | Funcionalidade escondida ou desligada no binário | 2.3.1 | Se a 1.0.0 sair com `skipWeight = NO`, o código está no binário mas não é alcançável e **não** é ligável remotamente (flag de build no `Info.plist`) | Aceitável. Nunca transformar a flag em remota sem declarar; a flag sai do código na versão seguinte à estável (D14). O mesmo vale para o login, que ainda fica fora do entitlement de Prod |
 | R13 | Revisor sem balança | 2.1 | Com `skipWeight`, o revisor nem precisa digitar peso | Nota para o revisor atualizada (abaixo) |
 
 **Nota para o revisor (substitui a da fatia 2 quando `skipWeight = YES` em Prod):**
 > Prato logs meals locally. To try it: take or pick any photo and choose a few foods. Without a scale, tap "Skip weight" to get a calorie range; with one, tap "Enter weight", type 482 and tap Calculate. Then Confirm. On the first meal iOS asks for Apple Health access (write only: energy, protein, carbohydrates, fat). 5 seconds after confirming (after the Undo window) the meal appears in Health > Browse > Nutrition. Estimated meals are written with the centre of the range and marked as an estimate in the sample metadata. Deleting the meal in Prato also removes it from Health. No data leaves the device; there is no account and no server.
 
-Com a flag `login` ligada em Prod, trocar a última frase pela dos [textos do login](../login/04-dev.md#textos-para-a-app-store).
+Com a flag `login` ligada em Prod, trocar a última frase pela dos [textos do login](../login/05-entrega.md#nota-ao-revisor).
 
 ## Política de privacidade e App Privacy
 
@@ -313,10 +317,10 @@ Data: ____ · Participantes: ____ · Fatia: 3 (3a, 3b, 3c)
 
 ## Ações manuais do usuário
 
-- [ ] Checklists em aparelho: 1a (A1–A10, B1–B3), fatia 2 (A1–A7, B1, C1–C5), fatia 3 (C1–C5) e regressão com `Prato-QA` (3-R1, 3-R2). Marcar aqui e nos documentos de origem.
+- [ ] Checklists em aparelho: 1a (A1–A10, B1–B3), fatia 2 (A1–A7, B1, C1–C5), fatia 3 (C1–C5) e regressão com `Prato-QA` (3-R1 a 3-R3). Marcar aqui e nos documentos de origem.
 - [ ] Montar e medir os 50 pratos de referência (protocolo acima) e registrar os números agregados.
-- [ ] Portal Apple Developer: HealthKit nos 3 App IDs, perfis regenerados.
-- [ ] App Store Connect: criar o app, reservar o nome, App Privacy "Dados não coletados", URL da política (app e TestFlight).
+- [ ] Portal Apple Developer: HealthKit e Sign in with Apple nos 3 App IDs, perfis regenerados.
+- [ ] App Store Connect: criar os apps de QA e da loja, reservar o nome, App Privacy "Dados não coletados", URL da política (app e TestFlight).
 - [ ] Publicar a política de privacidade com a seção do Apple Saúde **e o parágrafo da estimativa**.
 - [ ] Decidir: `skipWeight` no build 1 de QA (recomendado, esperando a medição) ou build 2.
 - [ ] Dar o OK para os PRs de flag e para o PR `develop → qa`; fazer o merge da promoção.
@@ -325,3 +329,4 @@ Data: ____ · Participantes: ____ · Fatia: 3 (3a, 3b, 3c)
 ## Registro
 
 - 2026-12-14 — Pilar 5, plano de entrega da fatia 3 e plano único de promoção (1a + 2 + 3). Branch `docs/so-foto-sem-peso-entrega` · [PR #58](https://github.com/crlsribeiro/prato-ios/pull/58) (squash em `develop` com CI verde). PR de promoção `develop → qa`: **não aberto** (aguarda o gate 1–4 e 6). Medição dos 50 pratos: **não feita**.
+- 2026-12-28 — O login entra neste plano com a flag desligada em QA e Prod: linha na tabela de flags, item 3-R3, dois apps no App Store Connect e as duas capabilities na mesma visita ao portal. Nenhuma promoção aberta.

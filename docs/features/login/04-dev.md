@@ -330,7 +330,7 @@ O CI não assina o app e o simulador não prova o login real. Nenhum item foi va
 
 ### Textos para a App Store
 
-Só valem quando `FF_LOGIN` for `YES` em Prod. Até lá, os textos atuais continuam corretos.
+**Versão final em [05-entrega.md](05-entrega.md#revisão-da-app-store)**; abaixo fica o rascunho do 1m. Só valem quando `FF_LOGIN` for `YES` em Prod. Até lá, os textos atuais continuam corretos.
 
 - **Política de privacidade, item 1:** "A conta é opcional. O nome e o identificador que a Apple entrega ficam só no iPhone. O Prato não tem servidor nem SDK de terceiros. Para apagar: Ajustes > Conta > Apagar conta."
 - **Privacy policy, item 1:** "The account is optional. The name and the identifier that Apple provides stay only on the iPhone. Prato has no server and no third-party SDK. To delete it: Settings > Account > Delete Account."
