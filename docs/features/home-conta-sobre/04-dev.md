@@ -282,3 +282,28 @@ Uma entrada por PR da quebra técnica da arquitetura. Cada PR = uma branch = um 
 - **Desvios do plano:** três textos de VoiceOver a mais, para dia anterior e para estimativa sem meta: o design só previa "Hoje, …".
 - **Débitos criados:** nenhum.
 - **Pendências:** a câmera de verdade, entrando e saindo rápido, só em aparelho. Próximo: PR 10b.
+
+## 2026-12-29 — Fatia 3 / PR 10b (a home)
+
+- **Branch / PR:** `feat/home` · [PR #97](https://github.com/crlsribeiro/prato-ios/pull/97) · mergeado em `develop` (squash), só com o CI verde
+- **O que foi feito:** com `home` ligada, o app abre no dia da pessoa. **Fatia 3 completa em Dev.**
+  - Dia vazio, com meta: "Para hoje, você precisa de", as calorias no anel e a água em litros e copos. Durante o dia: quanto falta, o anel por refeição, a lista e os nutrientes.
+  - Câmera a um toque, de qualquer estado. Abrir a home não liga a câmera nem pede permissão.
+  - Dia anterior e próximo, Ajustes pelo avatar, erro ao ler refeições, erro ao ler a meta e armazenamento temporário.
+  - Refeição salva: a tela aparece como estava e depois o trecho cresce. Desfazer volta os números.
+  - Virada do dia: na meia-noite, na volta ao app e com outro fuso ou relógio. Câmera e prato em andamento não são interrompidos.
+  - O anel do resultado esvazia até virar o anel do dia (0,6 s); o da entrada também vai para a home.
+  - Avisos do Apple Saúde e de sessão encerrada ficam abaixo do topo, sem cobrir o avatar.
+  - Diagnóstico: home aberta e câmera aberta pela home.
+  - Com `home` desligada, abertura e `TodayScreen` ficam como antes. QA e loja continuam com as flags desligadas.
+- **Arquivos:** `App/Sources/Features/Home/{HomeScreen, HomeHeader, HomeRing, HomeParts, HomeCounters, HomePreviews, TodayViewModel+Home}.swift` (novos), `AppRouter`, `RootView`, `AppComposition`, `RingHandoff`, `SettingsSheet`, `DiagnosticsSection`, os dois avisos, testes e roteiros.
+- **Testes (critério coberto):**
+  - `HomeRouteTests`: as 8 combinações de `home`, `dailyGoal` e `login`; já decidido e arquivo ilegível; "Fotografar em um toque"; home sem tocar na câmera; "Salvar e desfazer"; "O dia virou" na home, na câmera e no prato; "Meta mudou"; "Falha ao ler"; contadores.
+  - `GoalEntryTests` (o app montado, por flag), `RingHandoffTests`, `NoticePlacementTests`, `SettingsDiagnosticsTests`.
+  - `HomeScreenshots` (local, iOS 26.5): da instalação limpa até salvar, desfazer e trocar de dia, no iPhone 17 e no SE. No AX5 do SE, até a câmera: dali o roteiro toca na galeria do sistema por posição, e ela muda com o texto grande.
+- **Resultado:** 696 testes do app: 691 passaram e 5 foram pulados, os mesmos de antes. Core com 188 e DesignSystem com 94, todos passando. `swiftlint lint --strict` sem violações.
+- **Desvios do plano:**
+  - VoiceOver: o botão da câmera não fica logo depois do anel, porque a lista é um bloco só. No lugar, o anel tem a ação "Fotografar prato" e o toque duplo com dois dedos abre a câmera de qualquer ponto.
+  - A linha dos nutrientes some atrás da barra com um degradê curto, para nenhum texto passar atrás do botão.
+- **Débitos criados:** nenhum.
+- **Pendências:** em aparelho: câmera de verdade, VoiceOver, haptics, meia-noite real, nome vindo da Apple e iOS 18. Fotos no anel, grupos e o voo da foto: PR 11.
