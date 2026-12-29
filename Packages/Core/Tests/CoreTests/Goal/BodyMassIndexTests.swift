@@ -51,6 +51,20 @@ struct BodyMassIndexTests {
         #expect(index.scale == .sixtyPlus)
     }
 
+    @Test("The limits of the scale are where the classification changes", arguments: [30, 65])
+    func scaleLimits(age: Int) {
+        // With 200 cm, each tenth of the index is 0.4 kg.
+        func index(_ tenths: Int, more extra: Int = 0) -> BodyMassIndex {
+            BodyMassIndex(body: BodyMeasures(age: age, heightCm: 200, weightTenths: tenths * 4 + extra, sex: .male))
+        }
+        let limits = index(200).scale.limits
+
+        #expect(limits == (age == 30 ? [185, 250, 300] : [220, 270]))
+        for limit in limits {
+            #expect(index(limit, more: -1).category != index(limit, more: 1).category)
+        }
+    }
+
     @Test("The same body changes scale at 60")
     func scaleChangesAtSixty() {
         let at59 = BodyMassIndex(body: BodyMeasures(age: 59, heightCm: 160, weightTenths: 560, sex: .female))
