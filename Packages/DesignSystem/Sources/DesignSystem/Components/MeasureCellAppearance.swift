@@ -2,6 +2,8 @@
 struct MeasureCellAppearance: Equatable {
     static let borderWidth = 2.0
     static let minimumHeight = 97.0
+    /// Seconds.
+    static let replacementDuration = 0.25
 
     let borderHex: UInt32?
 

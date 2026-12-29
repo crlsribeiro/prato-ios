@@ -120,7 +120,7 @@ Uma entrada por PR da quebra técnica da arquitetura. Cada PR = uma branch = um 
 
 ## 2026-12-29 — Fatia 1 / Ajuste de textos (exclusão interrompida e "Como calculamos")
 
-- **Branch / PR:** `fix/unfinished-deletion-texts` · mergeado (squash) quando os checks ficaram verdes
+- **Branch / PR:** `fix/unfinished-deletion-texts` · [PR #89](https://github.com/crlsribeiro/prato-ios/pull/89) · CI verde · mergeado em `develop` (squash)
 - **O que foi feito:** só textos. A lógica de exclusão não mudou.
   - A pergunta "A exclusão não terminou." agora diz o que "Terminar de apagar" tira, conforme o que foi pedido, e não afirma mais que o app fechou. Em conta e refeições, avisa que saem também as refeições salvas depois da primeira tentativa.
   - As respostas só são citadas quando há respostas guardadas. Com `dailyGoal` desligada e sem arquivo antigo, elas não aparecem.
@@ -132,3 +132,27 @@ Uma entrada por PR da quebra técnica da arquitetura. Cada PR = uma branch = um 
 - **Desvios do plano:** `account.unfinished.body` virou cinco chaves.
 - **Débitos criados:** nenhum.
 - **Pendências:** nenhuma.
+
+## 2026-12-29 — Fatia 1 / PR 6 (modelo e telas do questionário)
+
+- **Branch / PR:** `feat/questionnaire` · [PR #90](https://github.com/crlsribeiro/prato-ios/pull/90)
+- **O que foi feito:** objetivo, consentimento, medidas, rotina e saúde. **Ainda sem entrada no app:** nada muda para quem usa, nem em Dev.
+  - `QuestionnaireModel`: as respostas ficam só na memória. `start()` ("Começar") é o único ponto que grava respostas, todas de uma vez. "Pular" e "Agora não" gravam só que a pessoa pulou; "Acompanhar" grava só essa escolha e termina ali.
+  - `MeasuresForm`: digitação, erros e a regra de menor de 18. Ao sair da idade com menos de 18, os outros campos somem e são limpos.
+  - Marcar uma situação de saúde apaga as medidas da memória no mesmo toque.
+  - Refazer abre preenchido, com a saúde em branco. "Cancelar" e "Agora não" mantêm o que estava guardado.
+  - Pendências do #86: teclado numérico em Idade e decimal em Altura e Peso; grade alinhada pelo topo, com uma coluna no texto de acessibilidade; "1,65" vira "165" com cruzamento de opacidade. Com Reduzir Movimento o cruzamento continua, e a rolagem até o campo e o recolhimento dos campos ficam sem animação.
+  - `MeasureCell`: um caractere recusado continuava desenhado no campo ("1234" na idade, com 123 guardado). Corrigido.
+- **Arquivos:** `App/Sources/Features/Goal/{QuestionnaireModel, MeasuresForm, QuestionnaireScreen, QuestionnairePage, QuestionnaireChoices, ConsentStep, MeasuresStep, QuestionnairePreviews}.swift` (novos), `MeasureCell.swift`, `MeasureCellAppearance.swift`, `GoalCalculator.swift` (só a idade mínima, agora pública) e testes.
+- **Testes (critério coberto):**
+  - `MeasuresFormTests`: "Medida inválida", "Menor de 18", metros, separador solto, colar texto, ordem dos campos, preenchido.
+  - `QuestionnaireModelTests`: caminho inteiro sem gravar antes de "Começar"; "Acompanhar"; "Pular ou recusar o consentimento"; "Fechar no meio"; "Falha ao guardar"; "Sem meta por saúde"; voltar mantém.
+  - `QuestionnaireRedoTests`: preenchido, cancelar, sem consentimento, falha ao gravar.
+- **Conferência visual:** roteiro automático em um app temporário, fora do repositório, com teclado aberto, em iPhone 17 e iPhone SE (iOS 26.5, pt-BR), no texto normal e no AX5.
+- **Resultado:** 602 testes do app: 597 passaram e 5 foram pulados, os mesmos de antes. Core com 180 e DesignSystem com 79, todos passando; `swiftlint lint --strict` sem violações.
+- **Desvios do plano:**
+  - O PR passou do limite de cerca de 450 linhas (são cerca de 900, com 5 telas e o modelo) e não foi dividido.
+  - Quem marca uma situação de saúde por engano e troca para "Nenhuma delas" volta para Medidas, vazia: as medidas já foram descartadas.
+  - `QuestionnaireScreen` recebe a tela de resultado de fora. O PR 7 entrega essa tela.
+- **Débitos criados:** no iPhone SE com AX5 e teclado aberto, "Próximo" fica no fim da rolagem, pela regra dos 40% do design; a pessoa toca direto no próximo campo, ou rola a tela, o que fecha o teclado.
+- **Pendências:** VoiceOver em aparelho e iOS 18, que não tem simulador neste Mac. Os contadores (visto, concluído, pulado) ainda não são registrados: entram com a rota, no PR 8. Próximo: PR 7.

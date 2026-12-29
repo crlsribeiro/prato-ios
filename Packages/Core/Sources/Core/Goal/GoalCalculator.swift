@@ -50,6 +50,9 @@ enum GoalRules {
 
 /// Daily estimate: Mifflin-St Jeor with the real weight, the routine and the objective (RN10 to RN13).
 public enum GoalCalculator {
+    /// Younger than this, the questionnaire ends at the age (RN9).
+    public static let minimumAge = GoalRules.adultAge
+
     /// Under 18 there are no numbers at all (RN9).
     public static let minor = GoalResult(calories: nil, water: nil, bmi: nil, note: .minor)
     /// Any health answer other than "none of them" (RN8, RN16).

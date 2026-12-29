@@ -13,6 +13,11 @@ public struct MeasureCell<Field: Hashable>: View {
     private let focus: FocusState<Field?>.Binding
 
     @ScaledMetric(relativeTo: .title) private var numberSize = 32.0
+    /// What the field shows. When the screen refuses a character, the system field would keep it on screen.
+    @State private var draft: String
+    /// What was typed, fading out while the converted value fades in.
+    @State private var replaced = ""
+    @State private var replacedOpacity = 0.0
 
     private static var cursorRoom: Double { 16 }
 
@@ -31,6 +36,7 @@ public struct MeasureCell<Field: Hashable>: View {
         self.title = title
         self.unit = unit
         _text = text
+        _draft = State(initialValue: text.wrappedValue)
         self.spokenValue = spokenValue
         self.isInvalid = isInvalid
         self.field = field
@@ -54,21 +60,53 @@ public struct MeasureCell<Field: Hashable>: View {
             }
         }
         .onTapGesture { focus.wrappedValue = field }
+        // A refused character leaves the field too.
+        .onChange(of: draft) { if draft != text { draft = text } }
+        .onChange(of: text) { old, new in
+            guard !isFocused else { return }
+            draft = new
+            fadeReplacedValue(from: old, to: new)
+        }
+        .onChange(of: isFocused) { if !isFocused { draft = text } }
+    }
+
+    /// The screen changed the value after the person left the field ("1,65" to "165"). Only opacity, nothing
+    /// moves, so it is the same with Reduce Motion.
+    private func fadeReplacedValue(from old: String, to new: String) {
+        guard !old.isEmpty, !new.isEmpty else { return }
+        replaced = old
+        replacedOpacity = 1
+        withAnimation(.easeInOut(duration: MeasureCellAppearance.replacementDuration)) { replacedOpacity = 0 }
     }
 
     /// The hidden text gives the field the width of the number, so the unit stays next to it.
     private var number: some View {
-        Text(verbatim: text.isEmpty ? "0" : text)
+        Text(verbatim: draft.isEmpty ? "0" : draft)
             .hidden()
             // The field needs room for the cursor: without it, the system shrinks the number.
-            .overlay(alignment: .leading) { input.padding(.trailing, -Self.cursorRoom) }
+            .overlay(alignment: .leading) { input.padding(.trailing, -Self.cursorRoom).opacity(1 - replacedOpacity) }
+            .overlay(alignment: .leading) {
+                Text(verbatim: replaced)
+                    .foregroundStyle(PratoColor.textPrimary)
+                    .fixedSize()
+                    .opacity(replacedOpacity)
+                    .accessibilityHidden(true)
+            }
             .font(.system(size: numberSize, weight: .bold, design: .rounded))
             .lineLimit(1)
             .minimumScaleFactor(0.5)
     }
 
+    /// Each key goes to the screen right away, so fast typing is never checked in bulk.
+    private var typing: Binding<String> {
+        Binding { draft } set: {
+            draft = $0
+            text = $0
+        }
+    }
+
     private var input: some View {
-        TextField(text: $text, prompt: Text(verbatim: "0").foregroundStyle(PratoColor.textSecondary.opacity(0.6))) {
+        TextField(text: typing, prompt: Text(verbatim: "0").foregroundStyle(PratoColor.textSecondary.opacity(0.6))) {
             title
         }
         .textFieldStyle(.plain)
