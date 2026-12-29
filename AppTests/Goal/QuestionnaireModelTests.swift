@@ -247,4 +247,67 @@ struct QuestionnaireModelTests {
         #expect(model.outcome == .answered(.ana))
         #expect(model.path.last == .result)
     }
+
+    // MARK: Measures cleared
+
+    @Test("Voltar para Nenhuma delas: diz que as medidas foram apagadas até a pessoa preencher", arguments: [
+        HealthAnswer.pregnancy, .condition, .undisclosed
+    ])
+    func clearedMeasures(answer: HealthAnswer) {
+        let model = rig.makeModel(rig.goal.makeBook())
+        rig.goToHealth(model)
+        #expect(!model.measuresWereCleared)
+        model.choose(answer)
+        model.choose(HealthAnswer.noneOfThem)
+        model.continueFromHealth()
+
+        #expect(model.path == [.measures])
+        #expect(model.measuresWereCleared)
+        // "Continuar" with nothing filled does not count as filling.
+        #expect(model.continueFromMeasures() == .age)
+        #expect(model.measuresWereCleared)
+
+        model.form.type("3", in: .age)
+        #expect(!model.measuresWereCleared)
+        model.form.type("", in: .age)
+        #expect(!model.measuresWereCleared, "It does not come back for who already saw it")
+    }
+
+    @Test("Choosing the sex first also counts as filling")
+    func clearedMeasuresStartingWithSex() {
+        let model = rig.makeModel(rig.goal.makeBook())
+        rig.goToHealth(model)
+        model.choose(HealthAnswer.condition)
+        #expect(model.measuresWereCleared)
+
+        model.form.choose(.female)
+
+        #expect(!model.measuresWereCleared)
+    }
+
+    @Test("Without measures cleared by an answer, nothing is said")
+    func nothingCleared() {
+        let model = rig.makeModel(rig.goal.makeBook())
+        #expect(!model.measuresWereCleared)
+        rig.goToHealth(model)
+        model.choose(HealthAnswer.noneOfThem)
+        model.continueFromHealth()
+
+        #expect(!model.measuresWereCleared)
+    }
+
+    @Test("O aviso é só da tela: nada sobre ele vai para o arquivo")
+    func clearedMeasuresAreNotSaved() throws {
+        let model = rig.makeModel(rig.goal.makeBook())
+        rig.goToHealth(model)
+        model.choose(HealthAnswer.condition)
+        model.choose(HealthAnswer.noneOfThem)
+        #expect(!rig.goal.fileExists)
+        rig.fillMeasures(model)
+        model.start()
+
+        let direct = try QuestionnaireTestRig()
+        try direct.goal.makeBook().save(.answered(.ana))
+        #expect(try rig.goal.makeStore().load() == direct.goal.makeStore().load())
+    }
 }

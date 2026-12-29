@@ -12,7 +12,7 @@ struct GoalStringsTests {
         "goal.objective.track", "goal.objective.track.body", "goal.objective.keep", "goal.objective.keep.body",
         "goal.consent.title", "goal.consent.body", "goal.consent.local", "goal.consent.optional",
         "goal.consent.accept", "goal.consent.decline", "goal.measures.title", "goal.measures.body",
-        "goal.measures.privacy", "goal.measures.minor", "goal.age", "goal.age.unit", "goal.height",
+        "goal.measures.privacy", "goal.measures.minor", "goal.measures.cleared", "goal.age", "goal.age.unit", "goal.height",
         "goal.height.unit", "goal.weight", "goal.weight.unit", "goal.sex", "goal.sex.choose", "goal.sex.female",
         "goal.sex.male", "goal.sex.undisclosed", "goal.sex.help", "goal.error.age", "goal.error.height",
         "goal.error.weight", "goal.error.sex", "goal.routine.title", "goal.routine.body", "goal.routine.help",
@@ -47,7 +47,7 @@ struct GoalStringsTests {
 
     @Test("Every key of the two slices exists in both languages", arguments: ["pt-BR", "en"])
     func everyKeyExists(language: String) throws {
-        #expect(Set(Self.keys).count == 150)
+        #expect(Set(Self.keys).count == 151)
         for key in Self.keys {
             #expect(try CatalogText.value(key, language: language) != key, "\(key) is missing in \(language)")
         }
@@ -59,6 +59,11 @@ struct GoalStringsTests {
             "goal.consent.optional",
             "Se preferir não, você registra suas refeições do mesmo jeito, sem estimativa.",
             "If you'd rather not, you can still log your meals, without an estimate."
+        ),
+        (
+            "goal.measures.cleared",
+            "As medidas desta tela foram apagadas. Para eu calcular, preencha de novo.",
+            "The measurements on this screen were cleared. For me to calculate, fill them in again."
         ),
         (
             "goal.result.estimate",
