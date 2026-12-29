@@ -230,10 +230,16 @@ struct RootView: View {
                     onCancel: router.plateCancelled,
                     onSaved: mealSaved
                 )
+                // Fades out over the home, that is already there while the photo flies.
+                .transition(.opacity)
+                .zIndex(router.showsHome ? 1 : 0)
             }
         case .today:
             if router.showsHome {
                 home
+                    // Under the plate, and above the camera, over which it fades out.
+                    .transition(.opacity)
+                    .zIndex(0.5)
             } else {
                 TodayScreen(viewModel: router.today, settings: settings, onOpenCamera: router.openCamera)
             }
