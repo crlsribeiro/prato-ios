@@ -295,9 +295,13 @@ As respostas só são apagadas depois das refeições para que "Nada foi apagado
 | Chave | pt-BR | en |
 |---|---|---|
 | `account.unfinished.title` | A exclusão não terminou. | The deletion didn't finish. |
-| `account.unfinished.body` | O Prato fechou antes de apagar tudo. Quer terminar agora? | Prato closed before everything was deleted. Do you want to finish now? |
+| `account.unfinished.account.goal` | “Terminar de apagar” tira deste iPhone sua conta e suas respostas. Suas refeições ficam. | “Finish Deleting” removes your account and answers from this iPhone. Your meals stay. |
+| `account.unfinished.accountAndMeals.goal` | “Terminar de apagar” tira deste iPhone sua conta, suas respostas e todas as suas refeições, inclusive as salvas depois da primeira tentativa. Não dá para desfazer. | “Finish Deleting” removes your account, your answers and all your meals from this iPhone, including any saved after the first try. This can't be undone. |
+| `account.unfinished.health`, somada à de cima se houver refeição do Prato no Apple Saúde | O Prato também apaga o que gravou no Apple Saúde, se tiver permissão. | Prato also deletes what it saved to Apple Health, if it has permission. |
 | `account.unfinished.finish` | Terminar de apagar | Finish Deleting |
 | `account.unfinished.keep` | Manter o que ficou | Keep What's Left |
+
+A mensagem segue o escopo da marca e não diz por que a exclusão parou: o app pode ter fechado ou as refeições podem não ter saído. Sem respostas guardadas, valem as chaves sem `.goal`, que não citam as respostas.
 
 "Terminar" roda a mesma ação, que já funciona sem sessão. Isso também paga o débito registrado no login, enquanto `dailyGoal` estiver ligada.
 

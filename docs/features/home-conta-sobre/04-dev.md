@@ -65,7 +65,7 @@ Uma entrada por PR da quebra técnica da arquitetura. Cada PR = uma branch = um 
 
 ## 2026-12-29 — Fatias 1 e 2 / PR 4 (arquivo, flags e textos)
 
-- **Branch / PR:** `feat/goal-file` · PR #87 · CI verde · mergeado (squash)
+- **Branch / PR:** `feat/goal-file` · [PR #87](https://github.com/crlsribeiro/prato-ios/pull/87) · CI verde · mergeado em `develop` (squash)
 - **O que foi feito:** tudo o que as próximas telas precisam para guardar e ler. **Nada muda na tela, nem em Dev.**
   - `GoalFileStore`: `Application Support/Goal/goal.json`. A pasta sai do backup antes da primeira gravação; se a marca falhar, nada é gravado. Gravação atômica, com proteção completa. Só "o arquivo não existe" conta como nada decidido; qualquer outra falha é `unreadable`. Os erros não levam conteúdo.
   - `GoalBook`: os três estados (`undecided`, `unreadable`, `decided`), salvar, apagar, meta de um dia e `refresh()`. Ilegível nunca abre o questionário nem é regravado sozinho.
@@ -87,14 +87,14 @@ Uma entrada por PR da quebra técnica da arquitetura. Cada PR = uma branch = um 
   - `home.counters.*` fica para o PR 10, com a home.
 - **Textos que faltavam ou divergiam** (a confirmar):
   - Sem chave ou sem inglês nos documentos, criados aqui: `goal.result.a11y.perDay`, os seis `how.source.*` e as chaves `settings.diagnostics.goal.*`.
-  - "Como calculamos" não cita a regra de 800 kcal, que entrou depois, na arquitetura. O texto foi mantido como está no design.
+  - "Como calculamos" não cita a regra de 800 kcal, que entrou depois, na arquitetura. O texto foi mantido como estava no design. (Corrigido depois, no ajuste de textos.)
   - Os textos de sair e apagar usam as chaves `.goal` da arquitetura, no lugar de trocar as atuais como dizia o design.
 - **Débitos criados:** nenhum.
 - **Pendências:** conferir em aparelho a proteção com a tela bloqueada e o backup. `refresh()` na volta ao app entra com a virada do dia (PR 10). Próximos: PR 5 e PR 6.
 
 ## 2026-12-29 — Fatia 1 / PR 5 (apagar conta apaga as respostas)
 
-- **Branch / PR:** `feat/delete-answers` · PR #88
+- **Branch / PR:** `feat/delete-answers` · [PR #88](https://github.com/crlsribeiro/prato-ios/pull/88) · CI verde · mergeado em `develop` (squash)
 - **O que foi feito:**
   - Ordem: Keychain, refeições (se pedidas), respostas, Apple Saúde. As respostas só são tocadas depois das refeições. `AccountSession` não mudou.
   - Se as respostas não saírem, a folha final diz que elas continuam, com **Tentar de novo**, que repete só essa parte.
@@ -115,5 +115,20 @@ Uma entrada por PR da quebra técnica da arquitetura. Cada PR = uma branch = um 
   - Se terminar falhar com "Nada foi apagado", a marca continua e a pergunta volta na próxima abertura.
   - Depois de "Terminar de apagar", a folha só aparece se algo ficou para trás. Se tudo saiu, nada é mostrado.
 - **Débitos criados:** nenhum.
-- **Riscos conhecidos:** se as refeições e a volta da conta falharem juntas, a marca segue `accountAndMeals`. Refeições salvas ou uma conta criada antes da próxima abertura também saem se a pessoa tocar em "Terminar de apagar", e a pergunta não diz isso.
+- **Riscos conhecidos:** se as refeições e a volta da conta falharem juntas, a marca segue `accountAndMeals`. Refeições salvas ou uma conta criada antes da próxima abertura também saem se a pessoa tocar em "Terminar de apagar", e a pergunta não dizia isso. (Corrigido depois, no ajuste de textos.)
 - **Pendências:** conferir a confirmação e a folha em aparelho, com uma conta Apple de verdade e VoiceOver. Próximo: PR 6.
+
+## 2026-12-29 — Fatia 1 / Ajuste de textos (exclusão interrompida e "Como calculamos")
+
+- **Branch / PR:** `fix/unfinished-deletion-texts` · mergeado (squash) quando os checks ficaram verdes
+- **O que foi feito:** só textos. A lógica de exclusão não mudou.
+  - A pergunta "A exclusão não terminou." agora diz o que "Terminar de apagar" tira, conforme o que foi pedido, e não afirma mais que o app fechou. Em conta e refeições, avisa que saem também as refeições salvas depois da primeira tentativa.
+  - As respostas só são citadas quando há respostas guardadas. Com `dailyGoal` desligada e sem arquivo antigo, elas não aparecem.
+  - Apple Saúde: terminar também apaga lá o que o Prato gravou, desde que haja permissão. A frase só entra em conta e refeições e quando alguma refeição pode estar lá.
+  - "Quando não damos meta" cita o gasto estimado menor que 800 kcal por dia, como o `GoalCalculator`.
+- **Arquivos:** `UnfinishedDeletion.swift`, `RootView.swift`, `Localizable.xcstrings`, testes, `02-design.md` e `03-arquitetura.md`.
+- **Testes:** `UnfinishedDeletionTextTests` (cada escopo, com e sem respostas, flag desligada, refeições salvas depois, com e sem Apple Saúde) e `GoalStringsTests`.
+- **Resultado:** 570 testes do app: 565 passaram e 5 foram pulados, os mesmos de antes; `swiftlint lint --strict` sem violações. A pergunta foi vista no simulador nos dois escopos, sem respostas guardadas; os textos com respostas e com Apple Saúde, só por teste.
+- **Desvios do plano:** `account.unfinished.body` virou cinco chaves.
+- **Débitos criados:** nenhum.
+- **Pendências:** nenhuma.

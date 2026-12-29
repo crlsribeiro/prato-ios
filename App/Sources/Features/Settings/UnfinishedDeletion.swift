@@ -1,12 +1,15 @@
 import Core
 import SwiftUI
 
-/// The app closed in the middle of a deletion. It asks before going on, never by itself: an old mark, or one
+/// A deletion that did not finish: the app closed, or the meals could not leave. It asks before going on, never by itself: an old mark, or one
 /// that came in a backup, must not delete meals that nobody asked to delete (G9).
 @MainActor
 @Observable
 final class UnfinishedDeletion {
     var isAsking = false
+    /// Sentences of the question: what "Terminar de apagar" deletes. Read when it asks, so the text does not
+    /// change under the finger.
+    private(set) var messageKeys: [String] = []
     let deletion = AccountDeletion(isResuming: true)
 
     /// Read only at launch: a deletion that is running now is not unfinished.
@@ -19,11 +22,24 @@ final class UnfinishedDeletion {
     }
 
     /// Waits for the Keychain, to finish with the account that is there. Settings would cover the question.
-    func askIfNeeded(_ session: AccountSession?) {
-        guard scope != nil, let session, !session.isSettingsOpen else { return }
+    func askIfNeeded(_ session: AccountSession?, actions: AccountDeletionActions?) {
+        guard let scope, let session, let actions, !session.isSettingsOpen else { return }
         switch session.state {
         case .loading, .signingIn: return
-        case .signedOut, .signedIn, .failed: isAsking = true
+        case .signedOut, .signedIn, .failed:
+            messageKeys = Self.messageKeys(for: scope, actions: actions)
+            isAsking = true
+        }
+    }
+
+    /// The person may have signed in and saved meals since the first try: they leave too, so the text says it.
+    private static func messageKeys(for scope: DeletionScope, actions: AccountDeletionActions) -> [String] {
+        let key = "account.unfinished.\(scope.rawValue)"
+        let main = actions.answersAreThere ? "\(key).goal" : key
+        guard scope == .accountAndMeals else { return [main] }
+        switch actions.offer() {
+        case .none, .onlyPrato: return [main]
+        case .pratoAndHealth, .healthMayStay: return [main, "account.unfinished.health"]
         }
     }
 
@@ -48,6 +64,10 @@ private struct UnfinishedDeletionQuestion: ViewModifier {
     @Bindable var unfinished: UnfinishedDeletion
     let actions: AccountDeletionActions
 
+    private var message: String {
+        unfinished.messageKeys.map { String(localized: String.LocalizationValue($0)) }.joined(separator: " ")
+    }
+
     func body(content: Content) -> some View {
         @Bindable var deletion = unfinished.deletion
         content
@@ -57,7 +77,7 @@ private struct UnfinishedDeletionQuestion: ViewModifier {
                 }
                 Button("account.unfinished.keep", role: .cancel, action: unfinished.keep)
             } message: {
-                Text("account.unfinished.body")
+                Text(verbatim: message)
             }
             .accountDeletionFailedAlert(deletion, actions: actions)
             // Only when something is still left.
