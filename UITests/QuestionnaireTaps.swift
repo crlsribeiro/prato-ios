@@ -33,11 +33,23 @@ final class QuestionnaireTaps: XCTestCase {
         XCTAssertEqual(taps.values.map(\.ignored).reduce(0, +), 0)
     }
 
-    /// Settings → questions → result → Settings → delete, always through what a person sees.
+    /// Questions → result → Settings → delete. Even rounds start in the questionnaire that opens by itself, and
+    /// odd ones in Settings.
     private func walk(_ round: Int) throws {
-        estimate.openSettings()
-        estimate.deleteIfThereIsAnything()
-        estimate.tap("Calcular minha estimativa")
+        if round.isMultiple(of: 2) {
+            app.terminate()
+            forgetTheAnswers()
+            app.launchArguments = [
+                "-AppleLanguages", "(pt-BR)", "-AppleLocale", "pt_BR", "-account.entryDecided", "YES"
+            ]
+            app.launch()
+            estimate.check("O que você busca?")
+        } else {
+            estimate.openSettings()
+            // Each round deletes what it saved.
+            if round == 1 { estimate.deleteIfThereIsAnything() }
+            estimate.tap("Calcular minha estimativa")
+        }
         try answerEverything(round)
 
         // Relaunching also proves that "Começar" saved.
@@ -63,9 +75,20 @@ final class QuestionnaireTaps: XCTestCase {
         }
         estimate.tap("Nenhuma delas")
         try tap("Ver meu resultado", round) { app.staticTexts["Seu ponto de partida"].exists }
-        // Odd rounds tap as soon as the button is there, with the ring still closing.
-        if round.isMultiple(of: 2) { sleep(2) }
+        // Half of the rounds tap as soon as the button is there, with the ring still closing.
+        if round % 4 < 2 { sleep(2) }
         try tap("Começar", round) { !app.staticTexts["Seu ponto de partida"].exists }
+    }
+
+    /// As in an iPhone where nobody answered yet. The simulator lets the test reach the files of the app.
+    private func forgetTheAnswers() {
+        guard let device = ProcessInfo.processInfo.environment["SIMULATOR_SHARED_RESOURCES_DIRECTORY"] else { return }
+        let apps = URL(fileURLWithPath: device).appendingPathComponent("Containers/Data/Application")
+        let folders = try? FileManager.default.contentsOfDirectory(at: apps, includingPropertiesForKeys: nil)
+        for folder in folders ?? [] {
+            let file = folder.appendingPathComponent("Library/Application Support/Goal/goal.json")
+            try? FileManager.default.removeItem(at: file)
+        }
     }
 
     private func fillMeasures() {
