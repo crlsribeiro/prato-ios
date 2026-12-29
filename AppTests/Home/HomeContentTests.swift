@@ -8,8 +8,8 @@ import Testing
 @Suite("Home · Content")
 struct HomeContentTests {
     private let rig = TodayTestRig()
-    private static let goal = GoalPeriod(from: day, kcal: 1650, waterMl: 1600)
-    private static let day = LocalDay(Date(timeIntervalSince1970: 0), in: .gmt)
+    nonisolated private static let goal = GoalPeriod(from: day, kcal: 1650, waterMl: 1600)
+    nonisolated private static let day = LocalDay(Date(timeIntervalSince1970: 0), in: .gmt)
 
     private func content(
         _ meals: [MealRecord]?,

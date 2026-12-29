@@ -17,6 +17,8 @@ final class CameraViewModel {
     /// Set when a photo is ready for the plate screen. Cleared by `photoWasShown()`.
     private(set) var photo: PlatePhoto?
 
+    /// The last time the camera screen opened. What an older one asks for no longer counts.
+    private var currentVisit = 0
     private let camera: any CameraControlling
     private let now: @Sendable () -> Date
     private let timeZone: TimeZone
@@ -33,25 +35,43 @@ final class CameraViewModel {
 
     /// Checks the camera and the permission, then starts the preview.
     /// No camera on the device (simulator) means "unavailable" without asking for permission.
-    func start() async {
+    /// Stops halfway, in silence, when the screen is gone or another one opened.
+    func start(visit: Int? = nil) async {
+        let visit = visit ?? newVisit()
+        guard visit == currentVisit else { return }
         state = .loading
-        guard await camera.isAvailable() else {
+        let isAvailable = await camera.isAvailable()
+        guard visit == currentVisit else { return }
+        guard isAvailable else {
             state = .failed(.cameraUnavailable)
             return
         }
-        guard await hasPermission() else {
+        let isAllowed = await hasPermission()
+        guard visit == currentVisit else { return }
+        guard isAllowed else {
             state = .failed(.cameraDenied)
             return
         }
+        let result: ViewState<Content>
         do throws(AppError) {
             try await camera.start()
-            state = .loaded(.ready)
+            result = .loaded(.ready)
         } catch {
-            state = .failed(error)
+            result = .failed(error)
         }
+        if visit == currentVisit { state = result }
     }
 
-    func stop() async {
+    /// Each time the camera screen opens gets a number: the old screen only leaves at the end of the
+    /// transition, and its `stop` would freeze the image of the new one.
+    func newVisit() -> Int {
+        currentVisit += 1
+        return currentVisit
+    }
+
+    func stop(visit: Int) async {
+        guard visit == currentVisit else { return }
+        currentVisit += 1
         await camera.stop()
     }
 

@@ -1957,12 +1957,332 @@
         }
       }
     },
+    "home.a11y.left %lld" : {
+      "comment" : "VoiceOver: calories still missing",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "For today, you still have %lld calories." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Para hoje, ainda faltam %lld calorias." } }
+      }
+    },
+    "home.a11y.left.approx %lld" : {
+      "comment" : "VoiceOver: calories still missing, with a photo estimate",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "For today, you still have about %lld calories." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Para hoje, ainda faltam cerca de %lld calorias." } }
+      }
+    },
+    "home.a11y.meal %@ %@ %lld" : {
+      "comment" : "VoiceOver: foods, time and calories",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "%1$@, %2$@, %3$lld calories." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "%1$@, %2$@, %3$lld calorias." } }
+      }
+    },
+    "home.a11y.meal.photo %@ %@ %lld %lld" : {
+      "comment" : "VoiceOver: foods, time and range of a photo estimate",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "%1$@, %2$@, between %3$lld and %4$lld calories, photo estimate." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "%1$@, %2$@, entre %3$lld e %4$lld calorias, estimativa pela foto." } }
+      }
+    },
+    "home.a11y.ring.goal %lld %lld %lld" : {
+      "comment" : "VoiceOver: total, goal and meals",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "%1$lld of about %2$lld calories. Meals: %3$lld." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "%1$lld de cerca de %2$lld calorias. Refeições: %3$lld." } }
+      }
+    },
+    "home.a11y.ring.goal.approx %lld %lld %lld" : {
+      "comment" : "VoiceOver: total with a photo estimate, goal and meals",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "About %1$lld of about %2$lld calories, includes photo estimates. Meals: %3$lld." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Cerca de %1$lld de cerca de %2$lld calorias, inclui estimativas pela foto. Refeições: %3$lld." } }
+      }
+    },
+    "home.a11y.ring.need %lld" : {
+      "comment" : "VoiceOver: ring of an empty day",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "You need about %lld calories today. Nothing logged yet." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Você precisa de cerca de %lld calorias hoje. Nada registrado ainda." } }
+      }
+    },
+    "home.a11y.ring.noGoal %lld %lld" : {
+      "comment" : "VoiceOver: total of today and meals",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Today, %1$lld calories. Meals: %2$lld." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Hoje, %1$lld calorias. Refeições: %2$lld." } }
+      }
+    },
+    "home.a11y.ring.noGoal.approx %lld %lld" : {
+      "comment" : "VoiceOver: total of today with a photo estimate and meals",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Today, about %1$lld calories, includes photo estimates. Meals: %2$lld." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Hoje, cerca de %1$lld calorias, inclui estimativas pela foto. Refeições: %2$lld." } }
+      }
+    },
+    "home.a11y.ring.past %lld %lld" : {
+      "comment" : "VoiceOver: total of a past day and meals",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Total, %1$lld calories. Meals: %2$lld." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Total, %1$lld calorias. Refeições: %2$lld." } }
+      }
+    },
+    "home.a11y.ring.past.approx %lld %lld" : {
+      "comment" : "VoiceOver: total of a past day with a photo estimate and meals",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Total, about %1$lld calories, includes photo estimates. Meals: %2$lld." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Total, cerca de %1$lld calorias, inclui estimativas pela foto. Refeições: %2$lld." } }
+      }
+    },
+    "home.above" : {
+      "comment" : "Home: more than 50 kcal over the goal. Never blames",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Today went over the estimate." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Hoje ficou acima da estimativa." } }
+      }
+    },
+    "home.above.body" : {
+      "comment" : "Home: below home.above",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "One day doesn't define anything." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Um dia não define nada." } }
+      }
+    },
+    "home.empty.noGoal" : {
+      "comment" : "Home, empty day without a goal",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Snap your first meal of the day." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Fotografe sua primeira refeição de hoje." } }
+      }
+    },
     "home.goalError" : {
       "comment" : "The answers file exists but does not open. Settings, and later the home.",
       "extractionState" : "manual",
       "localizations" : {
         "en" : { "stringUnit" : { "state" : "translated", "value" : "I couldn't open your goal." } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Não consegui abrir sua meta." } }
+      }
+    },
+    "home.greeting.afternoon" : {
+      "comment" : "Home: who has no name",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Good afternoon." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Boa tarde." } }
+      }
+    },
+    "home.greeting.afternoon.named %@" : {
+      "comment" : "Home: first name",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Good afternoon, %@." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Boa tarde, %@." } }
+      }
+    },
+    "home.greeting.evening" : {
+      "comment" : "Home: who has no name",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Good evening." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Boa noite." } }
+      }
+    },
+    "home.greeting.evening.named %@" : {
+      "comment" : "Home: first name",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Good evening, %@." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Boa noite, %@." } }
+      }
+    },
+    "home.greeting.morning" : {
+      "comment" : "Home: who has no name",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Good morning." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Bom dia." } }
+      }
+    },
+    "home.greeting.morning.named %@" : {
+      "comment" : "Home: first name",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Good morning, %@." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Bom dia, %@." } }
+      }
+    },
+    "home.invite.breakfast" : {
+      "comment" : "Home, empty day: from 5:00",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Snap your breakfast and I'll start counting." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Fotografe o café da manhã e eu começo a contar." } }
+      }
+    },
+    "home.invite.dinner" : {
+      "comment" : "Home, empty day: from 18:00",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Snap your dinner and I'll start counting." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Fotografe o jantar e eu começo a contar." } }
+      }
+    },
+    "home.invite.lunch" : {
+      "comment" : "Home, empty day: from 11:00",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Snap your lunch and I'll start counting." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Fotografe o almoço e eu começo a contar." } }
+      }
+    },
+    "home.invite.meal" : {
+      "comment" : "Home, empty day: from 0:00",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Snap your meal and I'll start counting." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Fotografe sua refeição e eu começo a contar." } }
+      }
+    },
+    "home.invite.snack" : {
+      "comment" : "Home, empty day: from 15:00",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Snap your snack and I'll start counting." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Fotografe o lanche e eu começo a contar." } }
+      }
+    },
+    "home.kcal %@" : {
+      "comment" : "Home: calories still missing",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "%@ kcal" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "%@ kcal" } }
+      }
+    },
+    "home.kcal.approx %@" : {
+      "comment" : "Home: calories still missing, with a photo estimate",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "~%@ kcal" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "~%@ kcal" } }
+      }
+    },
+    "home.left" : {
+      "comment" : "Home: small line above \"580 kcal\"",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "For today, you still have" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Para hoje, ainda faltam" } }
+      }
+    },
+    "home.macros %@ %@ %@" : {
+      "comment" : "Home: grams of the day",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Protein %1$@ · Carbs %2$@ · Fat %3$@" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Proteína %1$@ · Carboidrato %2$@ · Gordura %3$@" } }
+      }
+    },
+    "home.meal.more %@ %lld" : {
+      "comment" : "Home: meal with more than three foods",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "%1$@ and %2$lld more" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "%1$@ e mais %2$lld" } }
+      }
+    },
+    "home.meal.range %@ %@ %@" : {
+      "comment" : "Home: time and range of a photo estimate",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "%1$@ · between %2$@ and %3$@" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "%1$@ · entre %2$@ e %3$@" } }
+      }
+    },
+    "home.meal.unnamed" : {
+      "comment" : "Home: meal without any known food",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Meal" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Refeição" } }
+      }
+    },
+    "home.near" : {
+      "comment" : "Home: up to 50 kcal from the goal",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "You're close to your estimate for today." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Você está perto da sua estimativa de hoje." } }
+      }
+    },
+    "home.need" : {
+      "comment" : "Home, empty day with a goal: the ring below has the number",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "For today, you need" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Para hoje, você precisa de" } }
+      }
+    },
+    "home.next" : {
+      "comment" : "Home: next day",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Next" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Próximo" } }
+      }
+    },
+    "home.ofGoal %@" : {
+      "comment" : "Home: under the total, inside the ring",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "of about %@ kcal" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "de cerca de %@ kcal" } }
+      }
+    },
+    "home.previous" : {
+      "comment" : "Home: previous day",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Previous" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Anterior" } }
+      }
+    },
+    "home.total" : {
+      "comment" : "Home, past day: above the total, inside the ring",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Total" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Total" } }
+      }
+    },
+    "home.water.glasses %lld" : {
+      "comment" : "Home: the same water in glasses of 250 ml",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "about %lld glasses" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "cerca de %lld copos" } }
+      }
+    },
+    "home.water.need %@" : {
+      "comment" : "Home: liters of water for today",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "%@ L of water" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "%@ L de água" } }
       }
     },
     "how.bmi.body" : {
@@ -2683,6 +3003,22 @@
       "localizations" : {
         "en" : { "stringUnit" : { "state" : "translated", "value" : "Permission granted" } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Permissão concedida" } }
+      }
+    },
+    "settings.diagnostics.home.camera" : {
+      "comment" : "Diagnostics: times the camera was opened from the home",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Camera from home" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Câmera pela home" } }
+      }
+    },
+    "settings.diagnostics.home.opened" : {
+      "comment" : "Diagnostics: times the home was opened",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Home opened" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Home aberta" } }
       }
     },
     "settings.diagnostics.login.canceled" : {

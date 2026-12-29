@@ -12,7 +12,6 @@ struct TodayScreen: View {
     /// Height of the toast + camera button, so the last row is never under them.
     @State private var bottomAreaHeight: CGFloat = 140
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @Environment(\.scenePhase) private var scenePhase
     @Environment(\.openURL) private var openURL
 
     init(viewModel: TodayViewModel, settings: SettingsInfo, onOpenCamera: @escaping () -> Void) {
@@ -54,34 +53,7 @@ struct TodayScreen: View {
         .animation(reduceMotion ? .easeInOut(duration: 0.2) : .spring(duration: 0.4), value: viewModel.state)
         .animation(reduceMotion ? .easeInOut(duration: 0.2) : .spring(duration: 0.4), value: viewModel.toast)
         .sensoryFeedback(.success, trigger: viewModel.savedCount)
-        .sensoryFeedback(.impact(weight: .light), trigger: viewModel.healthSavedCount)
-        .onChange(of: scenePhase) { _, phase in
-            if phase == .background { viewModel.appMovedToBackground() }
-        }
-        .onChange(of: viewModel.toast?.phase) { _, phase in
-            SaveToastAnnouncer.announce(phase)
-        }
-        .onAppear {
-            if viewModel.state == .idle { viewModel.load() }
-        }
-        .sheet(isPresented: $showsSettings) {
-            SettingsSheet(info: settings, today: viewModel)
-        }
-        .confirmationDialog(
-            Text("today.delete.title"),
-            isPresented: deletionIsAsked,
-            titleVisibility: .visible
-        ) {
-            Button("today.delete", role: .destructive, action: viewModel.confirmDelete)
-            Button("action.cancel", role: .cancel) {}
-        } message: {
-            if viewModel.deletionMentionsHealth {
-                Text("today.delete.healthMessage")
-            }
-        }
-        .alert(Text(LocalizedStringKey(AppError.storageFailed.localizationKey)), isPresented: actionErrorIsShown) {
-            Button("action.ok", role: .cancel) {}
-        }
+        .dayActions(viewModel, settings: settings, showsSettings: $showsSettings)
         .preferredColorScheme(.dark)
     }
 
@@ -200,22 +172,6 @@ struct TodayScreen: View {
     private func openSettings() {
         guard let url = URL(string: UIApplication.openSettingsURLString) else { return }
         openURL(url)
-    }
-
-    // MARK: Bindings
-
-    private var deletionIsAsked: Binding<Bool> {
-        Binding(
-            get: { viewModel.mealPendingDeletion != nil },
-            set: { isShown in if !isShown { viewModel.mealPendingDeletion = nil } }
-        )
-    }
-
-    private var actionErrorIsShown: Binding<Bool> {
-        Binding(
-            get: { viewModel.actionError != nil },
-            set: { isShown in if !isShown { viewModel.actionError = nil } }
-        )
     }
 
     private static let placeholderMeal = MealRecord(

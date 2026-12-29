@@ -10,6 +10,7 @@ public struct DayRing<Photo: View, Center: View>: View {
     private let hasGoal: Bool
     private let size: DayRingSize
     private let layout: DayRingLayout
+    private var showsPhotos = true
     private let photo: (Int) -> Photo
     private let center: Center
 
@@ -35,7 +36,7 @@ public struct DayRing<Photo: View, Center: View>: View {
         ZStack {
             ZStack {
                 line
-                ForEach(layout.photos, id: \.newest) { place in
+                ForEach(photos, id: \.newest) { place in
                     Circle()
                         .frame(width: cutDiameter, height: cutDiameter)
                         .modifier(OnRing(angle: place.angle, radius: size.radius))
@@ -46,7 +47,7 @@ public struct DayRing<Photo: View, Center: View>: View {
             .compositingGroup()
             .accessibilityHidden(true)
             center
-            ForEach(layout.photos, id: \.newest) { place in
+            ForEach(photos, id: \.newest) { place in
                 DayRingPhoto(size: size, count: place.meals.count) { photo(place.newest) }
                     .modifier(OnRing(angle: place.angle, radius: size.radius))
             }
@@ -56,6 +57,7 @@ public struct DayRing<Photo: View, Center: View>: View {
         .padding(size.overflow)
     }
 
+    private var photos: [DayRingLayout.Photo] { showsPhotos ? layout.photos : [] }
     private var cutDiameter: Double { size.photoDiameter + 2 * size.photoGap }
 
     @ViewBuilder
@@ -66,6 +68,10 @@ public struct DayRing<Photo: View, Center: View>: View {
                 .stroke(PratoColor.accent.opacity(PlateMarkGeometry.trackOpacity), lineWidth: size.lineWidth)
             ForEach(layout.arcs, id: \.meal) { arc in
                 part(from: arc.start, to: arc.end)
+                    .transition(.modifier(
+                        active: GrowingPart(arc: arc, amount: 0),
+                        identity: GrowingPart(arc: arc, amount: 1)
+                    ))
             }
             if layout.arcs.first?.start == 0 {
                 // Round start, as in the icon.
@@ -89,6 +95,44 @@ public struct DayRing<Photo: View, Center: View>: View {
             .stroke(PratoColor.accent, lineWidth: size.lineWidth)
             // Zero is the top, as in the icon.
             .rotationEffect(.degrees(-90))
+    }
+}
+
+public extension DayRing where Photo == EmptyView {
+    /// Only the parts of the meals, without cutting the ring for the photos.
+    init(kcal: [Int], goal: Int?, size: DayRingSize, @ViewBuilder center: () -> Center) {
+        self.init(kcal: kcal, goal: goal, size: size, photo: { _ in EmptyView() }, center: center)
+        showsPhotos = false
+    }
+}
+
+/// A new part grows from where the last one ended, and shrinks back when it leaves.
+private struct GrowingPart: ViewModifier, Animatable {
+    let arc: DayRingLayout.Arc
+    var amount: Double
+
+    nonisolated var animatableData: Double {
+        get { amount }
+        set { amount = newValue }
+    }
+
+    func body(content: Content) -> some View {
+        content.mask {
+            // As wide as the whole ring: only the angle matters.
+            GeometryReader { proxy in
+                let width = min(proxy.size.width, proxy.size.height) / 2
+                // Grown, it hides nothing: the part may still move when the goal is passed.
+                let isGrown = amount >= 1
+                Circle()
+                    .inset(by: width / 2)
+                    .trim(
+                        from: isGrown ? 0 : arc.start / 360,
+                        to: isGrown ? 1 : (arc.start + (arc.end - arc.start) * amount) / 360
+                    )
+                    .stroke(lineWidth: width)
+                    .rotationEffect(.degrees(-90))
+            }
+        }
     }
 }
 

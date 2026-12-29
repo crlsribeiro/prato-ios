@@ -53,9 +53,23 @@ struct MealRow: View {
 struct MealThumbnail: View {
     let jpeg: Data?
 
+    /// Decoded once per photo, and not on each frame of an animation. Only in memory.
+    private static let decoded: NSCache<NSData, UIImage> = {
+        let cache = NSCache<NSData, UIImage>()
+        cache.countLimit = 60
+        return cache
+    }()
+
+    private static func image(_ jpeg: Data) -> UIImage? {
+        if let image = decoded.object(forKey: jpeg as NSData) { return image }
+        guard let image = UIImage(data: jpeg)?.preparingForDisplay() else { return nil }
+        decoded.setObject(image, forKey: jpeg as NSData)
+        return image
+    }
+
     var body: some View {
         Group {
-            if let jpeg, let image = UIImage(data: jpeg) {
+            if let jpeg, let image = Self.image(jpeg) {
                 Image(uiImage: image)
                     .resizable()
                     .scaledToFill()
