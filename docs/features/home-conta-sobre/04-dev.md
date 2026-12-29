@@ -135,7 +135,7 @@ Uma entrada por PR da quebra técnica da arquitetura. Cada PR = uma branch = um 
 
 ## 2026-12-29 — Fatia 1 / PR 6 (modelo e telas do questionário)
 
-- **Branch / PR:** `feat/questionnaire`
+- **Branch / PR:** `feat/questionnaire` · [PR #90](https://github.com/crlsribeiro/prato-ios/pull/90)
 - **O que foi feito:** objetivo, consentimento, medidas, rotina e saúde. **Ainda sem entrada no app:** nada muda para quem usa, nem em Dev.
   - `QuestionnaireModel`: as respostas ficam só na memória. `start()` ("Começar") é o único ponto que grava respostas, todas de uma vez. "Pular" e "Agora não" gravam só que a pessoa pulou; "Acompanhar" grava só essa escolha e termina ali.
   - `MeasuresForm`: digitação, erros e a regra de menor de 18. Ao sair da idade com menos de 18, os outros campos somem e são limpos.
@@ -154,5 +154,5 @@ Uma entrada por PR da quebra técnica da arquitetura. Cada PR = uma branch = um 
   - O PR passou do limite de cerca de 450 linhas (são cerca de 900, com 5 telas e o modelo) e não foi dividido.
   - Quem marca uma situação de saúde por engano e troca para "Nenhuma delas" volta para Medidas, vazia: as medidas já foram descartadas.
   - `QuestionnaireScreen` recebe a tela de resultado de fora. O PR 7 entrega essa tela.
-- **Débitos criados:** no iPhone SE com AX5 e teclado aberto, "Próximo" fica no fim da rolagem, pela regra dos 40% do design; a pessoa toca direto no próximo campo ou arrasta para fechar o teclado.
+- **Débitos criados:** no iPhone SE com AX5 e teclado aberto, "Próximo" fica no fim da rolagem, pela regra dos 40% do design; a pessoa toca direto no próximo campo, ou rola a tela, o que fecha o teclado.
 - **Pendências:** VoiceOver em aparelho e iOS 18, que não tem simulador neste Mac. Os contadores (visto, concluído, pulado) ainda não são registrados: entram com a rota, no PR 8. Próximo: PR 7.

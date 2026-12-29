@@ -34,7 +34,8 @@ struct QuestionnairePage<Content: View, Actions: View>: View {
             .padding(.vertical, 16)
         }
         .scrollBounceBehavior(.basedOnSize)
-        .scrollDismissesKeyboard(.interactively)
+        // Without the button above the keyboard, any scroll closes it: the number pad has no key for that.
+        .scrollDismissesKeyboard(actionsAreFixed ? .interactively : .immediately)
         .safeAreaInset(edge: .bottom, spacing: 0) {
             if actionsAreFixed {
                 measuredActions
