@@ -18,7 +18,7 @@ struct SettingsInfo {
     var deletionSupport: AccountDeletionSupport?
 }
 
-/// Settings: the account (`login` flag on), "Speak result", the Apple Health status (flag on, slice 2b), where the numbers come from
+/// Settings: the account (`login` flag on), "Minha estimativa" (`dailyGoal` flag on), "Speak result", the Apple Health status (flag on, slice 2b), where the numbers come from
 /// and, in Dev/QA with Apple Health, Skip weight or the login on, the Diagnostics counters (RN19).
 struct SettingsSheet: View {
     let info: SettingsInfo
@@ -28,6 +28,7 @@ struct SettingsSheet: View {
 
     @AppStorage(SpeechSettings.speakResultEntry) private var speakResult = SpeechSettings.speakResultDefault
     @State private var accountDeletion = AccountDeletion()
+    @State private var estimate = EstimateSettings()
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
@@ -37,6 +38,9 @@ struct SettingsSheet: View {
                     AccountSection(
                         session: account, deletion: accountDeletion, today: today, support: info.deletionSupport
                     )
+                }
+                if let goal = info.goal {
+                    EstimateSection(book: goal, estimate: estimate)
                 }
                 Section {
                     Toggle("settings.speak", isOn: $speakResult)
@@ -67,6 +71,7 @@ struct SettingsSheet: View {
             // The 2c notice shows here while Settings covers the root screen.
             .healthBackfillNotice(health, hostedBySettings: true)
             .accountEndedNotice(info.account, after: health, hostedBySettings: true)
+            .estimateScreens(estimate, name: personName)
             .navigationTitle(Text("settings.title"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -97,6 +102,13 @@ struct SettingsSheet: View {
     private func settingsOpened(_ isOpen: Bool) {
         health?.isSettingsOpen = isOpen
         info.account?.isSettingsOpen = isOpen
+        // The file may open now, or the goal may have changed with the age.
+        if isOpen { info.goal?.refresh() }
+    }
+
+    private var personName: String? {
+        guard case let .signedIn(account) = info.account?.state else { return nil }
+        return account.name?.value
     }
 
     private var health: HealthSyncCoordinator? { today?.health }

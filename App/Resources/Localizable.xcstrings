@@ -1957,6 +1957,14 @@
         }
       }
     },
+    "home.goalError" : {
+      "comment" : "The answers file exists but does not open. Settings, and later the home.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "I couldn't open your goal." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Não consegui abrir sua meta." } }
+      }
+    },
     "how.bmi.body" : {
       "comment" : "How we calculate.",
       "extractionState" : "manual",
