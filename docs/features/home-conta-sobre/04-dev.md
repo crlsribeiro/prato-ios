@@ -243,3 +243,22 @@ Uma entrada por PR da quebra técnica da arquitetura. Cada PR = uma branch = um 
   - `PlateMark` ganhou a espessura e `StepBar` a parte acesa da barra atual, no DesignSystem.
 - **Débitos criados:** nenhum.
 - **Pendências:** VoiceOver, haptics, iOS 18 e o pedido de permissão da câmera depois do questionário, em aparelho (o simulador não tem câmera). Entrar com a Apple e ver o nome no título, em aparelho. Em Dev e QA, o selo do ambiente fica colado às barras do questionário; em produção ele não existe. Próximo: PR 9.
+
+## 2026-12-29 — Fatias 3 e 4 / PR 9 (peças da home, ainda sem uso)
+
+- **Branch / PR:** `feat/home-pieces` · [PR #95](https://github.com/crlsribeiro/prato-ios/pull/95) · CI verde · mergeado em `develop` (squash)
+- **O que foi feito:** as peças que o PR 10 vai montar. Nenhuma tela usa ainda; nada muda no app.
+  - `DayBalance`: faltam X, perto da meta (até 50 kcal para mais ou para menos) ou acima da meta. Nunca diz quanto passou.
+  - `DayGreeting` e `MealMoment`: saudação e nome da refeição pelo horário do iPhone.
+  - `DayRingLayout`: onde fica cada parte e cada foto; fotos próximas demais dividem um lugar. `DayRingSize`: as medidas dos 3 tamanhos. `DayRing`: o desenho.
+  - `ShutterButton`: o obturador da câmera e o botão maior da home, com ou sem brilho.
+- **Arquivos (só novos):** `Core/Day/{DayBalance, DayGreeting, MealMoment}.swift`, `DesignSystem/Components/{DayRing, DayRingLayout, DayRingSize, DayRingPreviews, ShutterButton}.swift` e testes.
+- **Testes (critério coberto):**
+  - `DayBalanceTests`: "Perto e acima da meta" com 1.590, 1.600, 1.700 e 1.710 de 1.650, e os vizinhos 1.599 e 1.701.
+  - `DayTimesTests`: o primeiro e o último minuto de cada horário, e outro fuso.
+  - `DayRingLayoutTests`: as 4 tabelas do design nos 3 tamanhos; acima da meta; vazio; 0 kcal; sem meta; 20 mil dias sorteados por tamanho.
+  - `ShutterButtonTests`: as medidas dos dois botões.
+- **Resultado:** Core com 186 testes e DesignSystem com 94, todos passando; `swiftlint lint --strict` sem violações. Previews vistos no simulador com 0, 1, 4 e 20 refeições, com e sem meta, nos 3 tamanhos.
+- **Desvios do plano:** `DayRingSize` e `DayRingPreviews` em arquivos próprios, para manter cada um curto.
+- **Débitos criados:** nenhum.
+- **Pendências:** textos, acessibilidade do anel e animação entram com a tela, no PR 10. A câmera ainda usa o obturador antigo. Próximo: PR 10.
