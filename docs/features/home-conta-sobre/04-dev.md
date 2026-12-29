@@ -262,3 +262,23 @@ Uma entrada por PR da quebra técnica da arquitetura. Cada PR = uma branch = um 
 - **Desvios do plano:** `DayRingSize` e `DayRingPreviews` em arquivos próprios, para manter cada um curto.
 - **Débitos criados:** nenhum.
 - **Pendências:** textos, acessibilidade do anel e animação entram com a tela, no PR 10. A câmera ainda usa o obturador antigo. Próximo: PR 10.
+
+## 2026-12-29 — Fatia 3 / PR 10a (base da home, sem mudança na tela)
+
+- **Branch / PR:** `feat/home-groundwork` · [PR #96](https://github.com/crlsribeiro/prato-ios/pull/96) · CI verde · mergeado em `develop` (squash)
+- **O que foi feito:** o PR 10 passaria do tamanho G, então foi dividido em dois. Este traz as regras e a correção da câmera; a tela vem no 10b. Nenhuma tela muda.
+  - **Câmera:** cada abertura tem um número. O `stop()` atrasado da tela antiga é ignorado, e quem sai enquanto o iPhone pede a permissão não liga a câmera.
+  - `HomeContent`: tudo o que a home diz sobre um dia, decidido sem tela. `HomeMeal`: nome da refeição pelos alimentos.
+  - `TodayViewModel.dayMayHaveChanged()`: dia novo mostra hoje e fecha o diálogo de apagar; no mesmo dia, em outro fuso, mantém o dia que estava na tela. Ninguém chama ainda.
+  - Todos os textos da home, em pt-BR e en.
+  - `DayActions`: Ajustes, apagar e avisos, iguais nas duas telas do dia. `MealThumbnail` decodifica cada foto uma vez.
+  - `DayRing` sem fotos, para esta fatia, e com o trecho novo crescendo.
+- **Testes (critério coberto):**
+  - `CameraVisitTests` (regressão): `stop()` atrasado; sair durante a permissão; `start()` abandonado.
+  - `HomeContentTests`: "Manhã com meta", "Durante o dia", "Perto e acima da meta", "Total com estimativa pela foto", "Sem meta", "Falha ao ler", "Salvar e desfazer", dia anterior e nomes.
+  - `DayChangeTests`: "O dia virou", mesmo dia, dia passado, 5 mudanças de fuso e relógio atrasado.
+  - `HomeStringsTests`: textos do design; nenhum culpa ou elogia.
+- **Resultado:** 679 testes do app: 674 passaram e 5 foram pulados, os mesmos de antes. Core com 188 e DesignSystem com 94, todos passando. `swiftlint lint --strict` sem violações.
+- **Desvios do plano:** três textos de VoiceOver a mais, para dia anterior e para estimativa sem meta: o design só previa "Hoje, …".
+- **Débitos criados:** nenhum.
+- **Pendências:** a câmera de verdade, entrando e saindo rápido, só em aparelho. Próximo: PR 10b.

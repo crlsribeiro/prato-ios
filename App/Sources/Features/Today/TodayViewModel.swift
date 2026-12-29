@@ -24,6 +24,11 @@ final class TodayViewModel {
     private(set) var state: ViewState<DaySummary> = .idle
     /// Start of the day on screen.
     private(set) var day: Date
+    /// The same day by its date, which does not move when the time zone changes.
+    @ObservationIgnored private var dayOnScreen: LocalDay
+    @ObservationIgnored private var lastToday: LocalDay
+    /// Just saved, and not yet in the numbers of the home: it arrives with an animation.
+    private(set) var arrivingMealID: UUID?
     var toast: SaveToast?
     /// Bumped when a meal arrives from the plate screen; drives the success haptic.
     private(set) var savedCount = 0
@@ -47,7 +52,8 @@ final class TodayViewModel {
     /// `nil` with the flag off: the toast is exactly slice 1a (RN1).
     let health: HealthSyncCoordinator?
     let now: () -> Date
-    private let calendar: Calendar
+    private let currentCalendar: () -> Calendar
+    private var calendar: Calendar { currentCalendar() }
     let sleep: @Sendable (Duration) async throws -> Void
     let voiceOverRunning: () -> Bool
 
@@ -56,7 +62,7 @@ final class TodayViewModel {
         health: HealthSyncCoordinator? = nil,
         storageIsTemporary: Bool = false,
         now: @escaping () -> Date = Date.init,
-        calendar: Calendar = .current,
+        calendar: @escaping () -> Calendar = { [value = Calendar.current] in value },
         sleep: @escaping @Sendable (Duration) async throws -> Void = { try await Task.sleep(for: $0) },
         voiceOverRunning: @escaping () -> Bool = { false }
     ) {
@@ -64,10 +70,13 @@ final class TodayViewModel {
         self.health = health
         self.storageIsTemporary = storageIsTemporary
         self.now = now
-        self.calendar = calendar
+        currentCalendar = calendar
         self.sleep = sleep
         self.voiceOverRunning = voiceOverRunning
-        day = calendar.startOfDay(for: now())
+        let today = calendar().startOfDay(for: now())
+        day = today
+        dayOnScreen = LocalDay(today, in: calendar().timeZone)
+        lastToday = dayOnScreen
     }
 
     /// The undo toast while it counts (slice 1a shape).
@@ -111,8 +120,21 @@ final class TodayViewModel {
     }
 
     func showToday() {
-        day = calendar.startOfDay(for: now())
-        load()
+        lastToday = LocalDay(now(), in: calendar.timeZone)
+        show(now())
+    }
+
+    /// At midnight, on return, and with another time zone or clock (RN23). On a new day, shows today. On the same
+    /// one, keeps the day on screen, which in another time zone starts at another time.
+    func dayMayHaveChanged() {
+        guard LocalDay(now(), in: calendar.timeZone) == lastToday else {
+            mealPendingDeletion = nil
+            showToday()
+            return
+        }
+        guard LocalDay(day, in: calendar.timeZone) != dayOnScreen || calendar.startOfDay(for: day) != day,
+              let sameDay = dayOnScreen.start(in: calendar.timeZone) else { return }
+        show(sameDay)
     }
 
     /// Total of today for the camera pill, whatever day the list shows. `nil` when nothing was logged.
@@ -132,8 +154,8 @@ final class TodayViewModel {
 
     /// A meal was confirmed on the plate screen: open its day (RN16) and offer undo for 5 s.
     func mealSaved(_ meal: MealRecord) {
-        day = calendar.startOfDay(for: meal.takenAt)
-        load()
+        arrivingMealID = meal.id
+        show(meal.takenAt)
         savedCount += 1
         replaceToast()
         guard let health else {
@@ -143,6 +165,11 @@ final class TodayViewModel {
         saveFlow = Task { [weak self] in
             await self?.runHealthSave(meal, health: health)
         }
+    }
+
+    /// The home already showed the day without it.
+    func mealArrived() {
+        arrivingMealID = nil
     }
 
     /// Removes the meal just saved, only while the window is open.
@@ -232,7 +259,12 @@ final class TodayViewModel {
 
     private func show(dayOffset: Int) {
         guard let target = calendar.date(byAdding: .day, value: dayOffset, to: day) else { return }
-        day = calendar.startOfDay(for: target)
+        show(target)
+    }
+
+    private func show(_ date: Date) {
+        day = calendar.startOfDay(for: date)
+        dayOnScreen = LocalDay(day, in: calendar.timeZone)
         load()
     }
 

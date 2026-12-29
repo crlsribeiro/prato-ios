@@ -6,18 +6,22 @@ public enum HealthFoodName {
     /// characters with "…". Counting by `Character` keeps accents and emoji whole.
     /// - Parameter names: already localized by the app (String Catalog).
     public static func make(from names: [String], limit: Int = 80) -> String {
-        let cleaned = names
-            .map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
-            .filter { !$0.isEmpty }
-        guard let first = cleaned.first else { return "" }
-        let parts = [capitalizingFirst(first)] + cleaned.dropFirst().map(lowercasingFirst)
-        let joined = parts.joined(separator: ", ")
+        let joined = parts(from: names).joined(separator: ", ")
         guard joined.count > limit, limit > 1 else { return joined }
         var cut = String(joined.prefix(limit - 1))
         while let last = cut.last, last == "," || last == " " {
             cut.removeLast()
         }
         return cut + "…"
+    }
+
+    /// The names as they go inside a sentence: capital letter only on the first one, without the empty ones.
+    public static func parts(from names: [String]) -> [String] {
+        let cleaned = names
+            .map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
+            .filter { !$0.isEmpty }
+        guard let first = cleaned.first else { return [] }
+        return [capitalizingFirst(first)] + cleaned.dropFirst().map(lowercasingFirst)
     }
 
     private static func capitalizingFirst(_ text: String) -> String {

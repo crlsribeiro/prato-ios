@@ -273,7 +273,7 @@ struct AccountAndMealsDeletionTests {
             repository: health.repository,
             health: coordinator,
             now: { clock.now },
-            calendar: health.calendar,
+            calendar: { [value = health.calendar] in value },
             sleep: { _ in }
         )
     }

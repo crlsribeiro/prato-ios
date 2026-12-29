@@ -26,6 +26,14 @@ public struct LocalDay: Hashable, Comparable, Sendable {
         day = calendar.component(.day, from: date)
     }
 
+    /// The first moment of the day in that time zone.
+    public func start(in timeZone: TimeZone) -> Date? {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = timeZone
+        return calendar.date(from: DateComponents(year: year, month: month, day: day))
+            .map(calendar.startOfDay)
+    }
+
     /// Zero when `start` is in the future (the clock was set back).
     /// From February 29, the year is complete on March 1.
     public func fullYears(since start: Self) -> Int {

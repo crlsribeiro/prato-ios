@@ -18,6 +18,8 @@ struct CameraScreen: View {
     @State private var showsLibrary = false
     @State private var libraryItem: PhotosPickerItem?
     @State private var showsHint = true
+    /// Which opening of the camera this screen is, to stop only its own.
+    @State private var visit: Int?
     @Environment(\.openURL) private var openURL
 
     init(
@@ -68,7 +70,8 @@ struct CameraScreen: View {
             viewModel.photoWasShown()
         }
         .onDisappear {
-            Task { await viewModel.stop() }
+            guard let visit else { return }
+            Task { await viewModel.stop(visit: visit) }
         }
         .sensoryFeedback(.impact(weight: .light), trigger: viewModel.shutterCount)
         .preferredColorScheme(.dark)
@@ -101,7 +104,7 @@ struct CameraScreen: View {
                     title: Text("camera.error.title"),
                     message: Text("camera.error.body"),
                     primary: .init("action.pickFromLibrary") { showsLibrary = true },
-                    secondary: .init("action.tryAgain") { Task { await viewModel.start() } }
+                    secondary: .init("action.tryAgain") { Task { await startNow() } }
                 )
             }
         case .idle, .loading, .empty:
@@ -186,7 +189,13 @@ struct CameraScreen: View {
             try? await Task.sleep(for: startDelay)
             guard !Task.isCancelled else { return }
         }
-        await viewModel.start()
+        await startNow()
+    }
+
+    private func startNow() async {
+        let visit = viewModel.newVisit()
+        self.visit = visit
+        await viewModel.start(visit: visit)
     }
 
     private func openSettings() {

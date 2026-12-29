@@ -12,6 +12,11 @@ public struct WaterTarget: Equatable, Sendable {
         }
     }
 
+    /// The amount already kept in a `GoalPeriod`.
+    public init(milliliters: Int) {
+        self.milliliters = milliliters
+    }
+
     /// Rounded to the nearest whole glass.
     public var glasses: Int {
         (milliliters + Self.glassMilliliters / 2) / Self.glassMilliliters

@@ -57,7 +57,7 @@ final class DeletionTestRig {
             repository: health.repository,
             health: health.makeCoordinator(),
             now: { clock.now },
-            calendar: health.calendar,
+            calendar: { [value = health.calendar] in value },
             sleep: { _ in }
         )
     }

@@ -233,7 +233,7 @@ struct TodayHealthToastTests {
             repository: rig.repository,
             health: coordinator,
             now: { clock.now },
-            calendar: calendar,
+            calendar: { [value = calendar] in value },
             sleep: sleep,
             voiceOverRunning: { voiceOver }
         )

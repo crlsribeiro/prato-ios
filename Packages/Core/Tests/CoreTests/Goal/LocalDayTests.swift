@@ -15,6 +15,21 @@ struct LocalDayTests {
         #expect(LocalDay(instant, in: tokyo) == LocalDay(year: 2026, month: 12, day: 29))
     }
 
+    @Test("The start of the day, also when midnight does not exist", arguments: [
+        ("America/Sao_Paulo", LocalDay(year: 2026, month: 12, day: 29), 1_798_513_200.0),
+        // Clocks went from 0:00 to 1:00.
+        ("America/Sao_Paulo", LocalDay(year: 2018, month: 11, day: 4), 1_541_300_400),
+        ("Asia/Tokyo", LocalDay(year: 2026, month: 12, day: 29), 1_798_470_000)
+    ])
+    func start(zone: String, day: LocalDay?, expected: Double) throws {
+        let day = try #require(day)
+        let zone = try #require(TimeZone(identifier: zone))
+        let start = try #require(day.start(in: zone))
+
+        #expect(start.timeIntervalSince1970 == expected)
+        #expect(LocalDay(start, in: zone) == day)
+    }
+
     @Test("Days are compared by year, then month, then day")
     func order() throws {
         let days = try [
