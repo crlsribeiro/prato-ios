@@ -47,7 +47,7 @@ final class EstimateScreenshots: XCTestCase {
         estimate.check("Apagar seus dados?")
         estimate.save("apagar-confirmacao")
         estimate.confirmDelete()
-        estimate.check("Calcular minha estimativa")
+        estimate.show("Calcular minha estimativa")
         XCTAssertFalse(estimate.app.buttons["Refazer respostas"].exists)
     }
 }
