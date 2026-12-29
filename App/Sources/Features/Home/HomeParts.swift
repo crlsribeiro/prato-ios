@@ -43,7 +43,7 @@ struct HomeMealRow: View {
             MealThumbnail(jpeg: meal.record.thumbnailJPEG)
                 .frame(width: 44, height: 44)
                 // The drawing of a meal without a photo stays inside its circle.
-                .dynamicTypeSize(...DynamicTypeSize.xLarge)
+                .font(.system(size: 17))
             VStack(alignment: .leading, spacing: 2) {
                 title
                     .font(.headline)
