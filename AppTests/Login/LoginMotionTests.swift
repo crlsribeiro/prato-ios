@@ -1,16 +1,12 @@
 import Core
-import CoreGraphics
 import Foundation
 import Testing
 @testable import Prato
 
-/// The ring closes and becomes the shutter (login, PR 1k).
+/// The times of the entry (login, PR 1k). Where the ring goes is in `RingHandoffTests`.
 @MainActor
 @Suite("Login · Motion")
 struct LoginMotionTests {
-    private let ring = CGRect(x: 83, y: 150, width: 236, height: 236)
-    private let shutter = CGRect(x: 163, y: 740, width: 76, height: 76)
-
     // MARK: Times
 
     @Test("The welcome takes 0.45 s to close and 0.9 s still; about 1.7 s to the camera")
@@ -40,30 +36,6 @@ struct LoginMotionTests {
     func seconds() {
         #expect(abs(LoginTiming.handoff.seconds - 0.35) < 0.0001)
         #expect(Duration.seconds(2).seconds == 2)
-    }
-
-    // MARK: From the ring to the shutter
-
-    @Test("With Reduce Motion, or without a place, there is only a fade")
-    func reduceMotion() {
-        #expect(PlateHandoff(ring: ring, reduceMotion: true) == nil)
-        #expect(PlateHandoff(ring: nil, reduceMotion: false) == nil)
-        #expect(PlateHandoff(ring: .zero, reduceMotion: false) == nil)
-        #expect(PlateHandoff(ring: ring, reduceMotion: false) != nil)
-    }
-
-    @Test("It starts exactly on the ring and lands on the green of the shutter")
-    func places() throws {
-        var handoff = try #require(PlateHandoff(ring: ring, reduceMotion: false))
-        #expect(handoff.scale == 1)
-        #expect(handoff.progress == 0.8)
-        #expect(PlateHandoff(ring: ring, isClosed: true, reduceMotion: false)?.progress == 1)
-        #expect(handoff.center == CGPoint(x: 201, y: 268))
-
-        handoff.shutter = shutter
-
-        #expect(abs(handoff.scale * ring.width - 64) < 0.001)
-        #expect(handoff.center == CGPoint(x: 201, y: 778))
     }
 
     // MARK: Camera start
