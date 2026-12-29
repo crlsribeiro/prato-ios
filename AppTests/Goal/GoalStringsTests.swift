@@ -6,13 +6,14 @@ import Testing
 @Suite("Goal · Texts")
 struct GoalStringsTests {
     private static let keys = [
+        "goal.measures.cleared",
         "action.continue", "action.next", "action.done", "action.back", "goal.skip", "goal.a11y.skip",
         "goal.a11y.step %lld %lld", "goal.start", "goal.objective.title", "goal.objective.title.named %@",
         "goal.objective.body", "goal.objective.mealsStay", "goal.objective.lose", "goal.objective.lose.body",
         "goal.objective.track", "goal.objective.track.body", "goal.objective.keep", "goal.objective.keep.body",
         "goal.consent.title", "goal.consent.body", "goal.consent.local", "goal.consent.optional",
         "goal.consent.accept", "goal.consent.decline", "goal.measures.title", "goal.measures.body",
-        "goal.measures.privacy", "goal.measures.minor", "goal.measures.cleared", "goal.age", "goal.age.unit", "goal.height",
+        "goal.measures.privacy", "goal.measures.minor", "goal.age", "goal.age.unit", "goal.height",
         "goal.height.unit", "goal.weight", "goal.weight.unit", "goal.sex", "goal.sex.choose", "goal.sex.female",
         "goal.sex.male", "goal.sex.undisclosed", "goal.sex.help", "goal.error.age", "goal.error.height",
         "goal.error.weight", "goal.error.sex", "goal.routine.title", "goal.routine.body", "goal.routine.help",

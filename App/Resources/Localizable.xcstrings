@@ -1425,6 +1425,14 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Uso só para fazer as contas." } }
       }
     },
+    "goal.measures.cleared" : {
+      "comment" : "Questionnaire, measures: they were emptied and are asked again. It must never say why.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "The measurements on this screen were cleared. For me to calculate, fill them in again." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "As medidas desta tela foram apagadas. Para eu calcular, preencha de novo." } }
+      }
+    },
     "goal.measures.minor" : {
       "comment" : "Questionnaire, measures.",
       "extractionState" : "manual",
