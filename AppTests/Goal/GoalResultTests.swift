@@ -79,9 +79,8 @@ struct GoalResultTests {
         #expect(result.explanationKeys == [key])
     }
 
-    @Test("Sem meta por saúde: nenhum número, e as três respostas mostram a mesma coisa", .tags(.acceptance), arguments: [
-        HealthAnswer.pregnancy, .condition, .undisclosed
-    ])
+    @Test("Sem meta por saúde: nenhum número, e as três respostas mostram a mesma coisa", .tags(.acceptance),
+          arguments: [HealthAnswer.pregnancy, .condition, .undisclosed])
     func withoutGoalByHealth(answer: HealthAnswer) throws {
         let result = try #require(finish(Person(testDescription: "Saúde", health: answer)).result)
 

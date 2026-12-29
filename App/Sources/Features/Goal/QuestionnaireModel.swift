@@ -36,7 +36,11 @@ final class QuestionnaireModel {
         case redo
     }
 
-    var path: [Step] = []
+    var path: [Step] = [] {
+        // The warning belongs to the screen where it happened.
+        didSet { if path != oldValue { didFailToSave = false } }
+    }
+
     var form: MeasuresForm {
         didSet { if !form.isEmpty { measuresWereCleared = false } }
     }
@@ -49,6 +53,8 @@ final class QuestionnaireModel {
     private(set) var health: HealthAnswer?
     /// Nothing was saved, and the person needs to know.
     var didFailToSave = false
+    /// Goes up each time, also when trying again fails.
+    private(set) var failedSaves = 0
 
     let purpose: Purpose
 
@@ -91,6 +97,21 @@ final class QuestionnaireModel {
         guard health == .noneOfThem else { return .withheld }
         guard let body = form.body, let activity else { return nil }
         return .answered(QuestionnaireAnswers(objective: goal, body: body, activity: activity))
+    }
+
+    /// What the last screen shows, with the numbers of `GoalCalculator`. `nil` while an answer is missing.
+    var result: GoalResult? {
+        switch outcome {
+        case let .answered(answers):
+            GoalCalculator.result(objective: answers.objective, body: answers.body, activity: answers.activity)
+        case .withheld: form.isMinor ? GoalCalculator.minor : GoalCalculator.health
+        case nil, .skipped, .tracking: nil
+        }
+    }
+
+    /// A goal is already saved, or may be: leaving without saving does not remove it.
+    var keepsSavedGoal: Bool {
+        book.savedAnswers != nil || book.state == .unreadable
     }
 
     // MARK: Answers
@@ -166,8 +187,16 @@ final class QuestionnaireModel {
                 finish()
             } else {
                 didFailToSave = true
+                failedSaves += 1
             }
         }
+    }
+
+    /// Out of the warning without saving. Without a goal from before, the question comes back in the next launch.
+    func leaveWithoutSaving() {
+        guard !hasFinished else { return }
+        book.dismissQuestionnaire()
+        finish()
     }
 
     /// "Pular", or "Cancelar" when answering again: then nothing changes.
