@@ -310,7 +310,7 @@ Uma entrada por PR da quebra técnica da arquitetura. Cada PR = uma branch = um 
 
 ## 2026-12-29 — Fatia 4 / PR 11 (cada prato no anel)
 
-- **Branch / PR:** `feat/ring-photos` · PRLINK · mergeado em `develop` (squash), só com o CI verde
+- **Branch / PR:** `feat/ring-photos` · [PR #98](https://github.com/crlsribeiro/prato-ios/pull/98) · mergeado em `develop` (squash), só com o CI verde
 - **O que foi feito:** **fatia 4 completa em Dev.**
   - A foto de cada refeição fica no fim do trecho dela. Fotos próximas demais viram um grupo com a quantidade. Sem meta, ficam distribuídas por igual no contorno.
   - Refeição sem foto: talheres com um contorno fino, no anel e na lista. Refeição de 0 kcal tem foto e nenhum trecho.
