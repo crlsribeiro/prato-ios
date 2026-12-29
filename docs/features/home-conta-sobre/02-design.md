@@ -145,6 +145,7 @@ Estados comuns às telas de escolha: nada vem marcado; "Continuar" fica desativa
 | Inválido, ao sair do campo preenchido ou em Continuar | Borda `warning` de 2 em cada célula errada; abaixo da grade, `exclamationmark.triangle` e a mensagem da primeira; haptic `.warning` | `goal.error.*` | Corrigir. A mensagem some quando o valor fica válido |
 | Continuar com campo vazio | O mesmo, com foco no primeiro campo que falta | `goal.error.*` do campo | Preencher |
 | **Menor de 18** (idade de 1 a 17, ao sair do campo) | Altura, Peso e Sexo recolhem e são limpos | "Para menores de 18, não preciso das outras medidas." | **Continuar** → resultado de menor de 18. Corrigir a idade traz os campos vazios |
+| **Medidas apagadas** (marcou uma situação em Saúde e voltou, por exemplo ao trocar para "Nenhuma delas") | Células vazias; acima da grade, `info.circle` e a frase em `textPrimary`, sem cor de erro. Nunca diz o motivo | `goal.measures.cleared` | Preencher. A frase some no primeiro campo preenchido |
 | Sucesso | Rotina | — | — |
 
 Enquanto a pessoa digita não há erro: o "1" de "18" não pode recolher a tela.
@@ -431,6 +432,7 @@ Tom do app: primeira pessoa, frases curtas, sem elogio nem cobrança. Números s
 | `goal.measures.body` | Uso só para fazer as contas. | I only use this to do the math. |
 | `goal.measures.privacy` | Essas informações ficam no seu iPhone. Você pode mudar ou apagar quando quiser. | This information stays on your iPhone. You can change or delete it whenever you want. |
 | `goal.measures.minor` | Para menores de 18, não preciso das outras medidas. | For people under 18, I don't need the other measurements. |
+| `goal.measures.cleared` | As medidas desta tela foram apagadas. Para eu calcular, preencha de novo. | The measurements on this screen were cleared. For me to calculate, fill them in again. |
 | `goal.age` / `goal.age.unit` | Idade / anos | Age / years |
 | `goal.height` / `goal.height.unit` | Altura / cm | Height / cm |
 | `goal.weight` / `goal.weight.unit` | Peso / kg | Weight / kg |

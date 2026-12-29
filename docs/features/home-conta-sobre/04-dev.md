@@ -135,7 +135,7 @@ Uma entrada por PR da quebra técnica da arquitetura. Cada PR = uma branch = um 
 
 ## 2026-12-29 — Fatia 1 / PR 6 (modelo e telas do questionário)
 
-- **Branch / PR:** `feat/questionnaire` · [PR #90](https://github.com/crlsribeiro/prato-ios/pull/90)
+- **Branch / PR:** `feat/questionnaire` · [PR #90](https://github.com/crlsribeiro/prato-ios/pull/90) · CI verde · mergeado em `develop` (squash)
 - **O que foi feito:** objetivo, consentimento, medidas, rotina e saúde. **Ainda sem entrada no app:** nada muda para quem usa, nem em Dev.
   - `QuestionnaireModel`: as respostas ficam só na memória. `start()` ("Começar") é o único ponto que grava respostas, todas de uma vez. "Pular" e "Agora não" gravam só que a pessoa pulou; "Acompanhar" grava só essa escolha e termina ali.
   - `MeasuresForm`: digitação, erros e a regra de menor de 18. Ao sair da idade com menos de 18, os outros campos somem e são limpos.
@@ -156,3 +156,16 @@ Uma entrada por PR da quebra técnica da arquitetura. Cada PR = uma branch = um 
   - `QuestionnaireScreen` recebe a tela de resultado de fora. O PR 7 entrega essa tela.
 - **Débitos criados:** no iPhone SE com AX5 e teclado aberto, "Próximo" fica no fim da rolagem, pela regra dos 40% do design; a pessoa toca direto no próximo campo, ou rola a tela, o que fecha o teclado.
 - **Pendências:** VoiceOver em aparelho e iOS 18, que não tem simulador neste Mac. Os contadores (visto, concluído, pulado) ainda não são registrados: entram com a rota, no PR 8. Próximo: PR 7.
+
+## 2026-12-29 — Fatia 1 / Ajuste do questionário (medidas apagadas)
+
+- **Branch / PR:** `fix/measures-cleared-note` · [PR #91](https://github.com/crlsribeiro/prato-ios/pull/91) · CI verde · mergeado em `develop` (squash)
+- **O que foi feito:** quem marca uma situação de saúde e volta para Medidas agora lê "As medidas desta tela foram apagadas. Para eu calcular, preencha de novo." O descarte continua no mesmo toque. O aviso some no primeiro campo preenchido, não diz o motivo e fica só na memória.
+- **Arquivos:** `QuestionnaireModel.swift`, `MeasuresForm.swift`, `MeasuresStep.swift`, `QuestionnairePreviews.swift`, `Localizable.xcstrings`, `02-design.md` e testes.
+- **Testes:**
+  - `QuestionnaireModelTests`: as três situações; "Continuar" sem preencher não tira o aviso; começar pelo Sexo tira; sem situação marcada não há aviso; o arquivo gravado é igual ao de quem nunca viu o aviso.
+  - `MeasureTypingRegressionTests` (novo): os dois defeitos do campo numérico corrigidos no #90, digitados na tela de verdade. Com o código anterior, os testes falham. Rodam no CI, junto com os testes do app.
+- **Resultado:** 609 testes do app: 604 passaram e 5 foram pulados, os mesmos de antes; `swiftlint lint --strict` sem violações. O aviso foi visto em iPhone 17 e iPhone SE, no texto normal e no AX5.
+- **Desvios do plano:** o aviso também aparece se a pessoa voltar para Medidas com a situação ainda marcada, porque os campos estão vazios do mesmo jeito.
+- **Débitos criados:** nenhum.
+- **Pendências:** nenhuma. Próximo: PR 7.

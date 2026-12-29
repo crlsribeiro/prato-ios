@@ -24,6 +24,7 @@ struct MeasuresStep: View {
         ScrollViewReader { scroll in
             QuestionnairePage(step: 2, title: Text("goal.measures.title"), message: Text("goal.measures.body")) {
                 VStack(alignment: .leading, spacing: 16) {
+                    if model.measuresWereCleared { clearedNote }
                     grid
                     if form.isMinor {
                         minorNote
@@ -35,6 +36,7 @@ struct MeasuresStep: View {
                 }
                 .animation(reduceMotion ? nil : .easeInOut(duration: 0.2), value: form.isMinor)
                 .animation(reduceMotion ? nil : .easeInOut(duration: 0.2), value: form.error)
+                .animation(reduceMotion ? nil : .easeInOut(duration: 0.2), value: model.measuresWereCleared)
             } actions: {
                 PrimaryActionButton(actionKey, action: act)
                     .accessibilityFocused($spokenFocus, equals: .action)
@@ -135,6 +137,17 @@ struct MeasuresStep: View {
             .accessibilityElement(children: .combine)
             .accessibilityFocused($spokenFocus, equals: .error)
         }
+    }
+
+    /// Neutral on purpose: it is not a mistake, and it never says what emptied the fields.
+    private var clearedNote: some View {
+        Label {
+            Text("goal.measures.cleared").fixedSize(horizontal: false, vertical: true)
+        } icon: {
+            Image(systemName: "info.circle").accessibilityHidden(true)
+        }
+        .font(.subheadline)
+        .foregroundStyle(PratoColor.textPrimary)
     }
 
     private var minorNote: some View {

@@ -39,6 +39,11 @@ struct MeasuresForm: Equatable {
         Field.allCases.first(where: invalid.contains)
     }
 
+    /// Nothing typed or chosen.
+    var isEmpty: Bool {
+        Field.allCases.allSatisfy(isEmpty)
+    }
+
     func isInvalid(_ field: Field) -> Bool {
         invalid.contains(field)
     }

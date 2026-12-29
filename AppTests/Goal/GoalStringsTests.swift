@@ -6,6 +6,7 @@ import Testing
 @Suite("Goal · Texts")
 struct GoalStringsTests {
     private static let keys = [
+        "goal.measures.cleared",
         "action.continue", "action.next", "action.done", "action.back", "goal.skip", "goal.a11y.skip",
         "goal.a11y.step %lld %lld", "goal.start", "goal.objective.title", "goal.objective.title.named %@",
         "goal.objective.body", "goal.objective.mealsStay", "goal.objective.lose", "goal.objective.lose.body",
@@ -47,7 +48,7 @@ struct GoalStringsTests {
 
     @Test("Every key of the two slices exists in both languages", arguments: ["pt-BR", "en"])
     func everyKeyExists(language: String) throws {
-        #expect(Set(Self.keys).count == 150)
+        #expect(Set(Self.keys).count == 151)
         for key in Self.keys {
             #expect(try CatalogText.value(key, language: language) != key, "\(key) is missing in \(language)")
         }
@@ -59,6 +60,11 @@ struct GoalStringsTests {
             "goal.consent.optional",
             "Se preferir não, você registra suas refeições do mesmo jeito, sem estimativa.",
             "If you'd rather not, you can still log your meals, without an estimate."
+        ),
+        (
+            "goal.measures.cleared",
+            "As medidas desta tela foram apagadas. Para eu calcular, preencha de novo.",
+            "The measurements on this screen were cleared. For me to calculate, fill them in again."
         ),
         (
             "goal.result.estimate",
