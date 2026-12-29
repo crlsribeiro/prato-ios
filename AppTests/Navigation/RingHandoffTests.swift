@@ -63,6 +63,17 @@ struct RingHandoffTests {
         #expect(place.fill == 0)
     }
 
+    @Test("In the home it becomes the ring of the day: the total of today or, without a goal, only an outline")
+    func toTheDay() {
+        let frame = CGRect(x: 53, y: 160, width: 296, height: 296)
+
+        #expect(RingPlace.day(frame, lineWidth: 16, progress: 0.65)
+            == RingPlace(frame: frame, lineWidth: 16, progress: 0.65, fill: 0))
+        // The outline is in the middle of the line.
+        #expect(RingPlace.day(frame, lineWidth: 16, progress: nil)
+            == RingPlace(frame: frame.insetBy(dx: 7, dy: 7), lineWidth: 2, progress: 1, fill: 0))
+    }
+
     @Test("The thickness is not tied to the diameter: the ring of the day will be thinner")
     func thickness() {
         let day = RingPlace(frame: CGRect(x: 0, y: 0, width: 296, height: 296), lineWidth: 16, progress: 0.65, fill: 0)

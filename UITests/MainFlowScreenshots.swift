@@ -16,6 +16,9 @@ final class MainFlowScreenshots: XCTestCase {
         // The questionnaire, only for who did not answer yet.
         let skip = app.buttons["Pular perguntas"]
         if skip.waitForExistence(timeout: 5) { skip.tap() }
+        let camera = app.buttons["Fotografar prato"]
+        XCTAssertTrue(camera.waitForExistence(timeout: 5))
+        camera.tap()
     }
 
     func testCameraToPlateToToday() throws {

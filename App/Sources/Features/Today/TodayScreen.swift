@@ -139,7 +139,7 @@ struct TodayScreen: View {
         VStack(spacing: 16) {
             DaySummaryHeader(summary: DaySummary(meals: []))
             ForEach(0..<3, id: \.self) { _ in
-                MealRow(meal: Self.placeholderMeal)
+                MealRow(meal: .placeholder)
             }
         }
         .padding(.horizontal, 20)
@@ -173,8 +173,11 @@ struct TodayScreen: View {
         guard let url = URL(string: UIApplication.openSettingsURLString) else { return }
         openURL(url)
     }
+}
 
-    private static let placeholderMeal = MealRecord(
+extension MealRecord {
+    /// Only the shape of a row while the day loads.
+    static let placeholder = MealRecord(
         id: UUID(),
         takenAt: .now,
         confidence: .weighed,

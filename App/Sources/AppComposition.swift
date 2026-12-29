@@ -15,15 +15,17 @@ struct AppComposition {
     let account: AccountSession?
     /// `nil` with the `dailyGoal` flag off (RN40).
     let goal: GoalBook?
+    /// Names of the foods in the app language, for the meals of the home.
+    let foodNames: ([FoodID]) -> [String]
 
     init(store: AppStore, flags: FeatureFlags = .current, goalStore: GoalFileStore = GoalFileStore()) {
         let catalog = Self.loadCatalog()
         let repository = SwiftDataMealRepository(context: store.container.mainContext)
-        let voice = VoiceServices()
         let plateCounters = PlateCounters(defaults: .standard)
         let health = Self.makeHealthCoordinator(
             enabled: flags.healthKitSync, ledger: repository, defaults: .standard, catalog: catalog
         )
+        foodNames = { Self.foodNames(for: $0, catalog: catalog, bundle: .main) }
         account = Self.makeAccountSession(enabled: flags.login, defaults: .standard)
         goal = Self.makeGoalBook(enabled: flags.dailyGoal, store: goalStore)
         let cameraService = CameraService()
@@ -36,38 +38,57 @@ struct AppComposition {
             account: account,
             goal: goal,
             goalCounters: goal.map { _ in GoalCounters(defaults: .standard) },
+            homeCounters: flags.home ? HomeCounters(defaults: .standard) : nil,
             deletionSupport: Self.makeDeletionSupport(goal: goal, file: goalStore, defaults: .standard)
         )
-        let plateEnvironment = PlateEnvironment(
+        let plateEnvironment = Self.makePlateEnvironment(
+            catalog: catalog, repository: repository, counters: plateCounters, flags: flags, account: account
+        )
+        router = AppRouter(
+            camera: CameraViewModel(camera: cameraService),
+            today: Self.makeToday(repository: repository, health: health, store: store, followsTimeZone: flags.home),
+            account: account,
+            goal: goal,
+            goalCounters: settings.goalCounters,
+            homeCounters: settings.homeCounters,
+            makePlate: { photo in PlateViewModel(photo: photo, environment: plateEnvironment) }
+        )
+    }
+
+    private static func makePlateEnvironment(
+        catalog: BundledFoodCatalog,
+        repository: any MealRepository,
+        counters: PlateCounters,
+        flags: FeatureFlags,
+        account: AccountSession?
+    ) -> PlateEnvironment {
+        let voice = VoiceServices()
+        return PlateEnvironment(
             catalog: catalog,
             repository: repository,
             speech: voice.speech,
             audioContext: voice.audioContext,
             speakSetting: { SpeechSettings.speakResult(in: .standard) },
             skipWeightEnabled: flags.skipWeight,
-            addWeightUsed: { plateCounters.recordAddWeightUsed() },
+            addWeightUsed: { counters.recordAddWeightUsed() },
             weightHabit: WeightHabitNoteStore(defaults: .standard),
-            takeNameForAutomaticSpeech: { [account] in account?.takeNameForAutomaticSpeech() }
-        )
-        router = AppRouter(
-            camera: CameraViewModel(camera: cameraService),
-            today: Self.makeToday(repository: repository, health: health, store: store),
-            account: account,
-            goal: goal,
-            goalCounters: settings.goalCounters,
-            makePlate: { photo in PlateViewModel(photo: photo, environment: plateEnvironment) }
+            takeNameForAutomaticSpeech: { account?.takeNameForAutomaticSpeech() }
         )
     }
 
     private static func makeToday(
         repository: any MealRepository,
         health: HealthSyncCoordinator?,
-        store: AppStore
+        store: AppStore,
+        followsTimeZone: Bool
     ) -> TodayViewModel {
-        TodayViewModel(
+        // Without the home, the time zone of the launch, as before.
+        let calendar = followsTimeZone ? Calendar.autoupdatingCurrent : .current
+        return TodayViewModel(
             repository: repository,
             health: health,
             storageIsTemporary: store.isTemporary,
+            calendar: { calendar },
             voiceOverRunning: { UIAccessibility.isVoiceOverRunning }
         )
     }

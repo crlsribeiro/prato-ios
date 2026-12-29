@@ -14,6 +14,8 @@ enum LoginTiming {
     static let greeting: Duration = .milliseconds(900)
     /// The ring goes to its place in the next screen while it appears.
     static let handoff: Duration = .milliseconds(350)
+    /// The ring of the result empties to become the day.
+    static let resultToHome: Duration = .milliseconds(600)
     static let oneFrame: Duration = .milliseconds(17)
     /// Reduce Motion: fades instead of movement.
     static let fade: Duration = .milliseconds(200)

@@ -66,15 +66,12 @@ struct EstimateRobot {
             NSPredicate(format: "label IN {'Pular perguntas', 'Skip questions'}")
         ).firstMatch
         if skip.waitForExistence(timeout: 3) { skip.tap() }
-        openSettingsFromCamera()
+        openSettingsFromHome()
     }
 
-    func openSettingsFromCamera() {
-        let pill = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Hoje' OR label BEGINSWITH 'Today'"))
-        XCTAssertTrue(pill.firstMatch.waitForExistence(timeout: 15))
-        pill.firstMatch.tap()
+    func openSettingsFromHome() {
         let settings = app.buttons.matching(NSPredicate(format: "label IN {'Ajustes', 'Settings'}")).firstMatch
-        XCTAssertTrue(settings.waitForExistence(timeout: 5))
+        XCTAssertTrue(settings.waitForExistence(timeout: 15))
         settings.tap()
         XCTAssertTrue(app.navigationBars.buttons["OK"].waitForExistence(timeout: 5))
     }

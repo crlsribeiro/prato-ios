@@ -94,6 +94,8 @@ struct AccountEndedOverlay: ViewModifier {
     let health: HealthSyncCoordinator?
     let isSpeaking: Bool
     let hostedBySettings: Bool
+    /// The end of the top of the home.
+    let header: CGFloat?
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @ScaledMetric(relativeTo: .subheadline) private var pillLineHeight = NoticePlacement.pillLineHeight
@@ -108,13 +110,17 @@ struct AccountEndedOverlay: ViewModifier {
         ).isVisible
     }
 
+    private var topPadding: CGFloat {
+        hostedBySettings ? 8 : NoticePlacement.top(pillLineHeight: pillLineHeight, below: header)
+    }
+
     func body(content: Content) -> some View {
         content
             .overlay(alignment: .top) {
                 if isVisible, let session {
                     AccountEndedBanner(onDismiss: session.dismissEndedNotice)
                         .padding(.horizontal, 20)
-                        .padding(.top, hostedBySettings ? 8 : NoticePlacement.top(pillLineHeight: pillLineHeight))
+                        .padding(.top, topPadding)
                         .transition(reduceMotion ? .opacity : .move(edge: .top).combined(with: .opacity))
                 }
             }
@@ -128,13 +134,15 @@ extension View {
         _ session: AccountSession?,
         after health: HealthSyncCoordinator?,
         isSpeaking: Bool = false,
-        hostedBySettings: Bool = false
+        hostedBySettings: Bool = false,
+        below header: CGFloat? = nil
     ) -> some View {
         modifier(AccountEndedOverlay(
             session: session,
             health: health,
             isSpeaking: isSpeaking,
-            hostedBySettings: hostedBySettings
+            hostedBySettings: hostedBySettings,
+            header: header
         ))
     }
 }

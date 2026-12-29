@@ -88,7 +88,7 @@ struct GoalEntryTests {
         #expect(router.cameraStartDelay == (expected == .camera ? LoginTiming.cameraStartDelay : .zero))
     }
 
-    @Test("The real app, by flag: `home` has no screen yet, so it never changes the first one", arguments: [
+    @Test("The real app, by flag: the questionnaire once, and then the home or the camera", arguments: [
         (false, false), (false, true), (true, false), (true, true)
     ], Saved.allCases)
     func composition(flagsOn: (home: Bool, dailyGoal: Bool), saved: Saved) throws {
@@ -99,13 +99,16 @@ struct GoalEntryTests {
         )
         let store = AppStore(container: try PersistenceController.makeContainer(inMemory: true), isTemporary: false)
 
+        let next: AppRouter.Screen = flagsOn.home ? .today : .camera
+
         let composition = AppComposition(store: store, flags: flags, goalStore: rig.goal.makeStore())
 
-        #expect(composition.router.screen == (flagsOn.dailyGoal && saved == .nothing ? .goal : .camera))
+        #expect(composition.router.screen == (flagsOn.dailyGoal && saved == .nothing ? .goal : next))
+        #expect((composition.settings.homeCounters != nil) == flagsOn.home)
         #expect((composition.settings.goalCounters != nil) == flagsOn.dailyGoal)
         composition.router.questionnaire?.skip()
         composition.router.questionnaireFinished()
-        #expect(composition.router.screen == .camera)
+        #expect(composition.router.screen == next)
     }
 
     // MARK: Leaving
