@@ -139,7 +139,8 @@ final class AccountDeletion {
         case .accountAndMeals:
             finish(.deleted(inHealth: nil), answers: eraseAnswers(actions))
             summary.meals = .deleted(inHealth: await actions.finishInHealth())
-            if isResuming { showsNextStep = summary.leavesSomething }
+            // When finishing, the result was not shown if nothing seemed to be left.
+            if isResuming, summary.warningIcon != nil { showsNextStep = true }
         }
     }
 
