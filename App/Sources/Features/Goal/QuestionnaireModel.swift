@@ -37,7 +37,13 @@ final class QuestionnaireModel {
     }
 
     var path: [Step] = []
-    var form: MeasuresForm
+    var form: MeasuresForm {
+        didSet { if !form.isEmpty { measuresWereCleared = false } }
+    }
+
+    /// A health answer emptied the measures, and nothing was filled in since then. Only what happened to the
+    /// fields: never which answer it was, and never saved.
+    private(set) var measuresWereCleared = false
     private(set) var objective: ObjectiveChoice?
     private(set) var activity: ActivityLevel?
     private(set) var health: HealthAnswer?
@@ -179,6 +185,8 @@ final class QuestionnaireModel {
     }
 
     private func discardMeasuresIfNotNeeded() {
-        if let health, health != .noneOfThem { form = MeasuresForm() }
+        guard let health, health != .noneOfThem, !form.isEmpty else { return }
+        form = MeasuresForm()
+        measuresWereCleared = true
     }
 }

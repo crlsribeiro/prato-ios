@@ -14,7 +14,7 @@ private struct PreviewGoalStore: GoalStoring {
 struct QuestionnairePreview: View {
     @State private var model: QuestionnaireModel
 
-    init(_ path: [QuestionnaireModel.Step] = [], age: String = "30") {
+    init(_ path: [QuestionnaireModel.Step] = [], age: String = "30", cleared: Bool = false) {
         let model = QuestionnaireModel(book: GoalBook(store: PreviewGoalStore())) {}
         if !path.isEmpty {
             model.choose(.lose)
@@ -23,6 +23,10 @@ struct QuestionnairePreview: View {
             model.form.type("165", in: .height)
             model.form.type("68", in: .weight)
             model.form.choose(.undisclosed)
+        }
+        if cleared {
+            model.choose(HealthAnswer.condition)
+            model.choose(HealthAnswer.noneOfThem)
         }
         model.path = path
         _model = State(initialValue: model)
@@ -38,6 +42,7 @@ struct QuestionnairePreview: View {
 #Preview("Consent") { QuestionnairePreview([.consent]) }
 #Preview("Measures") { QuestionnairePreview([.measures]) }
 #Preview("Measures, under 18") { QuestionnairePreview([.measures], age: "17") }
+#Preview("Measures, cleared") { QuestionnairePreview([.measures], cleared: true) }
 #Preview("Routine") { QuestionnairePreview([.routine]) }
 #Preview("Health") { QuestionnairePreview([.health]) }
 #Preview("Measures, SE") { QuestionnairePreview([.measures]).frame(width: 375, height: 667) }
