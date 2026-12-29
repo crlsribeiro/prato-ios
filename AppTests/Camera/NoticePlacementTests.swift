@@ -13,4 +13,10 @@ struct NoticePlacementTests {
     func gap(lineHeight: CGFloat, top: CGFloat) {
         #expect(NoticePlacement.top(pillLineHeight: lineHeight) == top)
     }
+
+    @Test("On the home it goes below the top, whatever its height, and never covers the avatar")
+    func home() {
+        #expect(NoticePlacement.top(pillLineHeight: 20, below: 118) == 130)
+        #expect(NoticePlacement.top(pillLineHeight: 62, below: 240) == 252)
+    }
 }

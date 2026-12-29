@@ -57,6 +57,21 @@ struct SettingsDiagnosticsTests {
         #expect(SettingsInfo(catalogVersion: "TACO").goalCounters == nil)
     }
 
+    @Test("The home alone also shows Diagnostics, never in Prod", arguments: [
+        (AppEnvironment.dev, true), (.qa, true), (.prod, false)
+    ])
+    func homeVisibility(environment: AppEnvironment, visible: Bool) {
+        let isVisible = DiagnosticsSection.isVisible(
+            environment: environment, healthEnabled: false, homeEnabled: true
+        )
+
+        #expect(isVisible == visible)
+        #expect(DiagnosticsSection.homeRows.map(\.event) == [.opened, .camera])
+        #expect(DiagnosticsSection.homeRows.map(\.titleKey) == [
+            "settings.diagnostics.home.opened", "settings.diagnostics.home.camera"
+        ])
+    }
+
     @Test("The seven login counters, each one in its row")
     func loginRows() {
         let counters = LoginCounters(
