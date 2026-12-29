@@ -359,4 +359,4 @@ Nenhuma foi começada.
 
 ## Registro
 
-- 2026-12-29 — Pilar 5, plano de entrega das fatias 1 a 4. Branch `docs/home-delivery`. PR `develop → qa`: **não aberto** (aguarda o teste no iPhone, a regra do TestFlight e o OK do dono).
+- 2026-12-29 — Pilar 5, plano de entrega das fatias 1 a 4. Branch `docs/home-delivery` · [PR #99](https://github.com/crlsribeiro/prato-ios/pull/99). PR `develop → qa`: **não aberto** (aguarda o teste no iPhone, a regra do TestFlight e o OK do dono).
