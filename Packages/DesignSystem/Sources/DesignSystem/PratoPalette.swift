@@ -12,6 +12,10 @@ public enum PratoPalette {
     public static let warning: UInt32 = 0xE8B04B
     /// Actions that delete. Lighter than the system red, which is too dark on the grouped cells.
     public static let destructive: UInt32 = 0xFF6961
+    /// Blue of the lowest range of the BMI scale. Graphics only, never text.
+    public static let scaleLow: UInt32 = 0x6CB8F0
+    /// Orange of the highest range of the BMI scale: away from red on purpose. Graphics only, never text.
+    public static let scaleHigh: UInt32 = 0xE07B4F
     /// Pink of the Apple Health heart (dark mode). Icons only, never text.
     public static let healthHeart: UInt32 = 0xFF375F
 }

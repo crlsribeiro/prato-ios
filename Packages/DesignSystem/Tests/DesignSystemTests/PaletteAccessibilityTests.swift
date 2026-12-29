@@ -38,6 +38,16 @@ struct PaletteAccessibilityTests {
         #expect(ratio >= 3, "healthHeart has \(ratio):1")
     }
 
+    @Test(
+        "The colors of the BMI scale are visible on every dark surface (graphics, non-text ≥ 3:1)",
+        arguments: BMIScaleTone.allCases, backgrounds
+    )
+    func scalePassesGraphicContrast(tone: BMIScaleTone, background: UInt32) {
+        let ratio = RGB(hex: tone.hex).contrastRatio(with: RGB(hex: background))
+
+        #expect(ratio >= 3, "\(tone) has \(ratio):1")
+    }
+
     @Test("Account actions pass WCAG AA on a cell of a sheet (#2C2C2E)", arguments: [
         PratoPalette.accent, PratoPalette.destructive
     ])
