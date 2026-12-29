@@ -59,6 +59,8 @@ struct ResultScreen: View {
                     if model.didFailToSave {
                         ResultFailureNotice(model: model)
                             .accessibilityFocused($focus, equals: .failure)
+                            // Scrolling to it stops above the fade of the button.
+                            .padding(.bottom, 20)
                             .id(FocusTarget.failure)
                     } else {
                         footer
