@@ -213,3 +213,33 @@ Uma entrada por PR da quebra técnica da arquitetura. Cada PR = uma branch = um 
 - **Débitos criados:** nenhum.
 - **Pendências:** VoiceOver, proteção com a tela bloqueada e backup, em aparelho. Próximo: PR 8.
   - Toque perdido no simulador, com a máquina sobrecarregada: 4 vezes a ação não aconteceu. Foram 2 no "Começar" e 1 na linha "Apagar meus dados" (botão comum de lista), no iPhone SE, e 1 no "Continuar" da rotina, no iPhone 17. Nada foi gravado nem apagado. Com a máquina livre, 22 toques em "Começar" funcionaram. Causa não encontrada; conferir no aparelho.
+
+## 2026-12-29 — Fatias 1 e 2 / PR 8 (o questionário abre sozinho)
+
+- **Branch / PR:** `feat/questionnaire-route` · [PR #94](https://github.com/crlsribeiro/prato-ios/pull/94) · CI verde · mergeado em `develop` (squash)
+- **O que foi feito:** com `dailyGoal` ligada, o questionário abre uma vez, depois do login ou de "Continuar sem conta", ou direto para quem já usava o app. **Fatias 1 e 2 completas em Dev.**
+  - Só "nada decidido" abre. Arquivo ilegível vai para a câmera, como hoje.
+  - Fechar no meio pergunta de novo, vazio, na próxima abertura. Depois de decidido, não abre mais sozinho.
+  - Quem já tem refeições lê "Suas refeições continuam aqui."
+  - `RingHandoff` leva o anel a qualquer lugar: da entrada para a primeira barra, do resultado para o obturador. Com Reduzir Movimento, ou sem anel na tela, fica o fade.
+  - Diagnóstico: questionário visto, concluído e pulado.
+  - Os avisos do Apple Saúde e de sessão encerrada esperam o questionário terminar.
+  - A home só chega no PR 10: com `home` ligada, o app continua indo para a câmera. Com `dailyGoal` desligada, a abertura não muda.
+- **Arquivos:** `App/Sources/Navigation/RingHandoff.swift` (novo, no lugar de `PlateHandoff`), `AppRouter.swift`, `RootView.swift`, `AppComposition.swift`, `DiagnosticsSection.swift`, `SettingsSheet.swift`, `LoginMotion.swift`, `LoginScreen.swift`, `QuestionnaireModel.swift`, `QuestionnairePage.swift`, `GoalRing.swift`, `TodayViewModel.swift`, `PlateMark.swift`, `StepBar.swift`, testes e roteiros.
+- **Testes (critério coberto):**
+  - `GoalEntryTests`: `dailyGoal` ligada e desligada × não decidido, decidido e ilegível, na abertura e depois da entrada; o app montado com `home` e `dailyGoal` nas quatro combinações; "Pular ou recusar o consentimento"; "Fechar no meio"; já usava o app; contadores.
+  - `RingHandoffTests`: de onde sai e onde pousa; quando fica só o fade.
+  - `SettingsDiagnosticsTests`: as três linhas; nunca em produção.
+  - No simulador, com o app montado: arquivo ilegível e `dailyGoal` desligada abrem na câmera.
+  - `QuestionnaireScreenshots` (local): desde a instalação limpa, em iPhone 17 e iPhone SE, no texto normal e no AX5. Também a atualização por cima da versão anterior, com uma refeição salva por ela: a refeição continuou no banco.
+- **Toques ignorados (investigação do PR 7):** `QuestionnaireTaps` faz o caminho completo e confere o efeito de cada toque. Uma biblioteca de teste, fora do repositório, anota os toques que chegam ao app.
+  - Máquina livre, um simulador por vez, iOS 26.5, texto normal, metade das voltas pelo questionário que abre sozinho e metade por Ajustes.
+  - iPhone SE, 32 voltas: "Continuar" 96 toques (32 em cada tela), "Começar" 32, "Apagar meus dados" 32, a confirmação de apagar 32 e "Ver meu resultado" 32. iPhone 17, 10 voltas: 30, 10, 10, 10 e 10.
+  - Os 294 toques chegaram ao app e fizeram efeito; nenhum foi ignorado. **As 4 falhas do PR 7 não se repetiram, então a causa continua desconhecida.** O teste não foi feito com a máquina sobrecarregada nem em aparelho.
+- **Resultado:** 649 testes do app: 644 passaram e 5 foram pulados, os mesmos de antes; DesignSystem com 81, todos passando; `swiftlint lint --strict` sem violações.
+- **Desvios do plano:**
+  - Os contadores só contam o que foi gravado: se "Pular" não gravou, a pergunta volta, e contar agora contaria duas vezes. Refazer por Ajustes não conta.
+  - Sem meta no resultado, não há anel cheio para virar o obturador: fica o fade.
+  - `PlateMark` ganhou a espessura e `StepBar` a parte acesa da barra atual, no DesignSystem.
+- **Débitos criados:** nenhum.
+- **Pendências:** VoiceOver, haptics, iOS 18 e o pedido de permissão da câmera depois do questionário, em aparelho (o simulador não tem câmera). Entrar com a Apple e ver o nome no título, em aparelho. Em Dev e QA, o selo do ambiente fica colado às barras do questionário; em produção ele não existe. Próximo: PR 9.
