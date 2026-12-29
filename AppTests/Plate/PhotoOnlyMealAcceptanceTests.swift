@@ -104,7 +104,7 @@ struct PhotoOnlyMealAcceptanceTests {
             repository: rig.repository,
             health: rig.makeCoordinator(),
             now: { clock.now },
-            calendar: rig.calendar,
+            calendar: { [value = rig.calendar] in value },
             sleep: { _ in },
             voiceOverRunning: { false }
         )

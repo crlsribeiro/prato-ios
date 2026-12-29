@@ -13,6 +13,14 @@ struct WaterTargetTests {
         #expect(WaterTarget(sex: .undisclosed).glasses == 7)
     }
 
+    @Test("The amount kept in the record gives the same glasses", arguments: BiologicalSex.allCases)
+    func fromTheRecord(sex: BiologicalSex) {
+        let target = WaterTarget(sex: sex)
+
+        #expect(WaterTarget(milliliters: target.milliliters) == target)
+        #expect(WaterTarget(milliliters: target.milliliters).glasses == target.glasses)
+    }
+
     @Test("Never suggests more than 3 L", arguments: BiologicalSex.allCases)
     func upperLimit(sex: BiologicalSex) {
         #expect(WaterTarget(sex: sex).milliliters <= 3000)

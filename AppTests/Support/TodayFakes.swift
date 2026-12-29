@@ -26,7 +26,8 @@ final class TestClock {
 @MainActor
 final class TodayTestRig {
     let repository = InMemoryMealRepository()
-    let calendar: Calendar
+    /// Changes when the person travels.
+    var calendar: Calendar
     /// Saturday, 5 Dec 2026, 13:00 in São Paulo.
     let clock: TestClock
 
@@ -44,7 +45,7 @@ final class TodayTestRig {
             repository: repository,
             storageIsTemporary: storageIsTemporary,
             now: { clock.now },
-            calendar: calendar,
+            calendar: { self.calendar },
             sleep: { _ in }
         )
     }
@@ -58,7 +59,8 @@ final class TodayTestRig {
         confidence: Confidence = .weighed,
         kcal: Double = 588,
         range: ClosedRange<Double>? = nil,
-        macros: Macros = Macros(protein: 60.4, carbs: 70.6, fat: 4.6)
+        macros: Macros = Macros(protein: 60.4, carbs: 70.6, fat: 4.6),
+        foods: [FoodID] = ["rice"]
     ) -> MealRecord {
         let kcalRange = range ?? (kcal * 0.85)...(kcal * 1.15)
         return MealRecord(
@@ -72,7 +74,7 @@ final class TodayTestRig {
             protein: macros.protein,
             carbs: macros.carbs,
             fat: macros.fat,
-            items: [.init(foodID: "rice", portion: .normal, grams: 482)],
+            items: foods.map { .init(foodID: $0, portion: .normal, grams: 482) },
             catalogVersion: "test",
             thumbnailJPEG: nil
         )

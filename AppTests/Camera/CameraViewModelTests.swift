@@ -108,8 +108,9 @@ struct CameraViewModelTests {
         let camera = FakeCamera()
         let viewModel = makeViewModel(camera)
 
-        await viewModel.start()
-        await viewModel.stop()
+        let visit = viewModel.newVisit()
+        await viewModel.start(visit: visit)
+        await viewModel.stop(visit: visit)
 
         #expect(await camera.stopCalls == 1)
     }
