@@ -49,7 +49,7 @@ Uma entrada por PR da quebra técnica da arquitetura. Cada PR = uma branch = um 
 
 ## 2026-12-28 — Fatias 1 e 2 / PR 3 (componentes do questionário e do IMC)
 
-- **Branch / PR:** `feat/goal-components` · PR #86
+- **Branch / PR:** `feat/goal-components` · PR #86 · CI verde · mergeado (squash)
 - **O que foi feito:** só componentes novos no DesignSystem e duas cores. Nenhuma tela usa ainda, e os textos chegam prontos de quem usa (entram no PR 4).
   - `ChoiceCard`: borda de 2,5 e `checkmark` quando marcado; 92 de altura mínima, ou 64 sem apoio; sem ícone no texto de acessibilidade; haptic de seleção.
   - `MeasureCell` (número) e `MeasureMenuCell` (menu do sexo): a célula inteira abre o teclado; borda verde em foco e âmbar quando inválida. O foco é o da tela, para "Próximo" funcionar.
@@ -62,3 +62,32 @@ Uma entrada por PR da quebra técnica da arquitetura. Cada PR = uma branch = um 
 - **Desvios do plano:** a célula do sexo virou um tipo próprio (`MeasureMenuCell`), porque não tem texto nem foco.
 - **Débitos criados:** nenhum.
 - **Para o PR 6:** escolher o teclado com `.keyboardType` na tela; alinhar a grade pelo topo, porque "Prefiro não dizer" pode ficar mais alto com texto grande; animar "1,65" virando "165"; conferir VoiceOver, que não foi testado em aparelho.
+
+## 2026-12-29 — Fatias 1 e 2 / PR 4 (arquivo, flags e textos)
+
+- **Branch / PR:** `feat/goal-file` · PR #87
+- **O que foi feito:** tudo o que as próximas telas precisam para guardar e ler. **Nada muda na tela, nem em Dev.**
+  - `GoalFileStore`: `Application Support/Goal/goal.json`. A pasta sai do backup antes da primeira gravação; se a marca falhar, nada é gravado. Gravação atômica, com proteção completa. Só "o arquivo não existe" conta como nada decidido; qualquer outra falha é `unreadable`. Os erros não levam conteúdo.
+  - `GoalBook`: os três estados (`undecided`, `unreadable`, `decided`), salvar, apagar, meta de um dia e `refresh()`. Ilegível nunca abre o questionário nem é regravado sozinho.
+  - `GoalCounters`: visto, concluído e pulado, em `goal.counters.*`.
+  - Flags `home` e `dailyGoal`: YES em Dev, NO em QA e Prod. Com `dailyGoal` desligada, `GoalBook` é `nil` e o arquivo não é lido nem criado.
+  - `SettingsInfo` recebe o próprio `GoalBook`, sem cópia das respostas.
+  - 146 textos novos em pt-BR e en, copiados das tabelas por script. As 259 chaves antigas não mudaram.
+- **Arquivos:** `App/Sources/Services/Goal/{GoalFileStore, GoalBook, GoalCounters}.swift`, `FeatureFlags.swift`, `AppComposition.swift`, `SettingsSheet.swift` (só `SettingsInfo`), `Config/{Dev, QA, Prod}.xcconfig`, `project.yml`, `Localizable.xcstrings` e testes.
+- **Testes (critério coberto):**
+  - `GoalFileStoreTests`, em pasta temporária real: ausente, ida e volta, vazio, corrompido, versão nova, sem permissão de leitura, fora do backup antes de gravar e depois de regravar, falha da marca, falha de gravação ("Falha ao guardar"), apagar, apagar com disco cheio e apagar sem sucesso.
+  - `GoalBookTests`: cada estado, consentimento, histórico ("Meta mudou"), aniversário, falha ao salvar e ao apagar, fuso.
+  - `GoalPrivacyTests`: sem log nas pastas `Goal`; do começo ao fim, `UserDefaults` só recebe os três contadores; o erro não mostra o conteúdo.
+  - `GoalWiringTests`, `FeatureFlagsTests`, `SigningConfigurationTests`: flags por ambiente; flag desligada esconde, não apaga ("Flags desligadas").
+  - `GoalStringsTests`: todas as chaves nos dois idiomas. A migração segue com V1 e V2 (`SchemaMigrationTests`, sem mudança).
+- **Resultado:** 533 testes do app: 528 passaram e 5 foram pulados, os mesmos que já dependiam de permissão ou de aparelho; `swiftlint lint --strict` sem violações.
+- **Desvios do plano:**
+  - `savedAnswers` devolve `QuestionnaireAnswers` (objetivo, medidas com a idade de hoje e rotina), e não `GoalAnswers`, que guarda a idade como foi respondida.
+  - Se só a marca do **arquivo** falhar, a gravação vale: a pasta já está fora do backup, e dizer "nada foi salvo" seria falso.
+  - `home.counters.*` fica para o PR 10, com a home.
+- **Textos que faltavam ou divergiam** (a confirmar):
+  - Sem chave ou sem inglês nos documentos, criados aqui: `goal.result.a11y.perDay`, os seis `how.source.*` e as chaves `settings.diagnostics.goal.*`.
+  - "Como calculamos" não cita a regra de 800 kcal, que entrou depois, na arquitetura. O texto foi mantido como está no design.
+  - Os textos de sair e apagar usam as chaves `.goal` da arquitetura, no lugar de trocar as atuais como dizia o design.
+- **Débitos criados:** nenhum.
+- **Pendências:** conferir em aparelho a proteção com a tela bloqueada e o backup. `refresh()` na volta ao app entra com a virada do dia (PR 10). Próximos: PR 5 e PR 6.
