@@ -194,7 +194,7 @@ Uma entrada por PR da quebra técnica da arquitetura. Cada PR = uma branch = um 
 
 ## 2026-12-29 — Fatias 1 e 2 / PR 7, parte 2 (Ajustes > Minha estimativa)
 
-- **Branch / PR:** `feat/goal-settings` · PR_LINK
+- **Branch / PR:** `feat/goal-settings` · [PR #93](https://github.com/crlsribeiro/prato-ios/pull/93) · CI verde · mergeado em `develop` (squash)
 - **O que foi feito:** a seção "Minha estimativa", depois de "Conta". É a primeira entrada do questionário no app, só com `dailyGoal` ligada (Dev).
   - Cinco estados: com meta, só água, sem estimativa, sem respostas e arquivo ilegível.
   - Refazer abre preenchido, com a saúde em branco; Cancelar mantém o que havia.
