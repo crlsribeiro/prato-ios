@@ -11,3 +11,5 @@ FF_SKIP_WEIGHT = NO
 FF_SCALE_SCAN = NO
 // Turning login on also needs APP_ENTITLEMENTS = App/PratoSignIn.entitlements here.
 FF_LOGIN = NO
+FF_HOME = NO
+FF_DAILY_GOAL = NO
