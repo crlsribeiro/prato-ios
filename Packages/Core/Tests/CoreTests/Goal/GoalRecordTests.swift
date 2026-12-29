@@ -160,6 +160,9 @@ struct GoalRecordTests {
         #expect(refreshed.status == record.status)
         #expect(refreshed.consentedOn == record.consentedOn)
         #expect(refreshed.refreshed(on: birthday) == nil)
+        // Traveling to where it is still the day before: the goal does not go back and forth.
+        #expect(refreshed.refreshed(on: before) == nil)
+        #expect(refreshed.period(on: before, today: before)?.kcal == 1700)
     }
 
     @Test("A clock set back never changes the saved goal")
