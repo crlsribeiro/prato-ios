@@ -169,3 +169,25 @@ Uma entrada por PR da quebra técnica da arquitetura. Cada PR = uma branch = um 
 - **Desvios do plano:** o aviso também aparece se a pessoa voltar para Medidas com a situação ainda marcada, porque os campos estão vazios do mesmo jeito.
 - **Débitos criados:** nenhum.
 - **Pendências:** nenhuma. Próximo: PR 7.
+
+## 2026-12-29 — Fatias 1 e 2 / PR 7, parte 1 (resultado, IMC e "Como calculamos")
+
+- **Branch / PR:** `feat/goal-result` · [PR #92](https://github.com/crlsribeiro/prato-ios/pull/92) · CI verde · mergeado em `develop` (squash)
+- **O que foi feito:** a última tela do questionário. **Ainda sem entrada no app:** ela chega com a parte 2, em Ajustes.
+  - `ResultScreen`: as 8 linhas da tabela do design. Os números vêm prontos do `GoalCalculator`; um número que não existe não tem linha. As três respostas de saúde mostram exatamente a mesma tela.
+  - `GoalRing`: fecha de 0 a 100% em 0,7 s enquanto o número conta; com Reduzir Movimento, já aparece pronto. Sem meta, contorno com talheres.
+  - `BMICard`: valor, classificação e escala, com as faixas de 60 anos ou mais. Os limites vêm do Core (`BodyMassIndex.Scale.limits`).
+  - `HowSheet`: texto local, igual para todos, com as 6 fontes.
+  - Falha ao guardar: aviso, "Tentar de novo" e "Seguir sem meta". Nada é gravado antes de "Começar".
+- **Arquivos:** `App/Sources/Features/Goal/{ResultScreen, GoalRing, BMICard, HowSheet, QuestionnaireScroll}.swift` (novos), `QuestionnaireModel.swift`, `QuestionnaireScreen.swift`, `QuestionnairePage.swift`, `QuestionnaireChoices.swift`, `QuestionnairePreviews.swift`, `BodyMassIndex.swift` e testes.
+- **Testes (critério coberto):**
+  - `GoalResultTests`: cada linha da tabela, percorrendo o questionário ("Exemplos conferidos", "IMC baixo", "Sem meta por saúde", "Menor de 18", "IMC para 60 anos ou mais"); "Falha ao guardar", com tentar de novo, seguir sem meta e refazer; textos neutros; "Como calculamos, sem internet".
+  - `BodyMassIndexTests`: os limites desenhados são os mesmos em que a classificação muda.
+- **Resultado:** 619 testes do app: 614 passaram e 5 foram pulados, os mesmos de antes. Core com 181 e DesignSystem com 79, todos passando; `swiftlint lint --strict` sem violações. Telas vistas em iPhone 17 e iPhone SE (iOS 26.5), no texto normal e no AX5, em pt-BR e, no texto normal, em inglês.
+- **Desvios do plano:**
+  - O PR 7 foi dividido em dois, porque passaria de 450 linhas: resultado e Ajustes.
+  - Refazer sem conseguir gravar, com uma meta já guardada: o botão é "Cancelar", e não "Seguir sem meta", porque a meta antiga continua valendo.
+  - Sem nenhum número na tela (saúde e menor de 18), a frase "É uma estimativa…" não aparece; "Como calculamos" continua.
+  - Espaços um pouco menores que os do design, para tudo caber sem rolar no iPhone 17.
+- **Débitos criados:** nenhum.
+- **Pendências:** VoiceOver, haptics e iOS 18 em aparelho. Próximo: parte 2.
