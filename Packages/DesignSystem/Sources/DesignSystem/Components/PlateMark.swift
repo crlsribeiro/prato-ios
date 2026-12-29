@@ -6,19 +6,23 @@ import SwiftUI
 /// Decorative: VoiceOver skips it, and the screen says the same thing in words.
 public struct PlateMark<Center: View>: View {
     private let diameter: CGFloat
+    private let lineWidth: CGFloat
     private let progress: Double
     private let rotation: Angle
     private let glows: Bool
     private let center: Center
 
+    /// - Parameter lineWidth: `nil` keeps the proportion of the icon.
     public init(
         diameter: CGFloat,
+        lineWidth: CGFloat? = nil,
         progress: Double = PlateMarkGeometry.openProgress,
         rotation: Angle = .zero,
         glows: Bool = true,
         @ViewBuilder center: () -> Center
     ) {
         self.diameter = diameter
+        self.lineWidth = lineWidth ?? PlateMarkGeometry.lineWidth(diameter: diameter)
         self.progress = progress
         self.rotation = rotation
         self.glows = glows
@@ -26,7 +30,6 @@ public struct PlateMark<Center: View>: View {
     }
 
     public var body: some View {
-        let lineWidth = PlateMarkGeometry.lineWidth(diameter: diameter)
         ZStack {
             Circle()
                 .inset(by: lineWidth / 2)

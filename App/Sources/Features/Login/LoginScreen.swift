@@ -3,12 +3,12 @@ import DesignSystem
 import SwiftUI
 import UIKit
 
-/// The entry (RN2, RN3), shown once before the camera: sign in with Apple or continue without an account.
+/// The entry (RN2, RN3), shown once before the rest of the app: sign in with Apple or continue without an account.
 struct LoginScreen: View {
     let session: AccountSession
-    /// The ring is already on its way to the shutter, drawn above this screen.
+    /// The ring is already on its way to the next screen, drawn above this screen.
     var hidesRing = false
-    /// Time to go to the camera, with the place of the ring. Called once.
+    /// Time to go on, with the place of the ring. Called once.
     let onFinish: (CGRect?) -> Void
 
     /// With a session that was already there, nobody asked for a welcome.

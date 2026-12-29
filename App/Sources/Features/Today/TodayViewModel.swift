@@ -123,6 +123,11 @@ final class TodayViewModel {
         return DayTotal(kcal: summary.kcal, isApproximate: summary.includesEstimates)
     }
 
+    /// Any day. `false` also when the meals cannot be read: nothing is said about them then.
+    var hasMeals: Bool {
+        (try? repository.latestMeals(limit: 1))?.isEmpty == false
+    }
+
     // MARK: Saved and undo
 
     /// A meal was confirmed on the plate screen: open its day (RN16) and offer undo for 5 s.

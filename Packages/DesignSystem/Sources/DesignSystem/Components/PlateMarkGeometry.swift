@@ -10,7 +10,7 @@ public enum PlateMarkGeometry {
     public static let closedProgress = 1.0
     static let trackOpacity = 0.22
 
-    static func lineWidth(diameter: Double) -> Double {
+    public static func lineWidth(diameter: Double) -> Double {
         diameter * iconRingWidth / iconRingDiameter
     }
 

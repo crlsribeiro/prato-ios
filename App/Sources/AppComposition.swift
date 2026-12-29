@@ -16,18 +16,16 @@ struct AppComposition {
     /// `nil` with the `dailyGoal` flag off (RN40).
     let goal: GoalBook?
 
-    init(store: AppStore) {
+    init(store: AppStore, flags: FeatureFlags = .current, goalStore: GoalFileStore = GoalFileStore()) {
         let catalog = Self.loadCatalog()
         let repository = SwiftDataMealRepository(context: store.container.mainContext)
         let voice = VoiceServices()
-        let flags = FeatureFlags.current
         let plateCounters = PlateCounters(defaults: .standard)
         let health = Self.makeHealthCoordinator(
             enabled: flags.healthKitSync, ledger: repository, defaults: .standard, catalog: catalog
         )
         account = Self.makeAccountSession(enabled: flags.login, defaults: .standard)
-        goal = Self.makeGoalBook(enabled: flags.dailyGoal, store: GoalFileStore())
-        let deletionSupport = Self.makeDeletionSupport(goal: goal, file: GoalFileStore(), defaults: .standard)
+        goal = Self.makeGoalBook(enabled: flags.dailyGoal, store: goalStore)
         let cameraService = CameraService()
         previewSession = cameraService.sessionHolder.session
         settings = SettingsInfo(
@@ -37,7 +35,8 @@ struct AppComposition {
             addWeightUsed: { plateCounters.addWeightUsed },
             account: account,
             goal: goal,
-            deletionSupport: deletionSupport
+            goalCounters: goal.map { _ in GoalCounters(defaults: .standard) },
+            deletionSupport: Self.makeDeletionSupport(goal: goal, file: goalStore, defaults: .standard)
         )
         let plateEnvironment = PlateEnvironment(
             catalog: catalog,
@@ -54,6 +53,8 @@ struct AppComposition {
             camera: CameraViewModel(camera: cameraService),
             today: Self.makeToday(repository: repository, health: health, store: store),
             account: account,
+            goal: goal,
+            goalCounters: settings.goalCounters,
             makePlate: { photo in PlateViewModel(photo: photo, environment: plateEnvironment) }
         )
     }
