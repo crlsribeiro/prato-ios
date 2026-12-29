@@ -32,6 +32,8 @@ final class TodayViewModel {
     var toast: SaveToast?
     /// Bumped when a meal arrives from the plate screen; drives the success haptic.
     private(set) var savedCount = 0
+    /// Bumped when it is in its place in the home; drives the haptic there.
+    private(set) var arrivedCount = 0
     /// Bumped when "No Apple Saúde" appears; drives the light haptic (RN9).
     var healthSavedCount = 0
     /// Waits for the undo window to close (and then for Apple Health). Exposed for tests.
@@ -169,7 +171,14 @@ final class TodayViewModel {
 
     /// The home already showed the day without it.
     func mealArrived() {
+        guard arrivingMealID != nil else { return }
         arrivingMealID = nil
+        arrivedCount += 1
+    }
+
+    /// It left before it arrived.
+    private func forgetArrival(of meal: MealRecord) {
+        if arrivingMealID == meal.id { arrivingMealID = nil }
     }
 
     /// Removes the meal just saved, only while the window is open.
@@ -184,6 +193,7 @@ final class TodayViewModel {
             try repository.delete(id: current.meal.id)
             saveFlow?.cancel()
             health?.mealUndone(id: current.meal.id)
+            forgetArrival(of: current.meal)
             dismissToast()
             load()
         } catch {
@@ -239,6 +249,7 @@ final class TodayViewModel {
         let previousState = health?.healthState(of: meal.id)
         do {
             try repository.delete(id: meal.id)
+            forgetArrival(of: meal)
             if toast?.meal.id == meal.id {
                 saveFlow?.cancel()
                 dismissToast()

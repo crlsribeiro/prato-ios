@@ -10,24 +10,31 @@ public struct DayRing<Photo: View, Center: View>: View {
     private let hasGoal: Bool
     private let size: DayRingSize
     private let layout: DayRingLayout
-    private var showsPhotos = true
+    private let ids: [AnyHashable]
+    private let landed: AnyHashable?
     private let photo: (Int) -> Photo
     private let center: Center
 
     /// - Parameters:
     ///   - kcal: the meals of the day, oldest first, with the same rounding as the list.
     ///   - goal: `nil` when there is none.
+    ///   - ids: who each meal is, so parts and photos move with their meal when another one enters before it.
+    ///   - landed: the photo of this meal is already drawn in its place: it appears without a fade.
     ///   - photo: the picture of the meal in that position; it is cut to a circle.
     public init(
         kcal: [Int],
         goal: Int?,
         size: DayRingSize,
+        ids: [AnyHashable] = [],
+        landed: AnyHashable? = nil,
         @ViewBuilder photo: @escaping (Int) -> Photo,
         @ViewBuilder center: () -> Center
     ) {
         hasGoal = goal != nil
         self.size = size
         layout = DayRingLayout(kcal: kcal, goal: goal, size: size)
+        self.ids = ids
+        self.landed = landed
         self.photo = photo
         self.center = center()
     }
@@ -36,7 +43,7 @@ public struct DayRing<Photo: View, Center: View>: View {
         ZStack {
             ZStack {
                 line
-                ForEach(photos, id: \.newest) { place in
+                ForEach(photos) { place in
                     Circle()
                         .frame(width: cutDiameter, height: cutDiameter)
                         .modifier(OnRing(angle: place.angle, radius: size.radius))
@@ -47,9 +54,10 @@ public struct DayRing<Photo: View, Center: View>: View {
             .compositingGroup()
             .accessibilityHidden(true)
             center
-            ForEach(photos, id: \.newest) { place in
-                DayRingPhoto(size: size, count: place.meals.count) { photo(place.newest) }
+            ForEach(photos) { place in
+                DayRingPhoto(size: size, count: place.count) { photo(place.meal) }
                     .modifier(OnRing(angle: place.angle, radius: size.radius))
+                    .transition(.asymmetric(insertion: place.id == landed ? .identity : .opacity, removal: .opacity))
             }
             .accessibilityHidden(true)
         }
@@ -57,7 +65,16 @@ public struct DayRing<Photo: View, Center: View>: View {
         .padding(size.overflow)
     }
 
-    private var photos: [DayRingLayout.Photo] { showsPhotos ? layout.photos : [] }
+    private var photos: [PlacedPhoto] {
+        layout.photos.map { photo in
+            PlacedPhoto(id: id(of: photo.newest), meal: photo.newest, count: photo.meals.count, angle: photo.angle)
+        }
+    }
+
+    private func id(of meal: Int) -> AnyHashable {
+        ids.indices.contains(meal) ? ids[meal] : AnyHashable(meal)
+    }
+
     private var cutDiameter: Double { size.photoDiameter + 2 * size.photoGap }
 
     @ViewBuilder
@@ -66,11 +83,11 @@ public struct DayRing<Photo: View, Center: View>: View {
             Circle()
                 .inset(by: size.lineWidth / 2)
                 .stroke(PratoColor.accent.opacity(PlateMarkGeometry.trackOpacity), lineWidth: size.lineWidth)
-            ForEach(layout.arcs, id: \.meal) { arc in
-                part(from: arc.start, to: arc.end)
+            ForEach(layout.arcs.map { PlacedArc(id: id(of: $0.meal), arc: $0) }) { place in
+                part(from: place.arc.start, to: place.arc.end)
                     .transition(.modifier(
-                        active: GrowingPart(arc: arc, amount: 0),
-                        identity: GrowingPart(arc: arc, amount: 1)
+                        active: GrowingPart(arc: place.arc, amount: 0),
+                        identity: GrowingPart(arc: place.arc, amount: 1)
                     ))
             }
             if layout.arcs.first?.start == 0 {
@@ -98,12 +115,16 @@ public struct DayRing<Photo: View, Center: View>: View {
     }
 }
 
-public extension DayRing where Photo == EmptyView {
-    /// Only the parts of the meals, without cutting the ring for the photos.
-    init(kcal: [Int], goal: Int?, size: DayRingSize, @ViewBuilder center: () -> Center) {
-        self.init(kcal: kcal, goal: goal, size: size, photo: { _ in EmptyView() }, center: center)
-        showsPhotos = false
-    }
+private struct PlacedPhoto: Identifiable {
+    let id: AnyHashable
+    let meal: Int
+    let count: Int
+    let angle: Double
+}
+
+private struct PlacedArc: Identifiable {
+    let id: AnyHashable
+    let arc: DayRingLayout.Arc
 }
 
 /// A new part grows from where the last one ended, and shrinks back when it leaves.

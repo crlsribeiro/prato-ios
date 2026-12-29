@@ -46,11 +46,21 @@ struct HomeContent: Equatable {
         let isApproximate: Bool
     }
 
+    /// The ring with the meal that is arriving, to know where its photo goes.
+    struct Arriving: Equatable {
+        /// Among the meals of the day, oldest first.
+        let position: Int
+        let kcal: [Int]
+        let goal: Int?
+    }
+
     let top: Top
     /// `nil` when the meals could not be read: no ring at all.
     let center: Center?
     /// Calories of each meal, oldest first.
     let ringKcal: [Int]
+    /// `nil` when no meal is arriving on this day.
+    let arriving: Arriving?
     /// The goal the ring fills; `nil` is only an outline.
     let goal: Int?
     /// Only on the empty day, while glasses cannot be counted.
@@ -60,15 +70,18 @@ struct HomeContent: Equatable {
     let meals: [HomeMeal]
     let macros: Macros?
 
+    /// The meals of the ring, in the order of `ringKcal`.
+    var ringMeals: [HomeMeal] { meals.reversed() }
+
     var isPast: Bool {
         if case .past = top { true } else { false }
     }
 
     init(_ day: HomeDay, foodNames: ([FoodID]) -> [String]) {
         // By time and, at the same time, always in the same order, so nothing swaps places on reload.
-        let oldestFirst = (day.meals ?? [])
-            .filter { $0.id != day.arrivingMealID }
+        let withArriving = (day.meals ?? [])
             .sorted { ($0.takenAt, $0.id.uuidString) < ($1.takenAt, $1.id.uuidString) }
+        let oldestFirst = withArriving.filter { $0.id != day.arrivingMealID }
         let summary = DaySummary(meals: oldestFirst)
         let isEmpty = oldestFirst.isEmpty
         let isToday = day.title == .today
@@ -78,6 +91,9 @@ struct HomeContent: Equatable {
         let invites = isToday && isEmpty && goal != nil
 
         self.goal = goal
+        arriving = withArriving.firstIndex { $0.id == day.arrivingMealID }.map { position in
+            Arriving(position: position, kcal: withArriving.map { MealNumbers($0).kcal }, goal: day.target?.kcal)
+        }
         ringKcal = oldestFirst.map { MealNumbers($0).kcal }
         meals = oldestFirst.reversed().map { HomeMeal($0, foodNames: foodNames) }
         water = invites ? day.target?.waterMl.map(WaterTarget.init(milliliters:)) : nil

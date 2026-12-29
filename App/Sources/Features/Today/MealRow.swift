@@ -52,6 +52,8 @@ struct MealRow: View {
 /// Round photo of the meal, or a fork and knife when there is none.
 struct MealThumbnail: View {
     let jpeg: Data?
+    /// In the home, a meal without a photo has a thin line around, so it does not vanish in the background.
+    var isOutlined = false
 
     /// Decoded once per photo, and not on each frame of an animation. Only in memory.
     private static let decoded: NSCache<NSData, UIImage> = {
@@ -78,6 +80,11 @@ struct MealThumbnail: View {
                     .overlay {
                         Image(systemName: "fork.knife")
                             .foregroundStyle(PratoColor.textSecondary)
+                    }
+                    .overlay {
+                        if isOutlined {
+                            Circle().strokeBorder(PratoColor.textSecondary.opacity(0.4), lineWidth: 1)
+                        }
                     }
             }
         }

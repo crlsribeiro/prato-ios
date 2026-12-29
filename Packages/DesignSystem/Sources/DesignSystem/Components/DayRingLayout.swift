@@ -1,3 +1,5 @@
+import Foundation
+
 /// Where each meal goes in the ring of the day: plain numbers, tested without UI.
 /// Angles in degrees, clockwise from the top. Meals are positions in the list given, oldest first.
 public struct DayRingLayout: Equatable, Sendable {
@@ -53,6 +55,19 @@ public struct DayRingLayout: Equatable, Sendable {
         arcs = Self.arcs(ends: ends, gap: size.degrees(points: Self.arcGap))
         photos = Self.photos(ends: ends, minimumDistance: size.minimumDistance)
         progress = Double(total) / base
+    }
+
+    /// Where the photo of a meal is, for a ring without the space of the photos around it. `nil` when the group shows
+    /// another photo.
+    public func photoFrame(of meal: Int, in ring: CGRect, size: DayRingSize) -> CGRect? {
+        guard let photo = photos.first(where: { $0.newest == meal }) else { return nil }
+        let radians = photo.angle * .pi / 180
+        return CGRect(
+            x: ring.midX + size.radius * sin(radians) - size.photoDiameter / 2,
+            y: ring.midY - size.radius * cos(radians) - size.photoDiameter / 2,
+            width: size.photoDiameter,
+            height: size.photoDiameter
+        )
     }
 
     private static func arcs(ends: [Double], gap: Double) -> [Arc] {
