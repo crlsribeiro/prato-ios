@@ -16,6 +16,7 @@ struct GoalRing: View {
     @ScaledMetric(relativeTo: .largeTitle) private var largeNumberSize = 40.0
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.questionnaireRing) private var handoff
 
     private static let diameter = 202.0
 
@@ -31,11 +32,11 @@ struct GoalRing: View {
             Group {
                 if dynamicTypeSize.isAccessibilitySize {
                     VStack(alignment: .leading, spacing: 16) {
-                        PlateMark(diameter: ringSize, progress: progress) { EmptyView() }
+                        ring
                         numbers(goal, size: largeNumberSize, font: .title3, alignment: .leading)
                     }
                 } else {
-                    PlateMark(diameter: ringSize, progress: progress) {
+                    ring.overlay {
                         numbers(goal, size: ringSize * 52 / Self.diameter, font: labelFont, alignment: .center)
                     }
                 }
@@ -47,6 +48,14 @@ struct GoalRing: View {
                 .overlay { Circle().strokeBorder(PratoColor.textSecondary.opacity(0.4), lineWidth: 2) }
                 .accessibilityHidden(true)
         }
+    }
+
+    /// Only the ring goes to the camera; the number fades out with this screen.
+    private var ring: some View {
+        PlateMark(diameter: ringSize, progress: progress) { EmptyView() }
+            .opacity(handoff.hasLeft ? 0 : 1)
+            .animation(nil, value: handoff.hasLeft)
+            .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { handoff.onResult($0) }
     }
 
     private func numbers(_ goal: Int, size: Double, font: Font, alignment: HorizontalAlignment) -> some View {

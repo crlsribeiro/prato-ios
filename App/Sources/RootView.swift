@@ -2,7 +2,7 @@ import AVFoundation
 import DesignSystem
 import SwiftUI
 
-/// Shows the screen the router is on (entry, camera, plate or today) and the DEV/QA badge on top.
+/// Shows the screen the router is on (entry, questionnaire, camera, plate or today) and the DEV/QA badge on top.
 struct RootView: View {
     let environment: AppEnvironment
     @State private var router: AppRouter
@@ -10,8 +10,10 @@ struct RootView: View {
     private let settings: SettingsInfo
     private let account: AccountSession?
 
-    /// The ring of the entry on its way to the shutter.
-    @State private var handoff: PlateHandoff?
+    /// The ring on its way to the next screen.
+    @State private var handoff: RingHandoff?
+    /// Where the ring of the result is, to leave from there.
+    @State private var resultRing: RingPlace?
     /// "A exclusão não terminou.", asked once per launch.
     @State private var unfinishedDeletion: UnfinishedDeletion
 
@@ -37,16 +39,17 @@ struct RootView: View {
         }
         .overlay {
             if let handoff {
-                PlateHandoffView(handoff: handoff) { self.handoff = nil }
+                RingHandoffView(handoff: handoff) { self.handoff = nil }
                     .transition(.asymmetric(insertion: .identity, removal: .opacity))
             }
         }
         .animation(.easeOut(duration: LoginTiming.fade.seconds), value: handoff == nil)
         // Apple Health turned back on (2c): "Mandei suas N refeições…" on top of the current screen.
-        .healthBackfillNotice(router.today.health)
+        // Both notices wait for the end of the questionnaire.
+        .healthBackfillNotice(asksGoal ? nil : router.today.health)
         // The access was removed in the Apple Account (RN13).
         .accountEndedNotice(
-            account,
+            asksGoal ? nil : account,
             after: router.today.health,
             isSpeaking: router.plateViewModel?.isSpeaking == true
         )
@@ -91,17 +94,47 @@ struct RootView: View {
             .afterMeals(router.refreshPill)
     }
 
-    /// The ring moves above both screens, so first it takes the place of the one in the entry.
+    private var asksGoal: Bool { router.screen == .goal }
+
+    /// Closed after signing in; open, as in the icon, without an account.
     private func leaveEntry(ringFrame: CGRect?) {
-        handoff = PlateHandoff(ring: ringFrame, isClosed: account?.state.isSignedIn == true, reduceMotion: reduceMotion)
+        let isClosed = account?.state.isSignedIn == true
+        let progress = isClosed ? PlateMarkGeometry.closedProgress : PlateMarkGeometry.openProgress
+        leave(from: ringFrame.map { RingPlace(mark: $0, progress: progress) }, to: router.loginFinished)
+    }
+
+    /// From the result, the ring becomes the shutter. From the other screens there is no ring: only a fade.
+    private func leaveQuestionnaire() {
+        let model = router.questionnaire
+        let showsRing = model?.path.last == .result && model?.result?.calories != nil
+        leave(from: showsRing ? resultRing : nil, to: router.questionnaireFinished)
+    }
+
+    /// The ring moves above both screens, so first it takes the place of the one that is there.
+    private func leave(from ring: RingPlace?, to next: @escaping () -> Void) {
+        handoff = RingHandoff(from: ring, reduceMotion: reduceMotion)
         guard handoff != nil else {
-            router.loginFinished()
+            next()
             return
         }
         Task {
             try? await Task.sleep(for: LoginTiming.oneFrame)
-            router.loginFinished()
+            next()
         }
+    }
+
+    private func questionnaireRing(_ model: QuestionnaireModel) -> QuestionnaireRing {
+        QuestionnaireRing(
+            isArriving: handoff?.isLanding == false && !model.hasFinished,
+            hasLeft: handoff != nil && model.hasFinished,
+            onBars: { if !model.hasFinished { handoff?.destination = .firstBar(of: $0) } },
+            onResult: { resultRing = RingPlace(mark: $0, progress: PlateMarkGeometry.closedProgress) }
+        )
+    }
+
+    private var personName: String? {
+        guard case let .signedIn(account) = account?.state else { return nil }
+        return account.name?.value
     }
 
     @ViewBuilder
@@ -110,9 +143,22 @@ struct RootView: View {
         case .login:
             if let account {
                 LoginScreen(session: account, hidesRing: handoff != nil, onFinish: leaveEntry)
-                    // Fades out over the camera that is already there.
+                    // Fades out over the screen that is already there.
                     .transition(.opacity)
-                    .zIndex(1)
+                    .zIndex(2)
+            }
+        case .goal:
+            if let questionnaire = router.questionnaire {
+                QuestionnaireScreen(
+                    model: questionnaire,
+                    name: personName,
+                    hasMeals: router.questionnaireMentionsMeals
+                )
+                .environment(\.questionnaireRing, questionnaireRing(questionnaire))
+                .onAppear(perform: router.questionnaireShown)
+                .onChange(of: questionnaire.hasFinished) { leaveQuestionnaire() }
+                .transition(.opacity)
+                .zIndex(1)
             }
         case .camera:
             CameraScreen(
@@ -120,7 +166,7 @@ struct RootView: View {
                 previewSession: previewSession,
                 todayTotal: router.todayTotal,
                 startDelay: router.cameraStartDelay,
-                onShutterFrame: { handoff?.shutter = $0 },
+                onShutterFrame: { handoff?.destination = .shutter($0) },
                 onOpenToday: router.openToday,
                 onPhoto: router.photoTaken
             )

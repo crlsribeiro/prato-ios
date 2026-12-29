@@ -61,8 +61,18 @@ private struct QuestionnaireProgress: View {
     let step: Int
     private static let count = 4
 
+    @Environment(\.questionnaireRing) private var ring
+
     var body: some View {
-        StepBar(step: step, count: Self.count, label: Text("goal.a11y.step \(step) \(Self.count)"))
+        StepBar(
+            step: step,
+            count: Self.count,
+            currentFill: ring.isArriving ? 0 : 1,
+            label: Text("goal.a11y.step \(step) \(Self.count)")
+        )
+        // Lights with the end of the way of the ring.
+        .animation(.easeOut(duration: 0.15).delay(0.2), value: ring.isArriving)
+        .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { ring.onBars($0) }
     }
 }
 

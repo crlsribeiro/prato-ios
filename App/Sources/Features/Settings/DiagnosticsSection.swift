@@ -2,7 +2,8 @@ import Core
 import DesignSystem
 import SwiftUI
 
-/// Local counters, read only (RN19): Apple Health (slice 2), meals by confidence (slice 3) and the login.
+/// Local counters, read only (RN19): Apple Health (slice 2), meals by confidence (slice 3), the login and
+/// the questionnaire.
 /// Dev and QA builds only; nothing is sent anywhere.
 struct DiagnosticsSection: View {
     /// `nil` with the `healthKitSync` flag off.
@@ -13,6 +14,15 @@ struct DiagnosticsSection: View {
     var addWeightUsed: Int?
     /// `nil` with the `login` flag off.
     var login: LoginCounters?
+    /// `nil` with the `dailyGoal` flag off.
+    var goal: GoalCounters?
+
+    /// Only how many times: never an answer, the goal or why there is none (RN35).
+    static let goalRows: [(titleKey: String, event: GoalCounters.Event)] = [
+        ("settings.diagnostics.goal.seen", .seen),
+        ("settings.diagnostics.goal.completed", .completed),
+        ("settings.diagnostics.goal.skipped", .skipped)
+    ]
 
     /// In the order of the design: from the entry to the end of the account.
     static let loginRows: [(titleKey: String, counter: KeyPath<LoginCounters, Int> & Sendable)] = [
@@ -29,9 +39,10 @@ struct DiagnosticsSection: View {
         environment: AppEnvironment,
         healthEnabled: Bool,
         skipWeightEnabled: Bool = false,
-        loginEnabled: Bool = false
+        loginEnabled: Bool = false,
+        goalEnabled: Bool = false
     ) -> Bool {
-        (healthEnabled || skipWeightEnabled || loginEnabled) && environment != .prod
+        (healthEnabled || skipWeightEnabled || loginEnabled || goalEnabled) && environment != .prod
     }
 
     var body: some View {
@@ -55,6 +66,11 @@ struct DiagnosticsSection: View {
             if let login {
                 ForEach(Self.loginRows, id: \.titleKey) { item in
                     row(LocalizedStringKey(item.titleKey), login[keyPath: item.counter])
+                }
+            }
+            if let goal {
+                ForEach(Self.goalRows, id: \.titleKey) { item in
+                    row(LocalizedStringKey(item.titleKey), goal.count(item.event))
                 }
             }
         } header: {

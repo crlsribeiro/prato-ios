@@ -13,6 +13,9 @@ final class MainFlowScreenshots: XCTestCase {
         // Read as `UserDefaults`: the entry was already decided. To photograph it, use "NO".
         app.launchArguments += ["-account.entryDecided", "YES"]
         app.launch()
+        // The questionnaire, only for who did not answer yet.
+        let skip = app.buttons["Pular perguntas"]
+        if skip.waitForExistence(timeout: 5) { skip.tap() }
     }
 
     func testCameraToPlateToToday() throws {

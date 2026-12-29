@@ -37,6 +37,26 @@ struct SettingsDiagnosticsTests {
         #expect(isVisible == visible)
     }
 
+    @Test("The daily goal alone also shows Diagnostics, never in Prod", arguments: [
+        (AppEnvironment.dev, true), (.qa, true), (.prod, false)
+    ])
+    func goalVisibility(environment: AppEnvironment, visible: Bool) {
+        let isVisible = DiagnosticsSection.isVisible(
+            environment: environment, healthEnabled: false, goalEnabled: true
+        )
+
+        #expect(isVisible == visible)
+    }
+
+    @Test("Only three counters of the questionnaire: seen, completed and skipped")
+    func goalRows() {
+        #expect(DiagnosticsSection.goalRows.map(\.titleKey) == [
+            "seen", "completed", "skipped"
+        ].map { "settings.diagnostics.goal.\($0)" })
+        #expect(DiagnosticsSection.goalRows.map(\.event) == [.seen, .completed, .skipped])
+        #expect(SettingsInfo(catalogVersion: "TACO").goalCounters == nil)
+    }
+
     @Test("The seven login counters, each one in its row")
     func loginRows() {
         let counters = LoginCounters(
@@ -76,6 +96,9 @@ struct SettingsDiagnosticsTests {
         ("settings.diagnostics.weighedMeals", "Refeições com peso"),
         ("settings.diagnostics.photoMeals", "Refeições pela foto"),
         ("settings.diagnostics.addWeightUsed", "Adicionar peso usado"),
+        ("settings.diagnostics.goal.seen", "Questionário visto"),
+        ("settings.diagnostics.goal.completed", "Questionário concluído"),
+        ("settings.diagnostics.goal.skipped", "Questionário pulado"),
         ("settings.diagnostics.login.seen", "Entrada vista"),
         ("settings.diagnostics.login.signedIn", "Entrou"),
         ("settings.diagnostics.login.skipped", "Continuou sem conta"),

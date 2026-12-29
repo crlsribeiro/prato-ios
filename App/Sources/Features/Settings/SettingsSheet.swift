@@ -14,12 +14,14 @@ struct SettingsInfo {
     var account: AccountSession?
     /// `nil` with the `dailyGoal` flag off. The answers stay in the book: never a copy here (RN35).
     var goal: GoalBook?
+    /// How many times the questionnaire was seen, completed and skipped; `nil` with the `dailyGoal` flag off.
+    var goalCounters: GoalCounters?
     /// What leaves with the account besides the name and the meals.
     var deletionSupport: AccountDeletionSupport?
 }
 
 /// Settings: the account (`login` flag on), "Minha estimativa" (`dailyGoal` flag on), "Speak result", the Apple Health status (flag on, slice 2b), where the numbers come from
-/// and, in Dev/QA with Apple Health, Skip weight or the login on, the Diagnostics counters (RN19).
+/// and, in Dev/QA with Apple Health, Skip weight, the login or the daily goal on, the Diagnostics counters (RN19).
 struct SettingsSheet: View {
     let info: SettingsInfo
     /// The day list below, which owns the meals and Apple Health.
@@ -64,7 +66,8 @@ struct SettingsSheet: View {
                         health: health?.diagnostics(),
                         meals: info.skipWeightEnabled ? info.mealCounts() : nil,
                         addWeightUsed: info.skipWeightEnabled ? info.addWeightUsed() : nil,
-                        login: info.account?.counters
+                        login: info.account?.counters,
+                        goal: info.goalCounters
                     )
                 }
             }
@@ -118,7 +121,8 @@ struct SettingsSheet: View {
             environment: environment,
             healthEnabled: health != nil,
             skipWeightEnabled: info.skipWeightEnabled,
-            loginEnabled: info.account != nil
+            loginEnabled: info.account != nil,
+            goalEnabled: info.goalCounters != nil
         )
     }
 }

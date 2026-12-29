@@ -56,18 +56,20 @@ final class QuestionnaireModel {
     /// Goes up each time, also when trying again fails.
     private(set) var failedSaves = 0
 
+    /// Answered, skipped or left: the screen goes away.
+    private(set) var hasFinished = false
+
     let purpose: Purpose
 
     @ObservationIgnored private let book: GoalBook
     @ObservationIgnored private let onFinish: () -> Void
     @ObservationIgnored private var hasConsent: Bool
-    @ObservationIgnored private var hasFinished = false
 
     init(
         book: GoalBook,
         purpose: Purpose = .first,
         decimalSeparator: String = Locale.current.decimalSeparator ?? ".",
-        onFinish: @escaping () -> Void
+        onFinish: @escaping () -> Void = {}
     ) {
         self.book = book
         self.purpose = purpose
