@@ -72,14 +72,14 @@ struct RootView: View {
         // Account (flag on only): read after the first frame, checked again on return.
         .task {
             await account?.start()
-            unfinishedDeletion.askIfNeeded(account)
+            unfinishedDeletion.askIfNeeded(account, actions: deletionActions)
         }
         .onChange(of: scenePhase) { old, new in
             guard HealthActivation.shouldRun(from: old, to: new) else { return }
             Task { await router.today.health?.appBecameActive() }
             Task {
                 await account?.appBecameActive()
-                unfinishedDeletion.askIfNeeded(account)
+                unfinishedDeletion.askIfNeeded(account, actions: deletionActions)
             }
         }
     }

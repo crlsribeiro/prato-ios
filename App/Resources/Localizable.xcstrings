@@ -409,24 +409,56 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Conta" } }
       }
     },
-    "account.unfinished.body" : {
-      "comment" : "Asked at launch when the app closed in the middle of a deletion.",
+    "account.unfinished.account" : {
+      "comment" : "Asked at launch about a deletion that did not finish. The quoted name is the button.",
       "extractionState" : "manual",
       "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Prato closed before everything was deleted. Do you want to finish now?" } },
-        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "O Prato fechou antes de apagar tudo. Quer terminar agora?" } }
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "“Finish Deleting” removes your account from this iPhone. Your meals stay." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "“Terminar de apagar” tira deste iPhone sua conta. Suas refeições ficam." } }
+      }
+    },
+    "account.unfinished.account.goal" : {
+      "comment" : "Asked at launch about a deletion that did not finish. The quoted name is the button. Only when answers are kept on this iPhone.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "“Finish Deleting” removes your account and answers from this iPhone. Your meals stay." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "“Terminar de apagar” tira deste iPhone sua conta e suas respostas. Suas refeições ficam." } }
+      }
+    },
+    "account.unfinished.accountAndMeals" : {
+      "comment" : "Asked at launch about a deletion that did not finish. The quoted name is the button.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "“Finish Deleting” removes your account and all your meals from this iPhone, including any saved after the first try. This can't be undone." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "“Terminar de apagar” tira deste iPhone sua conta e todas as suas refeições, inclusive as salvas depois da primeira tentativa. Não dá para desfazer." } }
+      }
+    },
+    "account.unfinished.accountAndMeals.goal" : {
+      "comment" : "Asked at launch about a deletion that did not finish. The quoted name is the button. Only when answers are kept on this iPhone.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "“Finish Deleting” removes your account, your answers and all your meals from this iPhone, including any saved after the first try. This can't be undone." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "“Terminar de apagar” tira deste iPhone sua conta, suas respostas e todas as suas refeições, inclusive as salvas depois da primeira tentativa. Não dá para desfazer." } }
       }
     },
     "account.unfinished.finish" : {
-      "comment" : "Asked at launch when the app closed in the middle of a deletion.",
+      "comment" : "Asked at launch about a deletion that did not finish.",
       "extractionState" : "manual",
       "localizations" : {
         "en" : { "stringUnit" : { "state" : "translated", "value" : "Finish Deleting" } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Terminar de apagar" } }
       }
     },
+    "account.unfinished.health" : {
+      "comment" : "Added to the question when a meal may be in Apple Health.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Prato also deletes what it saved to Apple Health, if it has permission." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "O Prato também apaga o que gravou no Apple Saúde, se tiver permissão." } }
+      }
+    },
     "account.unfinished.keep" : {
-      "comment" : "Asked at launch when the app closed in the middle of a deletion.",
+      "comment" : "Asked at launch about a deletion that did not finish.",
       "extractionState" : "manual",
       "localizations" : {
         "en" : { "stringUnit" : { "state" : "translated", "value" : "Keep What's Left" } },
@@ -434,7 +466,7 @@
       }
     },
     "account.unfinished.title" : {
-      "comment" : "Asked at launch when the app closed in the middle of a deletion.",
+      "comment" : "Asked at launch about a deletion that did not finish.",
       "extractionState" : "manual",
       "localizations" : {
         "en" : { "stringUnit" : { "state" : "translated", "value" : "The deletion didn't finish." } },
@@ -1977,8 +2009,8 @@
       "comment" : "How we calculate.",
       "extractionState" : "manual",
       "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "We don't calculate a calorie goal for people under 18, during pregnancy or breastfeeding, with a health condition, when you prefer not to answer, with a low BMI or with a BMI of 40 or more. With a BMI below 20 or from age 60, we don't suggest eating less." } },
-        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Não calculamos meta de calorias para menores de 18 anos, na gestação ou amamentação, com condição de saúde, quando você prefere não responder, com IMC baixo ou com IMC de 40 ou mais. Com IMC abaixo de 20 ou a partir dos 60 anos, não sugerimos comer menos." } }
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "We don't calculate a calorie goal for people under 18, during pregnancy or breastfeeding, with a health condition, when you prefer not to answer, with a low BMI, with a BMI of 40 or more or when your estimated use with your routine is less than 800 kcal a day. With a BMI below 20 or from age 60, we don't suggest eating less." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Não calculamos meta de calorias para menores de 18 anos, na gestação ou amamentação, com condição de saúde, quando você prefere não responder, com IMC baixo, com IMC de 40 ou mais ou quando o gasto estimado com a sua rotina é menor que 800 kcal por dia. Com IMC abaixo de 20 ou a partir dos 60 anos, não sugerimos comer menos." } }
       }
     },
     "how.noGoal.title" : {
