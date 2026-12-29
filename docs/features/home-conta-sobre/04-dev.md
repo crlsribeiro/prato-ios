@@ -94,7 +94,7 @@ Uma entrada por PR da quebra técnica da arquitetura. Cada PR = uma branch = um 
 
 ## 2026-12-29 — Fatia 1 / PR 5 (apagar conta apaga as respostas)
 
-- **Branch / PR:** `feat/delete-answers` · PR #NN
+- **Branch / PR:** `feat/delete-answers` · PR #88
 - **O que foi feito:**
   - Ordem: Keychain, refeições (se pedidas), respostas, Apple Saúde. As respostas só são tocadas depois das refeições. `AccountSession` não mudou.
   - Se as respostas não saírem, a folha final diz que elas continuam, com **Tentar de novo**, que repete só essa parte.
