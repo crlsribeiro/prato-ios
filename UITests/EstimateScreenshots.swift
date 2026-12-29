@@ -57,11 +57,19 @@ final class EstimateScreenshots: XCTestCase {
 struct EstimateRobot {
     let app = XCUIApplication()
 
-    /// Launches the app and goes from the camera to Settings.
+    /// Launches the app and goes to Settings. Who did not answer yet skips the questionnaire first.
     func openSettings(arguments: [String] = ["-AppleLanguages", "(pt-BR)", "-AppleLocale", "pt_BR"]) {
         app.terminate()
         app.launchArguments = arguments + ["-account.entryDecided", "YES"]
         app.launch()
+        let skip = app.buttons.matching(
+            NSPredicate(format: "label IN {'Pular perguntas', 'Skip questions'}")
+        ).firstMatch
+        if skip.waitForExistence(timeout: 3) { skip.tap() }
+        openSettingsFromCamera()
+    }
+
+    func openSettingsFromCamera() {
         let pill = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Hoje' OR label BEGINSWITH 'Today'"))
         XCTAssertTrue(pill.firstMatch.waitForExistence(timeout: 15))
         pill.firstMatch.tap()

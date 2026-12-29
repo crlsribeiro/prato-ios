@@ -27,6 +27,9 @@ final class EntryScreenshots: XCTestCase {
         launch(textSize: nil)
 
         app.buttons["Continuar sem conta"].tap()
+        // Only for who did not answer yet.
+        let skip = app.buttons["Pular perguntas"]
+        if skip.waitForExistence(timeout: 3) { skip.tap() }
 
         XCTAssertTrue(app.buttons["Tirar foto do prato"].waitForExistence(timeout: 3))
         XCTAssertFalse(app.buttons["Continuar sem conta"].exists)
