@@ -4,7 +4,7 @@
 >
 > **Fatias 1 a 4 prontas para programar.** Das fatias 5 a 11, só o que evita refazer.
 >
-> Projeto hoje (`develop`, faa79ff): Swift 6 com concorrência `complete`, SwiftUI, iOS 18, MVVM com `@Observable`, `Core` e `DesignSystem` testados também em Linux (`swift:6.1`), SwiftData V2, CI em Xcode 16.4, SwiftLint `--strict`. Nada disso muda.
+> Projeto hoje (`develop`, 255ff31): Swift 6 com concorrência `complete`, SwiftUI, iOS 18, MVVM com `@Observable`, `Core` e `DesignSystem` testados também em Linux (`swift:6.1`), SwiftData V2, CI em Xcode 16.4, SwiftLint `--strict`. Nada disso muda.
 
 ## Resumo
 
@@ -12,7 +12,8 @@
 - **As respostas ficam em um arquivo próprio**, fora do backup e do iCloud. **O SwiftData não muda nas fatias 1 a 4**: sem migração, nenhuma refeição corre risco.
 - **A home reaproveita o `TodayViewModel`.** Salvar, desfazer, apagar e Apple Saúde continuam no mesmo código.
 - **11 PRs, 8 deles em sequência.** Os outros 3 correm em paralelo, em arquivos diferentes.
-- **Nada impede começar.** Há três mudanças nas regras, em [Mudanças propostas](#mudanças-propostas); uma delas é de segurança.
+- **Já começou:** o PR 1 está em `develop` ([#83](https://github.com/crlsribeiro/prato-ios/pull/83)) e o PR 2 está em revisão ([#84](https://github.com/crlsribeiro/prato-ios/pull/84)). O registro fica em `04-dev.md`.
+- **Nada impede continuar.** Há três mudanças nas regras, em [Mudanças propostas](#mudanças-propostas); uma delas é de segurança.
 
 ## Visão geral
 
@@ -218,6 +219,8 @@ O app só lê e grava com a tela em uso, então a proteção mais forte não atr
 ## Contratos
 
 Não há API externa nas fatias 1 a 4. Só os links das fontes, em "Como calculamos", usam a internet.
+
+As assinaturas mostram a forma. Nos tipos do Core já escritos (PRs 1 e 2), vale o código.
 
 ```swift
 // Core
@@ -447,7 +450,7 @@ Os PRs 7, 8, 10 e 11 tocam `SettingsSheet` ou `RootView`: um de cada vez. Se o 6
 
 ## Mudanças propostas
 
-O plano já conta com as três. Recusar qualquer uma muda poucas linhas.
+O plano já conta com as três, e as duas primeiras já estão no código do PR 1. Recusar qualquer uma muda poucas linhas.
 
 | # | Regra atual | Proposta | Motivo |
 |---|---|---|---|
