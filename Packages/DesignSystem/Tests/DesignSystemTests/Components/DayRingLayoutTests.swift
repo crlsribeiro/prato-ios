@@ -66,6 +66,33 @@ struct DayRingLayoutTests {
         #expect(close(more.photos.last?.angle ?? 0, 338.2))
     }
 
+    // MARK: Where a new photo lands
+
+    @Test("The photo of a meal is at the end of its part, or in the place of its group", arguments: DayRingExample.sizes)
+    func photoFrame(size: DayRingSize) throws {
+        let ring = CGRect(x: 40, y: 100, width: size.diameter, height: size.diameter)
+        // A quarter of the ring: on the right, in the middle.
+        let quarter = try #require(DayRingLayout(kcal: [400], goal: 1600, size: size).photoFrame(of: 0, in: ring, size: size))
+        #expect(close(quarter.midX, ring.midX + size.radius))
+        #expect(close(quarter.midY, ring.midY))
+        #expect(quarter.width == size.photoDiameter)
+
+        let group = DayRingLayout(kcal: [320, 610, 10], goal: 1650, size: size)
+        #expect(group.photoFrame(of: 2, in: ring, size: size) != nil)
+        // Under the newest one of the group, or not there.
+        #expect(group.photoFrame(of: 1, in: ring, size: size) == nil)
+        #expect(group.photoFrame(of: 7, in: ring, size: size) == nil)
+    }
+
+    @Test("Without a goal, the first photo is at the top")
+    func photoFrameWithoutGoal() throws {
+        let ring = CGRect(x: 0, y: 0, width: 220, height: 220)
+        let top = try #require(DayRingLayout(kcal: [0], goal: nil, size: .compact).photoFrame(of: 0, in: ring, size: .compact))
+
+        #expect(close(top.midX, 110))
+        #expect(close(top.midY, 6))
+    }
+
     // MARK: Rules
 
     @Test("Above the goal the ring closes: the parts share the total, without a second turn")

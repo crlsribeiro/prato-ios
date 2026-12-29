@@ -179,7 +179,37 @@ struct HomeContentTests {
         #expect(content(day, arriving: day.first?.id).top == .need(.afternoon))
     }
 
+    @Test("The ring of the day with the new meal says where its photo goes, before the numbers change")
+    func arrivingPlace() throws {
+        let day = meals([320, 480])
+        let new = try #require(day.last)
+
+        #expect(content(day, arriving: new.id).arriving == .init(position: 1, kcal: [320, 480], goal: 1650))
+        #expect(content(day).arriving == nil)
+        // Not on this day.
+        #expect(content(day, arriving: UUID()).arriving == nil)
+        // A photo of the library may be of an earlier hour.
+        #expect(content(day, arriving: day[0].id).arriving?.position == 0)
+    }
+
+    @Test("The first meal of a past day arrives with the goal of that day")
+    func arrivingInThePast() {
+        let day = meals([480])
+        let home = content(day, title: .yesterday, arriving: day[0].id)
+
+        #expect(home.goal == nil)
+        #expect(home.arriving == .init(position: 0, kcal: [480], goal: 1650))
+    }
+
     // MARK: Meals
+
+    @Test("Cada prato no anel: a foto de cada trecho é a da própria refeição", .tags(.acceptance))
+    func ringMeals() {
+        let home = content(meals([320, 0, 140]))
+
+        #expect(home.ringMeals.map(\.numbers.kcal) == home.ringKcal)
+        #expect(home.ringMeals.map(\.id) == home.meals.reversed().map(\.id))
+    }
 
     @Test("Refeições na lista: a mais recente primeiro; no anel, a mais antiga", .tags(.acceptance))
     func order() {
