@@ -42,6 +42,8 @@ struct HomeMealRow: View {
         HStack(alignment: typeSize.isAccessibilitySize ? .top : .center, spacing: 12) {
             MealThumbnail(jpeg: meal.record.thumbnailJPEG)
                 .frame(width: 44, height: 44)
+                // The drawing of a meal without a photo stays inside its circle.
+                .dynamicTypeSize(...DynamicTypeSize.xLarge)
             VStack(alignment: .leading, spacing: 2) {
                 title
                     .font(.headline)

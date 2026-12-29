@@ -31,16 +31,20 @@ final class HomeScreenshots: XCTestCase {
         estimate.check(Self.emptyDay)
 
         saveMeal()
-        XCTAssertTrue(app.staticTexts["Refeição salva."].waitForExistence(timeout: 5))
-        usleep(1_500_000)
-        estimate.save("03-refeicao-salva")
-        XCTAssertFalse(app.descendants(matching: .any)[Self.emptyDay].exists)
-        app.buttons["Desfazer"].tap()
-        estimate.check(Self.emptyDay)
+        refuseHealth()
+        // The time to undo may have passed behind the sheet of the system: the second meal undoes.
+        sleep(12)
+        estimate.save("03-uma-refeicao")
+        let one = meals
 
         saveMeal()
-        XCTAssertTrue(app.staticTexts["Refeição salva."].waitForNonExistence(timeout: 20))
-        estimate.save("04-uma-refeicao")
+        XCTAssertTrue(app.buttons["Desfazer"].waitForExistence(timeout: 5))
+        sleep(2)
+        estimate.save("04-refeicao-salva")
+        XCTAssertGreaterThan(meals, one)
+        app.buttons["Desfazer"].tap()
+        sleep(2)
+        XCTAssertEqual(meals, one)
 
         app.buttons["Dia anterior"].tap()
         estimate.check("Nada registrado neste dia.")
@@ -64,6 +68,20 @@ final class HomeScreenshots: XCTestCase {
             .firstMatch
         for _ in 0 ..< 4 where !(water.exists && water.isHittable) { app.swipeUp(velocity: .slow) }
         XCTAssertTrue(water.exists)
+    }
+
+    /// Only the first meal asks; the sheet is of the system.
+    private func refuseHealth() {
+        let refuse = app.buttons.matching(NSPredicate(format: "label CONTAINS[c] 'não permitir'")).firstMatch
+        guard refuse.waitForExistence(timeout: 10) else { return }
+        refuse.tap()
+        let understood = app.buttons["OK"]
+        if understood.waitForExistence(timeout: 5) { understood.tap() }
+    }
+
+    /// Elements of the rows on screen: a row may be more than one.
+    private var meals: Int {
+        app.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH 'Arroz'")).count
     }
 
     private func openCamera() {

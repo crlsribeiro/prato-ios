@@ -33,6 +33,7 @@ struct HomeScreen: View {
 
     /// Shorter than this between the top and the bar (iPhone SE), the ring is smaller.
     private static let compactHeight = 560.0
+    private static let fadeHeight = 24.0
 
     private var content: HomeContent? {
         _ = scenePhase
@@ -206,14 +207,17 @@ struct HomeScreen: View {
         }
         .frame(maxWidth: .infinity)
         .background {
-            LinearGradient(
-                stops: [
-                    .init(color: PratoColor.background.opacity(0), location: 0),
-                    .init(color: PratoColor.background, location: 0.35)
-                ],
-                startPoint: .top,
-                endPoint: .bottom
-            )
+            // The list fades just above the bar, so no text is read behind the buttons.
+            VStack(spacing: 0) {
+                LinearGradient(
+                    colors: [PratoColor.background.opacity(0), PratoColor.background],
+                    startPoint: .top,
+                    endPoint: .bottom
+                )
+                .frame(height: Self.fadeHeight)
+                PratoColor.background
+            }
+            .padding(.top, -Self.fadeHeight)
             .ignoresSafeArea()
             .allowsHitTesting(false)
         }
