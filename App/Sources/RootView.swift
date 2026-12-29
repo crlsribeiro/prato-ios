@@ -14,6 +14,8 @@ struct RootView: View {
 
     /// The ring on its way to the next screen.
     @State private var handoff: RingHandoff?
+    /// The photo of the plate and the camera button.
+    @State private var flights = HomeFlights()
     /// Where the ring of the result is, to leave from there.
     @State private var resultRing: RingPlace?
     /// Where the top of the home ends: the notices go below it.
@@ -49,6 +51,7 @@ struct RootView: View {
             }
         }
         .animation(.easeOut(duration: LoginTiming.fade.seconds), value: handoff == nil)
+        .homeFlights(flights, router: router)
         // Apple Health turned back on (2c): "Mandei suas N refeições…" on top of the current screen.
         // Both notices wait for the end of the questionnaire.
         .healthBackfillNotice(asksGoal ? nil : router.today.health, below: isOnHome ? homeHeaderEnd : nil)
@@ -138,10 +141,34 @@ struct RootView: View {
             next()
             return
         }
+        inOneFrame(next)
+    }
+
+    /// What flies first takes the place of what is on screen.
+    private func inOneFrame(_ next: @escaping () -> Void) {
         Task {
             try? await Task.sleep(for: LoginTiming.oneFrame)
             next()
         }
+    }
+
+    /// In the home, the photo flies from the plate to the ring.
+    private func mealSaved(_ meal: MealRecord) {
+        guard router.showsHome, flights.photoLeaves(with: meal, reduceMotion: reduceMotion) else {
+            router.mealSaved(meal)
+            return
+        }
+        inOneFrame { router.mealSaved(meal) }
+    }
+
+    private func openCameraFromHome() {
+        // Already on its way.
+        guard flights.button == nil else { return }
+        guard flights.buttonLeaves(reduceMotion: reduceMotion) else {
+            router.openCameraFromHome()
+            return
+        }
+        inOneFrame(router.openCameraFromHome)
     }
 
     private func questionnaireRing(_ model: QuestionnaireModel) -> QuestionnaireRing {
@@ -187,17 +214,32 @@ struct RootView: View {
                 previewSession: previewSession,
                 todayTotal: router.todayTotal,
                 startDelay: router.cameraStartDelay,
-                onShutterFrame: { handoff?.destination = .shutter($0) },
+                isShutterArriving: flights.button != nil,
+                onShutterFrame: {
+                    handoff?.destination = .shutter($0)
+                    flights.shutterFound($0)
+                },
                 onOpenToday: router.openToday,
                 onPhoto: router.photoTaken
             )
         case .plate:
             if let plate = router.plateViewModel {
-                PlateScreen(viewModel: plate, onCancel: router.plateCancelled, onSaved: router.mealSaved)
+                PlateScreen(
+                    viewModel: plate,
+                    photoLink: PlatePhotoLink(isAway: flights.photo != nil) { flights.platePhoto = $0 },
+                    onCancel: router.plateCancelled,
+                    onSaved: mealSaved
+                )
+                // Fades out over the home, that is already there while the photo flies.
+                .transition(.opacity)
+                .zIndex(router.showsHome ? 1 : 0)
             }
         case .today:
             if router.showsHome {
                 home
+                    // Under the plate, and above the camera, over which it fades out.
+                    .transition(.opacity)
+                    .zIndex(0.5)
             } else {
                 TodayScreen(viewModel: router.today, settings: settings, onOpenCamera: router.openCamera)
             }
@@ -212,9 +254,10 @@ struct RootView: View {
             links: HomeLinks(
                 foodNames: foodNames,
                 isRingArriving: handoff != nil,
+                flights: flights,
                 onRingPlace: { handoff?.destination = $0 },
                 onHeaderEnd: { homeHeaderEnd = $0 },
-                onOpenCamera: router.openCameraFromHome
+                onOpenCamera: openCameraFromHome
             )
         )
         .onAppear(perform: router.homeShown)

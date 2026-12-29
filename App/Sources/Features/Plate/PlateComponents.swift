@@ -2,9 +2,17 @@ import Core
 import DesignSystem
 import SwiftUI
 
+/// What the photo of the plate needs to fly to the home.
+struct PlatePhotoLink {
+    /// On its way, drawn above.
+    var isAway = false
+    var onFrame: (CGRect) -> Void = { _ in }
+}
+
 /// Close button, the round photo thumbnail and a spacer that keeps the photo centered.
 struct PlateTopBar: View {
     let thumbnailJPEG: Data?
+    let photoLink: PlatePhotoLink
     let onCancel: () -> Void
 
     var body: some View {
@@ -21,6 +29,8 @@ struct PlateTopBar: View {
             thumbnail
                 .frame(width: 48, height: 48)
                 .clipShape(Circle())
+                .opacity(photoLink.isAway ? 0 : 1)
+                .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { photoLink.onFrame($0) }
                 .accessibilityElement()
                 .accessibilityLabel(Text("plate.a11y.photo"))
                 .accessibilityAddTraits(.isImage)

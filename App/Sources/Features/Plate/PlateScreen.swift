@@ -7,6 +7,7 @@ import TipKit
 /// There is always one main action at the bottom.
 struct PlateScreen: View {
     @State private var viewModel: PlateViewModel
+    private let photoLink: PlatePhotoLink
     private let onCancel: () -> Void
     private let onSaved: (MealRecord) -> Void
 
@@ -21,8 +22,14 @@ struct PlateScreen: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.locale) private var locale
 
-    init(viewModel: PlateViewModel, onCancel: @escaping () -> Void, onSaved: @escaping (MealRecord) -> Void) {
+    init(
+        viewModel: PlateViewModel,
+        photoLink: PlatePhotoLink = PlatePhotoLink(),
+        onCancel: @escaping () -> Void,
+        onSaved: @escaping (MealRecord) -> Void
+    ) {
         _viewModel = State(initialValue: viewModel)
+        self.photoLink = photoLink
         self.onCancel = onCancel
         self.onSaved = onSaved
     }
@@ -91,7 +98,7 @@ struct PlateScreen: View {
 
     private var content: some View {
         VStack(spacing: 20) {
-            PlateTopBar(thumbnailJPEG: viewModel.photo.thumbnailJPEG) {
+            PlateTopBar(thumbnailJPEG: viewModel.photo.thumbnailJPEG, photoLink: photoLink) {
                 viewModel.cancel()
                 onCancel()
             }
@@ -183,11 +190,6 @@ struct PlateScreen: View {
         }
     }
 
-    private var phaseHint: LocalizedStringKey {
-        if viewModel.phase == .choosing { return "plate.hint.chooseFoods" }
-        return viewModel.estimateGoesFirst ? "plate.hint.estimateFirst" : "plate.hint.enterWeight"
-    }
-
     private func resultDetails(_ result: PlateViewModel.Result) -> some View {
         VStack(spacing: 12) {
             MacroTileStack(
@@ -274,5 +276,12 @@ struct PlateScreen: View {
             get: { viewModel.saveError != nil },
             set: { isShown in if !isShown { viewModel.saveError = nil } }
         )
+    }
+}
+
+private extension PlateScreen {
+    var phaseHint: LocalizedStringKey {
+        if viewModel.phase == .choosing { return "plate.hint.chooseFoods" }
+        return viewModel.estimateGoesFirst ? "plate.hint.estimateFirst" : "plate.hint.enterWeight"
     }
 }

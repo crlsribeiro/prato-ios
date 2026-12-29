@@ -3,11 +3,13 @@ import DesignSystem
 import SwiftUI
 
 /// What the home needs from the screens around it.
+@MainActor
 struct HomeLinks {
     /// Names of the foods in the app language.
     var foodNames: ([FoodID]) -> [String] = { _ in [] }
     /// The ring of the last screen is on its way to the one of the home.
     var isRingArriving = false
+    var flights = HomeFlights()
     var onRingPlace: (RingPlace) -> Void = { _ in }
     /// Where the top ends, for the notices to go below it.
     var onHeaderEnd: (CGFloat) -> Void = { _ in }
@@ -23,8 +25,6 @@ struct HomeScreen: View {
     let links: HomeLinks
 
     @State private var showsSettings = false
-    /// For the haptic, when the new meal is in its place.
-    @State private var arrivals = 0
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(\.openURL) private var openURL
@@ -44,18 +44,18 @@ struct HomeScreen: View {
     var body: some View {
         let content = content
         GeometryReader { proxy in
-            page(content, size: ringSize(in: proxy.size))
+            page(content, size: ringSize(in: proxy.size), visibleArea: visibleArea(proxy.frame(in: .global)))
                 .safeAreaInset(edge: .bottom, spacing: 0) { bottom(glows: content?.invite != nil) }
         }
         .background(PratoColor.background.ignoresSafeArea())
         .foregroundStyle(PratoColor.textPrimary)
-        .animation(reduceMotion ? .easeInOut(duration: 0.2) : .easeOut(duration: 0.5), value: content)
+        .animation(reduceMotion ? .easeInOut(duration: 0.2) : .easeOut(duration: changeDuration), value: content)
         .animation(reduceMotion ? .easeInOut(duration: 0.2) : .spring(duration: 0.4), value: viewModel.toast)
-        .sensoryFeedback(.success, trigger: arrivals)
+        .sensoryFeedback(.success, trigger: viewModel.arrivedCount)
         .dayActions(viewModel, settings: settings, showsSettings: $showsSettings)
         // Two taps with two fingers, from anywhere on the screen.
         .accessibilityAction(.magicTap, links.onOpenCamera)
-        .task(id: viewModel.arrivingMealID) { await showArrivingMeal() }
+        .task(id: arrival) { await showArrivingMeal() }
         .preferredColorScheme(.dark)
     }
 
@@ -64,18 +64,36 @@ struct HomeScreen: View {
         return page.height - HomeBar.height < Self.compactHeight ? .compact : .standard(availableWidth: page.width)
     }
 
+    private func visibleArea(_ page: CGRect) -> CGRect {
+        CGRect(x: page.minX, y: page.minY, width: page.width, height: max(0, page.height - HomeBar.height))
+    }
+
+    /// A meal that arrives, always with its toast, takes longer than an undo or another day.
+    private var changeDuration: Double {
+        (viewModel.toast == nil ? HomeTiming.change : HomeTiming.arrival).seconds
+    }
+
+    private struct Arrival: Equatable {
+        let mealID: UUID?
+        let isFlying: Bool
+    }
+
+    private var arrival: Arrival {
+        Arrival(mealID: viewModel.arrivingMealID, isFlying: links.flights.photo != nil)
+    }
+
     /// The screen appears with the day as it was. Then the part of the new meal grows and the numbers follow.
+    /// When the photo flies, the end of the flight says it.
     private func showArrivingMeal() async {
-        guard viewModel.arrivingMealID != nil else { return }
-        if !reduceMotion { try? await Task.sleep(for: .milliseconds(450)) }
+        guard viewModel.arrivingMealID != nil, links.flights.photo == nil else { return }
+        if !reduceMotion { try? await Task.sleep(for: HomeTiming.photo) }
         // Also when the screen left in the meantime: the next time it is not new anymore.
         viewModel.mealArrived()
-        if !Task.isCancelled { arrivals += 1 }
     }
 
     // MARK: Page
 
-    private func page(_ content: HomeContent?, size: DayRingSize) -> some View {
+    private func page(_ content: HomeContent?, size: DayRingSize, visibleArea: CGRect) -> some View {
         List {
             Group {
                 if let content {
@@ -85,7 +103,7 @@ struct HomeScreen: View {
                         .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { links.onHeaderEnd($0) }
                     if viewModel.storageIsTemporary { TemporaryStorageBanner().padding(.top, 16) }
                     if settings.goal?.state == .unreadable { goalError.padding(.top, 8) }
-                    day(content, size: size)
+                    day(content, size: size, visibleArea: visibleArea)
                 } else {
                     HomeSkeleton(size: size).padding(.top, 72)
                 }
@@ -100,17 +118,20 @@ struct HomeScreen: View {
     }
 
     @ViewBuilder
-    private func day(_ content: HomeContent, size: DayRingSize) -> some View {
+    private func day(_ content: HomeContent, size: DayRingSize, visibleArea: CGRect) -> some View {
         if let center = content.center {
             HomeRing(
                 content: content,
                 center: center,
                 size: size,
                 isHidden: links.isRingArriving,
+                day: viewModel.day,
+                visibleArea: visibleArea,
+                flights: links.flights,
                 onPlace: links.onRingPlace,
                 onOpenCamera: links.onOpenCamera
             )
-            // The photos will go over the edge: the space they need is already around the ring.
+            // The photos go over the edge: the space they need is already around the ring.
             .padding(.top, 24 - size.overflow)
             if let water = content.water { HomeWaterCard(water: water).padding(.top, 24 - size.overflow) }
             if let invite = content.invite {
@@ -199,6 +220,8 @@ struct HomeScreen: View {
             HomeBar(
                 canGoForward: viewModel.canGoForward,
                 glows: glows,
+                isButtonAway: links.flights.button != nil,
+                onButtonFrame: { links.flights.homeButton = $0 },
                 onPrevious: viewModel.showPreviousDay,
                 onNext: viewModel.showNextDay,
                 onOpenCamera: links.onOpenCamera

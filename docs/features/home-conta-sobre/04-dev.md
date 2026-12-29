@@ -307,3 +307,31 @@ Uma entrada por PR da quebra técnica da arquitetura. Cada PR = uma branch = um 
   - A linha dos nutrientes some atrás da barra com um degradê curto, para nenhum texto passar atrás do botão.
 - **Débitos criados:** nenhum.
 - **Pendências:** em aparelho: câmera de verdade, VoiceOver, haptics, meia-noite real, nome vindo da Apple e iOS 18. Fotos no anel, grupos e o voo da foto: PR 11.
+
+## 2026-12-29 — Fatia 4 / PR 11 (cada prato no anel)
+
+- **Branch / PR:** `feat/ring-photos` · [PR #98](https://github.com/crlsribeiro/prato-ios/pull/98) · mergeado em `develop` (squash), só com o CI verde
+- **O que foi feito:** **fatia 4 completa em Dev.**
+  - A foto de cada refeição fica no fim do trecho dela. Fotos próximas demais viram um grupo com a quantidade. Sem meta, ficam distribuídas por igual no contorno.
+  - Refeição sem foto: talheres com um contorno fino, no anel e na lista. Refeição de 0 kcal tem foto e nenhum trecho.
+  - Ao confirmar, a foto voa do prato até o lugar dela (0,45 s); depois o trecho cresce até ela e os números contam (0,5 s), com haptic. Desfazer recolhe em 0,3 s.
+  - Só fade, sem voo: Reduzir Movimento, refeição sem foto, foto do prato rolada para fora da tela, lugar atrás da barra ou coberto por outra foto do grupo.
+  - Desfazer, apagar, trocar de dia ou abrir a câmera no meio do voo cancela o pouso.
+  - Home → câmera: o botão vai até o lugar do obturador, menor e sem o ícone (0,3 s). A câmera já começa a ligar.
+  - Outro dia é outro anel: troca com fade, sem misturar os trechos dos dois dias.
+- **Arquivos:** `App/Sources/Navigation/{HomeFlights, HomeFlightViews}.swift` (novos), `RootView`, `HomeRing`, `HomeScreen`, `HomeContent`, `HomeParts`, `TodayViewModel`, `MealRow`, `PlateScreen`, `PlateComponents`, `CameraScreen` (usa o `ShutterButton`), `DayRing`, `DayRingLayout` e testes.
+- **Defeitos encontrados no vídeo e corrigidos aqui:**
+  - Desde o PR 10b, o trecho novo aparecia inteiro, em um quadro. Em uma linha de lista, o SwiftUI anima o que sai, mas não o que entra. Agora o próprio trecho controla a entrada.
+  - Na primeira correção, o app fechava sozinho: a transição roda fora da thread principal. Ficou um teste que desenha a tela de verdade.
+  - Ao confirmar o prato ou abrir a câmera, a tela antiga sumia de uma vez e deixava um quadro preto. Agora sai com fade. Vale só com `home` ligada.
+- **Testes (critério coberto):**
+  - `HomeFlightsTests`: pouso, Reduzir Movimento, sem foto, sem origem, destino desconhecido, interrompido no meio, próxima refeição, botão até o obturador.
+  - `HomeContentTests`: "Cada prato no anel", lugar da refeição que chega, foto da galeria de uma hora anterior, primeira refeição de um dia passado.
+  - `DayRingLayoutTests`: lugar da foto nos 3 tamanhos, em grupo e sem meta.
+  - `DayChangeTests`: um haptic por refeição; desfeita ou apagada antes de chegar.
+  - `HomeMotionTests` (regressão): a refeição entra e sai do anel sem fechar o app.
+- **Conferência em vídeo (simulador, iOS 26.5):** resultado → anel do dia, voo da foto, trecho crescendo, desfazer, grupo, acima da meta, sem meta, outro dia, botão → obturador e Reduzir Movimento.
+- **Resultado:** 707 testes do app: 702 passaram e 5 foram pulados, os mesmos de antes. Core com 188 e DesignSystem com 96, todos passando. `swiftlint lint --strict` sem violações.
+- **Desvios do plano:** com Reduzir Movimento, a lista ainda desliza um pouco quando o título muda de altura. É a animação da lista do sistema.
+- **Débitos criados:** nenhum.
+- **Pendências:** em aparelho: fluidez, haptic, câmera de verdade e VoiceOver. iOS 18. Próximo: Pilar 5 das fatias 1 a 4, ou fatia 5.

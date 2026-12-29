@@ -108,9 +108,33 @@ struct DayChangeTests {
 
         viewModel.mealSaved(lunch)
         #expect(viewModel.arrivingMealID == lunch.id)
+        #expect(viewModel.arrivedCount == 0)
 
         viewModel.mealArrived()
         #expect(viewModel.arrivingMealID == nil)
         #expect(viewModel.undo?.meal.id == lunch.id)
+        // One haptic, however many times the screen says it.
+        viewModel.mealArrived()
+        #expect(viewModel.arrivedCount == 1)
+    }
+
+    @Test("Undone or deleted before it arrives, it never arrives", arguments: [true, false])
+    func goneBeforeArriving(isUndone: Bool) throws {
+        let lunch = rig.meal(at: rig.clock.now)
+        try rig.repository.save(lunch)
+        let viewModel = rig.makeViewModel()
+        viewModel.mealSaved(lunch)
+
+        if isUndone {
+            viewModel.undoSave()
+        } else {
+            viewModel.askToDelete(lunch)
+            viewModel.confirmDelete()
+        }
+        #expect(viewModel.arrivingMealID == nil)
+        viewModel.mealArrived()
+
+        #expect(viewModel.arrivedCount == 0)
+        #expect(viewModel.state == .empty)
     }
 }

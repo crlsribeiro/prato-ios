@@ -11,6 +11,8 @@ struct CameraScreen: View {
     private let previewSession: AVCaptureSession?
     private let todayTotal: DayTotal?
     private let startDelay: Duration
+    /// The button of the home is still on its way here.
+    private let isShutterArriving: Bool
     private let onShutterFrame: (CGRect) -> Void
     private let onOpenToday: () -> Void
     private let onPhoto: (PlatePhoto) -> Void
@@ -27,6 +29,7 @@ struct CameraScreen: View {
         previewSession: AVCaptureSession?,
         todayTotal: DayTotal? = nil,
         startDelay: Duration = .zero,
+        isShutterArriving: Bool = false,
         onShutterFrame: @escaping (CGRect) -> Void = { _ in },
         onOpenToday: @escaping () -> Void = {},
         onPhoto: @escaping (PlatePhoto) -> Void
@@ -35,6 +38,7 @@ struct CameraScreen: View {
         self.previewSession = previewSession
         self.todayTotal = todayTotal
         self.startDelay = startDelay
+        self.isShutterArriving = isShutterArriving
         self.onShutterFrame = onShutterFrame
         self.onOpenToday = onOpenToday
         self.onPhoto = onPhoto
@@ -164,19 +168,11 @@ struct CameraScreen: View {
     }
 
     private var shutter: some View {
-        Button {
-            Task { await viewModel.capture() }
-        } label: {
-            Circle()
-                .fill(PratoColor.accent)
-                .padding(6)
-                .overlay(Circle().strokeBorder(PratoColor.textPrimary, lineWidth: 4))
-                .frame(width: 76, height: 76)
-        }
-        .buttonStyle(.plain)
+        ShutterButton { Task { await viewModel.capture() } }
         .disabled(viewModel.state.value != .ready || viewModel.isCapturing)
         .opacity(viewModel.state.error == nil ? 1 : 0.4)
         .skeleton(isActive: viewModel.state.isLoading)
+        .opacity(isShutterArriving ? 0 : 1)
         .accessibilityLabel(Text("camera.a11y.shutter"))
         .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { onShutterFrame($0) }
     }

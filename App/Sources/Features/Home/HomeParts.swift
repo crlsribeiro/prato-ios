@@ -31,6 +31,19 @@ struct HomeWaterCard: View {
     }
 }
 
+/// The photo of a meal in the list and in the ring or, without one, the drawing of a plate.
+struct HomeMealPhoto: View {
+    let meal: HomeMeal
+    let diameter: Double
+
+    var body: some View {
+        MealThumbnail(jpeg: meal.record.thumbnailJPEG, isOutlined: true)
+            .frame(width: diameter, height: diameter)
+            // The drawing stays inside its circle, whatever the text size.
+            .font(.system(size: diameter * 0.39))
+    }
+}
+
 /// A meal by its foods, with the time and the calories. A photo estimate also has its range.
 struct HomeMealRow: View {
     let meal: HomeMeal
@@ -40,10 +53,7 @@ struct HomeMealRow: View {
 
     var body: some View {
         HStack(alignment: typeSize.isAccessibilitySize ? .top : .center, spacing: 12) {
-            MealThumbnail(jpeg: meal.record.thumbnailJPEG)
-                .frame(width: 44, height: 44)
-                // The drawing of a meal without a photo stays inside its circle.
-                .font(.system(size: 17))
+            HomeMealPhoto(meal: meal, diameter: 44)
             VStack(alignment: .leading, spacing: 2) {
                 title
                     .font(.headline)
@@ -117,6 +127,9 @@ struct HomeBar: View {
 
     let canGoForward: Bool
     let glows: Bool
+    /// The button is on its way to the camera, drawn above.
+    let isButtonAway: Bool
+    let onButtonFrame: (CGRect) -> Void
     let onPrevious: () -> Void
     let onNext: () -> Void
     let onOpenCamera: () -> Void
@@ -127,6 +140,8 @@ struct HomeBar: View {
         ShutterButton(opensCamera: true, glows: glows, action: onOpenCamera)
             .accessibilityLabel(Text("today.cta.camera"))
             .accessibilitySortPriority(1)
+            .opacity(isButtonAway ? 0 : 1)
+            .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { onButtonFrame($0) }
             .frame(maxWidth: .infinity)
             .overlay(alignment: .leading) {
                 side("chevron.left", "home.previous", spoken: "today.a11y.previousDay", action: onPrevious)
@@ -178,7 +193,7 @@ struct HomeSkeleton: View {
 
     var body: some View {
         VStack(spacing: 24) {
-            DayRing(kcal: [], goal: 1, size: size) { EmptyView() }
+            DayRing(kcal: [], goal: 1, size: size) { _ in EmptyView() } center: { EmptyView() }
             ForEach(0 ..< 3, id: \.self) { _ in
                 HomeMealRow(meal: HomeMeal(.placeholder, foodNames: { _ in [] }))
             }
