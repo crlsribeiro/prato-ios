@@ -24,18 +24,13 @@ struct AccountDeleteButton: View {
             }
             Button("action.cancel", role: .cancel) {}
         } message: {
-            Text(LocalizedStringKey(deletion.offer.messageKey))
+            Text(LocalizedStringKey(deletion.messageKey))
         }
-        .alert(Text("account.delete.failed.title"), isPresented: $deletion.didFail) {
-            Button("action.tryAgain", action: tryAgain)
-            Button("action.cancel", role: .cancel) {}
-        } message: {
-            Text("account.delete.failed.body")
-        }
+        .accountDeletionFailedAlert(deletion, actions: actions)
     }
 
     private func ask() {
-        deletion.ask(offer: actions.offer())
+        deletion.ask(offer: actions.offer(), mentionsAnswers: actions.answersAreThere)
     }
 
     private func deleteOnlyAccount() {
@@ -45,8 +40,19 @@ struct AccountDeleteButton: View {
     private func deleteAccountAndMeals() {
         Task { await deletion.deleteAccountAndMeals(actions) }
     }
+}
 
-    private func tryAgain() {
-        Task { await deletion.tryAgain(actions) }
+extension View {
+    /// "Nada foi apagado", also when finishing a deletion at launch.
+    func accountDeletionFailedAlert(_ deletion: AccountDeletion, actions: AccountDeletionActions) -> some View {
+        @Bindable var deletion = deletion
+        return alert(Text("account.delete.failed.title"), isPresented: $deletion.didFail) {
+            Button("action.tryAgain") {
+                Task { await deletion.tryAgain(actions) }
+            }
+            Button("action.cancel", role: .cancel) {}
+        } message: {
+            Text("account.delete.failed.body")
+        }
     }
 }

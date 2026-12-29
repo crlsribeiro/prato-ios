@@ -14,6 +14,8 @@ struct SettingsInfo {
     var account: AccountSession?
     /// `nil` with the `dailyGoal` flag off. The answers stay in the book: never a copy here (RN35).
     var goal: GoalBook?
+    /// What leaves with the account besides the name and the meals.
+    var deletionSupport: AccountDeletionSupport?
 }
 
 /// Settings: the account (`login` flag on), "Speak result", the Apple Health status (flag on, slice 2b), where the numbers come from
@@ -32,7 +34,9 @@ struct SettingsSheet: View {
         NavigationStack {
             Form {
                 if let account = info.account {
-                    AccountSection(session: account, deletion: accountDeletion, today: today)
+                    AccountSection(
+                        session: account, deletion: accountDeletion, today: today, support: info.deletionSupport
+                    )
                 }
                 Section {
                     Toggle("settings.speak", isOn: $speakResult)
@@ -71,11 +75,22 @@ struct SettingsSheet: View {
                 }
             }
         }
-        .sheet(isPresented: $accountDeletion.showsNextStep) { AccountDeletedSheet(model: accountDeletion.summary) }
+        .sheet(isPresented: $accountDeletion.showsNextStep) { deletedSheet }
         .presentationDragIndicator(.visible)
         .onAppear { settingsOpened(true) }
         .onDisappear { settingsOpened(false) }
         .preferredColorScheme(.dark)
+    }
+
+    @ViewBuilder
+    private var deletedSheet: some View {
+        if let account = info.account {
+            AccountDeletedSheet(model: accountDeletion.summary) {
+                accountDeletion.tryAnswersAgain(
+                    AccountDeletionActions(session: account, today: today, support: info.deletionSupport)
+                )
+            }
+        }
     }
 
     /// Notices show here while Settings covers the screen below.

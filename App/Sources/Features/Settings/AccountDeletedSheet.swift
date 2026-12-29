@@ -1,7 +1,7 @@
 import DesignSystem
 import SwiftUI
 
-/// What the sheet says about the meals. Plain values, tested without UI.
+/// What the sheet says about the meals and the answers. Plain values, tested without UI.
 struct AccountDeletedModel: Equatable {
     enum Meals: Equatable {
         /// Only the account was deleted.
@@ -11,7 +11,15 @@ struct AccountDeletedModel: Equatable {
         case couldNotDelete
     }
 
-    let meals: Meals
+    enum Answers: Equatable {
+        /// There were none.
+        case notMentioned
+        case deleted
+        case stillHere
+    }
+
+    var meals: Meals
+    var answers = Answers.notMentioned
 
     var titleKey: String {
         if case .deleted = meals { return "account.deleted.withMeals.title" }
@@ -20,7 +28,8 @@ struct AccountDeletedModel: Equatable {
 
     var mealsKey: String {
         switch meals {
-        case .stayed: "account.deleted.mealsStay"
+        // Says "deleted" only when they really were.
+        case .stayed: answers == .deleted ? "account.deleted.mealsStay.goal" : "account.deleted.mealsStay"
         case .couldNotDelete: "account.deleted.mealsFailed"
         case .deleted(inHealth: .none): "account.deleted.healthWorking"
         case .deleted(inHealth: .nothingThere): "account.deleted.withMeals.onlyPrato"
@@ -28,6 +37,16 @@ struct AccountDeletedModel: Equatable {
         case .deleted(inHealth: .queued): "account.deleted.healthPending"
         case .deleted(inHealth: .mayStay): "account.deleted.healthMayStay"
         }
+    }
+
+    /// In its own line, with "Tentar de novo". `nil`: nothing to say.
+    var answersKey: String? {
+        answers == .stillHere ? "goal.delete.stillHere" : nil
+    }
+
+    /// Something that the person asked to delete may still be somewhere.
+    var leavesSomething: Bool {
+        warningIcon != nil || answersKey != nil
     }
 
     /// Amber, only when something is left. The text says it too.
@@ -50,6 +69,8 @@ struct AccountDeletedSheet: View {
     static let appleAccountURL = URL(string: "https://account.apple.com")
 
     let model: AccountDeletedModel
+    /// `false`: they are still here.
+    var onRetryAnswers: () -> Bool = { true }
 
     @Environment(\.dismiss) private var dismiss
     @Environment(\.openURL) private var openURL
@@ -71,6 +92,7 @@ struct AccountDeletedSheet: View {
                     .foregroundStyle(PratoColor.textSecondary)
                 steps
                 mealsLine
+                if let key = model.answersKey { answersLine(key) }
                 // Fixed at the bottom, they would cover half of the steps.
                 if typeSize.isAccessibilitySize { actions }
             }
@@ -94,7 +116,37 @@ struct AccountDeletedSheet: View {
         .onAppear { isTitleFocused = true }
         // The line changes after VoiceOver may have read it.
         .onChange(of: model) { _, model in
-            AccessibilityNotification.Announcement(String(localized: .init(model.mealsKey))).post()
+            announce([model.mealsKey, model.answersKey])
+        }
+    }
+
+    private func announce(_ keys: [String?]) {
+        let text = keys.compactMap { $0 }.map { String(localized: .init($0)) }.joined(separator: " ")
+        AccessibilityNotification.Announcement(text).post()
+    }
+
+    private func answersLine(_ key: String) -> some View {
+        VStack(alignment: .leading, spacing: 4) {
+            HStack(alignment: .firstTextBaseline, spacing: 10) {
+                Image(systemName: "exclamationmark.triangle")
+                    .foregroundStyle(PratoColor.warning)
+                    .accessibilityHidden(true)
+                Text(LocalizedStringKey(key))
+                    .foregroundStyle(PratoColor.textSecondary)
+            }
+            .font(.footnote)
+            .accessibilityElement(children: .combine)
+            Button {
+                // When it works, the text changes and that is announced instead.
+                if !onRetryAnswers() { announce([key]) }
+            } label: {
+                Text("action.tryAgain")
+                    .font(.headline)
+                    .foregroundStyle(PratoColor.accent)
+                    .frame(minHeight: 44)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
         }
     }
 
@@ -160,6 +212,18 @@ struct AccountDeletedSheet: View {
 #Preview("Conta e refeições apagadas") {
     Color.black.sheet(isPresented: .constant(true)) {
         AccountDeletedSheet(model: .init(meals: .deleted(inHealth: .deleted)))
+    }
+}
+
+#Preview("As respostas continuam") {
+    Color.black.sheet(isPresented: .constant(true)) {
+        AccountDeletedSheet(model: .init(meals: .stayed, answers: .stillHere))
+    }
+}
+
+#Preview("As respostas continuam, XXXL") {
+    Color.black.sheet(isPresented: .constant(true)) {
+        AccountDeletedSheet(model: .init(meals: .stayed, answers: .stillHere)).dynamicTypeSize(.accessibility3)
     }
 }
 
