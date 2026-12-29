@@ -6,7 +6,7 @@ Uma entrada por PR da quebra técnica da arquitetura. Cada PR = uma branch = um 
 
 ## 2026-12-28 — Fatias 1 e 2 / PR 1 (regra de cálculo)
 
-- **Branch / PR:** `feat/goal-calculator`
+- **Branch / PR:** `feat/goal-calculator` · PR #83 · CI verde · mergeado (squash)
 - **O que foi feito:** `Core/Goal`, só com números inteiros e sem `Foundation`. Nada disso é usado pelo app ainda.
   - `BodyMeasures`: idade, altura em cm, peso em décimos de kg e sexo.
   - `BodyMassIndex`: classifica pelo valor exato, mostra uma casa truncada e troca de escala aos 60 anos.
@@ -22,3 +22,27 @@ Uma entrada por PR da quebra técnica da arquitetura. Cada PR = uma branch = um 
 - **Desvios do plano:** nenhum na regra.
 - **Débitos criados:** nenhum.
 - **Pendências:** revisão da regra por nutricionista com CRN, antes da loja. Próximo: PR 2 (registro das respostas).
+
+## 2026-12-28 — Fatia 1 / PR 2 (registro das respostas)
+
+- **Branch / PR:** `feat/goal-record`
+- **O que foi feito:** o que o app vai guardar, ainda sem arquivo nem tela.
+  - `LocalDay`: dia do calendário gregoriano, guardado como "2026-12-28", com a conta de anos completos.
+  - `GoalAnswers`: respostas com a data da idade e do peso. Refazer sem mudar a idade mantém a data antiga (RN37).
+  - `GoalRecord`: situação, consentimento e metas por período (RN24). `saving` grava de hoje em diante, `period(on:today:)` responde a meta de um dia, `refreshed(on:)` refaz a conta quando a idade avança e `erased` é o que sobra depois de apagar.
+  - `MeasureInput`: o que fica no campo ao digitar ou colar e a leitura de idade, altura e peso, dígito por dígito.
+  - `GoalStoring`: a porta que o arquivo do PR 4 vai cumprir.
+- **Arquivos:** `Packages/Core/Sources/Core/Goal/{LocalDay, GoalRecord, MeasureInput, GoalStoring}.swift`, `BodyMeasures.swift` (limites aceitos e leitura do JSON) e os testes em `Packages/Core/Tests/CoreTests/Goal/`.
+- **Testes (critério coberto):**
+  - `GoalRecordTests`: mudança no mesmo dia, no dia seguinte e com fuso ("Meta mudou"); 59 para 60 anos; relógio atrasado; descarte das medidas em `skipped`, `tracking` e `withheld` ("Menor de 18", "Sem meta por saúde"); JSON ida e volta, formato da versão 1, versão desconhecida e medidas danificadas.
+  - `LocalDayTests`: fuso, ordem, dias que não existem, 29 de fevereiro, texto.
+  - `MeasureInputTests`: tabela de teclado do design, separadores, colar, apagar ("Medida inválida").
+- **Resultado:** Core com 180 testes em 28 suítes, todos passando; `swiftlint lint --strict` sem violações.
+- **Desvios do plano (acréscimos de proteção):**
+  - Relógio ou fuso antes do último período: `refreshed` não muda nada. Sem isso, quem viaja no dia em que a idade avança veria a meta ir e voltar.
+  - Respostas de menor de 18 viram `withheld` ao salvar, mesmo que a tela erre.
+  - Um arquivo com medidas fora dos limites é erro de leitura, nunca uma meta errada.
+  - `GoalAnswers` tem campos `let`: muda só criando outra, para a regra das datas não ser pulada.
+- **Decisões a confirmar:** quem respondeu a idade em 29 de fevereiro completa o ano em 1º de março; refazer as respostas sem mexer no peso conta como peso confirmado naquele dia (afeta só a pergunta da fatia 10).
+- **Débitos criados:** nenhum.
+- **Pendências:** PR 4 (arquivo, `GoalBook`, flags e textos).
