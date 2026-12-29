@@ -25,7 +25,7 @@ Uma entrada por PR da quebra técnica da arquitetura. Cada PR = uma branch = um 
 
 ## 2026-12-28 — Fatia 1 / PR 2 (registro das respostas)
 
-- **Branch / PR:** `feat/goal-record` · PR #84
+- **Branch / PR:** `feat/goal-record` · PR #84 · CI verde na segunda execução (na primeira, o GitHub não achou máquina macOS; nada mudou no código) · mergeado (squash)
 - **O que foi feito:** o que o app vai guardar, ainda sem arquivo nem tela.
   - `LocalDay`: dia do calendário gregoriano, guardado como "2026-12-28", com a conta de anos completos.
   - `GoalAnswers`: respostas com a data da idade e do peso. Refazer sem mudar a idade mantém a data antiga (RN37).
@@ -46,3 +46,19 @@ Uma entrada por PR da quebra técnica da arquitetura. Cada PR = uma branch = um 
 - **Decisões a confirmar:** quem respondeu a idade em 29 de fevereiro completa o ano em 1º de março; refazer as respostas sem mexer no peso conta como peso confirmado naquele dia (afeta só a pergunta da fatia 10).
 - **Débitos criados:** nenhum.
 - **Pendências:** PR 4 (arquivo, `GoalBook`, flags e textos).
+
+## 2026-12-28 — Fatias 1 e 2 / PR 3 (componentes do questionário e do IMC)
+
+- **Branch / PR:** `feat/goal-components` · PR #86
+- **O que foi feito:** só componentes novos no DesignSystem e duas cores. Nenhuma tela usa ainda, e os textos chegam prontos de quem usa (entram no PR 4).
+  - `ChoiceCard`: borda de 2,5 e `checkmark` quando marcado; 92 de altura mínima, ou 64 sem apoio; sem ícone no texto de acessibilidade; haptic de seleção.
+  - `MeasureCell` (número) e `MeasureMenuCell` (menu do sexo): a célula inteira abre o teclado; borda verde em foco e âmbar quando inválida. O foco é o da tela, para "Próximo" funcionar.
+  - `StepBar`, `ValueRow` (empilha no texto de acessibilidade) e `BMIScale` (15 a 40, marcador preso na ponta, limites em lista no texto de acessibilidade).
+  - `scaleLow` `#6CB8F0` e `scaleHigh` `#E07B4F` em `PratoPalette` e `PratoColor`.
+- **Arquivos:** `Packages/DesignSystem/Sources/DesignSystem/Components/{ChoiceCard, ChoiceCardAppearance, MeasureCell, MeasureCellAppearance, StepBar, StepBarAppearance, ValueRow, BMIScale, BMIScaleLayout, GoalComponentsPreviews}.swift`, `PratoPalette.swift`, `PratoColor.swift` e testes.
+- **Testes:** `BMIScaleTests` (posição do marcador, fora de 15 a 40, trechos das duas escalas), `ChoiceCardTests`, `MeasureCellTests`, `StepBarTests` e, em `PaletteAccessibilityTests`, contraste ≥ 3:1 das cores da escala.
+- **Conferência visual:** simulador iOS 26.5, em 390 × 844, SE e AX5, e o maior texto comum no SE.
+- **Resultado:** DesignSystem com 79 testes em 16 suítes, todos passando; `swiftlint lint --strict` sem violações.
+- **Desvios do plano:** a célula do sexo virou um tipo próprio (`MeasureMenuCell`), porque não tem texto nem foco.
+- **Débitos criados:** nenhum.
+- **Para o PR 6:** escolher o teclado com `.keyboardType` na tela; alinhar a grade pelo topo, porque "Prefiro não dizer" pode ficar mais alto com texto grande; animar "1,65" virando "165"; conferir VoiceOver, que não foi testado em aparelho.

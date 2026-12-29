@@ -19,6 +19,8 @@ public enum PratoColor {
     public static let textSecondary = Color(hex: PratoPalette.textSecondary)
     public static let warning = Color(hex: PratoPalette.warning)
     public static let destructive = Color(hex: PratoPalette.destructive)
+    public static let scaleLow = Color(hex: PratoPalette.scaleLow)
+    public static let scaleHigh = Color(hex: PratoPalette.scaleHigh)
     public static let healthHeart = Color(hex: PratoPalette.healthHeart)
 }
 #endif
