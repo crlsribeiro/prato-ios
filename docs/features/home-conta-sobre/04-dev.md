@@ -212,4 +212,4 @@ Uma entrada por PR da quebra técnica da arquitetura. Cada PR = uma branch = um 
   - "Cancelar" na primeira vez não conta como pular: o questionário ainda vai aparecer quando a rota chegar, no PR 8.
 - **Débitos criados:** nenhum.
 - **Pendências:** VoiceOver, proteção com a tela bloqueada e backup, em aparelho. Próximo: PR 8.
-  - Toque perdido no simulador: em 2 execuções no iPhone SE, com a máquina sobrecarregada, o "Começar" recebeu o toque e a ação não aconteceu. Nada foi gravado, e a tela ficou como estava. Com a máquina livre, 22 toques seguidos funcionaram. Causa não encontrada; conferir no aparelho.
+  - Toque perdido no simulador do iPhone SE, com a máquina sobrecarregada: 3 vezes o toque chegou e a ação não aconteceu, 2 no "Começar" e 1 na linha "Apagar meus dados", que é um botão comum de lista. Nada foi gravado nem apagado. Com a máquina livre, 22 toques em "Começar" funcionaram. Causa não encontrada; conferir no aparelho.
