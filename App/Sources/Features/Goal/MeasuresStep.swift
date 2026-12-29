@@ -10,6 +10,7 @@ struct MeasuresStep: View {
     @AccessibilityFocusState private var spokenFocus: SpokenFocus?
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Environment(\.accessibilityVoiceOverEnabled) private var voiceOver
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.locale) private var locale
 
     private enum SpokenFocus {
@@ -32,8 +33,8 @@ struct MeasuresStep: View {
                     }
                     QuestionnaireFootnote(text: Text("goal.measures.privacy"), systemImage: "lock")
                 }
-                .animation(.easeInOut(duration: 0.2), value: form.isMinor)
-                .animation(.easeInOut(duration: 0.2), value: form.error)
+                .animation(reduceMotion ? nil : .easeInOut(duration: 0.2), value: form.isMinor)
+                .animation(reduceMotion ? nil : .easeInOut(duration: 0.2), value: form.error)
             } actions: {
                 PrimaryActionButton(actionKey, action: act)
                     .accessibilityFocused($spokenFocus, equals: .action)
@@ -145,7 +146,7 @@ struct MeasuresStep: View {
 
     private func show(_ field: MeasuresForm.Field?, in scroll: ScrollViewProxy) {
         guard let field else { return }
-        withAnimation { scroll.scrollTo(field, anchor: .center) }
+        withAnimation(reduceMotion ? nil : .default) { scroll.scrollTo(field, anchor: .center) }
     }
 
     // MARK: Action

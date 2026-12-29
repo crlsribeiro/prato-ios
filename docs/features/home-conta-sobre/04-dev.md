@@ -141,7 +141,7 @@ Uma entrada por PR da quebra técnica da arquitetura. Cada PR = uma branch = um 
   - `MeasuresForm`: digitação, erros e a regra de menor de 18. Ao sair da idade com menos de 18, os outros campos somem e são limpos.
   - Marcar uma situação de saúde apaga as medidas da memória no mesmo toque.
   - Refazer abre preenchido, com a saúde em branco. "Cancelar" e "Agora não" mantêm o que estava guardado.
-  - Pendências do #86: teclado numérico em Idade e decimal em Altura e Peso; grade alinhada pelo topo, com uma coluna no texto de acessibilidade; "1,65" vira "165" com cruzamento de opacidade. Nada se desloca, então é igual com Reduzir Movimento.
+  - Pendências do #86: teclado numérico em Idade e decimal em Altura e Peso; grade alinhada pelo topo, com uma coluna no texto de acessibilidade; "1,65" vira "165" com cruzamento de opacidade. Com Reduzir Movimento o cruzamento continua, e a rolagem até o campo e o recolhimento dos campos ficam sem animação.
   - `MeasureCell`: um caractere recusado continuava desenhado no campo ("1234" na idade, com 123 guardado). Corrigido.
 - **Arquivos:** `App/Sources/Features/Goal/{QuestionnaireModel, MeasuresForm, QuestionnaireScreen, QuestionnairePage, QuestionnaireChoices, ConsentStep, MeasuresStep, QuestionnairePreviews}.swift` (novos), `MeasureCell.swift`, `MeasureCellAppearance.swift`, `GoalCalculator.swift` (só a idade mínima, agora pública) e testes.
 - **Testes (critério coberto):**
