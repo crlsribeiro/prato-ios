@@ -67,6 +67,8 @@ struct HowSheet: View {
             Link(destination: url) {
                 Text(LocalizedStringKey("how.source.\(name)" as String))
                     .underline()
+                    .foregroundStyle(PratoColor.accent)
+                    .multilineTextAlignment(.leading)
                     .padding(.vertical, 10)
                     .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
                     .contentShape(Rectangle())

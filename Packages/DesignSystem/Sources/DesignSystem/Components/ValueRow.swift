@@ -1,7 +1,7 @@
 #if canImport(SwiftUI)
 import SwiftUI
 
-/// A label and its value, side by side. At accessibility text sizes, one above the other.
+/// A label and its value, side by side: in one line when both fit, or each one wrapping in its half. At accessibility text sizes, one above the other.
 public struct ValueRow: View {
     private let title: Text
     private let value: Text
@@ -25,11 +25,19 @@ public struct ValueRow: View {
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
             } else {
-                HStack(alignment: .firstTextBaseline, spacing: 12) {
-                    label
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                    number
-                        .multilineTextAlignment(.trailing)
+                ViewThatFits(in: .horizontal) {
+                    HStack(alignment: .firstTextBaseline, spacing: 0) {
+                        label
+                        Spacer(minLength: 12)
+                        number
+                    }
+                    .lineLimit(1)
+                    HStack(alignment: .firstTextBaseline, spacing: 12) {
+                        label
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                        number
+                            .multilineTextAlignment(.trailing)
+                    }
                 }
             }
         }
