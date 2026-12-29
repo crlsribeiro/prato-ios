@@ -65,7 +65,7 @@ Uma entrada por PR da quebra técnica da arquitetura. Cada PR = uma branch = um 
 
 ## 2026-12-29 — Fatias 1 e 2 / PR 4 (arquivo, flags e textos)
 
-- **Branch / PR:** `feat/goal-file` · PR #87
+- **Branch / PR:** `feat/goal-file` · PR #87 · CI verde · mergeado (squash)
 - **O que foi feito:** tudo o que as próximas telas precisam para guardar e ler. **Nada muda na tela, nem em Dev.**
   - `GoalFileStore`: `Application Support/Goal/goal.json`. A pasta sai do backup antes da primeira gravação; se a marca falhar, nada é gravado. Gravação atômica, com proteção completa. Só "o arquivo não existe" conta como nada decidido; qualquer outra falha é `unreadable`. Os erros não levam conteúdo.
   - `GoalBook`: os três estados (`undecided`, `unreadable`, `decided`), salvar, apagar, meta de um dia e `refresh()`. Ilegível nunca abre o questionário nem é regravado sozinho.
@@ -91,3 +91,29 @@ Uma entrada por PR da quebra técnica da arquitetura. Cada PR = uma branch = um 
   - Os textos de sair e apagar usam as chaves `.goal` da arquitetura, no lugar de trocar as atuais como dizia o design.
 - **Débitos criados:** nenhum.
 - **Pendências:** conferir em aparelho a proteção com a tela bloqueada e o backup. `refresh()` na volta ao app entra com a virada do dia (PR 10). Próximos: PR 5 e PR 6.
+
+## 2026-12-29 — Fatia 1 / PR 5 (apagar conta apaga as respostas)
+
+- **Branch / PR:** `feat/delete-answers` · PR #88
+- **O que foi feito:**
+  - Ordem: Keychain, refeições (se pedidas), respostas, Apple Saúde. As respostas só são tocadas depois das refeições. `AccountSession` não mudou.
+  - Se as respostas não saírem, a folha final diz que elas continuam, com **Tentar de novo**, que repete só essa parte.
+  - `account.deletionInProgress` (`account` ou `accountAndMeals`) entra antes do primeiro passo e sai quando tudo terminou ou quando nada foi apagado.
+  - Se a marca ainda estiver lá na abertura, depois da leitura do Keychain, o app pergunta "A exclusão não terminou.". Nada é apagado antes da resposta.
+  - Os textos com sufixo `.goal`, em apagar e sair, só aparecem quando há respostas guardadas. Arquivo ilegível conta como "há".
+  - `dailyGoal` desligada com arquivo antigo: apagar a conta remove `goal.json`. Quem nunca teve o arquivo não ganha marca, arquivo nem texto novo.
+- **Arquivos:** `Features/Settings/{AccountDeletion, AccountDeletedSheet, AccountDeleteButton, AccountSection, SettingsSheet}.swift`, `RootView.swift`, `AppComposition.swift` e, novos, `Features/Settings/{AccountDeletionSupport, UnfinishedDeletion}.swift` e `Services/Account/DeletionMarker.swift`.
+- **Testes (critério coberto):**
+  - `AccountAnswersDeletionTests`: "Apagar conta, com e sem refeições"; "Falha ao apagar"; a ordem conferida em cada passo; falha no Keychain, nas refeições e nas respostas; arquivo ilegível; sem respostas; flag desligada com arquivo antigo, com falha e nunca usada.
+  - `UnfinishedDeletionTests`: app fechado depois de cada passo, com a flag ligada e desligada; terminar; manter; fechar de novo sem responder; esperar o Keychain; falhas ao terminar.
+  - Os testes antigos de exclusão passam sem nenhuma alteração.
+  - Neste PR os testes foram escritos logo depois do código, e não antes, embora o commit deles venha primeiro.
+- **Resultado:** 562 testes do app: 557 passaram e 5 foram pulados, os mesmos de antes; `swiftlint lint --strict` sem violações. A pergunta e a folha com "Tentar de novo" foram vistas no simulador (iPhone 17, iOS 26.5, pt-BR), no tamanho normal; no maior texto, só a pergunta e a parte de cima da folha.
+- **Desvios do plano (proteções):**
+  - Quando só as respostas falham, a marca passa de `accountAndMeals` para `account`. Senão, "Terminar" apagaria refeições salvas depois.
+  - Com a flag desligada, quem tem arquivo antigo também recebe a marca, para a exclusão poder ser retomada.
+  - Se terminar falhar com "Nada foi apagado", a marca continua e a pergunta volta na próxima abertura.
+  - Depois de "Terminar de apagar", a folha só aparece se algo ficou para trás. Se tudo saiu, nada é mostrado.
+- **Débitos criados:** nenhum.
+- **Riscos conhecidos:** se as refeições e a volta da conta falharem juntas, a marca segue `accountAndMeals`. Refeições salvas ou uma conta criada antes da próxima abertura também saem se a pessoa tocar em "Terminar de apagar", e a pergunta não diz isso.
+- **Pendências:** conferir a confirmação e a folha em aparelho, com uma conta Apple de verdade e VoiceOver. Próximo: PR 6.

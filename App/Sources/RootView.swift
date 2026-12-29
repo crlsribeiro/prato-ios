@@ -12,6 +12,8 @@ struct RootView: View {
 
     /// The ring of the entry on its way to the shutter.
     @State private var handoff: PlateHandoff?
+    /// "A exclusão não terminou.", asked once per launch.
+    @State private var unfinishedDeletion: UnfinishedDeletion
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.scenePhase) private var scenePhase
@@ -22,6 +24,9 @@ struct RootView: View {
         previewSession = composition.previewSession
         settings = composition.settings
         account = composition.account
+        _unfinishedDeletion = State(
+            initialValue: UnfinishedDeletion(marker: composition.settings.deletionSupport?.marker)
+        )
     }
 
     var body: some View {
@@ -45,6 +50,7 @@ struct RootView: View {
             after: router.today.health,
             isSpeaking: router.plateViewModel?.isSpeaking == true
         )
+        .unfinishedDeletionQuestion(unfinishedDeletion, actions: deletionActions)
         // Dev and QA only: the badge takes its own row so it never covers a screen's top bar.
         .safeAreaInset(edge: .top, spacing: 0) {
             if let badge = environment.badgeTitle {
@@ -66,12 +72,23 @@ struct RootView: View {
         // Account (flag on only): read after the first frame, checked again on return.
         .task {
             await account?.start()
+            unfinishedDeletion.askIfNeeded(account)
         }
         .onChange(of: scenePhase) { old, new in
             guard HealthActivation.shouldRun(from: old, to: new) else { return }
             Task { await router.today.health?.appBecameActive() }
-            Task { await account?.appBecameActive() }
+            Task {
+                await account?.appBecameActive()
+                unfinishedDeletion.askIfNeeded(account)
+            }
         }
+    }
+
+    /// `nil` with the `login` flag off: there is no account to delete.
+    private var deletionActions: AccountDeletionActions? {
+        guard let account else { return nil }
+        return AccountDeletionActions(session: account, today: router.today, support: settings.deletionSupport)
+            .afterMeals(router.refreshPill)
     }
 
     /// The ring moves above both screens, so first it takes the place of the one in the entry.

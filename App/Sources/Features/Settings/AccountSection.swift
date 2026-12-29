@@ -36,6 +36,11 @@ struct AccountSectionModel: Equatable {
         return isWorking || failure != nil
     }
 
+    /// Signing out keeps the answers, and says so when there are any.
+    static func signOutMessageKey(mentionsAnswers: Bool) -> String {
+        mentionsAnswers ? "account.signOut.message.goal" : "account.signOut.message"
+    }
+
     /// Inside the ring; `nil` shows a person instead.
     var initial: String? {
         guard case let .signedIn(name) = content else { return nil }
@@ -66,6 +71,8 @@ struct AccountSection: View {
     let deletion: AccountDeletion
     /// Owns the meals, for "Apagar conta e refeições".
     var today: TodayViewModel?
+    /// The answers, which leave with the account.
+    var support: AccountDeletionSupport?
 
     var body: some View {
         AccountSectionContent(
@@ -74,7 +81,7 @@ struct AccountSection: View {
             onRename: session.rename,
             onSignOut: session.signOut,
             deletion: deletion,
-            deletionActions: AccountDeletionActions(session: session, today: today)
+            deletionActions: AccountDeletionActions(session: session, today: today, support: support)
         )
     }
 }
@@ -98,6 +105,8 @@ struct AccountSectionContent: View {
     /// The ring closes only when the person signs in here, not each time Settings opens.
     @State private var askedHere = false
     @State private var confirmsSignOut = false
+    /// Read when the person asks, so the text does not change under the finger.
+    @State private var signOutMentionsAnswers = false
     @State private var signOutFailed = false
     @State private var signInCount = 0
     @AccessibilityFocusState private var focus: FocusTarget?
@@ -197,6 +206,7 @@ struct AccountSectionContent: View {
 
     private var signOutButton: some View {
         Button {
+            signOutMentionsAnswers = deletionActions.answersAreThere
             confirmsSignOut = true
         } label: {
             Text("account.signOut").foregroundStyle(PratoColor.accent)
@@ -209,7 +219,7 @@ struct AccountSectionContent: View {
             Button("account.signOut", role: .destructive, action: signOut)
             Button("action.cancel", role: .cancel) {}
         } message: {
-            Text("account.signOut.message")
+            Text(LocalizedStringKey(AccountSectionModel.signOutMessageKey(mentionsAnswers: signOutMentionsAnswers)))
         }
         .alert(Text("account.signOut.failed.title"), isPresented: $signOutFailed) {
             Button("action.tryAgain", action: signOut)

@@ -27,6 +27,7 @@ struct AppComposition {
         )
         account = Self.makeAccountSession(enabled: flags.login, defaults: .standard)
         goal = Self.makeGoalBook(enabled: flags.dailyGoal, store: GoalFileStore())
+        let deletionSupport = Self.makeDeletionSupport(goal: goal, file: GoalFileStore(), defaults: .standard)
         let cameraService = CameraService()
         previewSession = cameraService.sessionHolder.session
         settings = SettingsInfo(
@@ -35,7 +36,8 @@ struct AppComposition {
             mealCounts: { try? repository.mealCounts() },
             addWeightUsed: { plateCounters.addWeightUsed },
             account: account,
-            goal: goal
+            goal: goal,
+            deletionSupport: deletionSupport
         )
         let plateEnvironment = PlateEnvironment(
             catalog: catalog,
@@ -101,6 +103,19 @@ struct AppComposition {
     /// The answers only with the `dailyGoal` flag on (RN40). `nil` = nothing reads or creates the file.
     static func makeGoalBook(enabled: Bool, store: GoalFileStore) -> GoalBook? {
         enabled ? GoalBook(store: store) : nil
+    }
+
+    /// Without a book, only who answered before the flag was turned off notices anything.
+    static func makeDeletionSupport(
+        goal: GoalBook?,
+        file: GoalFileStore,
+        defaults: UserDefaults
+    ) -> AccountDeletionSupport {
+        AccountDeletionSupport(
+            answers: StoredAnswers(book: goal, file: file),
+            marker: DeletionMarker(defaults: defaults),
+            alwaysMarks: goal != nil
+        )
     }
 
     /// Names as the chips show them, in the app language (RN8). Unknown foods are left out.
