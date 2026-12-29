@@ -191,3 +191,25 @@ Uma entrada por PR da quebra técnica da arquitetura. Cada PR = uma branch = um 
   - Espaços um pouco menores que os do design, para tudo caber sem rolar no iPhone 17.
 - **Débitos criados:** nenhum.
 - **Pendências:** VoiceOver, haptics e iOS 18 em aparelho. Próximo: parte 2.
+
+## 2026-12-29 — Fatias 1 e 2 / PR 7, parte 2 (Ajustes > Minha estimativa)
+
+- **Branch / PR:** `feat/goal-settings` · [PR #93](https://github.com/crlsribeiro/prato-ios/pull/93) · CI verde · mergeado em `develop` (squash)
+- **O que foi feito:** a seção "Minha estimativa", depois de "Conta". É a primeira entrada do questionário no app, só com `dailyGoal` ligada (Dev).
+  - Cinco estados: com meta, só água, sem estimativa, sem respostas e arquivo ilegível.
+  - Refazer abre preenchido, com a saúde em branco; Cancelar mantém o que havia.
+  - Apagar pede confirmação; se falhar, avisa e oferece "Tentar de novo".
+  - Arquivo ilegível: "Não consegui abrir sua meta.", com Tentar de novo, Refazer respostas e Apagar meus dados. Nada é gravado por cima sem a pessoa pedir.
+  - Com a flag desligada, `goal` é `nil` e a seção não existe.
+- **Arquivos:** `App/Sources/Features/Goal/EstimateSection.swift` (novo), `SettingsSheet.swift`, `Localizable.xcstrings` (`home.goalError`, que já estava no design) e testes.
+- **Testes (critério coberto):**
+  - `EstimateSectionTests`: cada estado e suas ações; "Mudar ou apagar antes de existir a tela Conta"; calcular, refazer, cancelar; arquivo ilegível; falha ao apagar.
+  - `EstimateScreenshots` (local, fora do CI, como os outros roteiros): o caminho inteiro no app de verdade: calcular, começar, fechar e reabrir, refazer, cancelar e apagar.
+  - Nesta parte, os testes foram escritos junto com o código, e não vistos falhar antes.
+- **Resultado:** 632 testes do app: 627 passaram e 5 foram pulados, os mesmos de antes; `swiftlint lint --strict` sem violações. O caminho inteiro foi visto no app de verdade em iPhone 17 e iPhone SE (iOS 26.5), no texto normal e no AX5.
+- **Desvios do plano:**
+  - Abrir Ajustes relê o arquivo se ele estava ilegível e atualiza a idade.
+  - "Cancelar" na primeira vez não conta como pular: o questionário ainda vai aparecer quando a rota chegar, no PR 8.
+- **Débitos criados:** nenhum.
+- **Pendências:** VoiceOver, proteção com a tela bloqueada e backup, em aparelho. Próximo: PR 8.
+  - Toque perdido no simulador, com a máquina sobrecarregada: 4 vezes a ação não aconteceu. Foram 2 no "Começar" e 1 na linha "Apagar meus dados" (botão comum de lista), no iPhone SE, e 1 no "Continuar" da rotina, no iPhone 17. Nada foi gravado nem apagado. Com a máquina livre, 22 toques em "Começar" funcionaram. Causa não encontrada; conferir no aparelho.
