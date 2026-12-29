@@ -23,7 +23,7 @@ final class EntryScreenshots: XCTestCase {
         save("entrada-texto-grande")
     }
 
-    func testContinueWithoutAccountOpensTheCamera() {
+    func testContinueWithoutAccountOpensTheHome() {
         launch(textSize: nil)
 
         app.buttons["Continuar sem conta"].tap()
@@ -31,7 +31,7 @@ final class EntryScreenshots: XCTestCase {
         let skip = app.buttons["Pular perguntas"]
         if skip.waitForExistence(timeout: 3) { skip.tap() }
 
-        XCTAssertTrue(app.buttons["Tirar foto do prato"].waitForExistence(timeout: 3))
+        XCTAssertTrue(app.buttons["Fotografar prato"].waitForExistence(timeout: 3))
         XCTAssertFalse(app.buttons["Continuar sem conta"].exists)
     }
 

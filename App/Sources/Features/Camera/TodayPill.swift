@@ -10,8 +10,10 @@ enum NoticePlacement {
     /// Line height of the pill text (`.subheadline`) at the default size.
     static let pillLineHeight: CGFloat = 20
 
-    static func top(pillLineHeight: CGFloat) -> CGFloat {
-        pillTop + max(pillMinHeight, pillLineHeight) + gap
+    /// - Parameter header: the end of the top of the home, which is there instead of the pill.
+    static func top(pillLineHeight: CGFloat, below header: CGFloat? = nil) -> CGFloat {
+        if let header { return header + gap }
+        return pillTop + max(pillMinHeight, pillLineHeight) + gap
     }
 }
 

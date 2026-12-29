@@ -12,7 +12,7 @@ final class QuestionnaireScreenshots: XCTestCase {
         continueAfterFailure = false
     }
 
-    func testFromTheEntryToTheCamera() {
+    func testFromTheEntryToTheHome() {
         open()
         leaveEntry()
         estimate.check("O que você busca?")
@@ -24,13 +24,13 @@ final class QuestionnaireScreenshots: XCTestCase {
         estimate.check("Cerca de 1.650 calorias por dia.")
         estimate.save("02-resultado")
         estimate.tap("Começar")
-        waitForCamera()
-        estimate.save("03-camera-depois-de-comecar")
+        waitForHome()
+        estimate.save("03-home-depois-de-comecar")
 
         open()
-        waitForCamera()
+        waitForHome()
         XCTAssertFalse(app.staticTexts["O que você busca?"].exists)
-        estimate.openSettingsFromCamera()
+        estimate.openSettingsFromHome()
         estimate.show("Refazer respostas")
         estimate.check("cerca de 1.650 kcal e 1,6 L")
         checkCounters(seen: 1, completed: 1, skipped: 0)
@@ -42,13 +42,13 @@ final class QuestionnaireScreenshots: XCTestCase {
         leaveEntry()
         estimate.check("O que você busca?")
         app.buttons["Pular perguntas"].tap()
-        waitForCamera()
-        estimate.save("05-camera-depois-de-pular")
+        waitForHome()
+        estimate.save("05-home-depois-de-pular")
 
         open()
-        waitForCamera()
+        waitForHome()
         XCTAssertFalse(app.staticTexts["O que você busca?"].exists)
-        estimate.openSettingsFromCamera()
+        estimate.openSettingsFromHome()
         estimate.show("Calcular minha estimativa")
         checkCounters(seen: 1, completed: 0, skipped: 1)
     }
@@ -77,9 +77,9 @@ final class QuestionnaireScreenshots: XCTestCase {
         estimate.tap("Manter minha dieta")
         estimate.tap("Continuar")
         estimate.tap("Agora não")
-        waitForCamera()
+        waitForHome()
         open()
-        waitForCamera()
+        waitForHome()
     }
 
     /// Needs a meal saved by a version without the questionnaire.
@@ -92,9 +92,9 @@ final class QuestionnaireScreenshots: XCTestCase {
         estimate.save("08-ja-usava-o-app")
         estimate.tap("Acompanhar o que como")
         estimate.tap("Começar")
-        waitForCamera()
+        waitForHome()
         // The day of the meal is the day of the photo, which in the simulator is years ago: the count shows it.
-        estimate.openSettingsFromCamera()
+        estimate.openSettingsFromHome()
         checkRow("Refeições com peso", 1)
         estimate.save("09-refeicoes-continuam")
     }
@@ -111,9 +111,8 @@ final class QuestionnaireScreenshots: XCTestCase {
         button.tap()
     }
 
-    /// The simulator has no camera, so the screen says it.
-    private func waitForCamera() {
-        XCTAssertTrue(app.buttons["Escolher da galeria"].firstMatch.waitForExistence(timeout: 5))
+    private func waitForHome() {
+        XCTAssertTrue(app.buttons["Fotografar prato"].waitForExistence(timeout: 5))
         XCTAssertTrue(app.staticTexts["O que você busca?"].waitForNonExistence(timeout: 2))
         sleep(1)
     }

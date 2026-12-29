@@ -1,19 +1,23 @@
 import AVFoundation
+import Core
 import DesignSystem
 import SwiftUI
 
-/// Shows the screen the router is on (entry, questionnaire, camera, plate or today) and the DEV/QA badge on top.
+/// Shows the screen the router is on (entry, questionnaire, camera, plate, and the home or the day list) and the DEV/QA badge on top.
 struct RootView: View {
     let environment: AppEnvironment
     @State private var router: AppRouter
     private let previewSession: AVCaptureSession?
     private let settings: SettingsInfo
     private let account: AccountSession?
+    private let foodNames: ([FoodID]) -> [String]
 
     /// The ring on its way to the next screen.
     @State private var handoff: RingHandoff?
     /// Where the ring of the result is, to leave from there.
     @State private var resultRing: RingPlace?
+    /// Where the top of the home ends: the notices go below it.
+    @State private var homeHeaderEnd: CGFloat?
     /// "A exclusão não terminou.", asked once per launch.
     @State private var unfinishedDeletion: UnfinishedDeletion
 
@@ -26,6 +30,7 @@ struct RootView: View {
         previewSession = composition.previewSession
         settings = composition.settings
         account = composition.account
+        foodNames = composition.foodNames
         _unfinishedDeletion = State(
             initialValue: UnfinishedDeletion(marker: composition.settings.deletionSupport?.marker)
         )
@@ -46,12 +51,13 @@ struct RootView: View {
         .animation(.easeOut(duration: LoginTiming.fade.seconds), value: handoff == nil)
         // Apple Health turned back on (2c): "Mandei suas N refeições…" on top of the current screen.
         // Both notices wait for the end of the questionnaire.
-        .healthBackfillNotice(asksGoal ? nil : router.today.health)
+        .healthBackfillNotice(asksGoal ? nil : router.today.health, below: isOnHome ? homeHeaderEnd : nil)
         // The access was removed in the Apple Account (RN13).
         .accountEndedNotice(
             asksGoal ? nil : account,
             after: router.today.health,
-            isSpeaking: router.plateViewModel?.isSpeaking == true
+            isSpeaking: router.plateViewModel?.isSpeaking == true,
+            below: isOnHome ? homeHeaderEnd : nil
         )
         .unfinishedDeletionQuestion(unfinishedDeletion, actions: deletionActions)
         // Dev and QA only: the badge takes its own row so it never covers a screen's top bar.
@@ -77,7 +83,12 @@ struct RootView: View {
             await account?.start()
             unfinishedDeletion.askIfNeeded(account, actions: deletionActions)
         }
+        // Midnight, another time zone or another clock.
+        .onReceive(NotificationCenter.default.publisher(for: UIApplication.significantTimeChangeNotification)) { _ in
+            router.dayMayHaveChanged()
+        }
         .onChange(of: scenePhase) { old, new in
+            if new == .active { router.dayMayHaveChanged() }
             guard HealthActivation.shouldRun(from: old, to: new) else { return }
             Task { await router.today.health?.appBecameActive() }
             Task {
@@ -95,6 +106,7 @@ struct RootView: View {
     }
 
     private var asksGoal: Bool { router.screen == .goal }
+    private var isOnHome: Bool { router.showsHome && router.screen == .today }
 
     /// Closed after signing in; open, as in the icon, without an account.
     private func leaveEntry(ringFrame: CGRect?) {
@@ -103,16 +115,25 @@ struct RootView: View {
         leave(from: ringFrame.map { RingPlace(mark: $0, progress: progress) }, to: router.loginFinished)
     }
 
-    /// From the result, the ring becomes the shutter. From the other screens there is no ring: only a fade.
+    /// From the result, the ring empties to become the day, or becomes the shutter. From the other screens there is no ring: only a fade.
     private func leaveQuestionnaire() {
         let model = router.questionnaire
         let showsRing = model?.path.last == .result && model?.result?.calories != nil
-        leave(from: showsRing ? resultRing : nil, to: router.questionnaireFinished)
+        leave(
+            from: showsRing ? resultRing : nil,
+            lasting: router.showsHome ? LoginTiming.resultToHome : LoginTiming.handoff,
+            to: router.questionnaireFinished
+        )
     }
 
     /// The ring moves above both screens, so first it takes the place of the one that is there.
-    private func leave(from ring: RingPlace?, to next: @escaping () -> Void) {
+    private func leave(
+        from ring: RingPlace?,
+        lasting duration: Duration = LoginTiming.handoff,
+        to next: @escaping () -> Void
+    ) {
         handoff = RingHandoff(from: ring, reduceMotion: reduceMotion)
+        handoff?.duration = duration
         guard handoff != nil else {
             next()
             return
@@ -175,7 +196,27 @@ struct RootView: View {
                 PlateScreen(viewModel: plate, onCancel: router.plateCancelled, onSaved: router.mealSaved)
             }
         case .today:
-            TodayScreen(viewModel: router.today, settings: settings, onOpenCamera: router.openCamera)
+            if router.showsHome {
+                home
+            } else {
+                TodayScreen(viewModel: router.today, settings: settings, onOpenCamera: router.openCamera)
+            }
         }
+    }
+
+    private var home: some View {
+        HomeScreen(
+            viewModel: router.today,
+            settings: settings,
+            name: personName,
+            links: HomeLinks(
+                foodNames: foodNames,
+                isRingArriving: handoff != nil,
+                onRingPlace: { handoff?.destination = $0 },
+                onHeaderEnd: { homeHeaderEnd = $0 },
+                onOpenCamera: router.openCameraFromHome
+            )
+        )
+        .onAppear(perform: router.homeShown)
     }
 }

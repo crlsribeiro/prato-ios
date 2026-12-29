@@ -2,8 +2,8 @@ import Core
 import DesignSystem
 import SwiftUI
 
-/// Local counters, read only (RN19): Apple Health (slice 2), meals by confidence (slice 3), the login and
-/// the questionnaire.
+/// Local counters, read only (RN19): Apple Health (slice 2), meals by confidence (slice 3), the login, the
+/// questionnaire and the home.
 /// Dev and QA builds only; nothing is sent anywhere.
 struct DiagnosticsSection: View {
     /// `nil` with the `healthKitSync` flag off.
@@ -16,6 +16,13 @@ struct DiagnosticsSection: View {
     var login: LoginCounters?
     /// `nil` with the `dailyGoal` flag off.
     var goal: GoalCounters?
+    /// `nil` with the `home` flag off.
+    var home: HomeCounters?
+
+    static let homeRows: [(titleKey: String, event: HomeCounters.Event)] = [
+        ("settings.diagnostics.home.opened", .opened),
+        ("settings.diagnostics.home.camera", .camera)
+    ]
 
     /// Only how many times: never an answer, the goal or why there is none (RN35).
     static let goalRows: [(titleKey: String, event: GoalCounters.Event)] = [
@@ -40,9 +47,10 @@ struct DiagnosticsSection: View {
         healthEnabled: Bool,
         skipWeightEnabled: Bool = false,
         loginEnabled: Bool = false,
-        goalEnabled: Bool = false
+        goalEnabled: Bool = false,
+        homeEnabled: Bool = false
     ) -> Bool {
-        (healthEnabled || skipWeightEnabled || loginEnabled || goalEnabled) && environment != .prod
+        (healthEnabled || skipWeightEnabled || loginEnabled || goalEnabled || homeEnabled) && environment != .prod
     }
 
     var body: some View {
@@ -71,6 +79,11 @@ struct DiagnosticsSection: View {
             if let goal {
                 ForEach(Self.goalRows, id: \.titleKey) { item in
                     row(LocalizedStringKey(item.titleKey), goal.count(item.event))
+                }
+            }
+            if let home {
+                ForEach(Self.homeRows, id: \.titleKey) { item in
+                    row(LocalizedStringKey(item.titleKey), home.count(item.event))
                 }
             }
         } header: {

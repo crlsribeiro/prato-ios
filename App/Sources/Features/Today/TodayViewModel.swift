@@ -53,7 +53,7 @@ final class TodayViewModel {
     let health: HealthSyncCoordinator?
     let now: () -> Date
     private let currentCalendar: () -> Calendar
-    private var calendar: Calendar { currentCalendar() }
+    var calendar: Calendar { currentCalendar() }
     let sleep: @Sendable (Duration) async throws -> Void
     let voiceOverRunning: () -> Bool
 

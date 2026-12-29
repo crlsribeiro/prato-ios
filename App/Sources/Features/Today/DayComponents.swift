@@ -12,7 +12,7 @@ struct DayBar: View {
     var body: some View {
         HStack(spacing: 4) {
             barButton("chevron.left", label: "today.a11y.previousDay", action: onPrevious)
-            titleText
+            title.text
                 .font(.title2.weight(.semibold))
                 .frame(maxWidth: .infinity)
                 .accessibilityAddTraits(.isHeader)
@@ -22,15 +22,6 @@ struct DayBar: View {
             barButton("gearshape", label: "settings.title", action: onSettings)
         }
         .foregroundStyle(PratoColor.textPrimary)
-    }
-
-    private var titleText: Text {
-        switch title {
-        case .today: Text("today.title")
-        case .yesterday: Text("today.yesterday")
-        case let .date(date):
-            Text(date.formatted(.dateTime.weekday(.abbreviated).day().month(.abbreviated)))
-        }
     }
 
     private func barButton(
@@ -46,6 +37,17 @@ struct DayBar: View {
         }
         .buttonStyle(.plain)
         .accessibilityLabel(Text(label))
+    }
+}
+
+extension DayTitle {
+    var text: Text {
+        switch self {
+        case .today: Text("today.title")
+        case .yesterday: Text("today.yesterday")
+        case let .date(date):
+            Text(date.formatted(.dateTime.weekday(.abbreviated).day().month(.abbreviated)))
+        }
     }
 }
 

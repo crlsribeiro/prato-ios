@@ -162,6 +162,8 @@ struct HealthBackfillOverlay: ViewModifier {
     let health: HealthSyncCoordinator?
     /// Settings shows the card as its first section instead.
     var hostedBySettings = false
+    /// The end of the top of the home.
+    var header: CGFloat?
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @ScaledMetric(relativeTo: .subheadline) private var pillLineHeight = NoticePlacement.pillLineHeight
@@ -171,13 +173,17 @@ struct HealthBackfillOverlay: ViewModifier {
         return health.backfillNotice
     }
 
+    private var topPadding: CGFloat {
+        hostedBySettings ? 8 : NoticePlacement.top(pillLineHeight: pillLineHeight, below: header)
+    }
+
     func body(content: Content) -> some View {
         content
             .overlay(alignment: .top) {
                 if let notice, let health {
                     HealthBackfillBanner(notice: notice, onDismiss: health.dismissBackfillNotice)
                         .padding(.horizontal, 20)
-                        .padding(.top, hostedBySettings ? 8 : NoticePlacement.top(pillLineHeight: pillLineHeight))
+                        .padding(.top, topPadding)
                         .transition(reduceMotion ? .opacity : .move(edge: .top).combined(with: .opacity))
                 }
             }
@@ -187,8 +193,12 @@ struct HealthBackfillOverlay: ViewModifier {
 
 extension View {
     /// The 2c notice on top of this view (nothing with the flag off).
-    func healthBackfillNotice(_ health: HealthSyncCoordinator?, hostedBySettings: Bool = false) -> some View {
-        modifier(HealthBackfillOverlay(health: health, hostedBySettings: hostedBySettings))
+    func healthBackfillNotice(
+        _ health: HealthSyncCoordinator?,
+        hostedBySettings: Bool = false,
+        below header: CGFloat? = nil
+    ) -> some View {
+        modifier(HealthBackfillOverlay(health: health, hostedBySettings: hostedBySettings, header: header))
     }
 }
 

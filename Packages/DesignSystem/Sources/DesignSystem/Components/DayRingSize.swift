@@ -27,7 +27,7 @@ public struct DayRingSize: Equatable, Sendable {
     var radius: Double { (diameter - lineWidth) / 2 }
 
     /// How much a photo goes over the edge of the ring.
-    var overflow: Double { (photoDiameter - lineWidth) / 2 }
+    public var overflow: Double { (photoDiameter - lineWidth) / 2 }
 
     /// In degrees, between the centers of two photos with 4 pt between them.
     var minimumDistance: Double {

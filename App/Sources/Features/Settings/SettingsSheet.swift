@@ -16,6 +16,8 @@ struct SettingsInfo {
     var goal: GoalBook?
     /// How many times the questionnaire was seen, completed and skipped; `nil` with the `dailyGoal` flag off.
     var goalCounters: GoalCounters?
+    /// How many times the home and its camera were opened; `nil` with the `home` flag off.
+    var homeCounters: HomeCounters?
     /// What leaves with the account besides the name and the meals.
     var deletionSupport: AccountDeletionSupport?
 }
@@ -67,7 +69,8 @@ struct SettingsSheet: View {
                         meals: info.skipWeightEnabled ? info.mealCounts() : nil,
                         addWeightUsed: info.skipWeightEnabled ? info.addWeightUsed() : nil,
                         login: info.account?.counters,
-                        goal: info.goalCounters
+                        goal: info.goalCounters,
+                        home: info.homeCounters
                     )
                 }
             }
@@ -122,7 +125,8 @@ struct SettingsSheet: View {
             healthEnabled: health != nil,
             skipWeightEnabled: info.skipWeightEnabled,
             loginEnabled: info.account != nil,
-            goalEnabled: info.goalCounters != nil
+            goalEnabled: info.goalCounters != nil,
+            homeEnabled: info.homeCounters != nil
         )
     }
 }

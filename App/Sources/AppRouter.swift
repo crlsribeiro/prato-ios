@@ -2,8 +2,8 @@ import Core
 import Foundation
 import Observation
 
-/// Camera → Plate → Today (design "Fluxo principal"). The app opens on the camera; before it, only once each,
-/// the entry of the `login` flag (RN2) and the questionnaire of the `dailyGoal` flag (RN1).
+/// Camera → Plate → Today (design "Fluxo principal"). The app opens on the home (`home` flag) or on the camera;
+/// before it, only once each, the entry of the `login` flag (RN2) and the questionnaire of `dailyGoal` (RN1).
 @MainActor
 @Observable
 final class AppRouter {
@@ -29,19 +29,21 @@ final class AppRouter {
 
     let camera: CameraViewModel
     let today: TodayViewModel
-    private let goal: GoalBook?
+    let goal: GoalBook?
     private let goalCounters: GoalCounters?
+    private let homeCounters: HomeCounters?
     private var wasQuestionnaireSeen = false
     private let makePlate: (PlatePhoto) -> PlateViewModel
 
     /// `account` is `nil` with the `login` flag off (RN16), and `goal` with the `dailyGoal` flag off (RN40):
-    /// without both, straight to the camera.
+    /// without both, straight to the first screen. `homeCounters` is `nil` with the `home` flag off.
     init(
         camera: CameraViewModel,
         today: TodayViewModel,
         account: AccountSession? = nil,
         goal: GoalBook? = nil,
         goalCounters: GoalCounters? = nil,
+        homeCounters: HomeCounters? = nil,
         makePlate: @escaping (PlatePhoto) -> PlateViewModel
     ) {
         screen = account?.needsEntry == true ? .login : .camera
@@ -49,10 +51,19 @@ final class AppRouter {
         self.today = today
         self.goal = goal
         self.goalCounters = goalCounters
+        self.homeCounters = homeCounters
         self.makePlate = makePlate
         refreshPill()
-        if screen != .login, goal?.needsQuestionnaire == true { openQuestionnaire() }
+        guard screen != .login else { return }
+        if goal?.needsQuestionnaire == true {
+            openQuestionnaire()
+        } else if showsHome {
+            openToday()
+        }
     }
+
+    /// The `home` flag: the day is the home, and the app opens on it.
+    var showsHome: Bool { homeCounters != nil }
 
     /// Signed in, or continued without an account.
     func loginFinished() {
@@ -60,8 +71,12 @@ final class AppRouter {
         if goal?.needsQuestionnaire == true {
             openQuestionnaire()
         } else {
-            openCameraAfterTransition()
+            openFirstScreen()
         }
+    }
+
+    private func openFirstScreen() {
+        if showsHome { openToday() } else { openCameraAfterTransition() }
     }
 
     // MARK: Questionnaire
@@ -78,7 +93,7 @@ final class AppRouter {
         guard questionnaire?.hasFinished == true else { return }
         countHowItEnded()
         questionnaire = nil
-        openCameraAfterTransition()
+        openFirstScreen()
     }
 
     private func openQuestionnaire() {
@@ -123,6 +138,26 @@ final class AppRouter {
         refreshPill()
         cameraStartDelay = .zero
         screen = .camera
+    }
+
+    // MARK: Home
+
+    /// It is on screen (Diagnostics).
+    func homeShown() {
+        homeCounters?.record(.opened)
+    }
+
+    func openCameraFromHome() {
+        homeCounters?.record(.camera)
+        openCamera()
+    }
+
+    /// At midnight, on return, and with another time zone or clock. The camera and a plate being built go on.
+    func dayMayHaveChanged() {
+        goal?.refresh()
+        guard showsHome else { return }
+        today.dayMayHaveChanged()
+        refreshPill()
     }
 
     private func openCameraAfterTransition() {
