@@ -33,7 +33,9 @@ struct GoalStringsTests {
         "goal.delete.failed.body", "how.title", "how.intro", "how.resting.title", "how.resting.body",
         "how.routine.title", "how.routine.body", "how.goal.title", "how.goal.body", "how.noGoal.title",
         "how.noGoal.body", "how.bmi.title", "how.bmi.body", "how.water.title", "how.water.body", "how.margin.title",
-        "how.margin.body", "how.sources.title", "account.unfinished.title", "account.unfinished.body",
+        "how.margin.body", "how.sources.title", "account.unfinished.title", "account.unfinished.account",
+        "account.unfinished.account.goal", "account.unfinished.accountAndMeals",
+        "account.unfinished.accountAndMeals.goal", "account.unfinished.health",
         "account.unfinished.finish", "account.unfinished.keep", "account.delete.message.goal",
         "account.signOut.message.goal", "account.deleted.mealsStay.goal", "account.delete.withMeals.message.goal",
         "account.delete.withMeals.message.healthStays.goal", "account.delete.withMeals.message.onlyPrato.goal",
@@ -45,7 +47,7 @@ struct GoalStringsTests {
 
     @Test("Every key of the two slices exists in both languages", arguments: ["pt-BR", "en"])
     func everyKeyExists(language: String) throws {
-        #expect(Set(Self.keys).count == 146)
+        #expect(Set(Self.keys).count == 150)
         for key in Self.keys {
             #expect(try CatalogText.value(key, language: language) != key, "\(key) is missing in \(language)")
         }
@@ -99,17 +101,23 @@ struct GoalStringsTests {
             "Your meals stay on this iPhone. Your answers and goal were deleted."
         ),
         ("account.unfinished.title", "A exclusão não terminou.", "The deletion didn't finish."),
-        (
-            "account.unfinished.body",
-            "O Prato fechou antes de apagar tudo. Quer terminar agora?",
-            "Prato closed before everything was deleted. Do you want to finish now?"
-        ),
         ("account.unfinished.finish", "Terminar de apagar", "Finish Deleting"),
         ("account.unfinished.keep", "Manter o que ficou", "Keep What's Left")
     ])
     func texts(key: String, portuguese: String, english: String) throws {
         #expect(try CatalogText.value(key, language: "pt-BR") == portuguese)
         #expect(try CatalogText.value(key, language: "en") == english)
+    }
+
+    @Test("Quando não damos meta: também com gasto estimado abaixo de 800 kcal")
+    func noGoalBelowMinimum() throws {
+        let key = "how.noGoal.body"
+        #expect(try CatalogText.value(key, language: "pt-BR").contains(
+            "quando o gasto estimado com a sua rotina é menor que 800 kcal por dia"
+        ))
+        #expect(try CatalogText.value(key, language: "en").contains(
+            "when your estimated use with your routine is less than 800 kcal a day"
+        ))
     }
 
     @Test("With answers, the confirmation adds them and changes nothing else", arguments: [

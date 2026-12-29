@@ -71,7 +71,7 @@ struct UnfinishedDeletionTests {
         )
         #expect(rig.snapshot == expected)
         unfinished.isAsking = false
-        unfinished.askIfNeeded(session)
+        unfinished.askIfNeeded(session, actions: launch.actions)
         #expect(!unfinished.isAsking)
         #expect(await !rig.relaunch().unfinished.isAsking)
     }
@@ -108,11 +108,11 @@ struct UnfinishedDeletionTests {
         rig.account.store.failsToLoad = false
         session.isSettingsOpen = true
         await session.appBecameActive()
-        unfinished.askIfNeeded(session)
+        unfinished.askIfNeeded(session, actions: launch.actions)
         #expect(!unfinished.isAsking)
 
         session.isSettingsOpen = false
-        unfinished.askIfNeeded(session)
+        unfinished.askIfNeeded(session, actions: launch.actions)
         #expect(unfinished.isAsking)
     }
 
@@ -123,7 +123,7 @@ struct UnfinishedDeletionTests {
         let session = launch.session
         _ = rig.makeSupport().begin(.accountAndMeals)
 
-        unfinished.askIfNeeded(session)
+        unfinished.askIfNeeded(session, actions: launch.actions)
 
         #expect(!unfinished.isAsking)
     }
@@ -133,7 +133,7 @@ struct UnfinishedDeletionTests {
         try await rig.closeApp(after: .markedOnly, asking: .account)
         let unfinished = UnfinishedDeletion(marker: rig.marker)
 
-        unfinished.askIfNeeded(nil)
+        unfinished.askIfNeeded(nil, actions: nil)
 
         #expect(!unfinished.isAsking)
     }

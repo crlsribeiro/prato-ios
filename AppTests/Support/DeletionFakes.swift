@@ -106,8 +106,8 @@ final class DeletionTestRig {
         let unfinished = UnfinishedDeletion(marker: support.marker)
         let session = account.makeSession()
         await session.start()
-        unfinished.askIfNeeded(session)
         let actions = AccountDeletionActions(session: session, today: makeToday(), support: support)
+        unfinished.askIfNeeded(session, actions: actions)
         return Launch(unfinished: unfinished, actions: actions, session: session)
     }
 }
