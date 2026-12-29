@@ -25,7 +25,7 @@ Uma entrada por PR da quebra técnica da arquitetura. Cada PR = uma branch = um 
 
 ## 2026-12-28 — Fatia 1 / PR 2 (registro das respostas)
 
-- **Branch / PR:** `feat/goal-record`
+- **Branch / PR:** `feat/goal-record` · PR #84
 - **O que foi feito:** o que o app vai guardar, ainda sem arquivo nem tela.
   - `LocalDay`: dia do calendário gregoriano, guardado como "2026-12-28", com a conta de anos completos.
   - `GoalAnswers`: respostas com a data da idade e do peso. Refazer sem mudar a idade mantém a data antiga (RN37).
