@@ -14,6 +14,10 @@ struct FeatureFlags: Equatable, Sendable {
     var scaleScan: Bool
     /// Login: optional account with Sign in with Apple, only on this iPhone.
     var login: Bool
+    /// Home: the app opens on the day instead of the camera.
+    var home: Bool
+    /// Daily goal: questionnaire, result and BMI. Independent from `home`.
+    var dailyGoal: Bool
 
     /// Info.plist entries that hold the flags.
     enum InfoEntry: String, CaseIterable {
@@ -22,6 +26,8 @@ struct FeatureFlags: Equatable, Sendable {
         case skipWeight = "FFSkipWeight"
         case scaleScan = "FFScaleScan"
         case login = "FFLogin"
+        case home = "FFHome"
+        case dailyGoal = "FFDailyGoal"
     }
 
     static var current: FeatureFlags {
@@ -41,7 +47,9 @@ struct FeatureFlags: Equatable, Sendable {
             healthKitSync: isOn(.healthKitSync),
             skipWeight: isOn(.skipWeight),
             scaleScan: isOn(.scaleScan),
-            login: isOn(.login)
+            login: isOn(.login),
+            home: isOn(.home),
+            dailyGoal: isOn(.dailyGoal)
         )
     }
 }

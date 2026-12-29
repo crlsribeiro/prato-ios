@@ -54,6 +54,8 @@ targets:
         FFSkipWeight: $(FF_SKIP_WEIGHT)
         FFScaleScan: $(FF_SCALE_SCAN)
         FFLogin: $(FF_LOGIN)
+        FFHome: $(FF_HOME)
+        FFDailyGoal: $(FF_DAILY_GOAL)
         UILaunchScreen:
           UIColorName: LaunchBackground
         UIApplicationSceneManifest:

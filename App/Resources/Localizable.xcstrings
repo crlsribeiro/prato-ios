@@ -33,6 +33,14 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "O nome e o identificador saem deste iPhone. Suas refeições não fazem parte da conta e continuam aqui." } }
       }
     },
+    "account.delete.message.goal" : {
+      "comment" : "What leaves with the account. Only when answers are kept on this iPhone.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Your name, identifier, answers and goal leave this iPhone. Your meals aren't part of the account and stay here." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "O nome, o identificador, suas respostas e sua meta saem deste iPhone. Suas refeições não fazem parte da conta e continuam aqui." } }
+      }
+    },
     "account.delete.onlyAccount" : {
       "comment" : "Deletes the account and keeps the meals.",
       "extractionState" : "manual",
@@ -65,6 +73,14 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Não dá para desfazer.\n\n“Apagar só a conta” tira o nome e o identificador. Suas refeições continuam aqui e no Apple Saúde.\n\n“Apagar conta e refeições” também remove todas as refeições deste iPhone e o que o Prato gravou no Apple Saúde. Dados de outros apps ficam." } }
       }
     },
+    "account.delete.withMeals.message.goal" : {
+      "comment" : "What leaves and what stays. The quoted names are the two buttons. Only when answers are kept on this iPhone.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "This can't be undone.\n\n“Delete Account Only” removes your name, identifier, answers and goal. Your meals stay here and in Apple Health.\n\n“Delete Account and Meals” also removes every meal on this iPhone and what Prato saved to Apple Health. Data from other apps stays." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Não dá para desfazer.\n\n“Apagar só a conta” tira o nome, o identificador, suas respostas e sua meta. Suas refeições continuam aqui e no Apple Saúde.\n\n“Apagar conta e refeições” também remove todas as refeições deste iPhone e o que o Prato gravou no Apple Saúde. Dados de outros apps ficam." } }
+      }
+    },
     "account.delete.withMeals.message.healthStays" : {
       "comment" : "Same confirmation, when Prato has no permission to delete everything from Apple Health.",
       "extractionState" : "manual",
@@ -73,12 +89,28 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Não dá para desfazer.\n\n“Apagar só a conta” tira o nome e o identificador. Suas refeições continuam aqui.\n\n“Apagar conta e refeições” também remove todas as refeições deste iPhone. O Prato está sem permissão para apagar tudo no Apple Saúde: o que ele gravou pode continuar lá." } }
       }
     },
+    "account.delete.withMeals.message.healthStays.goal" : {
+      "comment" : "What leaves and what stays. The quoted names are the two buttons. Only when answers are kept on this iPhone.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "This can't be undone.\n\n“Delete Account Only” removes your name, identifier, answers and goal. Your meals stay here.\n\n“Delete Account and Meals” also removes every meal on this iPhone. Prato doesn't have permission to delete everything from Apple Health: what it saved may stay there." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Não dá para desfazer.\n\n“Apagar só a conta” tira o nome, o identificador, suas respostas e sua meta. Suas refeições continuam aqui.\n\n“Apagar conta e refeições” também remove todas as refeições deste iPhone. O Prato está sem permissão para apagar tudo no Apple Saúde: o que ele gravou pode continuar lá." } }
+      }
+    },
     "account.delete.withMeals.message.onlyPrato" : {
       "comment" : "Same confirmation, when no meal is in Apple Health.",
       "extractionState" : "manual",
       "localizations" : {
         "en" : { "stringUnit" : { "state" : "translated", "value" : "This can't be undone.\n\n“Delete Account Only” removes your name and identifier. Your meals stay here.\n\n“Delete Account and Meals” also removes every meal on this iPhone." } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Não dá para desfazer.\n\n“Apagar só a conta” tira o nome e o identificador. Suas refeições continuam aqui.\n\n“Apagar conta e refeições” também remove todas as refeições deste iPhone." } }
+      }
+    },
+    "account.delete.withMeals.message.onlyPrato.goal" : {
+      "comment" : "What leaves and what stays. The quoted names are the two buttons. Only when answers are kept on this iPhone.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "This can't be undone.\n\n“Delete Account Only” removes your name, identifier, answers and goal. Your meals stay here.\n\n“Delete Account and Meals” also removes every meal on this iPhone." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Não dá para desfazer.\n\n“Apagar só a conta” tira o nome, o identificador, suas respostas e sua meta. Suas refeições continuam aqui.\n\n“Apagar conta e refeições” também remove todas as refeições deste iPhone." } }
       }
     },
     "account.deleted.body" : {
@@ -135,6 +167,14 @@
       "localizations" : {
         "en" : { "stringUnit" : { "state" : "translated", "value" : "Your meals stay on this iPhone." } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Suas refeições continuam neste iPhone." } }
+      }
+    },
+    "account.deleted.mealsStay.goal" : {
+      "comment" : "After deleting only the account. Only when answers are kept on this iPhone.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Your meals stay on this iPhone. Your answers and goal were deleted." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Suas refeições continuam neste iPhone. Suas respostas e sua meta foram apagadas." } }
       }
     },
     "account.deleted.openWeb" : {
@@ -345,6 +385,14 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Suas refeições continuam neste iPhone." } }
       }
     },
+    "account.signOut.message.goal" : {
+      "comment" : "Sign out confirmation. Only when answers are kept on this iPhone.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Your meals, answers and goal stay on this iPhone." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Suas refeições, suas respostas e sua meta continuam neste iPhone." } }
+      }
+    },
     "account.signOut.title" : {
       "comment" : "Title of the sign out confirmation.",
       "extractionState" : "manual",
@@ -361,12 +409,76 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Conta" } }
       }
     },
+    "account.unfinished.body" : {
+      "comment" : "Asked at launch when the app closed in the middle of a deletion.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Prato closed before everything was deleted. Do you want to finish now?" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "O Prato fechou antes de apagar tudo. Quer terminar agora?" } }
+      }
+    },
+    "account.unfinished.finish" : {
+      "comment" : "Asked at launch when the app closed in the middle of a deletion.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Finish Deleting" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Terminar de apagar" } }
+      }
+    },
+    "account.unfinished.keep" : {
+      "comment" : "Asked at launch when the app closed in the middle of a deletion.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Keep What's Left" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Manter o que ficou" } }
+      }
+    },
+    "account.unfinished.title" : {
+      "comment" : "Asked at launch when the app closed in the middle of a deletion.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "The deletion didn't finish." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "A exclusão não terminou." } }
+      }
+    },
+    "action.back" : {
+      "comment" : "Common action.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Back" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Voltar" } }
+      }
+    },
     "action.cancel" : {
       "comment" : "Cancels a confirmation.",
       "extractionState" : "manual",
       "localizations" : {
         "en" : { "stringUnit" : { "state" : "translated", "value" : "Cancel" } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Cancelar" } }
+      }
+    },
+    "action.continue" : {
+      "comment" : "Common action.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Continue" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Continuar" } }
+      }
+    },
+    "action.done" : {
+      "comment" : "Common action.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Done" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Pronto" } }
+      }
+    },
+    "action.next" : {
+      "comment" : "Common action.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Next" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Próximo" } }
       }
     },
     "action.ok" : {
@@ -439,6 +551,110 @@
       "localizations" : {
         "en" : { "stringUnit" : { "state" : "translated", "value" : "Add to plate" } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Adicionar ao prato" } }
+      }
+    },
+    "bmi.a11y %@ %@" : {
+      "comment" : "BMI card. VoiceOver. %1$@ is the number, %2$@ the classification.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Your BMI is %1$@, %2$@." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Seu IMC é %1$@, %2$@." } }
+      }
+    },
+    "bmi.adequate" : {
+      "comment" : "BMI card.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Adequate" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Adequado" } }
+      }
+    },
+    "bmi.low" : {
+      "comment" : "BMI card.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Underweight" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Baixo peso" } }
+      }
+    },
+    "bmi.obesity" : {
+      "comment" : "BMI card.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Obesity" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Obesidade" } }
+      }
+    },
+    "bmi.over" : {
+      "comment" : "BMI card.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Overweight" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Sobrepeso" } }
+      }
+    },
+    "bmi.range.above %@ %@" : {
+      "comment" : "BMI limits as a list, at accessibility text sizes. %1$@ is the classification, %2$@ the limit.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "%1$@: above %2$@" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "%1$@: acima de %2$@" } }
+      }
+    },
+    "bmi.range.below %@ %@" : {
+      "comment" : "BMI limits as a list, at accessibility text sizes. %1$@ is the classification, %2$@ the limit.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "%1$@: below %2$@" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "%1$@: abaixo de %2$@" } }
+      }
+    },
+    "bmi.range.from %@ %@" : {
+      "comment" : "BMI limits as a list, at accessibility text sizes. %1$@ is the classification, %2$@ the limit.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "%1$@: %2$@ or more" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "%1$@: %2$@ ou mais" } }
+      }
+    },
+    "bmi.range.fromBelow %@ %@ %@" : {
+      "comment" : "BMI limits as a list, at accessibility text sizes. %1$@ is the classification, %2$@ and %3$@ the limits.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "%1$@: %2$@ to less than %3$@" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "%1$@: de %2$@ até menos de %3$@" } }
+      }
+    },
+    "bmi.range.through %@ %@ %@" : {
+      "comment" : "BMI limits as a list, at accessibility text sizes. %1$@ is the classification, %2$@ and %3$@ the limits.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "%1$@: %2$@ to %3$@" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "%1$@: de %2$@ a %3$@" } }
+      }
+    },
+    "bmi.scale60" : {
+      "comment" : "BMI card.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Ranges for age 60 and over." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Faixas para 60 anos ou mais." } }
+      }
+    },
+    "bmi.title" : {
+      "comment" : "BMI card.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Your BMI" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Seu IMC" } }
+      }
+    },
+    "bmi.value %@ %@" : {
+      "comment" : "BMI card. %1$@ is the number, %2$@ the classification.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "%1$@ · %2$@" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "%1$@ · %2$@" } }
       }
     },
     "camera.a11y.shutter" : {
@@ -897,6 +1113,750 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Legumes" } }
       }
     },
+    "goal.a11y.skip" : {
+      "comment" : "Questionnaire, VoiceOver.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Skip questions" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Pular perguntas" } }
+      }
+    },
+    "goal.a11y.step %lld %lld" : {
+      "comment" : "Questionnaire, VoiceOver. %1$lld is the step, %2$lld the number of steps.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Step %1$lld of %2$lld" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Passo %1$lld de %2$lld" } }
+      }
+    },
+    "goal.about" : {
+      "comment" : "Questionnaire and result.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "about" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "cerca de" } }
+      }
+    },
+    "goal.age" : {
+      "comment" : "Questionnaire, measures: age.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Age" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Idade" } }
+      }
+    },
+    "goal.age.unit" : {
+      "comment" : "Questionnaire, measures: age.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "years" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "anos" } }
+      }
+    },
+    "goal.consent.accept" : {
+      "comment" : "Questionnaire, consent before the first measure.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "I Agree" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Aceito" } }
+      }
+    },
+    "goal.consent.body" : {
+      "comment" : "Questionnaire, consent before the first measure.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "I use your weight, height, age and health answers only to calculate your estimates. You can delete them whenever you want." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Uso seu peso, altura, idade e respostas de saúde só para calcular suas estimativas. Você pode apagar quando quiser." } }
+      }
+    },
+    "goal.consent.decline" : {
+      "comment" : "Questionnaire, consent before the first measure.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Not Now" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Agora não" } }
+      }
+    },
+    "goal.consent.local" : {
+      "comment" : "Questionnaire, consent before the first measure.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "They stay only on this iPhone." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Ficam só neste iPhone." } }
+      }
+    },
+    "goal.consent.optional" : {
+      "comment" : "Questionnaire, consent before the first measure.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "If you'd rather not, you can still log your meals, without an estimate." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Se preferir não, você registra suas refeições do mesmo jeito, sem estimativa." } }
+      }
+    },
+    "goal.consent.title" : {
+      "comment" : "Questionnaire, consent before the first measure.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "May I use your health data?" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Posso usar seus dados de saúde?" } }
+      }
+    },
+    "goal.continueWithout" : {
+      "comment" : "Result: leave without saving.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Continue without a goal" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Seguir sem meta" } }
+      }
+    },
+    "goal.delete" : {
+      "comment" : "Delete the answers and the goal.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Delete My Data" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Apagar meus dados" } }
+      }
+    },
+    "goal.delete.failed.body" : {
+      "comment" : "Delete the answers and the goal.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Nothing was deleted. Try again." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Nada foi apagado. Tente de novo." } }
+      }
+    },
+    "goal.delete.failed.title" : {
+      "comment" : "Delete the answers and the goal.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "I couldn't delete your data." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Não consegui apagar seus dados." } }
+      }
+    },
+    "goal.delete.message" : {
+      "comment" : "Delete the answers and the goal.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Your answers and your goal leave this iPhone. Your meals stay here." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Suas respostas e sua meta saem deste iPhone. Suas refeições continuam aqui." } }
+      }
+    },
+    "goal.delete.stillHere" : {
+      "comment" : "After deleting the account: the answers could not be deleted.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "I couldn't delete your answers. They're still on this iPhone." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Não consegui apagar suas respostas. Elas continuam neste iPhone." } }
+      }
+    },
+    "goal.delete.title" : {
+      "comment" : "Delete the answers and the goal.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Delete your data?" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Apagar seus dados?" } }
+      }
+    },
+    "goal.error.age" : {
+      "comment" : "Questionnaire, message for a measure to check.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Check your age: I accept 1 to 120 years." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Confira a idade: aceito de 1 a 120 anos." } }
+      }
+    },
+    "goal.error.height" : {
+      "comment" : "Questionnaire, message for a measure to check.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Check your height: I accept 120 to 230 cm. Meters work too, like 1.65." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Confira a altura: aceito de 120 a 230 cm. Também pode ser em metros, como 1,65." } }
+      }
+    },
+    "goal.error.sex" : {
+      "comment" : "Questionnaire, message for a measure to check.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Choose an option for Sex. It can be “Prefer not to say”." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Escolha uma opção em Sexo. Pode ser “Prefiro não dizer”." } }
+      }
+    },
+    "goal.error.weight" : {
+      "comment" : "Questionnaire, message for a measure to check.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Check your weight: I accept 30 to 300 kg." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Confira o peso: aceito de 30 a 300 kg." } }
+      }
+    },
+    "goal.health.body" : {
+      "comment" : "Questionnaire, health.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "This way I don't suggest something that isn't right for you." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Assim eu não sugiro algo que não é para você." } }
+      }
+    },
+    "goal.health.condition" : {
+      "comment" : "Questionnaire, health.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Health condition" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Condição de saúde" } }
+      }
+    },
+    "goal.health.condition.body" : {
+      "comment" : "Questionnaire, health.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Diabetes, kidney, heart or liver disease, cancer, current or past eating disorder, bariatric surgery, weight loss medication, diuretics, or a fluid limit set by a doctor" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Diabetes, rim, coração, fígado, câncer, transtorno alimentar atual ou passado, cirurgia bariátrica, remédio para emagrecer, diurético ou limite de líquidos indicado por médico" } }
+      }
+    },
+    "goal.health.cta" : {
+      "comment" : "Questionnaire, health.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "See My Result" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Ver meu resultado" } }
+      }
+    },
+    "goal.health.footer" : {
+      "comment" : "Questionnaire, health.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "With the other three, Prato logs what you eat but doesn't set a goal. Your doctor or dietitian does. I don't keep which one you chose." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Nas outras três, o Prato registra o que você come, mas não dá meta. Quem define é seu médico ou nutricionista. Não guardo qual você marcou." } }
+      }
+    },
+    "goal.health.none" : {
+      "comment" : "Questionnaire, health.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "None of these" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Nenhuma delas" } }
+      }
+    },
+    "goal.health.none.body" : {
+      "comment" : "Questionnaire, health.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Go ahead and calculate my goal" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Pode calcular minha meta" } }
+      }
+    },
+    "goal.health.pregnancy" : {
+      "comment" : "Questionnaire, health.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Pregnant or breastfeeding" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Gestante ou amamentando" } }
+      }
+    },
+    "goal.health.title" : {
+      "comment" : "Questionnaire, health.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Does any of these apply to you?" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Alguma destas é a sua situação?" } }
+      }
+    },
+    "goal.health.undisclosed" : {
+      "comment" : "Questionnaire, health.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Prefer not to answer" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Prefiro não responder" } }
+      }
+    },
+    "goal.height" : {
+      "comment" : "Questionnaire, measures: height.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Height" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Altura" } }
+      }
+    },
+    "goal.height.unit" : {
+      "comment" : "Questionnaire, measures: height.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "cm" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "cm" } }
+      }
+    },
+    "goal.measures.body" : {
+      "comment" : "Questionnaire, measures.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "I only use this to do the math." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Uso só para fazer as contas." } }
+      }
+    },
+    "goal.measures.minor" : {
+      "comment" : "Questionnaire, measures.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "For people under 18, I don't need the other measurements." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Para menores de 18, não preciso das outras medidas." } }
+      }
+    },
+    "goal.measures.privacy" : {
+      "comment" : "Questionnaire, measures.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "This information stays on your iPhone. You can change or delete it whenever you want." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Essas informações ficam no seu iPhone. Você pode mudar ou apagar quando quiser." } }
+      }
+    },
+    "goal.measures.title" : {
+      "comment" : "Questionnaire, measures.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "About you" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Sobre você" } }
+      }
+    },
+    "goal.objective.body" : {
+      "comment" : "Questionnaire, first step.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Four quick questions and Prato adjusts to you." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Quatro perguntas rápidas e o Prato se ajusta a você." } }
+      }
+    },
+    "goal.objective.keep" : {
+      "comment" : "Questionnaire, first step.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Keep my diet" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Manter minha dieta" } }
+      }
+    },
+    "goal.objective.keep.body" : {
+      "comment" : "Questionnaire, first step.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "I want to stay at my current weight" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Quero continuar com o peso que tenho" } }
+      }
+    },
+    "goal.objective.lose" : {
+      "comment" : "Questionnaire, first step.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Lose weight" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Perder peso" } }
+      }
+    },
+    "goal.objective.lose.body" : {
+      "comment" : "Questionnaire, first step.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Slowly and carefully" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Devagar e com cuidado" } }
+      }
+    },
+    "goal.objective.mealsStay" : {
+      "comment" : "Questionnaire, first step.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Your meals are still here." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Suas refeições continuam aqui." } }
+      }
+    },
+    "goal.objective.title" : {
+      "comment" : "Questionnaire, first step.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "What are you looking for?" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "O que você busca?" } }
+      }
+    },
+    "goal.objective.title.named %@" : {
+      "comment" : "Questionnaire, first step. %@ is the name.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "What are you looking for, %@?" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "O que você busca, %@?" } }
+      }
+    },
+    "goal.objective.track" : {
+      "comment" : "Questionnaire, first step.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Track what I eat" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Acompanhar o que como" } }
+      }
+    },
+    "goal.objective.track.body" : {
+      "comment" : "Questionnaire, first step.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "I just want to understand my habits" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Só quero entender meus hábitos" } }
+      }
+    },
+    "goal.result.a11y.perDay %lld" : {
+      "comment" : "Result, VoiceOver. %lld is the daily goal.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "About %lld calories per day." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Cerca de %lld calorias por dia." } }
+      }
+    },
+    "goal.result.estimate" : {
+      "comment" : "Result of the questionnaire.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "This is an estimate and doesn't replace a doctor or dietitian." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "É uma estimativa e não substitui um médico ou nutricionista." } }
+      }
+    },
+    "goal.result.health" : {
+      "comment" : "Result of the questionnaire.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Your goals should be set with a dietitian or doctor. Meanwhile, you can log your meals as usual." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Suas metas devem ser combinadas com um nutricionista ou médico. Enquanto isso, você registra suas refeições normalmente." } }
+      }
+    },
+    "goal.result.healthWater" : {
+      "comment" : "Result of the questionnaire.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "How much water you drink should be agreed with your doctor." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Sua quantidade de água deve ser combinada com seu médico." } }
+      }
+    },
+    "goal.result.highBMI" : {
+      "comment" : "Result of the questionnaire.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Based on what you entered, a formula isn't enough to suggest your calories. It's worth talking to a dietitian or doctor." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Pelos dados informados, uma fórmula não basta para sugerir suas calorias. Vale conversar com um nutricionista ou médico." } }
+      }
+    },
+    "goal.result.lowBMI" : {
+      "comment" : "Result of the questionnaire.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Based on what you entered, we won't suggest eating less. It's worth talking to a dietitian or doctor." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Pelos dados informados, não vamos sugerir comer menos. Vale conversar com um nutricionista ou médico." } }
+      }
+    },
+    "goal.result.minor" : {
+      "comment" : "Result of the questionnaire.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Under 18, Prato doesn't calculate goals. If you have questions about food, talk to a doctor or dietitian. You can log your meals as usual." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Antes dos 18 anos, o Prato não calcula metas. Se tiver dúvidas sobre alimentação, converse com um médico ou nutricionista. Você pode registrar suas refeições normalmente." } }
+      }
+    },
+    "goal.result.noCut" : {
+      "comment" : "Result of the questionnaire.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "With these measurements, I don't suggest eating less. The estimate is for keeping your weight." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Com essas medidas, não sugiro comer menos. A estimativa é para manter seu peso." } }
+      }
+    },
+    "goal.result.noCut60" : {
+      "comment" : "Result of the questionnaire.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "From age 60, I don't suggest eating less. To lose weight, it's worth having the support of a dietitian or doctor." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "A partir dos 60 anos, não sugiro comer menos. Para perder peso, vale ter o acompanhamento de um nutricionista ou médico." } }
+      }
+    },
+    "goal.result.perDay" : {
+      "comment" : "Result of the questionnaire.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "kcal per day" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "kcal por dia" } }
+      }
+    },
+    "goal.result.resting" : {
+      "comment" : "Result of the questionnaire.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Your body uses at rest" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Seu corpo gasta parado" } }
+      }
+    },
+    "goal.result.routine" : {
+      "comment" : "Result of the questionnaire.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "With your routine" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Com a sua rotina" } }
+      }
+    },
+    "goal.result.title" : {
+      "comment" : "Result of the questionnaire.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Your starting point" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Seu ponto de partida" } }
+      }
+    },
+    "goal.result.title.named %@" : {
+      "comment" : "Result of the questionnaire. %@ is the name.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Your starting point, %@" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Seu ponto de partida, %@" } }
+      }
+    },
+    "goal.result.water" : {
+      "comment" : "Result of the questionnaire.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Water to drink" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Água para beber" } }
+      }
+    },
+    "goal.result.water.value %@ %lld" : {
+      "comment" : "Result of the questionnaire. %1$@ is liters, %2$lld glasses.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "%1$@ L, %2$lld glasses" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "%1$@ L, %2$lld copos" } }
+      }
+    },
+    "goal.routine.body" : {
+      "comment" : "Questionnaire, routine.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Count the days you exercise in a week." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Conte os dias de exercício na semana." } }
+      }
+    },
+    "goal.routine.help" : {
+      "comment" : "Questionnaire, routine.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Do you stand or do physical work? Choose one level up." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Trabalha em pé ou com esforço? Escolha um nível acima." } }
+      }
+    },
+    "goal.routine.high" : {
+      "comment" : "Questionnaire, routine.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "I move a lot" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Me mexo muito" } }
+      }
+    },
+    "goal.routine.high.body" : {
+      "comment" : "Questionnaire, routine.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "6 or 7 days of exercise" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "6 ou 7 dias de exercício" } }
+      }
+    },
+    "goal.routine.light" : {
+      "comment" : "Questionnaire, routine.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "I move a little" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Me mexo um pouco" } }
+      }
+    },
+    "goal.routine.light.body" : {
+      "comment" : "Questionnaire, routine.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "1 or 2 days of exercise" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "1 ou 2 dias de exercício" } }
+      }
+    },
+    "goal.routine.moderate" : {
+      "comment" : "Questionnaire, routine.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "I move quite a bit" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Me mexo bem" } }
+      }
+    },
+    "goal.routine.moderate.body" : {
+      "comment" : "Questionnaire, routine.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "3 to 5 days of exercise" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "3 a 5 dias de exercício" } }
+      }
+    },
+    "goal.routine.none" : {
+      "comment" : "Questionnaire, routine.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "I hardly move" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Quase não me mexo" } }
+      }
+    },
+    "goal.routine.none.body" : {
+      "comment" : "Questionnaire, routine.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "No days of exercise" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Nenhum dia de exercício" } }
+      }
+    },
+    "goal.routine.title" : {
+      "comment" : "Questionnaire, routine.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "What is your day like?" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Como é o seu dia?" } }
+      }
+    },
+    "goal.saveFailed" : {
+      "comment" : "Result: the answers were not saved.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "I couldn't save your answers on this iPhone. Nothing was saved." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Não consegui guardar suas respostas neste iPhone. Nada foi salvo." } }
+      }
+    },
+    "goal.settings.calculate" : {
+      "comment" : "Settings > My estimate.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Calculate My Estimate" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Calcular minha estimativa" } }
+      }
+    },
+    "goal.settings.none" : {
+      "comment" : "Settings > My estimate.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "No estimate. Set your goals with a professional." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Sem estimativa. Combine suas metas com um profissional." } }
+      }
+    },
+    "goal.settings.perDay" : {
+      "comment" : "Settings > My estimate.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Per day" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Por dia" } }
+      }
+    },
+    "goal.settings.redo" : {
+      "comment" : "Settings > My estimate.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Answer Again" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Refazer respostas" } }
+      }
+    },
+    "goal.settings.title" : {
+      "comment" : "Settings > My estimate.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "My Estimate" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Minha estimativa" } }
+      }
+    },
+    "goal.settings.value %@ %@" : {
+      "comment" : "Settings > My estimate. %1$@ is kcal, %2$@ liters.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "about %1$@ kcal and %2$@ L" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "cerca de %1$@ kcal e %2$@ L" } }
+      }
+    },
+    "goal.settings.waterOnly %@" : {
+      "comment" : "Settings > My estimate. %@ is liters.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "no calorie goal, %@ L" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "sem meta de calorias, %@ L" } }
+      }
+    },
+    "goal.sex" : {
+      "comment" : "Questionnaire, measures: sex.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Sex" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Sexo" } }
+      }
+    },
+    "goal.sex.choose" : {
+      "comment" : "Questionnaire, measures: sex.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Choose" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Escolher" } }
+      }
+    },
+    "goal.sex.female" : {
+      "comment" : "Questionnaire, measures: sex.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Female" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Feminino" } }
+      }
+    },
+    "goal.sex.help" : {
+      "comment" : "Questionnaire, measures: sex.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "The formula uses sex to estimate how much energy your body uses." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "A fórmula usa o sexo para estimar o gasto do corpo." } }
+      }
+    },
+    "goal.sex.male" : {
+      "comment" : "Questionnaire, measures: sex.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Male" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Masculino" } }
+      }
+    },
+    "goal.sex.undisclosed" : {
+      "comment" : "Questionnaire, measures: sex.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Prefer not to say" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Prefiro não dizer" } }
+      }
+    },
+    "goal.skip" : {
+      "comment" : "Questionnaire and result.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Skip" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Pular" } }
+      }
+    },
+    "goal.start" : {
+      "comment" : "Questionnaire and result.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Get Started" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Começar" } }
+      }
+    },
+    "goal.weight" : {
+      "comment" : "Questionnaire, measures: weight.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Weight" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Peso" } }
+      }
+    },
+    "goal.weight.unit" : {
+      "comment" : "Questionnaire, measures: weight.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "kg" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "kg" } }
+      }
+    },
     "health.backfill.a11y %lld" : {
       "comment" : "VoiceOver label of the notice shown when Apple Health is turned back on (slice 2c). %lld is the number of meals sent.",
       "extractionState" : "manual",
@@ -955,6 +1915,190 @@
             }
           }
         }
+      }
+    },
+    "how.bmi.body" : {
+      "comment" : "How we calculate.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Weight ÷ height². From 18 to 59, the limits are 18.5, 25 and 30. From age 60, they are 22 and 27. BMI doesn't tell muscle from fat." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Peso ÷ altura². De 18 a 59 anos, os limites são 18,5, 25 e 30. A partir dos 60, são 22 e 27. O IMC não separa músculo de gordura." } }
+      }
+    },
+    "how.bmi.title" : {
+      "comment" : "How we calculate.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "BMI" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "IMC" } }
+      }
+    },
+    "how.goal.body" : {
+      "comment" : "How we calculate.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "To keep your weight, the goal is what you use with your routine. To lose weight, we take off 20% with a BMI of 25 or more, or 15% with a BMI from 20 to less than 25, and never more than 500 kcal. The reduction doesn't bring the goal below 1,200 kcal (female) or 1,500 kcal (male or no answer). If you already use less than that, the goal is what you use. The result is rounded to the nearest 50." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Para manter o peso, a meta é o gasto com a sua rotina. Para perder, tiramos 20% com IMC de 25 ou mais, ou 15% com IMC de 20 a menos de 25, e nunca mais de 500 kcal. A redução não leva a meta abaixo de 1.200 kcal (feminino) ou 1.500 kcal (masculino ou sem resposta). Se o seu gasto já for menor que isso, a meta é o próprio gasto. O resultado é arredondado de 50 em 50." } }
+      }
+    },
+    "how.goal.title" : {
+      "comment" : "How we calculate.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Your goal" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Sua meta" } }
+      }
+    },
+    "how.intro" : {
+      "comment" : "How we calculate.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "These are estimates for reference. Prato is not a medical app and doesn't replace a doctor or dietitian." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "São estimativas para referência. O Prato não é um app médico e não substitui um médico ou nutricionista." } }
+      }
+    },
+    "how.margin.body" : {
+      "comment" : "How we calculate.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "The formula is off by more than 10% for about 1 in 5 people. For Brazilians, it tends to give a higher number than the real one. Treat it as a starting point." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "A fórmula erra mais de 10% em cerca de 1 a cada 5 pessoas. Em brasileiros, tende a dar um valor maior que o real. Trate o número como ponto de partida." } }
+      }
+    },
+    "how.margin.title" : {
+      "comment" : "How we calculate.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "How far off it can be" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "O quanto pode errar" } }
+      }
+    },
+    "how.noGoal.body" : {
+      "comment" : "How we calculate.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "We don't calculate a calorie goal for people under 18, during pregnancy or breastfeeding, with a health condition, when you prefer not to answer, with a low BMI or with a BMI of 40 or more. With a BMI below 20 or from age 60, we don't suggest eating less." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Não calculamos meta de calorias para menores de 18 anos, na gestação ou amamentação, com condição de saúde, quando você prefere não responder, com IMC baixo ou com IMC de 40 ou mais. Com IMC abaixo de 20 ou a partir dos 60 anos, não sugerimos comer menos." } }
+      }
+    },
+    "how.noGoal.title" : {
+      "comment" : "How we calculate.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "When we don't set a goal" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Quando não damos meta" } }
+      }
+    },
+    "how.resting.body" : {
+      "comment" : "How we calculate.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Mifflin-St Jeor formula: 10 × weight (kg) + 6.25 × height (cm) − 5 × age. Then it adds 5 for male or subtracts 161 for female. Without that answer, it subtracts 78, the midpoint." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Fórmula de Mifflin-St Jeor: 10 × peso (kg) + 6,25 × altura (cm) − 5 × idade. Depois soma 5 para o sexo masculino ou tira 161 para o feminino. Sem essa resposta, tira 78, o meio do caminho." } }
+      }
+    },
+    "how.resting.title" : {
+      "comment" : "How we calculate.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Your body at rest" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Seu corpo parado" } }
+      }
+    },
+    "how.routine.body" : {
+      "comment" : "How we calculate.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "We multiply by 1.2 (no days of exercise), 1.375 (1 or 2 days), 1.55 (3 to 5) or 1.725 (6 or 7). These factors are widely used, without a single study behind them. Exercise is already included." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Multiplicamos por 1,2 (nenhum dia de exercício), 1,375 (1 ou 2 dias), 1,55 (3 a 5) ou 1,725 (6 ou 7). São fatores de uso comum, sem um estudo único por trás. O exercício já está incluído." } }
+      }
+    },
+    "how.routine.title" : {
+      "comment" : "How we calculate.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Your routine" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Sua rotina" } }
+      }
+    },
+    "how.source.cdc" : {
+      "comment" : "How we calculate: name of a source, shown as a link.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "CDC, BMI categories for adults" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "CDC, faixas de IMC para adultos" } }
+      }
+    },
+    "how.source.efsa" : {
+      "comment" : "How we calculate: name of a source, shown as a link.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "EFSA, 2010, water" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "EFSA, 2010, água" } }
+      }
+    },
+    "how.source.frankenfield" : {
+      "comment" : "How we calculate: name of a source, shown as a link.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Frankenfield, 2013" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Frankenfield, 2013" } }
+      }
+    },
+    "how.source.lipschitz" : {
+      "comment" : "How we calculate: name of a source, shown as a link.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Lipschitz, 1994, BMI from age 60, cited in Rev. Bras. Geriatr. Gerontol." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Lipschitz, 1994, IMC a partir dos 60, citado em Rev. Bras. Geriatr. Gerontol." } }
+      }
+    },
+    "how.source.mifflin" : {
+      "comment" : "How we calculate: name of a source, shown as a link.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Mifflin et al., 1990" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Mifflin et al., 1990" } }
+      }
+    },
+    "how.source.wahrlich" : {
+      "comment" : "How we calculate: name of a source, shown as a link.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Wahrlich et al., 2018, adults in Rio de Janeiro" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Wahrlich et al., 2018, adultos do Rio de Janeiro" } }
+      }
+    },
+    "how.sources.title" : {
+      "comment" : "How we calculate.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Sources" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Fontes" } }
+      }
+    },
+    "how.title" : {
+      "comment" : "How we calculate.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "How we calculate" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Como calculamos" } }
+      }
+    },
+    "how.water.body" : {
+      "comment" : "How we calculate.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "1.6 L (female), 2.0 L (male) or 1.8 L (no answer), in 250 ml glasses. This is the drinks part of the European reference: about 80%, because the rest comes from food. On hot or workout days, drink more. If your doctor limited your fluids, follow that advice." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "1,6 L (feminino), 2,0 L (masculino) ou 1,8 L (sem resposta), em copos de 250 ml. É a parte de bebidas da referência europeia: cerca de 80%, porque o resto vem da comida. Em dia quente ou de treino, beba mais. Se seu médico limitou líquidos, siga o que ele disse." } }
+      }
+    },
+    "how.water.title" : {
+      "comment" : "How we calculate.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Water" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Água" } }
       }
     },
     "login.a11y.signedIn" : {
@@ -1459,6 +2603,30 @@
       "localizations" : {
         "en" : { "stringUnit" : { "state" : "translated", "value" : "Counters from this iPhone only. Nothing is sent." } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Contadores só deste iPhone. Nada é enviado." } }
+      }
+    },
+    "settings.diagnostics.goal.completed" : {
+      "comment" : "Diagnostics (Dev and QA): local counter of the questionnaire.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Questions completed" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Questionário concluído" } }
+      }
+    },
+    "settings.diagnostics.goal.seen" : {
+      "comment" : "Diagnostics (Dev and QA): local counter of the questionnaire.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Questions seen" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Questionário visto" } }
+      }
+    },
+    "settings.diagnostics.goal.skipped" : {
+      "comment" : "Diagnostics (Dev and QA): local counter of the questionnaire.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Questions skipped" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Questionário pulado" } }
       }
     },
     "settings.diagnostics.granted" : {

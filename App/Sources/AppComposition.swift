@@ -13,6 +13,8 @@ struct AppComposition {
     let settings: SettingsInfo
     /// `nil` with the `login` flag off (RN16).
     let account: AccountSession?
+    /// `nil` with the `dailyGoal` flag off (RN40).
+    let goal: GoalBook?
 
     init(store: AppStore) {
         let catalog = Self.loadCatalog()
@@ -24,6 +26,7 @@ struct AppComposition {
             enabled: flags.healthKitSync, ledger: repository, defaults: .standard, catalog: catalog
         )
         account = Self.makeAccountSession(enabled: flags.login, defaults: .standard)
+        goal = Self.makeGoalBook(enabled: flags.dailyGoal, store: GoalFileStore())
         let cameraService = CameraService()
         previewSession = cameraService.sessionHolder.session
         settings = SettingsInfo(
@@ -31,7 +34,8 @@ struct AppComposition {
             skipWeightEnabled: flags.skipWeight,
             mealCounts: { try? repository.mealCounts() },
             addWeightUsed: { plateCounters.addWeightUsed },
-            account: account
+            account: account,
+            goal: goal
         )
         let plateEnvironment = PlateEnvironment(
             catalog: catalog,
@@ -46,14 +50,22 @@ struct AppComposition {
         )
         router = AppRouter(
             camera: CameraViewModel(camera: cameraService),
-            today: TodayViewModel(
-                repository: repository,
-                health: health,
-                storageIsTemporary: store.isTemporary,
-                voiceOverRunning: { UIAccessibility.isVoiceOverRunning }
-            ),
+            today: Self.makeToday(repository: repository, health: health, store: store),
             account: account,
             makePlate: { photo in PlateViewModel(photo: photo, environment: plateEnvironment) }
+        )
+    }
+
+    private static func makeToday(
+        repository: any MealRepository,
+        health: HealthSyncCoordinator?,
+        store: AppStore
+    ) -> TodayViewModel {
+        TodayViewModel(
+            repository: repository,
+            health: health,
+            storageIsTemporary: store.isTemporary,
+            voiceOverRunning: { UIAccessibility.isVoiceOverRunning }
         )
     }
 
@@ -84,6 +96,11 @@ struct AppComposition {
             connectivity: NetworkConnectivity(),
             preferences: AccountPreferences(defaults: defaults)
         )
+    }
+
+    /// The answers only with the `dailyGoal` flag on (RN40). `nil` = nothing reads or creates the file.
+    static func makeGoalBook(enabled: Bool, store: GoalFileStore) -> GoalBook? {
+        enabled ? GoalBook(store: store) : nil
     }
 
     /// Names as the chips show them, in the app language (RN8). Unknown foods are left out.

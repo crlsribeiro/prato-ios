@@ -12,6 +12,8 @@ struct SettingsInfo {
     var addWeightUsed: @MainActor () -> Int = { 0 }
     /// `nil` with the `login` flag off: no account section (RN16).
     var account: AccountSession?
+    /// `nil` with the `dailyGoal` flag off. The answers stay in the book: never a copy here (RN35).
+    var goal: GoalBook?
 }
 
 /// Settings: the account (`login` flag on), "Speak result", the Apple Health status (flag on, slice 2b), where the numbers come from
