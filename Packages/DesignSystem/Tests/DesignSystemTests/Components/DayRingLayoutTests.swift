@@ -154,7 +154,10 @@ struct DayRingLayoutTests {
         }
     }
 
-    @Test("20 mil dias sorteados por tamanho: nenhuma foto se sobrepõe e nenhuma refeição some", arguments: DayRingExample.sizes)
+    @Test(
+        "20 mil dias sorteados por tamanho: nenhuma foto se sobrepõe e nenhuma refeição some",
+        arguments: DayRingExample.sizes
+    )
     func anyDay(size: DayRingSize) {
         var dice = Dice(state: 1650)
         var broken = 0
