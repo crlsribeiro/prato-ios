@@ -4,7 +4,7 @@ import SwiftUI
 
 /// 1. "O que você busca?"
 struct ObjectiveStep: View {
-    @Bindable var model: QuestionnaireModel
+    let model: QuestionnaireModel
     let name: String?
     let hasMeals: Bool
 
@@ -22,10 +22,15 @@ struct ObjectiveStep: View {
             )
             .disabled(model.objective == nil)
         }
-        .alert(Text("goal.saveFailed"), isPresented: $model.didFailToSave) {
+        .alert(Text("goal.saveFailed"), isPresented: didFailHere) {
             Button("action.tryAgain", action: model.start)
             Button("action.cancel", role: .cancel) {}
         }
+    }
+
+    /// The result has its own warning, and this screen stays behind it.
+    private var didFailHere: Binding<Bool> {
+        Binding { model.didFailToSave && model.path.isEmpty } set: { if !$0 { model.didFailToSave = false } }
     }
 
     private var title: Text {

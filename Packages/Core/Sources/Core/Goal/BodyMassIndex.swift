@@ -11,6 +11,14 @@ public struct BodyMassIndex: Equatable, Sendable {
     public enum Scale: Sendable {
         case adult
         case sixtyPlus
+
+        /// Where each range meets the next one, in tenths, to draw the scale.
+        public var limits: [Int] {
+            switch self {
+            case .adult: [185, 250, 300]
+            case .sixtyPlus: [220, 270]
+            }
+        }
     }
 
     /// 24.98 is 249, shown as "24,9".
