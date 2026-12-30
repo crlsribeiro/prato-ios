@@ -147,7 +147,7 @@ O nome aceita até 30 caracteres; o excesso é cortado ao salvar.
 - Título: "Sair da conta?"
 - Mensagem: "Suas refeições continuam neste iPhone."
 - Botões: **Sair** (destrutivo), Cancelar.
-- Depois: a seção volta a "Sem sessão". A entrada não reaparece (RN10).
+- Depois: Ajustes fecha e a entrada já está por baixo, com os botões prontos (RN10). Se falhar, Ajustes continua aberto e o alerta aparece.
 
 #### Apagar conta
 

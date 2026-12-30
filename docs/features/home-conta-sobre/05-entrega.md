@@ -20,11 +20,11 @@ Nenhuma flag foi ligada. Nenhum PR para `qa` ou `main`, tag ou release foi criad
 
 ## Decisões abertas
 
-São suas. Este documento não escolhe por você.
+A 1 já foi respondida; as outras são suas. Este documento não escolhe por você.
 
 | # | Pergunta | Como está hoje | O que ela trava |
 |---|---|---|---|
-| 1 | A tela de login volta ao sair da conta? | Não volta. Depois de sair, entrar de novo é por Ajustes > Conta | Ligar `FF_LOGIN` fora de Dev; fatia 5 |
+| 1 | ~~A tela de login volta ao sair da conta?~~ | **Resolvida em 29/12/2026: volta, na hora.** Vale também depois de apagar a conta ([RN2 e RN10 do login](../login/01-prd.md#regras-de-negócio)) | Nada |
 | 2 | A água fica na home depois da primeira refeição? | Não fica. O cartão só aparece com meta e com o dia vazio | Fatia 7 |
 | 3 | O que será desligado: a voz do app ou os testes de VoiceOver? | Nada foi desligado. Os dois continuam no plano | Fatias 8 e 9 e o checklist de acessibilidade |
 
@@ -137,7 +137,7 @@ Uma flag por build. Se algo quebrar, a causa fica clara.
 |---|---|---|---|---|---|
 | 1 | Primeiro, do plano único | NO | NO | NO | Gate do plano único completo e regra do TestFlight resolvida |
 | 2 | Home, sem meta | **YES** | NO | NO | Build 1 estável e passos 4 a 10 e 14 feitos no iPhone, primeiro em Dev e, depois do PR da flag, com o `Prato-QA` |
-| 3 | Login | YES | **YES** | NO | [Critérios do login](../login/05-entrega.md#plano-da-flag) e decisão 1 |
+| 3 | Login | YES | **YES** | NO | [Critérios do login](../login/05-entrega.md#plano-da-flag) |
 | 4 | Meta e IMC | YES | YES | **YES** | Roteiro completo, forma de apagar as respostas no rollback e, para a loja, nutricionista e fatias 6 e 11 |
 
 - **Por que a home primeiro:** não cria dado de saúde, não muda o banco e não depende do nutricionista nem do portal da Apple.
@@ -326,7 +326,7 @@ Os fatos vêm do repositório e do CI. As notas e os prazos são seus, depois do
 | Ação | Dono | Prazo |
 |---|---|---|
 | Fazer o roteiro no iPhone | Dono | A definir; antes da próxima fatia |
-| Responder às três decisões abertas | Dono | A definir; a 3 antes da fatia 8 |
+| Responder às decisões abertas (2 e 3) | Dono | A definir; a 3 antes da fatia 8 |
 | Achar o nutricionista com CRN | Dono | A definir; é o que mais demora |
 | Definir política de privacidade e e-mail | Dono | A definir; antes da fatia 6 |
 | Manter "Apagar meus dados" com a flag desligada | Dev | Antes de ligar a meta fora de Dev |
@@ -346,7 +346,7 @@ Nenhuma foi começada.
 | Ordem sugerida | Fatia | Por que nesta posição | Antes de começar |
 |---|---|---|---|
 | 1 | **8. O prato fala o dia** | Pequena, só depende da home, completa o 3S e libera a regra do TestFlight | Decisão 3; confirmar se a fala deixa de dizer os macros |
-| 2 | **5. Minha conta** | Junta e deixa à mão os controles de privacidade; a 6, a 10 e a 11 dependem dela | Decisão 1 |
+| 2 | **5. Minha conta** | Junta e deixa à mão os controles de privacidade; a 6, a 10 e a 11 dependem dela | Nada: a decisão 1 foi resolvida |
 | 3 | **6. Sobre** | Traz política e contato, que bloqueiam a loja | Endereço da política e e-mail |
 | 4 | **7. Água** | Pequena; primeira mudança no banco, então pede teste de migração | Decisão 2 |
 | 5 | **9. Fim do dia** | Usa a home e a água | 7; decisão 3 |
