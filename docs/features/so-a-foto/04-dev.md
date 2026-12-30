@@ -86,6 +86,7 @@ O PR 1 da decisão passou do tamanho combinado e virou dois: **1a** (Core e tabe
   - Um cartão só para as sete falhas, com uma saída principal e uma secundária.
   - Ajustes: "Enviar fotos para análise" dá e retira a permissão, com o mesmo texto do pedido.
   - Textos sem peso: dica da câmera, câmera negada, "Sobre os valores" e Diagnóstico.
+  - Textos que ficariam falsos com o envio: "A foto fica só no seu iPhone" agora só aparece com a flag desligada, e o rodapé do Diagnóstico diz que os contadores não são enviados. O README não fala mais em balança nem em IA no aparelho.
   - **Exemplo:** enquanto a resposta vier do serviço falso, a tela avisa "Exemplo: esta não é a sua comida." e explica que Confirmar não guarda nada. Confirmar volta à home. O aviso some com o serviço de verdade.
 - **Para ver cada estado no simulador (só Dev):** argumento `-fakePlate` com `drink`, `uncertain`, `notFood`, `unclear`, `offline`, `down` ou `dayLimit`.
 - **Testes (critério coberto):**
@@ -93,7 +94,7 @@ O PR 1 da decisão passou do tamanho combinado e virou dois: **1a** (Core e tabe
   - `PhotoWiringTests`: flag desligada, saídas de cada falha, texto da permissão, nenhum texto com peso, balança ou gramas, nos dois idiomas.
   - `FoodSearchTests`: ordem, acentos, ordem das palavras e nada encontrado.
   - `MainFlowScreenshots` (só local): cada estado, em pt-BR.
-- **Resultado:** 778 testes do app, 222 do Core e 96 do DesignSystem, todos passando no simulador iOS 26.5. Build Prod sem erros. `swiftlint --strict` sem violações. Cada estado visto no iPhone 17 e no SE; o resultado também em AX5. Não testado: iPhone de verdade, câmera, VoiceOver com voz ligada, Reduzir Movimento e envio real.
+- **Resultado:** 806 testes do app, 223 do Core e 96 do DesignSystem, todos passando no simulador iOS 26.5. Build Prod sem erros. `swiftlint --strict` sem violações. Cada estado visto no iPhone 17 e no SE; o resultado também em AX5. Não testado: iPhone de verdade, câmera, VoiceOver com voz ligada, Reduzir Movimento e envio real.
 - **Desvios:**
   - "Escolher da lista" usa a lista de 276 itens com busca, e não a grade de 30 alimentos, que não pode mais aparecer.
   - O texto da permissão não tem o link "Política de privacidade": ainda não existe um endereço publicado.

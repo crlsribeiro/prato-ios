@@ -3313,8 +3313,8 @@
       "comment" : "Diagnostics section footer.",
       "extractionState" : "manual",
       "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Counters from this iPhone only. Nothing is sent." } },
-        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Contadores só deste iPhone. Nada é enviado." } }
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "These counters are only from this iPhone and are not sent." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Os contadores são só deste iPhone e não são enviados." } }
       }
     },
     "settings.diagnostics.goal.completed" : {

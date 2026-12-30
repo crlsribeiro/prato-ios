@@ -1,6 +1,6 @@
 # Prato · iOS
 
-> **Snap it. Weigh it. Know it.** Take a photo of your plate and see its calories and macros. At a pay-by-weight restaurant, weigh the plate and Prato tells you the real number, out loud.
+> **Snap it. Check it. Know it.** Take a photo of your food or drink and see its calories and macros, on screen and out loud.
 
 ![Swift](https://img.shields.io/badge/Swift-6-F05138?logo=swift&logoColor=white)
 ![SwiftUI](https://img.shields.io/badge/SwiftUI-iOS-0A84FF?logo=apple&logoColor=white)
@@ -11,24 +11,26 @@
 
 ## The problem
 
-Counting calories is boring. You search a database, guess the portion, type numbers and give up after a week. And the portion guess is the biggest error of all.
+Counting calories is boring. You search a database, guess the portion, type numbers and give up after a week.
 
-**Prato removes the typing and the guessing.**
+**Prato removes the typing.** The number is still an estimate, so it always comes with its range.
 
 ## How it works
 
-1. **Snap** a photo of the plate. On-device AI recognizes the food and estimates calories and macros.
-2. **Weigh** it (optional). At a pay-by-weight restaurant ("comida por quilo"), photograph the scale display or type the weight. Prato uses the real grams instead of a guess.
-3. **Hear** it. Prato speaks the result: *"About 640 calories, 38 grams of protein."*
+1. **Snap** a photo of the food or drink. With your permission, it goes over the internet to Google (Gemini), which says what is on it. The place, the date and the device are removed first.
+2. **Check** it. What the app is not sure about comes first. Fix the food or the portion (a little, normal, a lot) in one tap.
+3. **Hear** it. Prato speaks the result: *"About 640 calories, between 450 and 830."*
 4. **Confirm** with one tap. The meal goes to your day and to Apple Health.
+
+> The photo analysis is on only in the Dev build for now. Until its server is published, the app shows example answers, says so, and does not save them.
 
 ## Design principles: the 3 S
 
 | | Meaning |
 |---|---|
-| **Simple** | One action: point the camera. No food database search, no typing. |
+| **Simple** | One action: point the camera. No scale and no typing. |
 | **Sexy** | Dark look with a fresh green accent, Liquid Glass, haptics when the number lands. |
-| **Surprising** | The scale moment: the app reads the weight and talks back with the real calories. |
+| **Surprising** | The photo becomes the result: the ring closes, the number rolls, and the photo flies to your day. |
 
 ## Tech stack
 
@@ -37,7 +39,8 @@ Counting calories is boring. You search a database, guess the portion, type numb
 | Language | Swift 6 (strict concurrency) |
 | UI | SwiftUI, Liquid Glass, SF Symbols |
 | Architecture | MVVM with `@Observable` + Clean Architecture in local Swift packages |
-| Platform services | Vision / VisionKit, Foundation Models (on-device), AVSpeechSynthesizer, HealthKit, SwiftData |
+| Platform services | AVFoundation, AVSpeechSynthesizer, HealthKit, SwiftData, App Attest |
+| Photo analysis | Cloudflare Worker in [`server/`](server/) + Google Gemini; nutrients from the USDA and TACO tables |
 | Testing | Swift Testing — TDD, BDD and regression policy |
 | Quality | SwiftLint, SwiftFormat, gitleaks |
 | CI | GitHub Actions |
