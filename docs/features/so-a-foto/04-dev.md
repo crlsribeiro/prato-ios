@@ -31,7 +31,8 @@ O PR 1 da decisão passou do tamanho combinado e virou dois: **1a** (Core e tabe
 
 ## 2026-12-29 — PR 1b (app: dados, foto de envio, serviço falso e flag)
 
-- **Branch / PR:** `feat/plate-analysis-app` · PR #103
+- **Branch / PR:** `feat/plate-analysis-app` · PR #103 · mergeado (squash)
+- **CI:** o job "iOS build and tests" do PR caiu porque o GitHub não entregou uma máquina ("not acquired by Runner"), e o PR entrou assim. O CI do `develop` com o mesmo código (`f27ae13`) passou logo depois.
 - **O que foi feito:** ainda sem mudança de tela.
   - `SchemaV3`: cada alimento da refeição ganha nome, valores por 100 g e origem, todos opcionais. A migração é leve, e as refeições antigas ficam iguais, com ou sem peso.
   - `UploadPhotoMaker`: foto com até 1.024 px no lado maior, JPEG 0,7, redesenhada só com os pixels. Nunca vai para o disco.
@@ -53,3 +54,24 @@ O PR 1 da decisão passou do tamanho combinado e virou dois: **1a** (Core e tabe
   - Chamar `UploadPhotoMaker` na câmera e levar o resultado até a tela; hoje a foto original é descartada depois da miniatura.
   - Mostrar `item.name` na home e no Apple Saúde: `foodNames` só conhece os 30 alimentos antigos.
   - A frase "Photos stay on your iPhone" do pedido da câmera muda no PR 4, com os textos de privacidade.
+
+## 2026-12-29 — PR 3a (regras da tela da foto)
+
+- **Branch / PR:** `feat/photo-rules` · PR #PRNUM
+- **O que foi feito:** as regras do PR 3, ainda sem tela. O PR 3 passaria do tamanho combinado e virou dois: **3a** (regras) e **3b** (telas).
+  - `PhotoSender`: a única porta que chama `PlateAnalyzing`. Sem a permissão, nenhuma foto sai. A permissão é lida a cada envio.
+  - `PhotoPlateViewModel`: permissão, espera (textos em 0, 4 e 8 s, erro aos 20 s), resultado, correções, voz e Confirmar.
+  - `PlateAnalyzing.isExample`: o serviço falso responde `true`. Um exemplo confirmado não vira refeição, então não chega ao diário nem ao Apple Saúde. Um cliente de verdade não precisa declarar nada.
+  - A câmera entrega também a foto de até 1.024 px, só na memória e só com a flag.
+  - Home e Apple Saúde usam o nome guardado com a refeição. As antigas continuam pela lista de 30.
+- **Testes (critério coberto):**
+  - `PhotoSenderTests`: sem permissão nada é enviado, retirar a permissão vale na hora, cada erro tem o seu cartão, e nenhum outro arquivo chama o serviço.
+  - `PhotoPlateWaitTests`: permitir, recusar, textos por tempo, demora, cancelar, sem internet.
+  - `PhotoPlateResultTests`: dúvida primeiro, correções sem novo envio, salvar com nomes e sem peso, exemplo que não grava, voz e VoiceOver.
+  - `CameraViewModelTests`, `HomeContentTests`, `HealthSyncCoordinatorTests`, `MealRecordTests`, `AnalyzedPlateTests` e `SpokenTextTests`: casos novos.
+- **Resultado:** 765 testes do app e 222 do Core, todos passando no simulador iOS 26.5. `swiftlint --strict` sem violações.
+- **Desvios:**
+  - Aos 4 s o texto é "Procurando cada comida e bebida…". "Calculando as calorias…" não seria verdade: a conta é feita no iPhone depois da resposta.
+  - `daily_budget` mostra "Não consegui analisar agora", porque quem esgotou o limite não foi a pessoa.
+- **Débitos criados:** nenhum.
+- **Pendências:** PR 3b (telas, Ajustes e textos sem peso).
