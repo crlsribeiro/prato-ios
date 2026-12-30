@@ -75,13 +75,43 @@ struct PlateAnalyzerFactoryTests {
         .deletingLastPathComponent()
         .deletingLastPathComponent()
 
-    @Test("Only the Dev build with the flag on gets an analyzer", arguments: AppEnvironment.allCases, [true, false])
-    func environments(environment: AppEnvironment, flag: Bool) throws {
-        let analyzer = PlateAnalyzerFactory.make(
-            enabled: flag, environment: environment, table: try FoodTable.load(), language: .english
+    private func analyzer(
+        _ environment: AppEnvironment, enabled: Bool = true, server: PlateServer? = nil, attest: any AppAttesting
+    ) throws -> (any PlateAnalyzing)? {
+        PlateAnalyzerFactory.make(
+            enabled: enabled, environment: environment, table: try FoodTable.load(), language: .english,
+            server: server, attest: attest
         )
+    }
 
-        #expect((analyzer != nil) == (environment == .dev && flag))
+    @Test("Without an address only Dev has an analyzer, with example answers", arguments: AppEnvironment.allCases)
+    func withoutAddress(environment: AppEnvironment) throws {
+        let analyzer = try analyzer(environment, attest: FakeAppAttest())
+
+        #expect(analyzer?.isExample == (environment == .dev ? true : nil))
+    }
+
+    @Test("With an address every environment gets real answers", arguments: AppEnvironment.allCases)
+    func withAddress(environment: AppEnvironment) throws {
+        let analyzer = try analyzer(environment, server: PlateServer(host: "prato.example"), attest: FakeAppAttest())
+
+        #expect(analyzer is RemotePlateAnalyzer)
+        #expect(analyzer?.isExample == false)
+    }
+
+    @Test("Without App Attest, as in the simulator, Dev keeps the examples", arguments: AppEnvironment.allCases)
+    func withoutAppAttest(environment: AppEnvironment) throws {
+        #expect(!SystemAppAttest().isSupported)
+        let analyzer = try analyzer(environment, server: PlateServer(host: "prato.example"), attest: SystemAppAttest())
+
+        #expect(analyzer?.isExample == (environment == .dev ? true : nil))
+    }
+
+    @Test("With the flag off nobody gets an analyzer", arguments: AppEnvironment.allCases)
+    func flagOff(environment: AppEnvironment) throws {
+        let server = PlateServer(host: "prato.example")
+
+        #expect(try analyzer(environment, enabled: false, server: server, attest: FakeAppAttest()) == nil)
     }
 
     @Test("The fake is compiled only in debug, and QA and Prod are release builds")

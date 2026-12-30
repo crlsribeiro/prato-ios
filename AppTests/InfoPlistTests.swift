@@ -6,21 +6,18 @@ import Testing
 struct InfoPlistTests {
     private let info = Bundle.main.infoDictionary ?? [:]
 
-    @Test("Info.plist explains why the app uses the camera")
-    func cameraUsageDescription() {
-        let text = info["NSCameraUsageDescription"] as? String ?? ""
-
-        #expect(text.isEmpty == false)
-    }
-
-    @Test("The camera prompt is translated to Portuguese")
-    func cameraUsageDescriptionInPortuguese() throws {
-        let path = try #require(Bundle.main.path(forResource: "pt-BR", ofType: "lproj"))
+    /// The photo may go to the analysis service, and there is no scale any more.
+    @Test("The camera prompt says what the photo is for, and promises nothing else", arguments: [
+        ("en", "To photograph your food and drinks and estimate the calories."),
+        ("pt-BR", "Para fotografar sua comida e sua bebida e estimar as calorias.")
+    ])
+    func cameraUsageDescription(language: String, expected: String) throws {
+        let path = try #require(Bundle.main.path(forResource: language, ofType: "lproj"))
         let bundle = try #require(Bundle(path: path))
 
-        let text = bundle.localizedString(forKey: "NSCameraUsageDescription", value: nil, table: "InfoPlist")
-
-        #expect(text == "Para fotografar seu prato e o visor da balança. As fotos ficam só no seu iPhone.")
+        #expect(bundle.localizedString(forKey: "NSCameraUsageDescription", value: nil, table: "InfoPlist") == expected)
+        #expect(info["NSCameraUsageDescription"] as? String
+            == "To photograph your food and drinks and estimate the calories.")
     }
 
     @Test("Info.plist explains why the app writes to and reads from Apple Health (H12)", arguments: [
@@ -56,13 +53,25 @@ struct InfoPlistTests {
         #expect(info[entry] is String)
     }
 
-    @Test("The privacy manifest says nothing is tracked or collected")
-    func privacyManifestCollectsNothing() throws {
+    @Test("The privacy manifest declares the photo and the device key, only to make the app work")
+    func privacyManifestCollectedData() throws {
         let manifest = try privacyManifest()
 
         #expect(manifest["NSPrivacyTracking"] as? Bool == false)
         #expect((manifest["NSPrivacyTrackingDomains"] as? [Any])?.isEmpty == true)
-        #expect((manifest["NSPrivacyCollectedDataTypes"] as? [Any])?.isEmpty == true)
+        let collected = try #require(manifest["NSPrivacyCollectedDataTypes"] as? [[String: Any]])
+        let linked = Dictionary(uniqueKeysWithValues: collected.map { entry in
+            (entry["NSPrivacyCollectedDataType"] as? String, entry["NSPrivacyCollectedDataTypeLinked"] as? Bool)
+        })
+        #expect(linked == [
+            "NSPrivacyCollectedDataTypePhotosorVideos": false,
+            "NSPrivacyCollectedDataTypeDeviceID": true
+        ])
+        for entry in collected {
+            #expect(entry["NSPrivacyCollectedDataTypeTracking"] as? Bool == false)
+            #expect(entry["NSPrivacyCollectedDataTypePurposes"] as? [String]
+                == ["NSPrivacyCollectedDataTypePurposeAppFunctionality"])
+        }
     }
 
     @Test("The privacy manifest declares UserDefaults with reason CA92.1")

@@ -56,6 +56,7 @@ describe("attestation", () => {
   it("accepts a device of the app and returns its public key", () => {
     expect(attest()).toMatch(/^[A-Za-z0-9+/]+=*$/);
     expect(attest({ category: 3 })).toBeTruthy();
+    expect(attest({ aaguid: "appattestsandbox" })).toBeTruthy();
     expect(attest({ aaguid: "appattest", category: 2 }, [productionApp])).toBeTruthy();
     expect(attest({ aaguid: "appattest", category: 4 }, [productionApp])).toBeTruthy();
   });
@@ -75,6 +76,7 @@ describe("attestation", () => {
 
   it("refuses a development key for a production app", () => {
     expect(() => attest({}, [productionApp])).toThrow("environment");
+    expect(() => attest({ aaguid: "appattestsandbox" }, [productionApp])).toThrow("environment");
   });
 
   it("refuses another challenge, another key and garbage", () => {

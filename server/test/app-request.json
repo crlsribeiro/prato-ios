@@ -1,0 +1,12 @@
+{
+  "about": "One photo request, checked by the tests of the app and of the server. Made with throwaway keys.",
+  "keyID": "i4TnKSndxn0UTESIwTAWHDG6EhY4XVIeD5RjpeQWNQE=",
+  "publicKey": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAENBiTCMNbHcPt/UIcZREUwP0i3IlGToJYYsbz7n0YnDOXS6hVybdOhnjzdf49aeh2HWo8+6NS770D1owTwKzhiA==",
+  "challenge": "VcZND81vnV98goCThX4/39poR4u06b0k1IHvORx4BOg=",
+  "registrationHash": "JgU2CK7k4uXXMkVSoujc8kIjvI3WESzbjiGSarmKC0o=",
+  "image": "/9j/4G7JwrDrFAEHRsi86JOTA7OCNEspYgZhLripB6N7Ky83/9k=",
+  "language": "pt-BR",
+  "body": "{\"image\":\"/9j/4G7JwrDrFAEHRsi86JOTA7OCNEspYgZhLripB6N7Ky83/9k=\",\"locale\":\"pt-BR\"}",
+  "photoHash": "HUGUxlj2iMkPnvjfroCEjiZYTP8mOJbjsfnG7/3fGnk=",
+  "assertion": "omlzaWduYXR1cmVYSDBGAiEAsPdhnY6SznrxLzIVAVcUg+Am+5tAwIIEJeM72lcDqIQCIQD3LUfzoa7nZ1bOvIUrzd8yvMlbHDUQPb0OQDfJHBq4jXFhdXRoZW50aWNhdG9yRGF0YVgl7VFoqxiL2aeduKZvzTG9jIpGhUScHfxbqQnaFNZQw7ZAAAAAAQ=="
+}
