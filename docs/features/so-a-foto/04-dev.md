@@ -57,7 +57,7 @@ O PR 1 da decisão passou do tamanho combinado e virou dois: **1a** (Core e tabe
 
 ## 2026-12-29 — PR 3a (regras da tela da foto)
 
-- **Branch / PR:** `feat/photo-rules` · PR #PRNUM
+- **Branch / PR:** `feat/photo-rules` · PR #104
 - **O que foi feito:** as regras do PR 3, ainda sem tela. O PR 3 passaria do tamanho combinado e virou dois: **3a** (regras) e **3b** (telas).
   - `PhotoSender`: a única porta que chama `PlateAnalyzing`. Sem a permissão, nenhuma foto sai. A permissão é lida a cada envio.
   - `PhotoPlateViewModel`: permissão, espera (textos em 0, 4 e 8 s, erro aos 20 s), resultado, correções, voz e Confirmar.
