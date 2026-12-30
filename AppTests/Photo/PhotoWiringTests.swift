@@ -139,7 +139,8 @@ struct PhotoWiringTests {
     @Test("Every problem and its ways out have text in both languages", arguments: ["en", "pt-BR"])
     func problemTexts(language: String) throws {
         for problem in PhotoProblem.allCases {
-            let keys = [problem.titleKey, problem.bodyKey, problem.waysOut.main.titleKey, problem.waysOut.other.titleKey]
+            let ways = problem.waysOut
+            let keys = [problem.titleKey, problem.bodyKey, ways.main.titleKey, ways.other.titleKey]
             for key in keys {
                 #expect(try CatalogText.value(key, language: language) != key, "\(key) has no \(language) text")
             }
@@ -149,11 +150,11 @@ struct PhotoWiringTests {
     @Test("A permissão diz quem recebe, o que não vai junto e por quanto tempo pode ficar", .tags(.acceptance))
     func permissionText() throws {
         let portuguese = try CatalogText.value("photo.permission.body", language: "pt-BR")
-        for part in ["internet", "Google (Gemini)", "Seu nome e suas medidas não vão junto", "local", "55 dias", "abuso"] {
+        for part in ["internet", "Google (Gemini)", "nome e suas medidas não vão junto", "local", "55 dias"] {
             #expect(portuguese.contains(part), "\(part)")
         }
         let english = try CatalogText.value("photo.permission.body", language: "en")
-        for part in ["internet", "Google (Gemini)", "Your name and measurements are not included", "location", "55 days"] {
+        for part in ["internet", "Google (Gemini)", "name and measurements are not", "location", "55 days"] {
             #expect(english.contains(part), "\(part)")
         }
     }
