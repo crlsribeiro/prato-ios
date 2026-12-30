@@ -40,7 +40,8 @@ struct SettingsSheet: View {
             Form {
                 if let account = info.account {
                     AccountSection(
-                        session: account, deletion: accountDeletion, today: today, support: info.deletionSupport
+                        session: account, deletion: accountDeletion, today: today, support: info.deletionSupport,
+                        onSignedOut: leaveToEntry
                     )
                 }
                 if let goal = info.goal {
@@ -86,7 +87,7 @@ struct SettingsSheet: View {
                 }
             }
         }
-        .sheet(isPresented: $accountDeletion.showsNextStep) { deletedSheet }
+        .sheet(isPresented: $accountDeletion.showsNextStep, onDismiss: leaveToEntry) { deletedSheet }
         .presentationDragIndicator(.visible)
         .onAppear { settingsOpened(true) }
         .onDisappear { settingsOpened(false) }
@@ -102,6 +103,12 @@ struct SettingsSheet: View {
                 )
             }
         }
+    }
+
+    /// There is no account anymore: the entry comes in below while Settings closes.
+    private func leaveToEntry() {
+        settingsOpened(false)
+        dismiss()
     }
 
     /// Notices show here while Settings covers the screen below.

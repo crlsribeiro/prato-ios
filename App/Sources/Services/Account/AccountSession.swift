@@ -9,7 +9,8 @@ import Observation
 @Observable
 final class AccountSession {
     private(set) var state: AccountState = .loading
-    /// The entry shows until the person signs in or continues without an account (RN2).
+    /// The entry shows until the person signs in or continues without an account, and again after
+    /// signing out or deleting the account (RN2, RN10).
     /// Known before the Keychain is read, so the first screen never blinks (L6).
     private(set) var needsEntry: Bool
     /// "You were signed out.", until dismissed (RN13).
@@ -17,6 +18,9 @@ final class AccountSession {
 
     /// Settings covers the screen below and shows the notice itself.
     var isSettingsOpen = false
+
+    /// Time to go to the entry. While Settings is open, it is still showing what was deleted.
+    var isEntryDue: Bool { needsEntry && !isSettingsOpen }
 
     /// The question to Apple after a revocation notice. Exposed for tests.
     @ObservationIgnored private(set) var revocationCheck: Task<Void, Never>?
@@ -179,6 +183,14 @@ final class AccountSession {
         needsEntry = false
     }
 
+    /// The person left the account: the entry comes back, now and in the next launches, until they choose.
+    private func askEntryAgain() {
+        preferences.entryDecided = false
+        needsEntry = true
+        // Who asked to leave does not need to read that the session ended.
+        showsEndedNotice = false
+    }
+
     private func activate(_ account: StoredAccount) {
         userID = account.userID
         showsEndedNotice = false
@@ -221,6 +233,7 @@ final class AccountSession {
             return false
         }
         endSession(counting: counter)
+        askEntryAgain()
         return true
     }
 
@@ -308,15 +321,19 @@ extension AccountSession {
             } catch {
                 return .nothingDeleted
             }
+            // If the app closes before the end, the next launch already opens on the entry.
+            preferences.entryDecided = false
         }
         do {
             try deleteMeals()
         } catch {
             if let copy, await putBack(copy) { return .nothingDeleted }
             endSession(counting: \.deleted)
+            if copy != nil { askEntryAgain() }
             return .onlyAccount
         }
         endSession(counting: \.deleted)
+        if copy != nil { askEntryAgain() }
         // If the access was removed meanwhile, its card would say that the meals are still here.
         showsEndedNotice = false
         return .accountAndMeals
@@ -335,6 +352,8 @@ extension AccountSession {
         } catch {
             return false
         }
-        return userID == account.userID
+        guard userID == account.userID else { return false }
+        preferences.entryDecided = true
+        return true
     }
 }

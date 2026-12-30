@@ -73,16 +73,24 @@ struct AccountSection: View {
     var today: TodayViewModel?
     /// The answers, which leave with the account.
     var support: AccountDeletionSupport?
+    /// Settings closes, and the entry takes its place (RN10).
+    var onSignedOut: () -> Void = {}
 
     var body: some View {
         AccountSectionContent(
             model: AccountSectionModel(state: session.state),
             onSignIn: { Task { await session.signIn() } },
             onRename: session.rename,
-            onSignOut: session.signOut,
+            onSignOut: signOut,
             deletion: deletion,
             deletionActions: AccountDeletionActions(session: session, today: today, support: support)
         )
+    }
+
+    private func signOut() async -> Bool {
+        guard await session.signOut() else { return false }
+        onSignedOut()
+        return true
     }
 }
 

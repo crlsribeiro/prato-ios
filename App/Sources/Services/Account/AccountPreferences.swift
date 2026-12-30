@@ -41,7 +41,8 @@ final class AccountPreferences {
         return new
     }
 
-    /// Signed in or chose to continue without an account: the entry does not come back (RN2).
+    /// Signed in or chose to continue without an account: the entry does not come back (RN2)
+    /// until the person signs out or deletes the account (RN10).
     var entryDecided: Bool {
         get { defaults.bool(forKey: Self.entryDecidedEntry) }
         set { defaults.set(newValue, forKey: Self.entryDecidedEntry) }
