@@ -47,7 +47,7 @@ O PR 1 da decisão passou do tamanho combinado e virou dois: **1a** (Core e tabe
   - `FakePlateAnalyzerTests` e `PlateAnalyzerFactoryTests`: cada resposta, cada erro, demora, cancelamento e ambientes.
   - `FeatureFlagsTests` e `SigningConfigurationTests`: a flag em cada ambiente.
 - **Resultado:** testes do app no simulador iOS 26.5: 715 passaram, 5 pulados (já eram), nenhum falhou. Build Prod sem erros. `swiftlint --strict` sem violações.
-- **Desvios:** nenhum na decisão.
+- **Desvios:** nenhum na decisão. `HomeMotionTests` caiu uma vez no CI porque esperava 1,2 s fixos pela animação; agora espera a chegada da refeição, até 10 s.
 - **Débitos criados:** nenhum.
 - **Pendências para o PR 3:**
   - Chamar `UploadPhotoMaker` na câmera e levar o resultado até a tela; hoje a foto original é descartada depois da miniatura.
