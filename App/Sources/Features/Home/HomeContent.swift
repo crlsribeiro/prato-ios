@@ -159,7 +159,7 @@ struct HomeMeal: Identifiable, Equatable {
     init(_ record: MealRecord, foodNames: ([FoodID]) -> [String]) {
         self.record = record
         numbers = MealNumbers(record)
-        let names = HealthFoodName.parts(from: foodNames(record.items.map(\.foodID)))
+        let names = HealthFoodName.parts(from: record.foodNames(foodNames))
         title = switch names.count {
         case 0: .unnamed
         case 1 ... 3: .foods(names)

@@ -19,6 +19,16 @@ public struct SpokenSummary: Equatable, Sendable {
         fat = Int(estimate.fat.rounded())
     }
 
+    public init(_ total: PlateTotal) {
+        confidence = .photo
+        kcal = Self.nearestTen(total.kcal)
+        kcalLow = Self.nearestTen(total.kcalRange.lowerBound)
+        kcalHigh = Self.nearestTen(total.kcalRange.upperBound)
+        protein = Int(total.protein.rounded())
+        carbs = Int(total.carbs.rounded())
+        fat = Int(total.fat.rounded())
+    }
+
     /// 635 -> 640, 634 -> 630 (halves round up).
     private static func nearestTen(_ value: Double) -> Int {
         Int((value / 10).rounded()) * 10

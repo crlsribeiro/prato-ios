@@ -21,3 +21,26 @@ struct PlateEnvironment {
     /// `nil` name = speech as without an account.
     var takeNameForAutomaticSpeech: () -> String? = { nil }
 }
+
+extension PlateEnvironment {
+    func speechAction(for trigger: SpeechTrigger) -> SpeechAction {
+        let context = SpeechContext(
+            speakSetting: speakSetting(),
+            voiceOverRunning: audioContext.voiceOverRunning,
+            headphonesConnected: audioContext.headphonesConnected,
+            inCall: audioContext.inCall
+        )
+        return SpeechPolicy.action(for: trigger, in: context)
+    }
+
+    func say(_ text: String, _ action: SpeechAction) {
+        switch action {
+        case .none:
+            break
+        case .announceWithVoiceOver:
+            speech.announce(text)
+        case let .speak(policy):
+            speech.speak(text, language: SpokenText.language, policy: policy)
+        }
+    }
+}

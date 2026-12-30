@@ -123,7 +123,7 @@ final class PlateViewModel {
             return
         }
         hasUnheardResult = false
-        perform(speechAction(for: .replayTapped))
+        perform(environment.speechAction(for: .replayTapped))
     }
 
     // MARK: Confirm and cancel
@@ -183,7 +183,7 @@ final class PlateViewModel {
     private func showNewResult() {
         hasUnheardResult = false
         successCount += 1
-        let action = speechAction(for: .resultAppeared)
+        let action = environment.speechAction(for: .resultAppeared)
         // Nothing spoken (setting off, call): no name, and the day is not used (login, RN6).
         if action != .none, let name = environment.takeNameForAutomaticSpeech() {
             addToSpokenText(name)
@@ -216,27 +216,9 @@ final class PlateViewModel {
         hasUnheardResult = false
     }
 
-    private func speechAction(for trigger: SpeechTrigger) -> SpeechAction {
-        let audio = environment.audioContext
-        let context = SpeechContext(
-            speakSetting: environment.speakSetting(),
-            voiceOverRunning: audio.voiceOverRunning,
-            headphonesConnected: audio.headphonesConnected,
-            inCall: audio.inCall
-        )
-        return SpeechPolicy.action(for: trigger, in: context)
-    }
-
     private func perform(_ action: SpeechAction) {
         guard let text = state.value?.spokenText else { return }
         lastSpeechAction = action
-        switch action {
-        case .none:
-            break
-        case .announceWithVoiceOver:
-            environment.speech.announce(text)
-        case let .speak(policy):
-            environment.speech.speak(text, language: SpokenText.language, policy: policy)
-        }
+        environment.say(text, action)
     }
 }

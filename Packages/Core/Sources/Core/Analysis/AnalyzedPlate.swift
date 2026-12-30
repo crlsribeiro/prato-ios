@@ -129,6 +129,13 @@ public struct AnalyzedPlate: Equatable, Sendable {
     }
 }
 
+public extension AnalyzedPlate {
+    /// Without a photo analysis: the user adds the foods.
+    init() {
+        self.init(items: [])
+    }
+}
+
 extension FoodCandidate {
     init(_ food: TableFood, grams: GramsRange, language: FoodLanguage) {
         self.init(
