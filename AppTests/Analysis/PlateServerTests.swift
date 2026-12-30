@@ -48,8 +48,8 @@ struct PlateServerTests {
     }
 
     @Test("Only the name of a server is an address, always with HTTPS", arguments: [
-        ("prato-server.someone.workers.dev", "https://prato-server.someone.workers.dev"),
-        (" prato.example \n", "https://prato.example"),
+        ("prato-server.someone.workers.dev", "prato-server.someone.workers.dev"),
+        (" prato.example \n", "prato.example"),
         ("", nil),
         ("https:", nil),
         ("http://prato.example", nil),
@@ -60,7 +60,9 @@ struct PlateServerTests {
         ("$(PLATE_SERVER_HOST)", nil)
     ])
     func address(host: String, expected: String?) {
-        #expect(PlateServer(host: host)?.address.absoluteString == expected)
+        let address = PlateServer(host: host)?.address
+
+        #expect(address?.absoluteString == expected.map { "https://\($0)" })
     }
 
     @Test("Info.plist brings the address")

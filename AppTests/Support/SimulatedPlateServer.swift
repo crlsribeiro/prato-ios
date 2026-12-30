@@ -37,8 +37,9 @@ final class SimulatedPlateServer: @unchecked Sendable {
         lock.withLock { received }
     }
 
+    /// Last part of the address of each request: `challenge`, `device` or `plate`.
     var paths: [String] {
-        requests.map { $0.url?.path() ?? "" }
+        requests.map { $0.url?.lastPathComponent ?? "" }
     }
 
     func answerPhotos(with reply: Reply) {
@@ -56,14 +57,16 @@ final class SimulatedPlateServer: @unchecked Sendable {
     func reply(to request: URLRequest) -> Reply {
         lock.withLock {
             received.append(request)
-            guard request.httpMethod == "POST", request.url?.scheme == "https" else { return .json(404, "{}") }
-            switch request.url?.path() {
-            case "/v1/challenge":
+            guard request.httpMethod == "POST", request.url?.scheme == "https",
+                  request.url?.pathComponents.dropFirst().first == "v1"
+            else { return .json(404, "{}") }
+            switch request.url?.lastPathComponent {
+            case "challenge":
                 let challenge = Data(UUID().uuidString.utf8).base64EncodedString()
                 issued.insert(challenge)
                 return .json(200, #"{"challenge":"\#(challenge)"}"#)
-            case "/v1/device": return register(request)
-            case "/v1/plate": return isSigned(request) ? plateReply : Self.notAttested
+            case "device": return register(request)
+            case "plate": return isSigned(request) ? plateReply : Self.notAttested
             default: return .json(404, "{}")
             }
         }
@@ -95,9 +98,11 @@ final class SimulatedPlateServer: @unchecked Sendable {
 final class PlateServerProtocol: URLProtocol, @unchecked Sendable {
     static let servers = Locked<[String: SimulatedPlateServer]>([:])
 
-    override static func canInit(with request: URLRequest) -> Bool { true }
+    override static func canInit(with _: URLRequest) -> Bool { true }
     override static func canonicalRequest(for request: URLRequest) -> URLRequest { request }
-    override func stopLoading() {}
+    override func stopLoading() {
+        // Nothing to stop: the answer is immediate or never comes.
+    }
 
     override func startLoading() {
         guard let url = request.url, let server = Self.servers.withLock({ $0[url.host() ?? ""] }) else {

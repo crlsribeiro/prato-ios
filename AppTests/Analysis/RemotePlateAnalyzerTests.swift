@@ -27,7 +27,7 @@ struct RemotePlateAnalyzerTests {
     }
 
     private var photosSent: Int {
-        server.paths.count { $0 == "/v1/plate" }
+        server.paths.count { $0 == "plate" }
     }
 
     @Test("The first photo registers this iPhone, and the next ones only ask for a challenge")
@@ -35,11 +35,11 @@ struct RemotePlateAnalyzerTests {
         let analyzer = try analyzer()
 
         #expect(try await analyzer.analyze(photo) == .notFood)
-        #expect(server.paths == ["/v1/challenge", "/v1/device", "/v1/challenge", "/v1/plate"])
+        #expect(server.paths == ["challenge", "device", "challenge", "plate"])
         #expect(await store.key == DeviceKey(id: "key-1", isRegistered: true))
 
         #expect(try await analyzer.analyze(photo) == .notFood)
-        #expect(server.paths.suffix(2) == ["/v1/challenge", "/v1/plate"])
+        #expect(server.paths.suffix(2) == ["challenge", "plate"])
         #expect(server.paths.count == 6)
 
         #expect(try await self.analyzer().analyze(photo) == .notFood)
@@ -232,7 +232,7 @@ struct RemotePlateAnalyzerTests {
 
         #expect(try await [first, second] == [.notFood, .notFood])
         #expect(server.paths == [
-            "/v1/challenge", "/v1/device", "/v1/challenge", "/v1/plate", "/v1/challenge", "/v1/plate"
+            "challenge", "device", "challenge", "plate", "challenge", "plate"
         ])
     }
 }

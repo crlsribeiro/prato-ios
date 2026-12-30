@@ -120,15 +120,15 @@ struct PlateServer: Sendable {
 /// The photo goes once, and only to our server.
 private final class SendOnce: NSObject, URLSessionTaskDelegate {
     func urlSession(
-        _ session: URLSession,
-        task: URLSessionTask,
-        willPerformHTTPRedirection response: HTTPURLResponse,
-        newRequest request: URLRequest
+        _: URLSession,
+        task _: URLSessionTask,
+        willPerformHTTPRedirection _: HTTPURLResponse,
+        newRequest _: URLRequest
     ) async -> URLRequest? {
         nil
     }
 
-    func urlSession(_ session: URLSession, needNewBodyStreamForTask task: URLSessionTask) async -> InputStream? {
+    func urlSession(_: URLSession, needNewBodyStreamForTask _: URLSessionTask) async -> InputStream? {
         nil
     }
 }
