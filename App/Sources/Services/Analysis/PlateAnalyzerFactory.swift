@@ -2,16 +2,23 @@ import Core
 
 /// Chooses who analyzes the photos of this build.
 enum PlateAnalyzerFactory {
-    /// `nil` with the `photoAnalysis` flag off, and in QA and Prod until the network client exists (PR 4).
+    /// The real service when the build has the address of a server and App Attest exists. Otherwise example answers
+    /// in Dev (see `isExample`), and nobody in QA and Prod. `nil` with the `photoAnalysis` flag off.
     static func make(
         enabled: Bool,
         environment: AppEnvironment,
         table: FoodTable,
-        language: FoodLanguage
+        language: FoodLanguage,
+        server: PlateServer? = .configured(),
+        attest: any AppAttesting = SystemAppAttest(),
+        store: any DeviceKeyStoring = KeychainDeviceKeyStore()
     ) -> (any PlateAnalyzing)? {
-        guard enabled, environment == .dev else { return nil }
+        guard enabled else { return nil }
+        if let server, attest.isSupported {
+            return RemotePlateAnalyzer(server: server, attest: attest, store: store, table: table, language: language)
+        }
         #if DEBUG
-            return FakePlateAnalyzer(table: table, language: language)
+            return environment == .dev ? FakePlateAnalyzer(table: table, language: language) : nil
         #else
             return nil
         #endif

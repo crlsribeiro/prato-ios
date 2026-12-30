@@ -46,7 +46,7 @@ targets:
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         AppEnvironment: $(APP_ENV)
-        NSCameraUsageDescription: To photograph your plate and the scale display. Photos stay on your iPhone.
+        NSCameraUsageDescription: To photograph your food and drinks and estimate the calories.
         NSHealthUpdateUsageDescription: To save to Apple Health the calories, protein, carbohydrates and fat of the meals you confirm, with the photo time.
         NSHealthShareUsageDescription: To check and delete the meals Prato saved.
         FFPlateRecognition: $(FF_PLATE_RECOGNITION)
@@ -57,6 +57,7 @@ targets:
         FFHome: $(FF_HOME)
         FFDailyGoal: $(FF_DAILY_GOAL)
         FFPhotoAnalysis: $(FF_PHOTO_ANALYSIS)
+        PlateServerHost: $(PLATE_SERVER_HOST)
         UILaunchScreen:
           UIColorName: LaunchBackground
         UIApplicationSceneManifest:

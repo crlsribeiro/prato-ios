@@ -12,5 +12,13 @@ IPHONEOS_DEPLOYMENT_TARGET = 18.0
 // APP_ENTITLEMENTS[config=Dev] = App/PratoSignIn.entitlements
 APP_ENTITLEMENTS = App/Prato.entitlements
 
+// App Attest (so-a-foto) needs no entitlement in a development build: it then uses the test servers of Apple.
+// If the iPhone still refuses it, turn App Attest on for the Dev App ID and add to Local.xcconfig:
+// APP_ENTITLEMENTS[config=Dev] = App/PratoAppAttest.entitlements
+
+// Name of the photo server, without "https://" (so-a-foto). Empty = example answers in Dev, no analysis in QA
+// and Prod. The address is personal: put PLATE_SERVER_HOST[config=Dev] = name.workers.dev in Local.xcconfig.
+PLATE_SERVER_HOST =
+
 // Signing team is personal: put DEVELOPMENT_TEAM = XXXXXXXXXX in Config/Local.xcconfig (git-ignored).
 #include? "Local.xcconfig"
