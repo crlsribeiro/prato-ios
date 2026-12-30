@@ -78,7 +78,7 @@ O PR 1 da decisão passou do tamanho combinado e virou dois: **1a** (Core e tabe
 
 ## 2026-12-29 — PR 3b (telas da foto)
 
-- **Branch / PR:** `feat/photo-screens` · PR #PRNUM
+- **Branch / PR:** `feat/photo-screens` · PR #106
 - **O que foi feito:** com `photoAnalysis` ligada, o caminho é câmera → permissão (só antes do primeiro envio) → analisando → resultado → Confirmar → a foto voa até o anel. Com a flag desligada, tudo continua como antes.
   - `PhotoPlateScreen`: a foto fica sempre no topo. Grande enquanto analisa, com o arco girando; pequena no resultado, com o arco fechado, o número rolando e os alimentos entrando um a um.
   - Resultado: "Cerca de X kcal", a faixa embaixo, a dúvida primeiro com as alternativas à vista. Tocar no nome abre as opções e "Tirar".
