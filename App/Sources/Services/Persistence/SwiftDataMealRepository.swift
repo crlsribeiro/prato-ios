@@ -34,12 +34,7 @@ final class SwiftDataMealRepository: MealRepository, HealthSyncLedger {
                 context.insert(entity)
             }
             entity.items = meal.items.enumerated().map { position, item in
-                MealItemEntity(
-                    position: position,
-                    foodID: item.foodID.rawValue,
-                    portionRaw: item.portion.rawValue,
-                    grams: item.grams
-                )
+                MealItemEntity(item, position: position)
             }
         }
     }

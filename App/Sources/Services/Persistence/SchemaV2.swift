@@ -83,18 +83,3 @@ enum SchemaV2: VersionedSchema {
         }
     }
 }
-
-/// The app always works with the latest schema.
-typealias MealEntity = SchemaV2.MealEntity
-typealias MealItemEntity = SchemaV2.MealItemEntity
-
-/// Migrations between schema versions.
-enum PratoMigrationPlan: SchemaMigrationPlan {
-    static var schemas: [any VersionedSchema.Type] {
-        [SchemaV1.self, SchemaV2.self]
-    }
-
-    static var stages: [MigrationStage] {
-        [.lightweight(fromVersion: SchemaV1.self, toVersion: SchemaV2.self)]
-    }
-}

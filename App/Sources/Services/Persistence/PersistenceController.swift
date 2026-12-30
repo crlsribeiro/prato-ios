@@ -22,7 +22,7 @@ enum PersistenceController {
     }
 
     private static var schema: Schema {
-        Schema(versionedSchema: SchemaV2.self)
+        Schema(versionedSchema: SchemaV3.self)
     }
 
     /// Container for the app. If the store on disk cannot open, the app still starts with
