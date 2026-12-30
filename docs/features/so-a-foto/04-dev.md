@@ -6,7 +6,7 @@ O PR 1 da decisão passou do tamanho combinado e virou dois: **1a** (Core e tabe
 
 ## 2026-12-29 — PR 1a (Core e tabela de alimentos)
 
-- **Branch / PR:** `feat/plate-analysis-core` · PR #100
+- **Branch / PR:** `feat/plate-analysis-core` · PR #100 · CI verde · mergeado (squash)
 - **O que foi feito:** a base, sem mudança de tela. Nada disso é usado pelo app ainda.
   - `food-table.json`: 276 alimentos e bebidas, 246 do FNDDS 2021-2023 (USDA) e os 30 da TACO. Fica em `Packages/Core/Sources/Core/Resources/`, e o servidor deve ler o mesmo arquivo.
   - `tools/food-table/`: `selection.csv` diz quais códigos do USDA entram e o nome em cada idioma; `build_food_table.py` busca os valores no arquivo oficial, conferido por SHA-256, e gera a tabela. O arquivo bruto fica fora do repositório.
@@ -31,7 +31,7 @@ O PR 1 da decisão passou do tamanho combinado e virou dois: **1a** (Core e tabe
 
 ## 2026-12-29 — PR 1b (app: dados, foto de envio, serviço falso e flag)
 
-- **Branch:** `feat/plate-analysis-app`
+- **Branch / PR:** `feat/plate-analysis-app` · PR #103
 - **O que foi feito:** ainda sem mudança de tela.
   - `SchemaV3`: cada alimento da refeição ganha nome, valores por 100 g e origem, todos opcionais. A migração é leve, e as refeições antigas ficam iguais, com ou sem peso.
   - `UploadPhotoMaker`: foto com até 1.024 px no lado maior, JPEG 0,7, redesenhada só com os pixels. Nunca vai para o disco.
