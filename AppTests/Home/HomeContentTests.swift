@@ -43,6 +43,18 @@ struct HomeContentTests {
         }
     }
 
+    @Test("A meal from the photo shows the names it was saved with, next to the ones of the old list")
+    func namesFromThePhoto() {
+        var meal = rig.meal(at: rig.date(day: 5, hour: 12), confidence: .photo)
+        meal.items = [
+            .init(foodID: "cheeseburger", portion: .normal, grams: 220, name: "Cheeseburger"),
+            .init(foodID: .outsideTable, portion: .normal, grams: 30, name: "Molho da casa"),
+            .init(foodID: "rice", portion: .normal, grams: 100)
+        ]
+
+        #expect(content([meal]).meals.first?.title == .foods(["Cheeseburger", "molho da casa", "arroz"]))
+    }
+
     // MARK: Today, with a goal
 
     @Test("Manhã com meta: de quanto preciso, em kcal e em litros, com o anel vazio", .tags(.acceptance))

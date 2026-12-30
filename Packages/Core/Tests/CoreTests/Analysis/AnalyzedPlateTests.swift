@@ -162,4 +162,28 @@ struct AnalyzedPlateTests {
         #expect(meal.items.map(\.foodID) == ["cola"])
         #expect(meal.kcal == 140)
     }
+
+    @Test("A plate can start empty and get its foods from the table")
+    func startsEmpty() throws {
+        let coffee = try #require(try FoodTable.load().food("coffee-black"))
+        var plate = AnalyzedPlate()
+        #expect(plate.includedItems.isEmpty)
+
+        plate.add(coffee, language: .english)
+
+        #expect(plate.includedItems.map(\.food.name) == ["Black coffee"])
+    }
+
+    @Test("The spoken numbers of a plate are rounded like the others")
+    func summary() {
+        let summary = SpokenSummary(makePlate().total)
+
+        #expect(summary.confidence == .photo)
+        #expect(summary.kcal == 540)
+        #expect(summary.kcalLow == 320)
+        #expect(summary.kcalHigh == 760)
+        #expect(summary.protein == 20)
+        #expect(summary.carbs == 75)
+        #expect(summary.fat == 18)
+    }
 }

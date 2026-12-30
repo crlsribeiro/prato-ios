@@ -55,6 +55,22 @@ struct HealthSyncCoordinatorTests {
         #expect(rig.preferences.counters.written == 1)
     }
 
+    @Test("A meal from the photo goes to Apple Health with the names it was saved with")
+    func namesFromThePhoto() async throws {
+        let rig = HealthTestRig()
+        let coordinator = rig.makeCoordinator()
+        var meal = rig.lunch()
+        meal.items = [
+            .init(foodID: "cola", portion: .normal, grams: 355, name: "Refrigerante de cola"),
+            .init(foodID: .outsideTable, portion: .normal, grams: 30, name: "Molho da casa")
+        ]
+        _ = try await rig.confirm(meal, with: coordinator)
+
+        _ = await coordinator.undoWindowClosed(for: meal)
+
+        #expect(rig.store.meals[meal.id]?.entry.foodName == "Refrigerante de cola, molho da casa")
+    }
+
     @Test("Gravações seguintes são silenciosas: after 3 hearts seen, the 4th is silent", .tags(.acceptance))
     func fourthIsSilent() async throws {
         let rig = HealthTestRig()

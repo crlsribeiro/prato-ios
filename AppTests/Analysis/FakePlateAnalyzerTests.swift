@@ -39,6 +39,11 @@ struct FakePlateAnalyzerTests {
         #expect(item.alternatives.count == 2)
     }
 
+    @Test("It says that its answers are examples")
+    func isExample() {
+        #expect(FakePlateAnalyzer(table: table, language: .english).isExample)
+    }
+
     @Test("No food and a bad photo are answers, not errors")
     func noPlate() async throws {
         #expect(try await answer(.notFood) == .notFood)

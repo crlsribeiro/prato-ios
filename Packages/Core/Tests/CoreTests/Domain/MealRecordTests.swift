@@ -50,6 +50,19 @@ struct MealRecordTests {
         #expect(meal.weighedGrams == nil)
     }
 
+    @Test("A food that was saved with a name uses it; the others are looked up, and unknown ones are left out")
+    func foodNames() {
+        var meal = MealRecord(
+            id: id, takenAt: takenAt, items: items + [PlateItem(foodID: "gone")],
+            estimate: makeEstimate(confidence: .photo, totalGrams: 320), catalogVersion: "v1"
+        )
+        meal.items.insert(.init(foodID: .outsideTable, portion: .normal, grams: 30, name: "House sauce"), at: 1)
+
+        let names = meal.foodNames { ids in ids.compactMap { ["rice": "Arroz", "beans": "Feijão"][$0] } }
+
+        #expect(names == ["Arroz", "House sauce", "Feijão"])
+    }
+
     private func makeEstimate(confidence: Confidence, totalGrams: Double) -> PlateEstimate {
         PlateEstimate(
             confidence: confidence,

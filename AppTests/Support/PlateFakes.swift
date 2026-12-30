@@ -176,24 +176,25 @@ final class PlateTestRig {
     private(set) var takeNameCalls = 0
 
     func makeViewModel(catalog: BundledFoodCatalog = PlateTestCatalog.make()) -> PlateViewModel {
+        PlateViewModel(photo: photo, environment: environment(catalog: catalog))
+    }
+
+    func environment(catalog: BundledFoodCatalog) -> PlateEnvironment {
         let mealID = mealID
-        return PlateViewModel(
-            photo: photo,
-            environment: PlateEnvironment(
-                catalog: catalog,
-                repository: repository,
-                speech: speaker,
-                audioContext: audio,
-                speakSetting: { [weak self] in self?.speakSetting ?? true },
-                makeID: { mealID },
-                skipWeightEnabled: skipWeightEnabled,
-                addWeightUsed: { [weak self] in self?.addWeightUsedCount += 1 },
-                weightHabit: WeightHabitNoteStore(defaults: habitDefaults),
-                takeNameForAutomaticSpeech: { [weak self] in
-                    self?.takeNameCalls += 1
-                    return self?.takeName()
-                }
-            )
+        return PlateEnvironment(
+            catalog: catalog,
+            repository: repository,
+            speech: speaker,
+            audioContext: audio,
+            speakSetting: { [weak self] in self?.speakSetting ?? true },
+            makeID: { mealID },
+            skipWeightEnabled: skipWeightEnabled,
+            addWeightUsed: { [weak self] in self?.addWeightUsedCount += 1 },
+            weightHabit: WeightHabitNoteStore(defaults: habitDefaults),
+            takeNameForAutomaticSpeech: { [weak self] in
+                self?.takeNameCalls += 1
+                return self?.takeName()
+            }
         )
     }
 

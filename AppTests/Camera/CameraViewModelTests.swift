@@ -159,6 +159,32 @@ struct CameraViewModelTests {
         #expect(viewModel.shutterCount == 0)
     }
 
+    @Test("With the photo analysis, the photo also comes in the size that can be sent, from both sources")
+    func uploadPhoto() async throws {
+        let jpeg = try JPEGFixture.make(width: 4032, height: 3024)
+        let camera = FakeCamera(captureResult: .success(CapturedPhoto(jpeg: jpeg, takenAt: Self.now)))
+        let viewModel = CameraViewModel(camera: camera, now: { Self.now }, timeZone: saoPaulo, makesUpload: true)
+        await viewModel.start()
+
+        await viewModel.capture()
+        let captured = try #require(viewModel.photo?.upload)
+        #expect(JPEGFixture.pixelSize(of: captured.jpeg) == .init(width: 1024, height: 768))
+
+        viewModel.photoWasShown()
+        await viewModel.pickedFromLibrary(jpeg)
+        #expect(viewModel.photo?.upload != nil)
+    }
+
+    @Test("Without the photo analysis there is no larger photo")
+    func noUploadPhoto() async throws {
+        let viewModel = makeViewModel(FakeCamera())
+
+        await viewModel.pickedFromLibrary(try JPEGFixture.make(width: 2000, height: 1000))
+
+        #expect(viewModel.photo != nil)
+        #expect(viewModel.photo?.upload == nil)
+    }
+
     // MARK: Library
 
     @Test("Given a library photo taken yesterday, then the meal keeps the photo's date (RN16)")
