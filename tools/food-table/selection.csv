@@ -1,0 +1,247 @@
+id,code,kind,en,pt-BR
+milk-whole,11111000,drink,Whole milk,Leite integral
+milk-2-percent,11112110,drink,2% milk,Leite semidesnatado
+milk-skim,11113000,drink,Skim milk,Leite desnatado
+almond-milk,11350040,drink,Almond milk,Leite de amêndoas
+chocolate-milk,11511000,drink,Chocolate milk,Leite com chocolate
+hot-chocolate,11512005,drink,Hot chocolate,Chocolate quente
+milkshake-chocolate,11541110,drink,Chocolate milkshake,Milk-shake de chocolate
+milkshake-vanilla,11541120,drink,Vanilla milkshake,Milk-shake de baunilha
+fruit-smoothie,11553100,drink,Fruit smoothie,Vitamina de frutas
+yogurt-plain,11411010,food,Plain yogurt,Iogurte natural
+yogurt-fruit,11430000,food,Fruit yogurt,Iogurte de frutas
+greek-yogurt-plain,11411390,food,Plain Greek yogurt,Iogurte grego natural
+greek-yogurt-fruit,11433990,food,Fruit Greek yogurt,Iogurte grego de frutas
+sour-cream,12310100,food,Sour cream,Creme azedo
+cream-cheese,14301010,food,Cream cheese,Cream cheese
+cheddar-cheese,14104100,food,Cheddar cheese,Queijo cheddar
+mozzarella-cheese,14107010,food,Mozzarella cheese,Queijo muçarela
+parmesan-cheese,14108020,food,Parmesan cheese,Queijo parmesão
+cottage-cheese,14200100,food,Cottage cheese,Queijo cottage
+ice-cream-vanilla,13110100,food,Vanilla ice cream,Sorvete de baunilha
+ice-cream-chocolate,13110110,food,Chocolate ice cream,Sorvete de chocolate
+ice-cream-cone,13120740,food,Ice cream cone,Casquinha de sorvete
+chocolate-pudding,13200110,food,Chocolate pudding,Pudim de chocolate
+beef-steak,21101000,food,Beef steak,Bife bovino
+ribeye-steak,21101180,food,Ribeye steak,Bife ancho
+sirloin-steak,21102160,food,Sirloin steak,Bife de alcatra
+roast-beef,21401000,food,Roast beef,Rosbife
+beef-brisket,21417100,food,Beef brisket,Peito bovino
+hamburger-patty,21500310,food,Hamburger patty,Disco de hambúrguer
+pork-chop,22101010,food,Pork chop,Bisteca de porco
+pork-ribs,22701000,food,Pork ribs,Costela de porco
+barbecue-pork,27120030,food,Barbecue pork with sauce,Porco desfiado com barbecue
+ham,22311000,food,Ham,Presunto
+bacon,22600100,food,Bacon,Bacon
+lamb-chop,23101000,food,Lamb chop,Costeleta de cordeiro
+chicken-breast-grilled,24123301,food,Grilled chicken breast,Peito de frango na grelha
+rotisserie-chicken,24102060,food,Rotisserie chicken with skin,Frango assado com pele
+fried-chicken,24107070,food,Fried chicken,Frango frito
+chicken-wings,24160110,food,Chicken wings,Asinhas de frango
+chicken-nuggets,24198729,food,Chicken nuggets,Nuggets de frango
+chicken-tenders,24198739,food,Chicken tenders,Tirinhas de frango empanadas
+turkey-breast,24201120,food,Roasted turkey breast,Peito de peru assado
+hot-dog-sausage,25210110,food,Hot dog sausage,Salsicha
+pepperoni,25221250,food,Pepperoni,Pepperoni
+deli-turkey,25230780,food,Deli turkey,Peito de peru fatiado
+salmon,26137120,food,Baked salmon,Salmão assado
+smoked-salmon,26137190,food,Smoked salmon,Salmão defumado
+tuna-canned,26155110,food,Canned tuna,Atum em lata
+tilapia,26158010,food,Baked tilapia,Tilápia assada
+fried-fish,26158030,food,Fried fish,Peixe frito
+shrimp,26319130,food,Boiled shrimp,Camarão cozido
+fried-shrimp,26319140,food,Fried shrimp,Camarão frito
+fried-calamari,26213140,food,Fried calamari,Lula frita
+lobster,26311110,food,Lobster,Lagosta
+chili,27111400,food,Chili,Chili
+meatballs-with-sauce,27160100,food,Meatballs with sauce,Almôndegas ao molho
+meatloaf,27214100,food,Meatloaf,Bolo de carne
+beef-stew,27311410,food,Beef stew,Ensopado de carne
+chicken-pot-pie,27347100,food,Chicken pot pie,Torta de frango
+chicken-curry,27146150,food,Chicken curry,Curry de frango
+beef-and-broccoli,27415110,food,Beef and broccoli,Carne com brócolis
+orange-chicken,27146350,food,Orange chicken,Frango com laranja
+general-tso-chicken,27445150,food,General Tso's chicken,Frango General Tso
+kung-pao-chicken,27445220,food,Kung pao chicken,Frango xadrez
+teriyaki-chicken,27145000,food,Teriyaki chicken,Frango teriyaki
+sweet-and-sour-chicken,27146100,food,Sweet and sour chicken,Frango agridoce
+hamburger,27510521,food,Hamburger,Hambúrguer
+cheeseburger,27510155,food,Cheeseburger,Cheeseburger
+double-cheeseburger,27510401,food,Double cheeseburger,Cheeseburger duplo
+veggie-burger,41901010,food,Veggie burger,Hambúrguer vegetariano
+hot-dog,27564000,food,Hot dog on a bun,Cachorro-quente
+chicken-sandwich-fried,27540146,food,Fried chicken sandwich,Sanduíche de frango frito
+chicken-sandwich-grilled,27540152,food,Grilled chicken sandwich,Sanduíche de frango grelhado
+turkey-sandwich,27540010,food,Turkey sandwich,Sanduíche de peru
+ham-and-cheese-sandwich,27520220,food,Ham and cheese sandwich,Sanduíche de presunto e queijo
+blt-sandwich,27520610,food,BLT sandwich,"Sanduíche de bacon, alface e tomate"
+club-sandwich,27540123,food,Club sandwich,Club sandwich
+grilled-cheese,14640100,food,Grilled cheese sandwich,Queijo-quente
+tuna-salad-sandwich,27550720,food,Tuna salad sandwich,Sanduíche de salada de atum
+philly-cheesesteak,27514030,food,Philly cheesesteak,Sanduíche de carne com queijo
+italian-sub,27560630,food,Italian sub,Sanduíche italiano
+meatball-sub,27510700,food,Meatball sub,Sanduíche de almôndegas
+barbecue-pork-sandwich,27520510,food,Pulled pork sandwich,Sanduíche de porco desfiado
+fish-sandwich,27550300,food,Fish sandwich,Sanduíche de peixe
+gyro,27516010,food,Gyro,Gyro
+peanut-butter-jelly-sandwich,42302010,food,Peanut butter and jelly sandwich,Sanduíche de pasta de amendoim e geleia
+breakfast-sandwich-sausage,34001310,food,Sausage and egg English muffin,English muffin com ovo e linguiça
+breakfast-sandwich-bacon,34001320,food,Bacon and egg English muffin,English muffin com ovo e bacon
+egg-burrito,34003100,food,Breakfast burrito,Burrito de ovo
+fried-egg,31105085,food,Fried egg,Ovo frito
+scrambled-eggs,32130065,food,Scrambled eggs or omelet,Ovos mexidos ou omelete
+baked-beans,41201010,food,Baked beans,Feijão ao forno
+refried-beans,41205010,food,Refried beans,Feijão refrito
+lentils,41304970,food,Lentils,Lentilha
+chickpeas,41301990,food,Chickpeas,Grão-de-bico
+hummus,41205070,food,Hummus,Homus
+tofu,41420010,food,Tofu,Tofu
+edamame,41420020,food,Edamame,Edamame
+almonds,42100100,food,Almonds,Amêndoas
+peanuts,42111000,food,Peanuts,Amendoim
+mixed-nuts,42110000,food,Mixed nuts,Mix de castanhas
+peanut-butter,42202000,food,Peanut butter,Pasta de amendoim
+white-bread,51101000,food,White bread,Pão de forma branco
+whole-wheat-bread,51300110,food,Whole wheat bread,Pão integral
+french-bread,51107010,food,French bread,Pão francês ou baguete
+garlic-bread,51121015,food,Garlic bread,Pão de alho
+dinner-roll,51150000,food,Soft white roll,Pãozinho macio
+bagel,51180010,food,Bagel,Bagel
+english-muffin,51186010,food,English muffin,English muffin
+croissant,51166000,food,Croissant,Croissant
+biscuit,52101000,food,American biscuit,Biscuit americano
+cornbread,52201000,food,Cornbread,Pão de milho
+flour-tortilla,52215200,food,Flour tortilla,Tortilha de trigo
+muffin-fruit,52302010,food,Fruit muffin,Muffin de frutas
+chocolate-cake,53105270,food,Chocolate cake with frosting,Bolo de chocolate com cobertura
+cheesecake,53104500,food,Cheesecake,Cheesecake
+brownie,53204000,food,Brownie,Brownie
+chocolate-chip-cookie,53206000,food,Chocolate chip cookie,Cookie com gotas de chocolate
+apple-pie,53301000,food,Apple pie,Torta de maçã
+doughnut,53520000,food,Doughnut,Donut
+cinnamon-roll,51160110,food,Cinnamon roll,Rolinho de canela
+granola-bar,53712100,food,Granola bar,Barra de cereal
+protein-bar,53729000,food,Nutrition bar,Barra de proteína
+crackers,54001000,food,Crackers,Biscoito salgado
+tortilla-chips,54401075,food,Tortilla chips,Chips de tortilha
+potato-chips,71200010,food,Potato chips,Batata chips
+popcorn,54403001,food,Popcorn,Pipoca
+pretzels,54408015,food,Hard pretzels,Pretzel crocante
+pancakes,55100005,food,Pancakes,Panquecas americanas
+waffle,55200010,food,Waffle,Waffle
+french-toast,55300010,food,French toast,Rabanada
+oatmeal,56202960,food,Oatmeal,Mingau de aveia
+corn-flakes,57134000,food,Corn flakes,Cereal de milho em flocos
+granola,57227000,food,Granola,Granola
+quinoa,56204000,food,Quinoa,Quinoa
+pasta-plain,56130000,food,Plain pasta,Macarrão sem molho
+fried-rice,58150310,food,Fried rice,Arroz frito oriental
+pasta-tomato-sauce,58146221,food,Pasta with tomato sauce,Macarrão ao molho de tomate
+pasta-meat-sauce,58146321,food,Pasta with tomato and meat sauce,Macarrão com molho de tomate e carne
+pasta-cream-sauce,58146381,food,Pasta with cream sauce,Macarrão ao molho branco
+lasagna,58130011,food,Lasagna with meat,Lasanha de carne
+ravioli-cheese,58131520,food,Cheese ravioli with tomato sauce,Ravióli de queijo ao molho de tomate
+macaroni-and-cheese,58145110,food,Macaroni and cheese,Macarrão com queijo
+pasta-salad,58148110,food,Pasta salad with mayonnaise,Salada de macarrão com maionese
+pizza-cheese,58106225,food,Cheese pizza,Pizza de queijo
+pizza-pepperoni,58106555,food,Pepperoni pizza,Pizza de pepperoni
+pizza-vegetable,58106325,food,Vegetable pizza,Pizza de legumes
+taco,58102000,food,Taco,Taco
+fish-taco,58102210,food,Fish taco,Taco de peixe
+burrito,58102300,food,Burrito,Burrito
+burrito-bowl,58102700,food,Burrito bowl,Tigela de burrito
+enchilada,58102800,food,Enchilada,Enchilada
+nachos,58104105,food,Nachos,Nachos
+quesadilla,58104700,food,Quesadilla,Quesadilla
+fajita,58104990,food,Fajita,Fajita
+empanada,58116100,food,Empanada,Empanada
+taco-salad,58101930,food,Taco salad with meat,Salada mexicana com carne
+guacamole,63409010,food,Guacamole,Guacamole
+salsa,74402100,food,Salsa,Molho salsa
+lo-mein,58136110,food,Lo mein,Macarrão lo mein
+pad-thai,58137210,food,Pad Thai,Pad thai
+egg-roll,58110130,food,Egg roll with meat,Rolinho primavera de carne
+dumplings,58112510,food,Steamed dumplings,Guioza no vapor
+california-roll,58151180,food,California roll,Sushi Califórnia
+salmon-roll,58151200,food,Salmon sushi roll,Sushi enrolado de salmão
+salmon-nigiri,58151420,food,Salmon nigiri,Niguiri de salmão
+ramen-bowl,58407034,food,Ramen bowl,Tigela de lámen
+pho,28310330,food,Pho with meat,Pho com carne
+chicken-soup,28340660,food,Chicken soup,Sopa de frango
+clam-chowder,28355110,food,New England clam chowder,Sopa cremosa de mariscos
+lentil-soup,41603010,food,Lentil soup,Sopa de lentilha
+baked-potato,71508001,food,Baked potato,Batata assada com casca
+mashed-potatoes,71501000,food,Mashed potatoes,Purê de batata
+hash-browns,71404000,food,Hash browns,Hash brown
+potato-salad,71603010,food,Potato salad,Salada de batata com maionese
+sweet-potato,73403010,food,Baked sweet potato,Batata-doce assada
+apple,63101000,food,Apple,Maçã
+banana,63107010,food,Banana,Banana
+orange,61119010,food,Orange,Laranja
+strawberries,63223020,food,Strawberries,Morango
+blueberries,63203010,food,Blueberries,Mirtilo
+grapes,63123000,food,Grapes,Uva
+watermelon,63149010,food,Watermelon,Melancia
+pineapple,63141010,food,Pineapple,Abacaxi
+mango,63129010,food,Mango,Manga
+peach,63135010,food,Peach,Pêssego
+pear,63137010,food,Pear,Pera
+kiwi,63126500,food,Kiwi,Kiwi
+avocado,63105010,food,Avocado,Abacate
+fruit-salad,63311050,food,Fruit salad,Salada de frutas
+broccoli,72201211,food,Cooked broccoli,Brócolis cozido
+spinach,72125211,food,Cooked spinach,Espinafre cozido
+carrots,73102211,food,Cooked carrots,Cenoura cozida
+carrots-raw,73101010,food,Raw carrots,Cenoura crua
+corn,75216111,food,Cooked corn,Milho cozido
+green-beans,75205021,food,Green beans,Vagem
+green-peas,75224021,food,Green peas,Ervilha
+cauliflower,75214011,food,Cooked cauliflower,Couve-flor cozida
+asparagus,75202011,food,Asparagus,Aspargos
+mushrooms,75219011,food,Cooked mushrooms,Cogumelos cozidos
+coleslaw,75141000,food,Coleslaw,Salada coleslaw
+garden-salad,75143000,food,Garden salad without dressing,Salada mista sem molho
+chicken-caesar-salad,27446360,food,Chicken Caesar salad,Salada Caesar com frango
+chicken-salad,27446200,food,Chicken salad with mayonnaise,Salpicão de frango com maionese
+pickles,75503010,food,Dill pickles,Picles
+ketchup,74401010,food,Ketchup,Ketchup
+mayonnaise,83107000,food,Mayonnaise,Maionese
+barbecue-sauce,74406010,food,Barbecue sauce,Molho barbecue
+ranch-dressing,83113500,food,Ranch dressing,Molho ranch
+butter,81100500,food,Butter,Manteiga
+gravy,28520010,food,Gravy,Molho de carne
+honey,91302010,food,Honey,Mel
+pancake-syrup,91300010,food,Syrup,Calda para panqueca
+chocolate,91705010,food,Chocolate,Chocolate
+coffee-black,92101000,drink,Black coffee,Café preto
+espresso,92101610,drink,Espresso,Café espresso
+latte,92101900,drink,Latte,Café latte
+cappuccino,92161000,drink,Cappuccino,Cappuccino
+cafe-mocha,92101950,drink,Cafe mocha,Café mocha
+iced-latte,92102500,drink,Iced latte,Latte gelado
+tea-hot,92302000,drink,Hot black tea,Chá preto quente
+iced-tea-sweet,92308000,drink,Sweet iced tea,Chá gelado adoçado
+iced-tea-unsweetened,92308020,drink,Unsweetened iced tea,Chá gelado sem açúcar
+bubble-tea,92306910,drink,Bubble tea,Bubble tea
+cola,92410310,drink,Cola,Refrigerante de cola
+diet-cola,92410320,drink,Diet cola,Refrigerante de cola diet
+fruit-soda,92410510,drink,Fruit-flavored soda,Refrigerante de fruta
+ginger-ale,92410610,drink,Ginger ale,Refrigerante de gengibre
+lemonade,92510955,drink,Lemonade,Limonada
+sports-drink,95321000,drink,Sports drink,Isotônico
+energy-drink,95310600,drink,Energy drink,Energético
+orange-juice,61210000,drink,Orange juice,Suco de laranja
+apple-juice,64104010,drink,Apple juice,Suco de maçã
+coconut-water,42403010,drink,Coconut water,Água de coco
+water,94000010,drink,Water,Água
+sparkling-water,92410210,drink,Sparkling water,Água com gás
+protein-shake,95120010,drink,Protein shake,Shake de proteína
+beer,93101000,drink,Beer,Cerveja
+light-beer,93102000,drink,Light beer,Cerveja light
+red-wine,93401010,drink,Red wine,Vinho tinto
+white-wine,93401020,drink,White wine,Vinho branco
+margarita,93301100,drink,Margarita,Margarita
+gin-and-tonic,93301060,drink,Gin and tonic,Gim-tônica
+tomato-soup,74601010,food,Cream of tomato soup,Sopa cremosa de tomate
+onion-rings,75415022,food,Onion rings,Anéis de cebola
+churros,53520200,food,Churros,Churros
