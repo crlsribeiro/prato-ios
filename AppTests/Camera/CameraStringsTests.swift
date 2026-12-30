@@ -6,6 +6,7 @@ import Testing
 struct CameraStringsTests {
     @Test("Camera texts match the design in Portuguese", arguments: [
         ("camera.hint", "Enquadre o prato"),
+        ("camera.hint.photo", "Enquadre a comida ou a bebida"),
         ("camera.error.title", "A câmera não abriu."),
         ("camera.error.body", "Feche outros apps que usam a câmera ou escolha uma foto da galeria."),
         ("camera.denied.title", "O Prato precisa da câmera para ver seu prato."),
