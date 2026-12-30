@@ -5,8 +5,8 @@
       "comment" : "Camera permission prompt.",
       "extractionState" : "manual",
       "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "To photograph your plate and the scale display. Photos stay on your iPhone." } },
-        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Para fotografar seu prato e o visor da balança. As fotos ficam só no seu iPhone." } }
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "To photograph your food and drinks and estimate the calories." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Para fotografar sua comida e sua bebida e estimar as calorias." } }
       }
     },
     "NSHealthShareUsageDescription" : {
