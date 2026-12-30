@@ -15,7 +15,8 @@ enum JPEGFixture {
         width: Int,
         height: Int,
         dateTimeOriginal: String? = nil,
-        offsetTimeOriginal: String? = nil
+        offsetTimeOriginal: String? = nil,
+        withPlaceAndDevice: Bool = false
     ) throws -> Data {
         let context = try #require(CGContext(
             data: nil,
@@ -33,7 +34,17 @@ enum JPEGFixture {
         var exif: [CFString: Any] = [:]
         exif[kCGImagePropertyExifDateTimeOriginal] = dateTimeOriginal
         exif[kCGImagePropertyExifOffsetTimeOriginal] = offsetTimeOriginal
-        let properties: [CFString: Any] = exif.isEmpty ? [:] : [kCGImagePropertyExifDictionary: exif]
+        var properties: [CFString: Any] = exif.isEmpty ? [:] : [kCGImagePropertyExifDictionary: exif]
+        if withPlaceAndDevice {
+            properties[kCGImagePropertyGPSDictionary] = [
+                kCGImagePropertyGPSLatitude: 40.7484, kCGImagePropertyGPSLatitudeRef: "N",
+                kCGImagePropertyGPSLongitude: 73.9857, kCGImagePropertyGPSLongitudeRef: "W"
+            ] as [CFString: Any]
+            properties[kCGImagePropertyTIFFDictionary] = [
+                kCGImagePropertyTIFFMake: "TestMaker", kCGImagePropertyTIFFModel: "TestPhone",
+                kCGImagePropertyTIFFDateTime: "2026:12:04 12:47:00"
+            ] as [CFString: Any]
+        }
 
         let data = NSMutableData()
         let destination = try #require(
@@ -57,7 +68,7 @@ enum JPEGFixture {
         return exif?[kCGImagePropertyExifDateTimeOriginal] as? String
     }
 
-    private static func imageProperties(of data: Data) -> [CFString: Any]? {
+    static func imageProperties(of data: Data) -> [CFString: Any]? {
         guard let source = CGImageSourceCreateWithData(data as CFData, nil) else { return nil }
         return CGImageSourceCopyPropertiesAtIndex(source, 0, nil) as? [CFString: Any]
     }

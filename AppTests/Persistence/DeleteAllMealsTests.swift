@@ -39,7 +39,7 @@ final class DeleteAllMealsTests {
     @Test("When the save fails, every meal is still there")
     func allOrNothing() throws {
         try fill(count: 3, thumbnail: nil)
-        let schema = Schema(versionedSchema: SchemaV2.self)
+        let schema = Schema(versionedSchema: SchemaV3.self)
         let readOnly = ModelConfiguration(schema: schema, url: storeURL, allowsSave: false, cloudKitDatabase: .none)
         let container = try ModelContainer(for: schema, configurations: readOnly)
         let repository = SwiftDataMealRepository(context: container.mainContext)

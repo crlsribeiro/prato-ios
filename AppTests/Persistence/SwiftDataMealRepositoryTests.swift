@@ -41,6 +41,22 @@ struct SwiftDataMealRepositoryTests {
         #expect(stored.weighedGrams == nil)
     }
 
+    @Test("The name, the values and the origin of an analyzed food are saved with the meal")
+    func analyzedItemRoundTrip() throws {
+        let items: [MealRecord.Item] = [
+            .init(
+                foodID: .outsideTable, portion: .large, grams: 30, name: "House sauce",
+                per100g: .init(kcal: 420, protein: 1, carbs: 9, fat: 42), source: .estimated
+            ),
+            .init(foodID: "rice", portion: .normal, grams: 180)
+        ]
+        let meal = try makeMeal(at: date(day: 5, hour: 12, minute: 0), items: items)
+
+        try repository.save(meal)
+
+        #expect(try repository.meals(in: day(5)).first?.items == items)
+    }
+
     @Test("Items come back in the order the user chose")
     func keepsItemOrder() throws {
         let items: [MealRecord.Item] = [
@@ -146,11 +162,12 @@ struct SwiftDataMealRepositoryTests {
         #expect(stored.items.first?.portion == .normal)
     }
 
-    @Test("The store runs on schema version 2.0.0 (slice 2); version 1.0.0 stays for the migration")
+    @Test("The store runs on schema version 3.0.0 (so-a-foto); the older ones stay for the migration")
     func schemaVersion() {
         #expect(SchemaV1.versionIdentifier == Schema.Version(1, 0, 0))
         #expect(SchemaV2.versionIdentifier == Schema.Version(2, 0, 0))
-        #expect(SchemaV2.models.count == 2)
+        #expect(SchemaV3.versionIdentifier == Schema.Version(3, 0, 0))
+        #expect(SchemaV3.models.count == 2)
     }
 
     // MARK: Latest meals (so-foto-sem-peso, 3c)
