@@ -6,6 +6,8 @@ struct SettingsInfo {
     var catalogVersion: String
     /// The `skipWeight` flag: "Sobre os valores" explains the range and Diagnostics counts meals.
     var skipWeightEnabled = false
+    /// The `photoAnalysis` flag: the permission to send photos, and the sources of the new table.
+    var sendsPhotos = false
     /// Meals by confidence for Diagnostics; `nil` when unavailable.
     var mealCounts: @MainActor () -> MealCounts? = { nil }
     /// Times "Add weight" was used (3b, Diagnostics).
@@ -53,11 +55,18 @@ struct SettingsSheet: View {
                 } footer: {
                     Text("settings.speak.footer")
                 }
+                if info.sendsPhotos {
+                    PhotoSendSection()
+                }
                 if let health, HealthStatusSection.isVisible(health: health) {
                     HealthStatusSection(health: health)
                 }
                 Section {
-                    Text("settings.about \(info.catalogVersion)")
+                    if info.sendsPhotos {
+                        Text("settings.about.analysis")
+                    } else {
+                        Text("settings.about \(info.catalogVersion)")
+                    }
                     if info.skipWeightEnabled {
                         Text("settings.about.photo")
                     }

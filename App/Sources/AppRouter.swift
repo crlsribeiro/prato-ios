@@ -22,6 +22,8 @@ final class AppRouter {
     private(set) var questionnaireMentionsMeals = false
     /// The plate being built; only while on the plate screen.
     private(set) var plateViewModel: PlateViewModel?
+    /// The same, with the `photoAnalysis` flag: the photo alone gives the calories.
+    private(set) var photoPlate: PhotoPlateViewModel?
     /// Today's total for the camera pill. `nil` on an empty day.
     private(set) var todayTotal: DayTotal?
     /// Zero, except right after the entry or the questionnaire: the camera request waits for the transition.
@@ -35,9 +37,11 @@ final class AppRouter {
     private let homeCounters: HomeCounters?
     private var wasQuestionnaireSeen = false
     private let makePlate: (PlatePhoto) -> PlateViewModel
+    private let makePhotoPlate: ((PlatePhoto) -> PhotoPlateViewModel)?
 
     /// `account` is `nil` with the `login` flag off (RN16), and `goal` with the `dailyGoal` flag off (RN40):
-    /// without both, straight to the first screen. `homeCounters` is `nil` with the `home` flag off.
+    /// without both, straight to the first screen. `homeCounters` is `nil` with the `home` flag off, and
+    /// `makePhotoPlate` with the `photoAnalysis` flag off.
     init(
         camera: CameraViewModel,
         today: TodayViewModel,
@@ -45,7 +49,8 @@ final class AppRouter {
         goal: GoalBook? = nil,
         goalCounters: GoalCounters? = nil,
         homeCounters: HomeCounters? = nil,
-        makePlate: @escaping (PlatePhoto) -> PlateViewModel
+        makePlate: @escaping (PlatePhoto) -> PlateViewModel,
+        makePhotoPlate: ((PlatePhoto) -> PhotoPlateViewModel)? = nil
     ) {
         screen = account?.needsEntry == true ? .login : .camera
         self.account = account
@@ -55,6 +60,7 @@ final class AppRouter {
         self.goalCounters = goalCounters
         self.homeCounters = homeCounters
         self.makePlate = makePlate
+        self.makePhotoPlate = makePhotoPlate
         refreshPill()
         guard screen != .login else { return }
         if goal?.needsQuestionnaire == true {
@@ -71,7 +77,7 @@ final class AppRouter {
     /// The camera stops when its screen leaves.
     func openEntryIfNeeded() {
         guard account?.isEntryDue == true, screen != .login else { return }
-        plateViewModel = nil
+        forgetPlate()
         questionnaire = nil
         wasQuestionnaireSeen = false
         screen = .login
@@ -124,19 +130,35 @@ final class AppRouter {
     // MARK: Camera, plate and day
 
     func photoTaken(_ photo: PlatePhoto) {
-        plateViewModel = makePlate(photo)
+        if let makePhotoPlate {
+            photoPlate = makePhotoPlate(photo)
+        } else {
+            plateViewModel = makePlate(photo)
+        }
         screen = .plate
     }
 
     func plateCancelled() {
-        plateViewModel = nil
+        forgetPlate()
         openCamera()
+    }
+
+    /// Without a meal and without another photo: an example, or no more photos today.
+    func plateClosed() {
+        forgetPlate()
+        openToday()
+    }
+
+    private func forgetPlate() {
+        photoPlate?.cancel()
+        photoPlate = nil
+        plateViewModel = nil
     }
 
     /// The meal "flies" to its day, with the undo toast.
     func mealSaved(_ meal: MealRecord) {
         today.mealSaved(meal)
-        plateViewModel = nil
+        forgetPlate()
         screen = .today
     }
 

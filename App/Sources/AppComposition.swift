@@ -30,9 +30,16 @@ struct AppComposition {
         goal = Self.makeGoalBook(enabled: flags.dailyGoal, store: goalStore)
         let cameraService = CameraService()
         previewSession = cameraService.sessionHolder.session
+        let plateEnvironment = Self.makePlateEnvironment(
+            catalog: catalog, repository: repository, counters: plateCounters, flags: flags, account: account
+        )
+        let photo = Self.makePhotoEnvironment(
+            enabled: flags.photoAnalysis, environment: .current, plate: plateEnvironment, defaults: .standard
+        )
         settings = SettingsInfo(
             catalogVersion: catalog.version,
-            skipWeightEnabled: flags.skipWeight,
+            skipWeightEnabled: flags.skipWeight && photo == nil,
+            sendsPhotos: photo != nil,
             mealCounts: { try? repository.mealCounts() },
             addWeightUsed: { plateCounters.addWeightUsed },
             account: account,
@@ -41,17 +48,15 @@ struct AppComposition {
             homeCounters: flags.home ? HomeCounters(defaults: .standard) : nil,
             deletionSupport: Self.makeDeletionSupport(goal: goal, file: goalStore, defaults: .standard)
         )
-        let plateEnvironment = Self.makePlateEnvironment(
-            catalog: catalog, repository: repository, counters: plateCounters, flags: flags, account: account
-        )
         router = AppRouter(
-            camera: CameraViewModel(camera: cameraService),
+            camera: CameraViewModel(camera: cameraService, makesUpload: photo != nil),
             today: Self.makeToday(repository: repository, health: health, store: store, followsTimeZone: flags.home),
             account: account,
             goal: goal,
             goalCounters: settings.goalCounters,
             homeCounters: settings.homeCounters,
-            makePlate: { photo in PlateViewModel(photo: photo, environment: plateEnvironment) }
+            makePlate: { PlateViewModel(photo: $0, environment: plateEnvironment) },
+            makePhotoPlate: photo.map { photo in { PhotoPlateViewModel(photo: $0, environment: photo) } }
         )
     }
 
@@ -73,6 +78,25 @@ struct AppComposition {
             addWeightUsed: { counters.recordAddWeightUsed() },
             weightHabit: WeightHabitNoteStore(defaults: .standard),
             takeNameForAutomaticSpeech: { account?.takeNameForAutomaticSpeech() }
+        )
+    }
+
+    /// The photo analysis only with the `photoAnalysis` flag on. `nil` = the plate screen with the list of foods.
+    static func makePhotoEnvironment(
+        enabled: Bool,
+        environment: AppEnvironment,
+        plate: PlateEnvironment,
+        defaults: UserDefaults
+    ) -> PhotoPlateEnvironment? {
+        let language = FoodLanguage(localeIdentifier: Bundle.main.preferredLocalizations.first ?? "en")
+        guard enabled, let table = try? FoodTable.load(), let analyzer = PlateAnalyzerFactory.make(
+            enabled: enabled, environment: environment, table: table, language: language
+        ) else { return nil }
+        return PhotoPlateEnvironment(
+            sender: PhotoSender(analyzer: analyzer, consent: PhotoConsent(defaults: defaults)),
+            table: table,
+            language: language,
+            plate: plate
         )
     }
 

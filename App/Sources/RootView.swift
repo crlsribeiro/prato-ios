@@ -59,7 +59,7 @@ struct RootView: View {
         .accountEndedNotice(
             asksGoal ? nil : account,
             after: router.today.health,
-            isSpeaking: router.plateViewModel?.isSpeaking == true,
+            isSpeaking: (router.plateViewModel?.isSpeaking ?? router.photoPlate?.isSpeaking) == true,
             below: isOnHome ? homeHeaderEnd : nil
         )
         .unfinishedDeletionQuestion(unfinishedDeletion, actions: deletionActions)
@@ -225,17 +225,10 @@ struct RootView: View {
                 onPhoto: router.photoTaken
             )
         case .plate:
-            if let plate = router.plateViewModel {
-                PlateScreen(
-                    viewModel: plate,
-                    photoLink: PlatePhotoLink(isAway: flights.photo != nil) { flights.platePhoto = $0 },
-                    onCancel: router.plateCancelled,
-                    onSaved: mealSaved
-                )
+            plate
                 // Fades out over the home, that is already there while the photo flies.
                 .transition(.opacity)
                 .zIndex(router.showsHome ? 1 : 0)
-            }
         case .today:
             if router.showsHome {
                 home
@@ -247,8 +240,26 @@ struct RootView: View {
             }
         }
     }
+}
 
-    private var home: some View {
+private extension RootView {
+    @ViewBuilder
+    var plate: some View {
+        let photoLink = PlatePhotoLink(isAway: flights.photo != nil) { flights.platePhoto = $0 }
+        if let plate = router.photoPlate {
+            PhotoPlateScreen(
+                viewModel: plate,
+                photoLink: photoLink,
+                onCancel: router.plateCancelled,
+                onClose: router.plateClosed,
+                onSaved: mealSaved
+            )
+        } else if let plate = router.plateViewModel {
+            PlateScreen(viewModel: plate, photoLink: photoLink, onCancel: router.plateCancelled, onSaved: mealSaved)
+        }
+    }
+
+    var home: some View {
         HomeScreen(
             viewModel: router.today,
             settings: settings,

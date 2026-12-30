@@ -96,7 +96,7 @@ struct CameraScreen: View {
                 PermissionCard(
                     systemImage: "video.slash",
                     title: Text("camera.denied.title"),
-                    message: Text("camera.denied.body"),
+                    message: Text(viewModel.makesUpload ? "camera.denied.body.photo" : "camera.denied.body"),
                     primary: .init("action.openSettings", handler: openSettings),
                     secondary: .init("action.pickFromLibrary") { showsLibrary = true }
                 )
@@ -121,8 +121,10 @@ struct CameraScreen: View {
             .strokeBorder(PratoColor.textPrimary.opacity(0.3), lineWidth: 1)
             .frame(width: 280, height: 280)
             .overlay {
-                Text("camera.hint")
+                Text(viewModel.makesUpload ? "camera.hint.photo" : "camera.hint")
                     .font(.headline)
+                    .multilineTextAlignment(.center)
+                    .padding(24)
                     .foregroundStyle(PratoColor.textPrimary)
                     .shadow(color: .black.opacity(0.6), radius: 4)
             }

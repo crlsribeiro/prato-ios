@@ -2,7 +2,8 @@ import XCTest
 
 /// The home in the real app, from a clean install. Local only, like `MainFlowScreenshots`: run with the
 /// `Prato-UITests` scheme, one test at a time, uninstalling the app before each one. The newest photo of the
-/// simulator needs to have no date, so the meal is of today.
+/// simulator needs to have no date, so the meal is of today. The meals come from the list, because the ready-made
+/// answers of the Dev build are never saved.
 @MainActor
 final class HomeScreenshots: XCTestCase {
     private static let emptyDay = "Você precisa de cerca de 1.650 calorias hoje. Nada registrado ainda."
@@ -81,7 +82,7 @@ final class HomeScreenshots: XCTestCase {
 
     /// Elements of the rows on screen: a row may be more than one.
     private var meals: Int {
-        app.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH 'Arroz'")).count
+        app.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH 'Café preto'")).count
     }
 
     private func openCamera() {
@@ -97,13 +98,13 @@ final class HomeScreenshots: XCTestCase {
         // The picker runs out of process: wait for its grid, then tap the newest photo.
         sleep(12)
         app.coordinate(withNormalizedOffset: CGVector(dx: 0.17, dy: 0.42)).tap()
-        XCTAssertTrue(app.staticTexts["O que tem no prato?"].waitForExistence(timeout: 10))
-        for food in ["Arroz", "Feijão", "Frango grelhado"] { estimate.tap(food) }
-        estimate.tap("Informar peso")
-        let field = app.textFields.firstMatch
-        XCTAssertTrue(field.waitForExistence(timeout: 5))
-        field.typeText("400")
-        app.buttons["Calcular"].firstMatch.tap()
+        estimate.tap("Agora não")
+        estimate.tap("Escolher da lista")
+        let search = app.searchFields.firstMatch
+        XCTAssertTrue(search.waitForExistence(timeout: 5))
+        search.tap()
+        search.typeText("cafe preto")
+        estimate.tap("Café preto")
         let confirm = app.buttons["Confirmar"].firstMatch
         XCTAssertTrue(confirm.waitForExistence(timeout: 5))
         sleep(2)

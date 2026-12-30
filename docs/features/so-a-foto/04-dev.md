@@ -57,7 +57,7 @@ O PR 1 da decisão passou do tamanho combinado e virou dois: **1a** (Core e tabe
 
 ## 2026-12-29 — PR 3a (regras da tela da foto)
 
-- **Branch / PR:** `feat/photo-rules` · PR #104
+- **Branch / PR:** `feat/photo-rules` · PR #104 · CI verde · mergeado (squash)
 - **O que foi feito:** as regras do PR 3, ainda sem tela. O PR 3 passaria do tamanho combinado e virou dois: **3a** (regras) e **3b** (telas).
   - `PhotoSender`: a única porta que chama `PlateAnalyzing`. Sem a permissão, nenhuma foto sai. A permissão é lida a cada envio.
   - `PhotoPlateViewModel`: permissão, espera (textos em 0, 4 e 8 s, erro aos 20 s), resultado, correções, voz e Confirmar.
@@ -75,3 +75,28 @@ O PR 1 da decisão passou do tamanho combinado e virou dois: **1a** (Core e tabe
   - `daily_budget` mostra "Não consegui analisar agora", porque quem esgotou o limite não foi a pessoa.
 - **Débitos criados:** nenhum.
 - **Pendências:** PR 3b (telas, Ajustes e textos sem peso).
+
+## 2026-12-29 — PR 3b (telas da foto)
+
+- **Branch / PR:** `feat/photo-screens` · PR #106
+- **O que foi feito:** com `photoAnalysis` ligada, o caminho é câmera → permissão (só antes do primeiro envio) → analisando → resultado → Confirmar → a foto voa até o anel. Com a flag desligada, tudo continua como antes.
+  - `PhotoPlateScreen`: a foto fica sempre no topo. Grande enquanto analisa, com o arco girando; pequena no resultado, com o arco fechado, o número rolando e os alimentos entrando um a um.
+  - Resultado: "Cerca de X kcal", a faixa embaixo, a dúvida primeiro com as alternativas à vista. Tocar no nome abre as opções e "Tirar".
+  - "Faltou algo" e "Escolher da lista" abrem a mesma lista de 276 itens, com busca.
+  - Um cartão só para as sete falhas, com uma saída principal e uma secundária.
+  - Ajustes: "Enviar fotos para análise" dá e retira a permissão, com o mesmo texto do pedido.
+  - Textos sem peso: dica da câmera, câmera negada, "Sobre os valores" e Diagnóstico.
+  - Textos que ficariam falsos com o envio: "A foto fica só no seu iPhone" agora só aparece com a flag desligada, e o rodapé do Diagnóstico diz que os contadores não são enviados. O README não fala mais em balança nem em IA no aparelho.
+  - **Exemplo:** enquanto a resposta vier do serviço falso, a tela avisa "Exemplo: esta não é a sua comida." e explica que Confirmar não guarda nada. Confirmar volta à home. O aviso some com o serviço de verdade.
+- **Para ver cada estado no simulador (só Dev):** argumento `-fakePlate` com `drink`, `uncertain`, `notFood`, `unclear`, `offline`, `down` ou `dayLimit`.
+- **Testes (critério coberto):**
+  - `PhotoRouteTests`: a flag troca a tela, o exemplo volta à home sem refeição e sem "Desfazer", a refeição confirmada vai para o seu dia, sair da conta no meio da espera não deixa nada.
+  - `PhotoWiringTests`: flag desligada, saídas de cada falha, texto da permissão, nenhum texto com peso, balança ou gramas, nos dois idiomas.
+  - `FoodSearchTests`: ordem, acentos, ordem das palavras e nada encontrado.
+  - `MainFlowScreenshots` (só local): cada estado, em pt-BR.
+- **Resultado:** 806 testes do app, 223 do Core e 96 do DesignSystem, todos passando no simulador iOS 26.5. Build Prod sem erros. `swiftlint --strict` sem violações. Cada estado visto no iPhone 17 e no SE; o resultado também em AX5. Não testado: iPhone de verdade, câmera, VoiceOver com voz ligada, Reduzir Movimento e envio real.
+- **Desvios:**
+  - "Escolher da lista" usa a lista de 276 itens com busca, e não a grade de 30 alimentos, que não pode mais aparecer.
+  - O texto da permissão não tem o link "Política de privacidade": ainda não existe um endereço publicado.
+- **Débitos criados:** nenhum.
+- **Pendências:** ligar o serviço de verdade (PR 4 e publicação do servidor) e repetir o caminho em um iPhone com a câmera.
