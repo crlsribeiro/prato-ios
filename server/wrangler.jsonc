@@ -1,0 +1,31 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "prato-server",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "send_metrics": false,
+  // Nothing about a request is ever logged or stored by the platform.
+  "logpush": false,
+  "observability": {
+    "enabled": false,
+    "logs": { "enabled": false, "invocation_logs": false, "persist": false },
+    "traces": { "enabled": false, "persist": false },
+    "issues": { "enabled": false }
+  },
+  "durable_objects": {
+    "bindings": [{ "name": "LEDGER", "class_name": "Ledger" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Ledger"] }],
+  // Secrets are never here: PROVIDER_KEY and APPLE_TEAM_ID live only in Cloudflare.
+  "vars": {
+    "MODEL": "gemini-3.5-flash-lite",
+    "INPUT_USD_PER_MILLION_TOKENS": "0.30",
+    "OUTPUT_USD_PER_MILLION_TOKENS": "2.50",
+    "DAILY_PHOTOS_PER_DEVICE": "20",
+    "DAILY_BUDGET_USD": "1",
+    // Only the Dev app sends photos for now. Add the other apps when their flag is on.
+    "ATTESTED_APPS": "[{\"bundleID\":\"app.carlosribeiro.prato.dev\",\"environment\":\"development\"}]"
+  }
+}
