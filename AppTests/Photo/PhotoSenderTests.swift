@@ -62,17 +62,22 @@ struct PhotoSenderTests {
         #expect(await sender.send(photo) == .problem(problem))
     }
 
-    @Test("Only the sender, which asks for the permission, calls the service")
-    func onlyOneDoor() throws {
+    @Test("There is one way out: the sender asks for the permission, and only the client behind it talks to the server",
+          arguments: [
+              (".analyze(", ["PhotoSender.swift", "RemotePlateAnalyzer.swift"]),
+              ("RemotePlateAnalyzer(", ["PlateAnalyzerFactory.swift"]),
+              ("URLSession", ["PlateServer.swift"])
+          ])
+    func oneWayOut(code: String, allowed: [String]) throws {
         let sources = URL(fileURLWithPath: #filePath)
             .deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
             .appendingPathComponent("App/Sources")
         let files = try #require(FileManager.default.enumerator(at: sources, includingPropertiesForKeys: nil))
-        let callers = try files.compactMap { $0 as? URL }
+        let users = try files.compactMap { $0 as? URL }
             .filter { $0.pathExtension == "swift" }
-            .filter { try String(contentsOf: $0, encoding: .utf8).contains(".analyze(") }
+            .filter { try String(contentsOf: $0, encoding: .utf8).contains(code) }
             .map(\.lastPathComponent)
 
-        #expect(callers == ["PhotoSender.swift"])
+        #expect(users.sorted() == allowed)
     }
 }

@@ -65,11 +65,11 @@ O PR 1 da decisão passou do tamanho combinado e virou dois: **1a** (Core e tabe
   - A câmera entrega também a foto de até 1.024 px, só na memória e só com a flag.
   - Home e Apple Saúde usam o nome guardado com a refeição. As antigas continuam pela lista de 30.
 - **Testes (critério coberto):**
-  - `PhotoSenderTests`: sem permissão nada é enviado, retirar a permissão vale na hora, cada erro tem o seu cartão, e nenhum outro arquivo chama o serviço.
+  - `PhotoSenderTests`: sem permissão nada é enviado, retirar a permissão vale na hora, cada erro tem o seu cartão, e só o cliente de rede do PR #105, atrás dela, fala com o servidor.
   - `PhotoPlateWaitTests`: permitir, recusar, textos por tempo, demora, cancelar, sem internet.
   - `PhotoPlateResultTests`: dúvida primeiro, correções sem novo envio, salvar com nomes e sem peso, exemplo que não grava, voz e VoiceOver.
   - `CameraViewModelTests`, `HomeContentTests`, `HealthSyncCoordinatorTests`, `MealRecordTests`, `AnalyzedPlateTests` e `SpokenTextTests`: casos novos.
-- **Resultado:** 765 testes do app e 222 do Core, todos passando no simulador iOS 26.5. `swiftlint --strict` sem violações.
+- **Resultado:** 793 testes do app e 223 do Core, já com o PR #105, todos passando no simulador iOS 26.5. `swiftlint --strict` sem violações.
 - **Desvios:**
   - Aos 4 s o texto é "Procurando cada comida e bebida…". "Calculando as calorias…" não seria verdade: a conta é feita no iPhone depois da resposta.
   - `daily_budget` mostra "Não consegui analisar agora", porque quem esgotou o limite não foi a pessoa.
