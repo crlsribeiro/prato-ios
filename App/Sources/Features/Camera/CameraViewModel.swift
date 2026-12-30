@@ -22,15 +22,19 @@ final class CameraViewModel {
     private let camera: any CameraControlling
     private let now: @Sendable () -> Date
     private let timeZone: TimeZone
+    /// The `photoAnalysis` flag: the photo also comes in the size that can be sent.
+    private let makesUpload: Bool
 
     init(
         camera: any CameraControlling,
         now: @escaping @Sendable () -> Date = Date.init,
-        timeZone: TimeZone = .current
+        timeZone: TimeZone = .current,
+        makesUpload: Bool = false
     ) {
         self.camera = camera
         self.now = now
         self.timeZone = timeZone
+        self.makesUpload = makesUpload
     }
 
     /// Checks the camera and the permission, then starts the preview.
@@ -83,7 +87,8 @@ final class CameraViewModel {
         do throws(AppError) {
             let captured = try await camera.capture()
             let processed = await ThumbnailMaker.make(from: captured.jpeg, timeZone: timeZone)
-            photo = PlatePhoto(thumbnailJPEG: processed.thumbnailJPEG, takenAt: captured.takenAt)
+            let upload = await uploadPhoto(from: captured.jpeg)
+            photo = PlatePhoto(thumbnailJPEG: processed.thumbnailJPEG, takenAt: captured.takenAt, upload: upload)
         } catch {
             state = .failed(error)
         }
@@ -93,11 +98,16 @@ final class CameraViewModel {
     func pickedFromLibrary(_ imageData: Data) async {
         let processed = await ThumbnailMaker.make(from: imageData, timeZone: timeZone)
         guard let thumbnail = processed.thumbnailJPEG else { return }
-        photo = PlatePhoto(thumbnailJPEG: thumbnail, takenAt: processed.takenAt ?? now())
+        let upload = await uploadPhoto(from: imageData)
+        photo = PlatePhoto(thumbnailJPEG: thumbnail, takenAt: processed.takenAt ?? now(), upload: upload)
     }
 
     func photoWasShown() {
         photo = nil
+    }
+
+    private func uploadPhoto(from imageData: Data) async -> UploadPhoto? {
+        makesUpload ? await UploadPhotoMaker.make(from: imageData) : nil
     }
 
     private func hasPermission() async -> Bool {

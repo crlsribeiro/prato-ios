@@ -32,6 +32,23 @@ struct SpokenTextTests {
         #expect(text == "Cerca de 640 calorias. 38 gramas de proteína, 72 de carboidrato e 21 de gordura.")
     }
 
+    @Test("Na análise da foto, a frase diz o número e a faixa; sem faixa, só o número", arguments: [
+        (520.0 ... 760.0, "Cerca de 640 calorias, entre 520 e 760. "),
+        (640 ... 640, "Cerca de 640 calorias. ")
+    ])
+    func analysisSentence(range: ClosedRange<Double>, number: String) throws {
+        let summary = SpokenSummary(PlateEstimate(
+            confidence: .photo, totalGrams: 482, itemGrams: [:], kcal: 640, kcalRange: range,
+            protein: 38, carbs: 72, fat: 21, marginPercent: 30
+        ))
+
+        let text = SpokenText.analysis(summary, name: "Ana", bundle: try portuguese())
+
+        #expect(text.lowercased().contains(number.lowercased()))
+        #expect(text.hasPrefix("Ana, cerca de"))
+        #expect(text.hasSuffix("38 gramas de proteína, 72 de carboidrato e 21 de gordura."))
+    }
+
     @Test("Só foto, a frase diz a faixa")
     func photoSentence() throws {
         let text = SpokenText.make(summary(.photo), bundle: try portuguese())

@@ -249,7 +249,7 @@ final class HealthSyncCoordinator {
         guard exists(meal.id) else { return false }
         writing.insert(meal.id)
         defer { writing.remove(meal.id) }
-        let entry = HealthMealEntry(meal: meal, foodNames: foodNames(meal.items.map(\.foodID)))
+        let entry = HealthMealEntry(meal: meal, foodNames: meal.foodNames(foodNames))
         let version = Int64((now().timeIntervalSince1970 * 1000).rounded())
         do {
             try await store.save(entry, nutrients: nutrients, version: version)

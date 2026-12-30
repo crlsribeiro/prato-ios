@@ -138,3 +138,11 @@ public struct MealRecord: Identifiable, Equatable, Sendable {
         )
     }
 }
+
+public extension MealRecord {
+    /// The names of the foods, in order: the one saved with the meal or, in meals chosen from the list, the one
+    /// `lookup` knows. Unknown foods are left out.
+    func foodNames(_ lookup: ([FoodID]) -> [String]) -> [String] {
+        items.compactMap { $0.name ?? lookup([$0.foodID]).first }
+    }
+}

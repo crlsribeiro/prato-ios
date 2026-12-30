@@ -2597,6 +2597,102 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Proteína" } }
       }
     },
+    "photo.a11y.waiting" : {
+      "comment" : "VoiceOver, once, when the photo is sent",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Analyzing the photo." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Analisando a foto." } }
+      }
+    },
+    "photo.example.title" : {
+      "comment" : "Result: the answer came from the fake service, not from the photo",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Example: this is not your food." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Exemplo: esta não é a sua comida." } }
+      }
+    },
+    "photo.problem.dayLimit.title" : {
+      "comment" : "Photo card: this iPhone used all the photos of the day",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "You've used all of today's analyses." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Você usou todas as análises de hoje." } }
+      }
+    },
+    "photo.problem.down.title" : {
+      "comment" : "Photo card: the service failed",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "I couldn't analyze it right now." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Não consegui analisar agora." } }
+      }
+    },
+    "photo.problem.notAllowed.title" : {
+      "comment" : "Photo card: the person did not allow sending the photo",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Without sending the photo, I can't recognize the food." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Sem enviar a foto, não consigo reconhecer a comida." } }
+      }
+    },
+    "photo.problem.notFood.title" : {
+      "comment" : "Photo card: no food or drink on the photo",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "I didn't see any food or drink in this photo." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Não vi comida nem bebida nesta foto." } }
+      }
+    },
+    "photo.problem.offline.title" : {
+      "comment" : "Photo card: no internet",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "No internet." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Sem internet." } }
+      }
+    },
+    "photo.problem.slow.title" : {
+      "comment" : "Photo card: no answer after 20 s",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "The analysis took too long." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "A análise demorou demais." } }
+      }
+    },
+    "photo.problem.unclear.title" : {
+      "comment" : "Photo card: dark or blurred photo",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "The photo came out dark or blurry." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "A foto ficou escura ou tremida." } }
+      }
+    },
+    "photo.waiting.looking" : {
+      "comment" : "Under the photo, from 0 s",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Looking at your plate…" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Olhando seu prato…" } }
+      }
+    },
+    "photo.waiting.searching" : {
+      "comment" : "Under the photo, from 4 s",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Looking for each food and drink…" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Procurando cada comida e bebida…" } }
+      }
+    },
+    "photo.waiting.slow" : {
+      "comment" : "Under the photo, from 8 s",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "It's taking longer than usual." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Está demorando mais que o normal." } }
+      }
+    },
     "plate.a11y.addWeight.hint" : {
       "comment" : "VoiceOver hint of Add weight.",
       "extractionState" : "manual",
@@ -3273,6 +3369,22 @@
       "localizations" : {
         "en" : { "stringUnit" : { "state" : "translated", "value" : "new result" } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "novo resultado" } }
+      }
+    },
+    "speech.analysis" : {
+      "comment" : "Spoken photo analysis: kcal, low, high, protein, carbs, fat",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "About %1$lld calories, between %2$lld and %3$lld. About %4$lld grams of protein, %5$lld of carbs and %6$lld of fat." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Cerca de %1$lld calorias, entre %2$lld e %3$lld. Cerca de %4$lld gramas de proteína, %5$lld de carboidrato e %6$lld de gordura." } }
+      }
+    },
+    "speech.analysis.named" : {
+      "comment" : "Spoken photo analysis with the name: name, kcal, low, high, protein, carbs, fat",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "%1$@, about %2$lld calories, between %3$lld and %4$lld. About %5$lld grams of protein, %6$lld of carbs and %7$lld of fat." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "%1$@, cerca de %2$lld calorias, entre %3$lld e %4$lld. Cerca de %5$lld gramas de proteína, %6$lld de carboidrato e %7$lld de gordura." } }
       }
     },
     "speech.photo" : {
