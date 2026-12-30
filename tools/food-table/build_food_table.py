@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Builds food-table.json, the foods shared by the app and the server.
 
-Usage: python3 tools/food-table/build_food_table.py <surveyDownload.json>
+Usage: python3 tools/food-table/build_food_table.py < surveyDownload.json
 
 The input is the FNDDS 2021-2023 file from USDA FoodData Central (public domain), kept out of the repository:
 https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_survey_food_json_2024-10-31.zip
@@ -35,10 +35,9 @@ ALCOHOL = "221"
 DEFAULT_PORTION = "90000"
 
 
-def fndds_foods(path):
-    data = path.read_bytes()
+def fndds_foods(data):
     if hashlib.sha256(data).hexdigest() != FNDDS_SHA256:
-        sys.exit(f"{path} is not the FNDDS file of the 2024-10-31 release")
+        sys.exit("The input is not the FNDDS file of the 2024-10-31 release")
     foods = {food["foodCode"]: food for food in json.loads(data)["SurveyFoods"]}
     with SELECTION.open(encoding="utf-8", newline="") as file:
         return [fndds_entry(row, foods[row["code"]]) for row in csv.DictReader(file)]
@@ -77,11 +76,9 @@ def taco_entry(food, strings):
 
 
 def main():
-    if len(sys.argv) != 2:
-        sys.exit(__doc__)
     catalog = json.loads((RESOURCES / "food-catalog.json").read_text(encoding="utf-8"))
     strings = json.loads(STRINGS.read_text(encoding="utf-8"))["strings"]
-    foods = fndds_foods(Path(sys.argv[1])) + [taco_entry(food, strings) for food in catalog["foods"]]
+    foods = fndds_foods(sys.stdin.buffer.read()) + [taco_entry(food, strings) for food in catalog["foods"]]
     header = {"version": TABLE_VERSION, "sources": {"usda": FNDDS_SOURCE, "taco": catalog["source"]}}
     # One food per line keeps the file small and the diffs readable.
     lines = ",\n".join("    " + json.dumps(food, ensure_ascii=False) for food in foods)
