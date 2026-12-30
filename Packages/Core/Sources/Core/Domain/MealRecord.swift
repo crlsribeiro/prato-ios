@@ -7,11 +7,25 @@ public struct MealRecord: Identifiable, Equatable, Sendable {
         public var foodID: FoodID
         public var portion: Portion
         public var grams: Double
+        /// Name, values and origin at the moment of the photo analysis. `nil` in meals chosen from the list.
+        public var name: String?
+        public var per100g: NutrientsPer100g?
+        public var source: FoodSource?
 
-        public init(foodID: FoodID, portion: Portion, grams: Double) {
+        public init(
+            foodID: FoodID,
+            portion: Portion,
+            grams: Double,
+            name: String? = nil,
+            per100g: NutrientsPer100g? = nil,
+            source: FoodSource? = nil
+        ) {
             self.foodID = foodID
             self.portion = portion
             self.grams = grams
+            self.name = name
+            self.per100g = per100g
+            self.source = source
         }
     }
 
@@ -85,6 +99,41 @@ public struct MealRecord: Identifiable, Equatable, Sendable {
                 Item(foodID: item.foodID, portion: item.portion, grams: estimate.itemGrams[item.foodID] ?? 0)
             },
             catalogVersion: catalogVersion,
+            thumbnailJPEG: thumbnailJPEG
+        )
+    }
+
+    /// Builds the record from an analyzed photo, with the corrections of the user.
+    public init(
+        id: UUID,
+        takenAt: Date,
+        plate: AnalyzedPlate,
+        tableVersion: String,
+        thumbnailJPEG: Data? = nil
+    ) {
+        let total = plate.total
+        self.init(
+            id: id,
+            takenAt: takenAt,
+            confidence: .photo,
+            weighedGrams: nil,
+            kcal: total.kcal,
+            kcalLow: total.kcalRange.lowerBound,
+            kcalHigh: total.kcalRange.upperBound,
+            protein: total.protein,
+            carbs: total.carbs,
+            fat: total.fat,
+            items: plate.includedItems.map { item in
+                Item(
+                    foodID: item.food.foodID ?? .outsideTable,
+                    portion: item.portion,
+                    grams: item.food.grams[item.portion],
+                    name: item.food.name,
+                    per100g: item.food.per100g,
+                    source: item.food.source
+                )
+            },
+            catalogVersion: tableVersion,
             thumbnailJPEG: thumbnailJPEG
         )
     }

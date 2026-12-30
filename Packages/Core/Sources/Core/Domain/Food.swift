@@ -1,6 +1,9 @@
 /// Stable identifier of a food (for example `rice` or `beans-carioca`).
 /// It is the key for the catalog, the stored meal items and the photo recognizer.
 public struct FoodID: RawRepresentable, Hashable, Sendable, Codable, ExpressibleByStringLiteral {
+    /// A food the photo service named and that is not in the table. The saved item has its name and values.
+    public static let outsideTable: FoodID = "outside-table"
+
     public let rawValue: String
 
     public init(rawValue: String) {

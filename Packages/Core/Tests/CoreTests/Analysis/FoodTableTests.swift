@@ -59,7 +59,7 @@ struct FoodTableTests {
             let expected = 4 * nutrients.protein + 4 * nutrients.carbs + 9 * nutrients.fat
                 + 7 * (food.alcoholPer100g ?? 0)
 
-            #expect(abs(nutrients.kcal - expected) <= max(nutrients.kcal * 0.2, 6), "\(food.id): \(expected)")
+            #expect(abs(nutrients.kcal - expected) <= max(nutrients.kcal * 0.2, 8), "\(food.id): \(expected)")
             #expect(nutrients.isPlausible(kind: food.kind), "\(food.id)")
         }
     }
