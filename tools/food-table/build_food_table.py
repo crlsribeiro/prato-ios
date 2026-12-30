@@ -7,7 +7,7 @@ The input is the FNDDS 2021-2023 file from USDA FoodData Central (public domain)
 https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_survey_food_json_2024-10-31.zip
 
 No nutrient is typed by hand: `selection.csv` only picks the USDA food codes and names them. The 30 TACO foods
-come from the catalog the app already has, with the names of its String Catalog.
+come from the catalog the app already has, with the names of its String Catalog or of `TACO_NAMES`.
 """
 
 import csv
@@ -28,6 +28,23 @@ FNDDS_SOURCE = (
     "USDA, Agricultural Research Service. FoodData Central: FNDDS 2021-2023, "
     "release 2024-10-31. fdc.nal.usda.gov. Public domain (CC0 1.0)."
 )
+# Clearer than the names of the app catalog: the photo service only sees the name, and these foods have
+# a similar one from the USDA, or a name that hides what was measured.
+TACO_NAMES = {
+    "rice": ("White rice", "Arroz branco"),
+    "beans-carioca": ("Brown beans (carioca)", "Feijão carioca"),
+    "beef-grilled": ("Lean grilled beef", "Bife magro grelhado"),
+    "green-salad": ("Lettuce salad", "Salada de alface"),
+    "pasta": ("Brazilian spaghetti Bolognese", "Macarrão à bolonhesa"),
+    "potato": ("Boiled potato", "Batata cozida"),
+    "egg": ("Boiled egg", "Ovo cozido"),
+    "vegetables": ("Steamed mixed vegetables", "Legumes no vapor"),
+    "fish": ("Baked white fish", "Peixe branco assado"),
+    "cassava": ("Boiled cassava", "Mandioca cozida"),
+    "chicken-thigh": ("Cooked chicken drumstick", "Coxa de frango cozida"),
+    "pork-sausage": ("Grilled pork sausage", "Linguiça de porco grelhada"),
+    "mayo-salad": ("Vegetable salad with mayonnaise", "Salada de legumes com maionese"),
+}
 # USDA nutrient numbers.
 NUTRIENTS = {"kcal": "208", "protein": "203", "carbs": "205", "fat": "204"}
 ALCOHOL = "221"
@@ -62,11 +79,14 @@ def fndds_entry(row, food):
 
 
 def taco_entry(food, strings):
-    names = strings[food["nameKey"]]["localizations"]
+    localized = strings[food["nameKey"]]["localizations"]
+    names = {language: localized[language]["stringUnit"]["value"] for language in ("en", "pt-BR")}
+    if food["id"] in TACO_NAMES:
+        names = dict(zip(("en", "pt-BR"), TACO_NAMES[food["id"]]))
     return {
         "id": food["id"],
         "kind": "food",
-        "name": {language: names[language]["stringUnit"]["value"] for language in ("en", "pt-BR")},
+        "name": names,
         "source": "taco",
         "sourceCode": str(food["tacoNumber"]),
         "sourceDescription": food["tacoDescription"],

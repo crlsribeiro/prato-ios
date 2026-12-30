@@ -1,11 +1,13 @@
 import { reset, runDurableObjectAlarm, runInDurableObject } from "cloudflare:test";
 import { env, exports } from "cloudflare:workers";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { sha256 } from "../src/app-attest.ts";
 import { makeGemini } from "../src/config.ts";
 import type { PlateAnswer } from "../src/contract.ts";
 import { type Dependencies, handle } from "../src/handler.ts";
 import { ledger } from "../src/ledger.ts";
 import { ProviderFailure } from "../src/provider.ts";
+import appRequest from "./app-request.json";
 import { FakeDevice, NOW, testRoot } from "./fake-device.ts";
 import { FakeProvider } from "./fakes.ts";
 
@@ -130,6 +132,25 @@ describe("photo", () => {
     settings = { ...env, DAILY_BUDGET_USD: "abc" };
     expect(await outcome(await send(device))).toEqual(refused(502, "provider_failed"));
     expect(provider.calls).toBe(0);
+  });
+});
+
+describe("request of the app", () => {
+  it("is accepted byte by byte as the app builds it", async () => {
+    await runInDurableObject(ledger(env), (_, state) => {
+      state.storage.sql.exec("INSERT INTO devices VALUES (?, ?, 0, ?)", appRequest.keyID, appRequest.publicKey, now);
+      state.storage.sql.exec("INSERT INTO challenges VALUES (?, ?)", appRequest.challenge, now + 1000);
+    });
+    const response = await post("/v1/plate", appRequest.body, {
+      "Content-Type": "application/json",
+      "X-Attest-Key": appRequest.keyID,
+      "X-Attest-Challenge": appRequest.challenge,
+      "X-Attest-Assertion": appRequest.assertion,
+    });
+    expect(response.status).toBe(200);
+    const hash = (text: string) => sha256(Buffer.from(text)).toString("base64");
+    expect(hash(appRequest.challenge)).toBe(appRequest.registrationHash);
+    expect(hash(appRequest.challenge + appRequest.body)).toBe(appRequest.photoHash);
   });
 });
 

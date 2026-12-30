@@ -84,6 +84,20 @@ struct SigningConfigurationTests {
         #expect(Set(signIn.keys).subtracting(base.keys) == [Self.signInEntry])
     }
 
+    /// Without the entry a development build already uses the test servers of Apple.
+    @Test("App Attest is in no build by default: its file is only an option for Local.xcconfig")
+    func appAttestIsOptional() throws {
+        let entry = "com.apple.developer.devicecheck.appattest-environment"
+        let signIn = try Self.entitlements(at: Self.signInFile)
+        let option = try Self.entitlements(at: "App/PratoAppAttest.entitlements")
+
+        #expect(try Self.entitlements(at: Self.baseFile)[entry] == nil)
+        #expect(signIn[entry] == nil)
+        #expect(option[entry] as? String == "development")
+        #expect(Set(option.keys).subtracting(signIn.keys) == [entry])
+        #expect(Set(signIn.keys).isSubset(of: option.keys))
+    }
+
     @Test("project.yml takes the file from the variable, without a fixed entitlements block")
     func projectUsesVariable() throws {
         let project = try String(contentsOf: Self.root.appendingPathComponent("project.yml"), encoding: .utf8)

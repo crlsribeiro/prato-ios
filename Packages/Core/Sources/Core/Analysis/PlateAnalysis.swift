@@ -52,5 +52,11 @@ public struct UploadPhoto: Equatable, Sendable {
 
 /// Says what is on a photo. Each call may cost money: repeat only when the user asks.
 public protocol PlateAnalyzing: Sendable {
+    /// The answers are ready ones and say nothing about the photo, so they are never saved.
+    var isExample: Bool { get }
     func analyze(_ photo: UploadPhoto) async throws(PlateAnalysisError) -> PlateAnalysis
+}
+
+public extension PlateAnalyzing {
+    var isExample: Bool { false }
 }

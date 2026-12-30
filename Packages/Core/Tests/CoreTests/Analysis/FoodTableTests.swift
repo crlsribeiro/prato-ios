@@ -38,6 +38,18 @@ struct FoodTableTests {
         }
     }
 
+    /// The service only sees the English name, so a short name would hide what the numbers are about.
+    @Test("A TACO food that has a similar one in the table says how it was made", arguments: [
+        ("pasta", "Brazilian spaghetti Bolognese", "Macarrão à bolonhesa"),
+        ("potato", "Boiled potato", "Batata cozida"),
+        ("egg", "Boiled egg", "Ovo cozido"),
+        ("chicken-thigh", "Cooked chicken drumstick", "Coxa de frango cozida")
+    ])
+    func clearNames(id: FoodID, english: String, portuguese: String) {
+        #expect(table.food(id)?.name(in: .english) == english)
+        #expect(table.food(id)?.name(in: .portuguese) == portuguese)
+    }
+
     @Test("Every food has an id in kebab-case, both names, an official code and a usual portion")
     func requiredFields() {
         for food in table.foods {

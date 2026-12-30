@@ -15,6 +15,7 @@ struct FakePlateAnalyzer: PlateAnalyzing {
         case failure(PlateAnalysisError)
     }
 
+    let isExample = true
     var scenario = Scenario.several
     var delay = Duration.seconds(3)
     let table: FoodTable

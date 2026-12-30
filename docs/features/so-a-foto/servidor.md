@@ -24,12 +24,13 @@ Sem App Attest válido, a resposta é sempre `not_attested`. **Não existe modo 
 
 Cabeçalhos: `X-Attest-Key` (o `keyID`), `X-Attest-Challenge` e `X-Attest-Assertion`. Tudo em base64 comum.
 
-Para o app (entrega 4):
+No app (`App/Sources/Services/Analysis/`):
 - **Registro:** `clientDataHash` = SHA-256 dos bytes do texto do desafio, em UTF-8, sem decodificar o base64.
 - **Foto:** `clientDataHash` = SHA-256 do texto do desafio seguido dos bytes exatos do corpo enviado.
 - Pedir um desafio novo para cada registro e para cada foto, e mandar **uma foto por vez**: o contador só anda para a frente.
-- `not_attested` em uma foto: criar uma chave nova, registrar e tentar mais uma vez. Acontece com aparelho parado há 90 dias.
-- Guardar o `keyID` no aparelho. Reinstalar o app exige uma chave nova.
+- `not_attested` em uma foto: o app cria uma chave nova, registra e tenta mais uma vez, só uma. Acontece com aparelho parado há 90 dias.
+- O `keyID` fica no Keychain, separado da conta. Reinstalar o app exige uma chave nova.
+- O formato exato do pedido está em `server/test/app-request.json`, lido pelos testes do app e do servidor.
 
 ## Limites
 
@@ -92,10 +93,8 @@ Crie em <https://dash.cloudflare.com/sign-up>. O plano grátis basta.
 
 O bloqueio do Google pode atrasar uns 10 minutos. O limite de US$ 1 por dia do nosso servidor age antes.
 
-### 3. App Attest no site da Apple
-1. Abra <https://developer.apple.com/account/resources/identifiers/list>.
-2. Clique em `app.carlosribeiro.prato.dev`, marque **App Attest** e salve.
-3. Anote o **Team ID**: 10 letras e números, em **Membership details**.
+### 3. Team ID da Apple
+Abra <https://developer.apple.com/account> e anote o **Team ID**: 10 letras e números, em **Membership details**.
 
 ### 4. Entrar na Cloudflare pelo Terminal
 ```bash
@@ -136,6 +135,33 @@ Deve mostrar `{"error":"not_attested"}`: quem não é o app fica de fora.
 
 No painel da Cloudflare, abra `prato-server` → **Settings → Observability** e confirme que os logs estão desligados.
 
+### 8. Pôr o endereço no app
+O endereço é seu e não vai para o GitHub. Rode os comandos na pasta do projeto, trocando `ENDERECO` pelo do passo 5, **sem** `https://`.
+```bash
+cd ~/iOS-Projetos/prato-ios
+```
+```bash
+echo 'PLATE_SERVER_HOST[config=Dev] = ENDERECO' >> Config/Local.xcconfig
+```
+```bash
+xcodegen generate
+```
+Instale o Prato Dev no iPhone de novo. Sem o endereço, ele continua mostrando respostas de exemplo.
+
+No simulador as respostas são sempre de exemplo, porque lá não existe App Attest.
+
+### 9. Só se o app disser que não reconheceu o iPhone
+Confira primeiro o Team ID do passo 6. Se estiver certo:
+1. Em <https://developer.apple.com/account/resources/identifiers/list>, abra `app.carlosribeiro.prato.dev`, marque **App Attest** e salve.
+2. Marque também **Sign in with Apple**, se ainda não estiver marcado: o arquivo abaixo pede os dois.
+3. Em `Config/Local.xcconfig`, deixe só uma linha `APP_ENTITLEMENTS`, assim:
+```
+APP_ENTITLEMENTS[config=Dev] = App/PratoAppAttest.entitlements
+```
+4. Gere o projeto e instale de novo.
+
+Não faça isso antes de marcar o recurso no site: o app deixaria de instalar. Segundo a Apple, um app instalado pelo Xcode usa o App Attest de testes sem precisar desse arquivo.
+
 ### Desligar em emergência
 ```bash
 npx wrangler secret delete PROVIDER_KEY
@@ -151,7 +177,7 @@ npx wrangler secret put PROVIDER_KEY
 3. Tire uma foto no app para conferir. Só então apague a chave antiga no Google.
 
 ### Liberar QA e App Store, mais tarde
-Marque App Attest nos outros App IDs e acrescente os apps em `ATTESTED_APPS`, com `"environment": "production"`. Depois, publique de novo.
+Acrescente os apps em `ATTESTED_APPS`, com `"environment": "production"`. Depois, publique de novo.
 
 ## Pontos em aberto
 
