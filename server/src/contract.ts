@@ -140,9 +140,10 @@ function cleanNutrients(raw: unknown, kind: Kind): Nutrients | null {
   if (Math.min(kcal, protein, carbs, fat) < 0 || kcal > maxKcal || protein + carbs + fat > 100) return null;
 
   const fromMacros = 4 * protein + 4 * carbs + 9 * fat;
-  const tolerance = Math.max(20, fromMacros * 0.25);
+  // Never looser than the app, which refuses the whole answer when one item is impossible.
+  const tolerance = Math.max(20, kcal * 0.25);
   // Alcohol has energy but is not a macro. Spirits have up to about 300 kcal per 100 g.
   const fromAlcohol = kind === "drink" ? 300 : 0;
-  const isCoherent = kcal >= fromMacros - tolerance && kcal <= fromMacros + tolerance + fromAlcohol;
+  const isCoherent = fromMacros <= kcal + tolerance && kcal <= fromMacros + tolerance + fromAlcohol;
   return isCoherent ? { kcal, protein, carbs, fat } : null;
 }

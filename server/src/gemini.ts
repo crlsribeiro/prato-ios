@@ -58,7 +58,7 @@ const schema = {
   required: ["status", "items"],
 };
 
-const foodList = `Food list, as id|name:\n${foods.map((food) => `${food.id}|${food.englishName}`).join("\n")}`;
+const foodList = ["Food list, as id|name:", ...foods.map((food) => `${food.id}|${food.englishName}`)].join("\n");
 
 interface GeminiOptions {
   key: string;

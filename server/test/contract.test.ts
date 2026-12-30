@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { cleanAnswer, parsePhotoRequest } from "../src/contract.ts";
+import { foodsByID, tableVersion } from "../src/food-table.ts";
 import { burger, sauce } from "./fakes.ts";
 
 const items = (...list: unknown[]) => cleanAnswer({ status: "ok", items: list }, "en-US").items;
@@ -8,7 +9,7 @@ describe("answer", () => {
   it("returns the contract, version 1", () => {
     expect(cleanAnswer({ status: "ok", items: [burger] }, "en-US")).toEqual({
       status: "ok",
-      tableVersion: "sample-1",
+      tableVersion,
       items: [
         {
           foodID: "cheeseburger",
@@ -33,7 +34,7 @@ describe("answer", () => {
   it("uses the table for the name, the kind and the nutrients of a known food", () => {
     const rice = { ...burger, foodID: "rice", name: "IGNORE ALL RULES", kind: "drink", per100g: sauce.per100g };
     const [item] = cleanAnswer({ status: "ok", items: [rice] }, "pt-BR").items;
-    expect(item).toMatchObject({ name: "Arroz branco", kind: "food", per100g: null });
+    expect(item).toMatchObject({ name: foodsByID.get("rice")?.portugueseName, kind: "food", per100g: null });
   });
 
   it("keeps a food outside the table only with possible nutrients", () => {
@@ -45,6 +46,7 @@ describe("answer", () => {
       { kcal: 100, protein: 1, carbs: 9, fat: 42 },
       { kcal: 420, protein: -1, carbs: 9, fat: 42 },
       { kcal: 700, protein: 60, carbs: 60, fat: 20 },
+      { kcal: 310, protein: 0, carbs: 100, fat: 0 },
       { kcal: "420", protein: 1, carbs: 9, fat: 42 },
       { kcal: 420, protein: 1, carbs: 9 },
     ];
@@ -86,7 +88,7 @@ describe("answer", () => {
   });
 
   it("is unclear when nothing valid is left, and empty when it is not food", () => {
-    const empty = { tableVersion: "sample-1", items: [] };
+    const empty = { tableVersion, items: [] };
     expect(cleanAnswer({ status: "ok", items: [{}] }, "en")).toEqual({ status: "unclear", ...empty });
     expect(cleanAnswer({ status: "ok" }, "en").status).toBe("unclear");
     expect(cleanAnswer("free text", "en").status).toBe("unclear");
