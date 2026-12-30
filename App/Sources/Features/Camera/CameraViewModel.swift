@@ -23,7 +23,7 @@ final class CameraViewModel {
     private let now: @Sendable () -> Date
     private let timeZone: TimeZone
     /// The `photoAnalysis` flag: the photo also comes in the size that can be sent.
-    private let makesUpload: Bool
+    let makesUpload: Bool
 
     init(
         camera: any CameraControlling,

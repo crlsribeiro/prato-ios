@@ -13,10 +13,24 @@ struct FakePlateAnalyzer: PlateAnalyzing {
         case notFood
         case unclear
         case failure(PlateAnalysisError)
+
+        /// Launch argument, to see each state in the simulator: `-fakePlate notFood`.
+        static var atLaunch: Scenario {
+            switch UserDefaults.standard.string(forKey: "fakePlate") {
+            case "drink": .drink
+            case "uncertain": .uncertain
+            case "notFood": .notFood
+            case "unclear": .unclear
+            case "offline": .failure(.offline)
+            case "down": .failure(.providerFailed)
+            case "dayLimit": .failure(.deviceLimit)
+            default: .several
+            }
+        }
     }
 
     let isExample = true
-    var scenario = Scenario.several
+    var scenario = Scenario.atLaunch
     var delay = Duration.seconds(3)
     let table: FoodTable
     let language: FoodLanguage

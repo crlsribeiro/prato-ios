@@ -729,6 +729,14 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "A foto fica só no seu iPhone." } }
       }
     },
+    "camera.denied.body.photo" : {
+      "comment" : "Camera denied, with the photo analysis",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "With it, I recognize your food and drinks. The photo is only sent for analysis if you allow it." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Com ela, eu reconheço sua comida e bebida. A foto só é enviada para análise se você permitir." } }
+      }
+    },
     "camera.denied.title" : {
       "comment" : "Title of the card when camera access was denied.",
       "extractionState" : "manual",
@@ -759,6 +767,14 @@
       "localizations" : {
         "en" : { "stringUnit" : { "state" : "translated", "value" : "Frame your plate" } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Enquadre o prato" } }
+      }
+    },
+    "camera.hint.photo" : {
+      "comment" : "Hint inside the frame guide of the camera, with the photo analysis",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Frame your food or drink" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Enquadre a comida ou a bebida" } }
       }
     },
     "camera.todayPill %@" : {
@@ -2597,12 +2613,76 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Proteína" } }
       }
     },
+    "photo.a11y.food.hint" : {
+      "comment" : "VoiceOver hint of the food name",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Shows other options and removes this food." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Mostra outras opções e tira este alimento." } }
+      }
+    },
+    "photo.a11y.number %lld %lld %lld" : {
+      "comment" : "VoiceOver: kcal, low, high",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "About %1$lld calories, between %2$lld and %3$lld." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Cerca de %1$lld calorias, entre %2$lld e %3$lld." } }
+      }
+    },
+    "photo.a11y.number.only %lld" : {
+      "comment" : "VoiceOver: kcal without a range",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "About %lld calories." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Cerca de %lld calorias." } }
+      }
+    },
     "photo.a11y.waiting" : {
       "comment" : "VoiceOver, once, when the photo is sent",
       "extractionState" : "manual",
       "localizations" : {
         "en" : { "stringUnit" : { "state" : "translated", "value" : "Analyzing the photo." } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Analisando a foto." } }
+      }
+    },
+    "photo.action.allow" : {
+      "comment" : "Photo card: button that gives the permission and sends",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Allow Sending" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Permitir envio" } }
+      }
+    },
+    "photo.action.anotherPhoto" : {
+      "comment" : "Photo card: button that goes back to the camera",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Take Another Photo" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Tirar outra foto" } }
+      }
+    },
+    "photo.action.close" : {
+      "comment" : "Photo card: button that goes to the home",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Close" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Fechar" } }
+      }
+    },
+    "photo.action.list" : {
+      "comment" : "Photo card: emergency exit, opens the list of foods",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Choose from the List" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Escolher da lista" } }
+      }
+    },
+    "photo.example.body" : {
+      "comment" : "Under the title of the example notice",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "The real analysis isn't on yet. Confirm saves nothing: not in your day, and not in Apple Health." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "A análise de verdade ainda não está ligada. Confirmar não guarda nada: nem no seu dia, nem no Apple Saúde." } }
       }
     },
     "photo.example.title" : {
@@ -2613,12 +2693,132 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Exemplo: esta não é a sua comida." } }
       }
     },
+    "photo.food.doubt" : {
+      "comment" : "Food the analysis is not sure about",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Is this right?" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "É isto mesmo?" } }
+      }
+    },
+    "photo.food.estimated" : {
+      "comment" : "Food that is not in the table",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Not in the table: estimated values." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Fora da tabela: valores estimados." } }
+      }
+    },
+    "photo.food.remove" : {
+      "comment" : "Takes the food out of the plate",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Remove" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Tirar" } }
+      }
+    },
+    "photo.foods.empty" : {
+      "comment" : "The person removed every food",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Nothing on the plate. Add at least one item to confirm." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Nada no prato. Inclua pelo menos um item para confirmar." } }
+      }
+    },
+    "photo.foods.missing" : {
+      "comment" : "Opens the list to add a food",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Something's missing" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Faltou algo" } }
+      }
+    },
+    "photo.list.search" : {
+      "comment" : "Search field of the list of foods",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Search food or drink" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Buscar comida ou bebida" } }
+      }
+    },
+    "photo.list.title" : {
+      "comment" : "Title of the list of foods",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "What was on the plate?" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "O que tinha no prato?" } }
+      }
+    },
+    "photo.number.about" : {
+      "comment" : "Above the large number of calories",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "About" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Cerca de" } }
+      }
+    },
+    "photo.number.range %@ %@" : {
+      "comment" : "Below the large number of calories: low and high",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "between %1$@ and %2$@" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "entre %1$@ e %2$@" } }
+      }
+    },
+    "photo.permission.body" : {
+      "comment" : "Permission to send the photo, and footer in Settings",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "To recognize your food, Prato sends your meal photos over the internet to Google (Gemini). Your name and measurements are not included, and the photo's location is removed first.\n\nGoogle may keep the photo for up to 55 days to investigate abuse. You can turn this off in Settings." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Para reconhecer a comida, o Prato envia suas fotos de refeição pela internet para o Google (Gemini). Seu nome e suas medidas não vão junto, e o local da foto é retirado antes.\n\nO Google pode guardar a foto por até 55 dias para investigar abuso. Você pode desligar isso em Ajustes." } }
+      }
+    },
+    "photo.permission.notNow" : {
+      "comment" : "Refuses to send the photo",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Not Now" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Agora não" } }
+      }
+    },
+    "photo.permission.send" : {
+      "comment" : "Allows and sends the photo",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Send Photo" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Enviar foto" } }
+      }
+    },
+    "photo.permission.title" : {
+      "comment" : "Before the first photo is sent",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Can I send this photo for analysis?" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Posso enviar esta foto para análise?" } }
+      }
+    },
+    "photo.problem.dayLimit.body" : {
+      "comment" : "Photo card: this iPhone used all the photos of the day",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "There'll be more tomorrow." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Amanhã tem mais." } }
+      }
+    },
     "photo.problem.dayLimit.title" : {
       "comment" : "Photo card: this iPhone used all the photos of the day",
       "extractionState" : "manual",
       "localizations" : {
         "en" : { "stringUnit" : { "state" : "translated", "value" : "You've used all of today's analyses." } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Você usou todas as análises de hoje." } }
+      }
+    },
+    "photo.problem.down.body" : {
+      "comment" : "Photo card: the service failed",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "The problem isn't your photo." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "O problema não é a sua foto." } }
       }
     },
     "photo.problem.down.title" : {
@@ -2629,12 +2829,28 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Não consegui analisar agora." } }
       }
     },
+    "photo.problem.notAllowed.body" : {
+      "comment" : "Photo card: the person did not allow sending the photo",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "It only leaves your iPhone if you allow it." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Ela só sai do seu iPhone se você permitir." } }
+      }
+    },
     "photo.problem.notAllowed.title" : {
       "comment" : "Photo card: the person did not allow sending the photo",
       "extractionState" : "manual",
       "localizations" : {
         "en" : { "stringUnit" : { "state" : "translated", "value" : "Without sending the photo, I can't recognize the food." } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Sem enviar a foto, não consigo reconhecer a comida." } }
+      }
+    },
+    "photo.problem.notFood.body" : {
+      "comment" : "Photo card: no food or drink on the photo",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Try again with the whole plate or glass in the frame." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Tente de novo com o prato ou o copo inteiro na foto." } }
       }
     },
     "photo.problem.notFood.title" : {
@@ -2645,6 +2861,14 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Não vi comida nem bebida nesta foto." } }
       }
     },
+    "photo.problem.offline.body" : {
+      "comment" : "Photo card: no internet",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Your photo is still here. I'll try again whenever you want." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Sua foto está aqui. Tento de novo quando você quiser." } }
+      }
+    },
     "photo.problem.offline.title" : {
       "comment" : "Photo card: no internet",
       "extractionState" : "manual",
@@ -2653,12 +2877,28 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Sem internet." } }
       }
     },
+    "photo.problem.slow.body" : {
+      "comment" : "Photo card: no answer after 20 s",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Your photo is still here." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Sua foto continua aqui." } }
+      }
+    },
     "photo.problem.slow.title" : {
       "comment" : "Photo card: no answer after 20 s",
       "extractionState" : "manual",
       "localizations" : {
         "en" : { "stringUnit" : { "state" : "translated", "value" : "The analysis took too long." } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "A análise demorou demais." } }
+      }
+    },
+    "photo.problem.unclear.body" : {
+      "comment" : "Photo card: dark or blurred photo",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Get closer, with more light." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Chegue mais perto, com mais luz." } }
       }
     },
     "photo.problem.unclear.title" : {
@@ -3013,6 +3253,14 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Estimativas para referência, calculadas com a Tabela TACO (versão %@). O Prato não é um app médico." } }
       }
     },
+    "settings.about.analysis" : {
+      "comment" : "Settings footer with the photo analysis",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Estimates for reference, calculated with the USDA (FNDDS) and TACO food tables. Prato is not a medical app." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Estimativas para referência, calculadas com as tabelas de alimentos USDA (FNDDS) e TACO. O Prato não é um app médico." } }
+      }
+    },
     "settings.about.photo" : {
       "comment" : "Settings, About the values: how the photo-only range is made (skipWeight flag on).",
       "extractionState" : "manual",
@@ -3337,6 +3585,14 @@
       "localizations" : {
         "en" : { "stringUnit" : { "state" : "translated", "value" : "Apple Health is not available on this iPhone." } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "O Apple Saúde não está disponível neste iPhone." } }
+      }
+    },
+    "settings.photo.send" : {
+      "comment" : "Settings: gives or takes back the permission to send photos",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Send photos for analysis" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Enviar fotos para análise" } }
       }
     },
     "settings.speak" : {
