@@ -65,7 +65,7 @@ struct HealthWiringTests {
         ("settings.diagnostics.deleted", "Apagadas no Apple Saúde"),
         ("settings.diagnostics.backfilled", "Completadas ao religar"),
         ("settings.diagnostics.pending", "Pendentes agora"),
-        ("settings.diagnostics.footer", "Contadores só deste iPhone. Nada é enviado.")
+        ("settings.diagnostics.footer", "Os contadores são só deste iPhone e não são enviados.")
     ])
     func diagnosticsStrings(key: String, expected: String) throws {
         let path = try #require(Bundle.main.path(forResource: "pt-BR", ofType: "lproj"))
