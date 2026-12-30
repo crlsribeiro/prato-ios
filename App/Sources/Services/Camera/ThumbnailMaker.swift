@@ -21,7 +21,7 @@ enum ThumbnailMaker {
               CGImageSourceGetCount(source) > 0
         else { return ProcessedPhoto(thumbnailJPEG: nil, takenAt: nil) }
         return ProcessedPhoto(
-            thumbnailJPEG: thumbnail(from: source),
+            thumbnailJPEG: jpeg(from: source, maxPixelSize: maxPixelSize, quality: jpegQuality),
             takenAt: takenAt(from: source, timeZone: timeZone)
         )
     }
@@ -41,7 +41,8 @@ enum ThumbnailMaker {
         return formatter.date(from: original)
     }
 
-    private static func thumbnail(from source: CGImageSource) -> Data? {
+    /// Draws the photo again, turned the right way up. Only the pixels are copied, never the metadata.
+    static func jpeg(from source: CGImageSource, maxPixelSize: Int, quality: Double) -> Data? {
         let options: [CFString: Any] = [
             kCGImageSourceCreateThumbnailFromImageAlways: true,
             kCGImageSourceCreateThumbnailWithTransform: true,
@@ -52,7 +53,7 @@ enum ThumbnailMaker {
         let data = NSMutableData()
         guard let destination = CGImageDestinationCreateWithData(data, UTType.jpeg.identifier as CFString, 1, nil)
         else { return nil }
-        let properties: [CFString: Any] = [kCGImageDestinationLossyCompressionQuality: jpegQuality]
+        let properties: [CFString: Any] = [kCGImageDestinationLossyCompressionQuality: quality]
         CGImageDestinationAddImage(destination, image, properties as CFDictionary)
         guard CGImageDestinationFinalize(destination) else { return nil }
         return data as Data

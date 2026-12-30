@@ -39,12 +39,13 @@ struct FeatureFlagsTests {
             "FFScaleScan": "NO",
             "FFLogin": "YES",
             "FFHome": "NO",
-            "FFDailyGoal": "YES"
+            "FFDailyGoal": "YES",
+            "FFPhotoAnalysis": "NO"
         ])
 
         #expect(flags == FeatureFlags(
             plateRecognition: true, healthKitSync: false, skipWeight: true, scaleScan: false, login: true,
-            home: false, dailyGoal: true
+            home: false, dailyGoal: true, photoAnalysis: false
         ))
     }
 
@@ -60,7 +61,7 @@ struct FeatureFlagsTests {
     func devBuildHasEveryFlagOn() {
         #expect(FeatureFlags.current == FeatureFlags(
             plateRecognition: true, healthKitSync: true, skipWeight: true, scaleScan: true, login: true,
-            home: true, dailyGoal: true
+            home: true, dailyGoal: true, photoAnalysis: true
         ))
     }
 }
@@ -68,6 +69,6 @@ struct FeatureFlagsTests {
 private extension FeatureFlags {
     static let allOff = FeatureFlags(
         plateRecognition: false, healthKitSync: false, skipWeight: false, scaleScan: false, login: false,
-        home: false, dailyGoal: false
+        home: false, dailyGoal: false, photoAnalysis: false
     )
 }

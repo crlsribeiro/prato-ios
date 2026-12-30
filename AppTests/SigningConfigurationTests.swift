@@ -59,6 +59,11 @@ struct SigningConfigurationTests {
         #expect(settings["FF_DAILY_GOAL"] == expected)
     }
 
+    @Test("The photo analysis flag is on only in Dev", arguments: [("Dev", "YES"), ("QA", "NO"), ("Prod", "NO")])
+    func photoAnalysisFlag(environment: String, expected: String) throws {
+        #expect(try Self.settings(of: environment)["FF_PHOTO_ANALYSIS"] == expected)
+    }
+
     @Test("The login flag in QA or Prod needs the login entitlement in the same change", arguments: ["QA", "Prod"])
     func flagNeedsEntitlement(environment: String) throws {
         let settings = try Self.settings(of: environment)

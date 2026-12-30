@@ -18,6 +18,9 @@ struct FeatureFlags: Equatable, Sendable {
     var home: Bool
     /// Daily goal: questionnaire, result and BMI. Independent from `home`.
     var dailyGoal: Bool
+    /// Só a foto: the photo alone gives the calories. When on, it replaces `plateRecognition`, `skipWeight`
+    /// and `scaleScan`.
+    var photoAnalysis = false
 
     /// Info.plist entries that hold the flags.
     enum InfoEntry: String, CaseIterable {
@@ -28,6 +31,7 @@ struct FeatureFlags: Equatable, Sendable {
         case login = "FFLogin"
         case home = "FFHome"
         case dailyGoal = "FFDailyGoal"
+        case photoAnalysis = "FFPhotoAnalysis"
     }
 
     static var current: FeatureFlags {
@@ -49,7 +53,8 @@ struct FeatureFlags: Equatable, Sendable {
             scaleScan: isOn(.scaleScan),
             login: isOn(.login),
             home: isOn(.home),
-            dailyGoal: isOn(.dailyGoal)
+            dailyGoal: isOn(.dailyGoal),
+            photoAnalysis: isOn(.photoAnalysis)
         )
     }
 }

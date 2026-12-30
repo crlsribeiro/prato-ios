@@ -33,7 +33,10 @@ struct HomeMotionTests {
         let lunch = day.meal(at: day.date(day: 5, hour: 12), kcal: 1500)
         try day.repository.save(lunch)
         viewModel.mealSaved(lunch)
-        try await Task.sleep(for: .milliseconds(1200))
+        // The CI machine may take longer than the animation: wait for the arrival, not for a fixed time.
+        for _ in 0 ..< 100 where viewModel.arrivedCount == 0 {
+            try await Task.sleep(for: .milliseconds(100))
+        }
         #expect(viewModel.arrivedCount == 1)
 
         viewModel.askToDelete(lunch)

@@ -48,7 +48,8 @@ private struct PlateResponse: Decodable {
         let alternatives: [Item]?
 
         func analyzed(id: Int, table: FoodTable, language: FoodLanguage) -> AnalyzedItem? {
-            let kind = kind.flatMap(FoodKind.init) ?? .food
+            let known = foodID.flatMap { table.food(FoodID(rawValue: $0)) }
+            let kind = known?.kind ?? kind.flatMap(FoodKind.init) ?? .food
             guard let food = candidate(kind: kind, table: table, language: language) else { return nil }
             let others = (alternatives ?? []).compactMap { $0.candidate(kind: kind, table: table, language: language) }
             return AnalyzedItem(
