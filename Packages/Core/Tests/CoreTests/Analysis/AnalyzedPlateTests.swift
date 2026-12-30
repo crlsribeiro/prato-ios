@@ -40,10 +40,11 @@ struct AnalyzedPlateTests {
     func total() {
         let total = makePlate().total
 
-        #expect(total.kcal == 400 + 140)
-        #expect(total.kcalRange == 200 + 120 ... 600 + 160)
+        // Burger 200, 400 or 600 kcal; cola 120, 140 or 160.
+        #expect(total.kcal == 540)
+        #expect(total.kcalRange == 320 ... 760)
         #expect(total.protein == 20)
-        #expect(total.carbs == 40 + 35)
+        #expect(total.carbs == 75)
         #expect(total.fat == 18)
     }
 
