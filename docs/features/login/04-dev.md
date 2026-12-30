@@ -21,6 +21,7 @@ O CI não assina o app e o simulador não prova o login real. Nenhum item foi va
 - [ ] **L11.** Entrada, "Olá, Ana", falha, conta apagada e cartão de sessão encerrada com VoiceOver: ordem da leitura, anúncios e foco; a câmera só abre depois do anúncio.
 - [ ] **L12.** Com refeições gravadas no Apple Saúde real, apagar conta e refeições: as do Prato somem do app Saúde e os dados de outros apps ficam. Repetir com a permissão desligada em Ajustes > Saúde.
 - [ ] **L13.** Confirmação com dois botões e tela final com VoiceOver e com o maior tamanho de texto: o texto inteiro é alcançado antes dos botões, e a linha do Apple Saúde é anunciada quando muda.
+- [ ] **L14.** Com login real, sair: Ajustes fecha e a entrada aparece na hora. Fechar e reabrir: continua nela. Entrar de novo pela entrada.
 
 ## 2026-12-27 — Fatia 1 / PR 1a (domínio, regras e portas)
 
@@ -316,7 +317,7 @@ O CI não assina o app e o simulador não prova o login real. Nenhum item foi va
 | 7 | Sem internet ao entrar | `LoginEntryTests.offline` |
 | 8 | Sem internet já com conta | `AccountSessionLaunchTests.offlineKeepsSession`, `AccountRevocationTests.offline` |
 | 9 | Entrar com refeições já salvas | `AccountWiringTests.signInKeepsMeals` |
-| 10 | Sair | `AccountSessionManageTests.signOut` |
+| 10 | Sair, reabrir, continuar sem conta e falha ao sair | `AccountSessionManageTests.signOut`, `EntryAfterSignOutTests` |
 | 11 | Outra pessoa entra no mesmo iPhone | `AccountWiringTests.anotherPersonSeesTheSameMeals` |
 | 12 | Apagar só a conta | `AccountDeletionTests.confirm`, `AccountAndMealsDeletionTests.onlyAccount` |
 | 13 | Desistir de apagar | `AccountDeletionTests.cancel` |
@@ -336,3 +337,21 @@ O CI não assina o app e o simulador não prova o login real. Nenhum item foi va
 - **Privacy policy, item 1:** "The account is optional. The name and the identifier that Apple provides stay only on the iPhone. Prato has no server and no third-party SDK. To delete it: Settings > Account > Delete Account."
 - **Nota ao revisor**, no lugar de "there is no account and no server": "Sign in with Apple is optional; the app works fully without it. There is no server: the name and the Apple user identifier are stored only in the device Keychain. To delete the account: Today > Settings > Account > Delete Account. Because no token ever leaves the device, the app then shows how to stop using Sign in with Apple in the Apple Account settings."
 - **Rótulo de privacidade:** "Dados não coletados" continua. Conferir de novo antes do envio.
+
+## 2026-12-29 — Correção: sair volta para a tela de entrada
+
+- **Branch / PR:** `fix/login-after-sign-out` · PR #102
+- **O que foi feito:** mudou a regra da RN2 e da RN10. Sair ou apagar a conta com sucesso leva à tela de entrada na hora, e ela continua nas próximas aberturas até a pessoa escolher.
+  - `AccountSession`: `account.entryDecided` volta a falso ao sair ou apagar. `isEntryDue` espera Ajustes fechar, para a confirmação "Conta apagada do Prato" ser vista antes.
+  - `AppRouter.openEntryIfNeeded()`: descarta prato e questionário em andamento e mostra a entrada. A câmera desliga quando a tela dela sai.
+  - `SettingsSheet`: fecha ao sair, ou ao fechar a confirmação da exclusão.
+- **Arquivos alterados:** `AccountSession`, `AccountPreferences`, `AppRouter`, `RootView`, `SettingsSheet`, `AccountSection`, `LoginScreen` (só comentário) e testes.
+- **Textos:** os da confirmação de sair continuam corretos e não mudaram.
+- **Testes (critério coberto):** `EntryAfterSignOutTests`: sair com cada combinação de `home` e `dailyGoal`, questionário não decidido, reabrir, continuar sem conta, entrar de novo, falha, apagar com e sem refeições, exclusão desfeita, acesso revogado e flag desligada. `AccountSessionManageTests.signOut` passou a cobrar a regra nova.
+- **Resultado:** 720 testes do app: 715 passaram e 5 foram pulados, os mesmos de antes; `swiftlint lint --strict` sem violações.
+- **Conferido no simulador** (iPhone 17, iOS 26.5, pt-BR, com uma conta de teste gravada no Keychain por um roteiro descartável): sair, reabrir na entrada, continuar sem conta, reabrir na home; sair e continuar sem fechar o app; apagar só a conta, "Entendi" e entrada.
+  - Com a máquina sobrecarregada, o roteiro "sair e continuar sem fechar o app" passou em 2 de 5 vezes. As 3 falhas foram antes de a conta sair: a linha "Sair" não abriu a confirmação, a confirmação ignorou um toque dado durante a animação dela, e "Sair" não foi encontrado em Ajustes (causa não confirmada). Conferir no aparelho.
+- **Não conferido:** login real da Apple e iPhone (item L14), VoiceOver, e a falha ao sair, só por teste.
+- **Desvios do plano:** nenhum.
+- **Débitos criados:** nenhum.
+- **Pendências:** acesso revogado na Conta Apple continua só com o aviso, sem mudar de tela; falta decidir se deve levar à entrada.

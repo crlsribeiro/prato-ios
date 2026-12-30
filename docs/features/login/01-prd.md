@@ -79,7 +79,7 @@ Na primeira abertura, a pessoa vê a tela do Prato, toca em **"Iniciar sessão c
 
 | S | Como entrega | Risco de não entregar |
 |---|---|---|
-| **Simples** | Uma tela, uma vez só: logo, uma frase, um botão principal e "Continuar sem conta". Sem formulário, senha ou confirmação de e-mail. | É um passo a mais antes da câmera. Mitigação: um toque para pular e nunca mais aparece sozinha (RN2). Vários botões (Apple, Google, e-mail) piorariam este S. |
+| **Simples** | Uma tela, uma vez só: logo, uma frase, um botão principal e "Continuar sem conta". Sem formulário, senha ou confirmação de e-mail. | É um passo a mais antes da câmera. Mitigação: um toque para pular e só volta se a pessoa sair da conta (RN2). Vários botões (Apple, Google, e-mail) piorariam este S. |
 | **Sexy** | Fundo escuro com o verde do Prato, botão nativo da Apple, Face ID, haptic de sucesso e transição do logo para a câmera. | Logo + botões é uma tela comum e não dá vontade de mostrar. O Pilar 2 precisa de uma assinatura visual própria. |
 | **Surpreende** | No primeiro prato do dia, o app fala: **"Ana, cerca de 640 calorias."** | Login padrão, sozinho, **falha neste S.** O ajuste é a fala com o nome já na fatia 1. Se ela sair do escopo, o login vira só um passo a mais. |
 
@@ -114,7 +114,7 @@ Textos conferidos no site da Apple em 27/12/2026.
 **Entrada**
 
 - **RN1 — Sempre opcional.** Todas as funções do diário funcionam sem conta. Nenhuma tela, número, fala ou gravação no Apple Saúde é bloqueada por falta de login.
-- **RN2 — A tela aparece uma vez.** A tela de entrada aparece antes da câmera na primeira abertura com a feature ligada, inclusive para quem já usava o app. Depois de entrar ou de "Continuar sem conta", não aparece mais sozinha. Fechar o app sem decidir não conta como decisão. O login fica sempre disponível em Ajustes > Conta.
+- **RN2 — A tela aparece até a pessoa escolher.** A tela de entrada aparece antes da câmera na primeira abertura com a feature ligada, inclusive para quem já usava o app. Depois de entrar ou de "Continuar sem conta", só volta se a pessoa sair ou apagar a conta (RN10, RN11). Fechar o app sem decidir não conta como decisão. O login fica sempre disponível em Ajustes > Conta.
 - **RN3 — O que a tela tem.** Logo, uma frase, o botão oficial da Apple e **"Continuar sem conta"**, visível sem rolar no tamanho de texto padrão e alcançável em qualquer tamanho. Uma linha diz: "Entrar não envia suas refeições para lugar nenhum." (o Apple Saúde pode sincronizar pelo iCloud, então "só neste iPhone" seria impreciso). A tela não cita backup, sincronização nem nuvem. O pedido de câmera só vem depois dela.
 - **RN4 — Dados pedidos.** Só o nome. O app guarda no aparelho o identificador da Apple e o primeiro nome, em armazenamento seguro que não sincroniza com outros aparelhos. Nada é enviado ao desenvolvedor nem escrito em log.
 - **RN5 — Sem nome.** O nome pode não vir, por exemplo quando a pessoa já autorizou o Prato antes. O login vale do mesmo jeito: Ajustes mostra "Conta Apple", a fala não usa nome e a pessoa pode escolher um (RN17).
@@ -133,12 +133,12 @@ Textos conferidos no site da Apple em 27/12/2026.
 **Refeições, sair e apagar**
 
 - **RN9 — As refeições são do iPhone, não da conta.** Entrar, sair ou trocar de conta **não** apaga, move, duplica nem esconde refeições, e não mexe no Apple Saúde. Outra pessoa que entre no mesmo iPhone vê as mesmas refeições; Ajustes > Conta diz isso.
-- **RN10 — Sair.** Ajustes > Conta > "Sair" pede confirmação e remove nome e identificador do aparelho. Texto: "Suas refeições continuam neste iPhone." A tela de entrada não volta sozinha; Ajustes volta a oferecer o login.
-- **RN11 — Apagar conta.** "Apagar conta" fica visível em Ajustes > Conta, sem depender de suporte, e pede uma confirmação. Funciona sem internet, pois só há dados locais.
+- **RN10 — Sair.** Ajustes > Conta > "Sair" pede confirmação e remove nome e identificador do aparelho. Texto: "Suas refeições continuam neste iPhone." Se der certo, Ajustes fecha e a tela de entrada aparece na hora, sem reabrir o app. Ela continua nas próximas aberturas até a pessoa entrar ou tocar em "Continuar sem conta"; dali, o caminho é o mesmo da primeira vez. Se falhar, nada muda e um alerta oferece tentar de novo. _(Regra mudada em 29/12/2026; antes, a tela não voltava.)_
+- **RN11 — Apagar conta.** "Apagar conta" fica visível em Ajustes > Conta, sem depender de suporte, e pede uma confirmação. Funciona sem internet, pois só há dados locais. Depois da confirmação "Conta apagada do Prato", a pessoa vai para a tela de entrada, como em "Sair" (RN10).
   - **Fatia 1:** apaga nome e identificador. O texto diz que as refeições não fazem parte da conta e continuam no iPhone.
   - **Fatia 2:** a confirmação oferece "Apagar só a conta" e "Apagar conta e refeições". A segunda remove todas as refeições, as miniaturas e as amostras gravadas pelo Prato no Apple Saúde (RN17 do produto), e diz isso antes. Se o Saúde não puder apagar na hora, a remoção entra na fila que já existe e a pessoa é avisada.
 - **RN12 — Revogar na Apple.** Depois de apagar, o app explica que falta parar de usar o login no Prato e mostra o caminho: Ajustes do iPhone > [seu nome] > "Iniciar sessão com a Apple" > Prato ([suporte da Apple](https://support.apple.com/pt-br/102571)). O app **não diz** que revogou o acesso.
-- **RN13 — Acesso revogado por fora.** Se a pessoa revogar o Prato na Conta Apple, o app encerra a sessão quando souber (na abertura ou por aviso do sistema), apaga nome e identificador e mostra um aviso discreto. As refeições continuam. Se não conseguir verificar, mantém a sessão.
+- **RN13 — Acesso revogado por fora.** Se a pessoa revogar o Prato na Conta Apple, o app encerra a sessão quando souber (na abertura ou por aviso do sistema), apaga nome e identificador e mostra um aviso discreto, sem mudar de tela. As refeições continuam. Se não conseguir verificar, mantém a sessão.
 - **RN14 — Reinstalar.** Depois de reinstalar, o app começa sem sessão, mesmo que o iPhone ainda guarde dados antigos do login.
 - **RN15 — Assinatura futura.** Se houver assinatura, "Apagar conta" deve avisar que a cobrança continua pela Apple e levar ao gerenciamento. Assinar não pode exigir conta.
 - **RN16 — Atrás de flag.** A feature nasce em uma flag própria (Dev ligada, QA e Prod desligadas), como as anteriores. Desligada, o app é idêntico ao atual.
@@ -238,7 +238,26 @@ Funcionalidade: Login
     Dado que entrei como "Ana" e tenho 12 refeições
     Quando toco em "Sair" e confirmo
     Então o nome e o identificador saem do aparelho
+    E Ajustes fecha e vejo a tela de entrada na hora
     E as 12 refeições continuam no app e no Apple Saúde
+
+  Cenário: Reabrir depois de sair
+    Dado que saí da conta e não escolhi nada na tela de entrada
+    Quando fecho o app e abro de novo
+    Então vejo a tela de entrada outra vez
+
+  Cenário: Continuar sem conta depois de sair
+    Dado que saí da conta e vejo a tela de entrada
+    Quando toco em "Continuar sem conta"
+    Então vou para a home, ou para a câmera com a home desligada
+    E o questionário só aparece se eu ainda não o decidi
+    E a tela de entrada não aparece nas próximas aberturas
+
+  Cenário: Não consegui sair (erro)
+    Dado que entrei como "Ana"
+    Quando confirmo "Sair" e o iPhone não consegue apagar a conta
+    Então continuo em Ajustes, com a conta ativa
+    E vejo um alerta para tentar de novo
 
   Cenário: Outra pessoa entra no mesmo iPhone
     Dado que "Ana" saiu e deixou 12 refeições no aparelho
@@ -252,6 +271,7 @@ Funcionalidade: Login
     Então nome e identificador são apagados, mesmo sem internet
     E as refeições continuam no iPhone
     E vejo como remover o acesso do Prato na minha Conta Apple
+    E, ao fechar essa explicação, vejo a tela de entrada
 
   Cenário: Desistir de apagar
     Dado que vejo a confirmação de "Apagar conta"
@@ -274,7 +294,7 @@ Funcionalidade: Login
   Cenário: Acesso revogado na Conta Apple
     Dado que removi o acesso do Prato na minha Conta Apple
     Quando abro o Prato e a Apple confirma a revogação
-    Então a sessão termina com um aviso discreto
+    Então a sessão termina com um aviso discreto, sem mudar de tela
     E minhas refeições continuam no iPhone
 
   Cenário: Reinstalar o app

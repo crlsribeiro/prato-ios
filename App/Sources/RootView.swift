@@ -86,6 +86,8 @@ struct RootView: View {
             await account?.start()
             unfinishedDeletion.askIfNeeded(account, actions: deletionActions)
         }
+        // Signed out, or deleted the account.
+        .onChange(of: account?.isEntryDue) { router.openEntryIfNeeded() }
         // Midnight, another time zone or another clock.
         .onReceive(NotificationCenter.default.publisher(for: UIApplication.significantTimeChangeNotification)) { _ in
             router.dayMayHaveChanged()

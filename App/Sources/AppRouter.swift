@@ -3,7 +3,7 @@ import Foundation
 import Observation
 
 /// Camera → Plate → Today (design "Fluxo principal"). The app opens on the home (`home` flag) or on the camera;
-/// before it, only once each, the entry of the `login` flag (RN2) and the questionnaire of `dailyGoal` (RN1).
+/// before it, the entry of the `login` flag (RN2), again after signing out, and once the questionnaire of `dailyGoal` (RN1).
 @MainActor
 @Observable
 final class AppRouter {
@@ -30,6 +30,7 @@ final class AppRouter {
     let camera: CameraViewModel
     let today: TodayViewModel
     let goal: GoalBook?
+    private let account: AccountSession?
     private let goalCounters: GoalCounters?
     private let homeCounters: HomeCounters?
     private var wasQuestionnaireSeen = false
@@ -47,6 +48,7 @@ final class AppRouter {
         makePlate: @escaping (PlatePhoto) -> PlateViewModel
     ) {
         screen = account?.needsEntry == true ? .login : .camera
+        self.account = account
         self.camera = camera
         self.today = today
         self.goal = goal
@@ -64,6 +66,16 @@ final class AppRouter {
 
     /// The `home` flag: the day is the home, and the app opens on it.
     var showsHome: Bool { homeCounters != nil }
+
+    /// Signed out, or deleted the account: back to the entry, with nothing half done left behind.
+    /// The camera stops when its screen leaves.
+    func openEntryIfNeeded() {
+        guard account?.isEntryDue == true, screen != .login else { return }
+        plateViewModel = nil
+        questionnaire = nil
+        wasQuestionnaireSeen = false
+        screen = .login
+    }
 
     /// Signed in, or continued without an account.
     func loginFinished() {

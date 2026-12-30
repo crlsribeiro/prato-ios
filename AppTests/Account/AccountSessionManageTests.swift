@@ -11,7 +11,7 @@ struct AccountSessionManageTests {
 
     // MARK: Leaving
 
-    @Test("Sair remove nome e identificador; a entrada não volta", .tags(.acceptance))
+    @Test("Sair remove nome e identificador; a entrada volta", .tags(.acceptance))
     func signOut() async {
         let session = await rig.makeSignedInSession()
 
@@ -19,7 +19,8 @@ struct AccountSessionManageTests {
 
         #expect(session.state == .signedOut)
         #expect(rig.store.item == nil)
-        #expect(!session.needsEntry)
+        #expect(session.needsEntry)
+        #expect(!rig.preferences.entryDecided)
         #expect(!session.showsEndedNotice)
         #expect(rig.preferences.counters == LoginCounters(signedOut: 1))
     }

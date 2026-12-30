@@ -43,6 +43,7 @@ final class FakeAccountStore: AccountStoring {
     var failsToDelete = false
     var onLoad: (() async -> Void)?
     var onSave: (() async -> Void)?
+    var onDelete: (() async -> Void)?
 
     private(set) var saveCalls = 0
     private(set) var deleteCalls = 0
@@ -63,6 +64,9 @@ final class FakeAccountStore: AccountStoring {
 
     func delete() async throws {
         deleteCalls += 1
+        let hook = onDelete
+        onDelete = nil
+        await hook?()
         if failsToDelete { throw Failure() }
         item = nil
     }

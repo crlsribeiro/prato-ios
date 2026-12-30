@@ -3,7 +3,8 @@ import DesignSystem
 import SwiftUI
 import UIKit
 
-/// The entry (RN2, RN3), shown once before the rest of the app: sign in with Apple or continue without an account.
+/// The entry (RN2, RN3), before the rest of the app and again after signing out: sign in with Apple or
+/// continue without an account.
 struct LoginScreen: View {
     let session: AccountSession
     /// The ring is already on its way to the next screen, drawn above this screen.
