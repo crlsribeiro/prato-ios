@@ -26,9 +26,10 @@ CgYIKoZIzj0EAwMDaAAwZQIwQgFGnByvsiVbpTKwSga0kP0e8EeDS4+sQmTvb7vn
 oyFraWVIyd/dganmrduC1bmTBGwD
 -----END CERTIFICATE-----`);
 
-const environmentID = {
-  development: Buffer.from("appattestdevelop"),
-  production: Buffer.from("appattest".padEnd(16, "\0")),
+/** Apple's pages disagree about the name of the test environment, so both are accepted for a development app. */
+const environmentIDs = {
+  development: ["appattestdevelop", "appattestsandbox"],
+  production: ["appattest".padEnd(16, "\0")],
 };
 /** Apple's validation categories: 2 TestFlight, 3 development signing, 4 App Store. */
 const allowedCategories = { development: [3], production: [2, 4] };
@@ -67,7 +68,7 @@ export function verifyAttestation(input: AttestationInput): string {
 
   const app = findApp(authData, input.apps);
   check(authData.readUInt32BE(33) === 0, "counter");
-  check(authData.subarray(37, 53).equals(environmentID[app.environment]), "environment");
+  check(environmentIDs[app.environment].includes(authData.toString("latin1", 37, 53)), "environment");
   check(authData.readUInt16BE(53) === 32 && authData.subarray(55, 87).equals(keyID), "credential");
   const [, extensions] = decodeFirst(authData.subarray(87), { useMaps: true });
   checkCategory(extensions, app);
