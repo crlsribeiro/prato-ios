@@ -66,6 +66,12 @@ struct PlateAnalysisDecodingTests {
         #expect(try firstItem(json, language: .portuguese).food.name == "Maçã")
     }
 
+    @Test("The table also says whether a known food is a drink, like the server does")
+    func tableKindWins() throws {
+        #expect(try firstItem(response(foodID: "\"cola\"", name: "Cola", kind: "food")).kind == .drink)
+        #expect(try firstItem(response(foodID: "\"rice\"", name: "Rice", kind: "drink")).kind == .food)
+    }
+
     @Test("not_food and unclear carry no items")
     func noPlate() throws {
         #expect(try decode(#"{ "status": "not_food", "tableVersion": "1", "items": [] }"#) == .notFood)
