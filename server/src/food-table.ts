@@ -1,7 +1,5 @@
-// The only place that knows where the food table lives.
-// This sample is replaced by the app's file: change the path below to
-// "../../Packages/Core/Sources/Core/Resources/food-table.json" and delete the sample.
-import table from "./food-table.json";
+// The only place that knows where the food table lives: it is the same file the app ships.
+import table from "../../Packages/Core/Sources/Core/Resources/food-table.json";
 import type { Kind } from "./contract.ts";
 
 export interface Food {

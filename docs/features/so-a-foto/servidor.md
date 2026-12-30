@@ -54,7 +54,7 @@ Para o app (entrega 4):
 
 ## Tabela de alimentos
 
-O servidor usa por enquanto um exemplo de 6 itens, `server/src/food-table.json`. Quando a tabela do app entrar, troque o caminho em `server/src/food-table.ts` e apague o exemplo. **Só publique depois dessa troca.**
+O servidor usa o mesmo arquivo do app, `Packages/Core/Sources/Core/Resources/food-table.json`. O caminho aparece só em `server/src/food-table.ts`. Quando a tabela mudar, **publique o servidor de novo**.
 
 ## Rodar no computador
 
