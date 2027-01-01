@@ -2,7 +2,7 @@ import Core
 import DesignSystem
 import SwiftUI
 
-/// The sentence of the day and, on the right, the person: opens Settings.
+/// The sentence of the day and, on the right, the person: opens "Minha conta".
 struct HomeHeader: View {
     let top: HomeContent.Top
     /// First name, when Apple gave it.
@@ -98,7 +98,7 @@ struct HomeHeader: View {
             .contentShape(Circle())
         }
         .buttonStyle(.plain)
-        .accessibilityLabel(Text("settings.title"))
+        .accessibilityLabel(Text("account.screen.title"))
     }
 }
 

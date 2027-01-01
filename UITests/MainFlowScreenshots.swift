@@ -71,7 +71,8 @@ final class MainFlowScreenshots: XCTestCase {
 
     func testSettings() {
         openHome(["-photo.sendToGoogle", "YES"])
-        app.buttons.matching(NSPredicate(format: "label CONTAINS[c] 'ajustes'")).firstMatch.tap()
+        app.buttons.matching(NSPredicate(format: "label == 'Minha conta'")).firstMatch.tap()
+        EstimateRobot().openPreferences()
         let toggle = app.switches["Enviar fotos para análise"]
         for _ in 0 ..< 4 where !(toggle.exists && toggle.isHittable) { app.swipeUp(velocity: .slow) }
         XCTAssertTrue(toggle.exists)

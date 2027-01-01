@@ -107,6 +107,17 @@ struct AccountScreenTests {
         #expect(GoalFormat.bmi(BodyMassIndex(body: QuestionnaireAnswers.ana.body), locale: locale) == bmi)
     }
 
+    @Test("Cada resposta aparece com o nome do questionário, e não com a chave", arguments: ["pt-BR", "en"])
+    func answerNames(language: String) throws {
+        let keys = GoalObjective.allCases.map(\.titleKey) + BiologicalSex.allCases.map(\.titleKey)
+            + ActivityLevel.allCases.map(\.titleKey)
+        for key in keys {
+            #expect(try CatalogText.value(key, language: language) != key, "\(key)")
+        }
+        #expect(try CatalogText.value(GoalObjective.lose.titleKey, language: "pt-BR") == "Perder peso")
+        #expect(try CatalogText.value(BiologicalSex.female.titleKey, language: "pt-BR") == "Feminino")
+    }
+
     @Test("Textos nos dois idiomas", arguments: [
         ("account.screen.title", "Minha conta", "My Account"),
         ("account.objective", "Objetivo", "Goal"),

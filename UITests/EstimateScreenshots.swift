@@ -70,10 +70,16 @@ struct EstimateRobot {
     }
 
     func openSettingsFromHome() {
-        let settings = app.buttons.matching(NSPredicate(format: "label IN {'Ajustes', 'Settings'}")).firstMatch
+        let settings = app.buttons.matching(NSPredicate(format: "label IN {'Minha conta', 'My Account'}")).firstMatch
         XCTAssertTrue(settings.waitForExistence(timeout: 15))
         settings.tap()
         XCTAssertTrue(app.navigationBars.buttons["OK"].waitForExistence(timeout: 5))
+    }
+
+    /// From "Minha conta".
+    func openPreferences() {
+        tap("Ajustes")
+        XCTAssertTrue(app.switches["Falar resultado"].waitForExistence(timeout: 5))
     }
 
     func deleteIfThereIsAnything() {

@@ -28,19 +28,9 @@ struct BMICard: View {
         .resultCard()
     }
 
-    /// Always with one decimal: "25,0".
-    private var number: String {
-        (Double(bmi.tenths) / 10).formatted(.number.precision(.fractionLength(1)).locale(locale))
-    }
+    private var number: String { GoalFormat.bmi(bmi, locale: locale) }
 
-    private func name(of category: BodyMassIndex.Category) -> Text {
-        switch category {
-        case .low: Text("bmi.low")
-        case .adequate: Text("bmi.adequate")
-        case .overweight: Text("bmi.over")
-        case .obesity: Text("bmi.obesity")
-        }
-    }
+    private func name(of category: BodyMassIndex.Category) -> Text { category.name }
 
     private var ranges: [BMIScale.Range] {
         let limits = bmi.scale.limits.map { Double($0) / 10 }
@@ -64,6 +54,17 @@ struct BMICard: View {
                       description: Text("bmi.range.through \(adequate) \(texts[0]) \(texts[1])")),
                 .init(.overweight, upTo: nil, description: Text("bmi.range.above \(over) \(texts[1])"))
             ]
+        }
+    }
+}
+
+extension BodyMassIndex.Category {
+    var name: Text {
+        switch self {
+        case .low: Text("bmi.low")
+        case .adequate: Text("bmi.adequate")
+        case .overweight: Text("bmi.over")
+        case .obesity: Text("bmi.obesity")
         }
     }
 }

@@ -22,78 +22,44 @@ struct SettingsInfo {
     var homeCounters: HomeCounters?
     /// What leaves with the account besides the name and the meals.
     var deletionSupport: AccountDeletionSupport?
+
+    /// The `home` flag: the person in the home opens "Minha conta".
+    var hasHome: Bool { homeCounters != nil }
 }
 
-/// Settings: the account (`login` flag on), "Minha estimativa" (`dailyGoal` flag on), "Speak result", the Apple Health status (flag on, slice 2b), where the numbers come from
-/// and, in Dev/QA with Apple Health, Skip weight, the login or the daily goal on, the Diagnostics counters (RN19).
+/// "Minha conta", opened by the person in the home: who is signed in, the estimate, the answers, signing out and
+/// deleting. What the app does is one tap away, in "Ajustes".
+/// With the `home` flag off it is the old Settings, with everything in one list.
 struct SettingsSheet: View {
+    enum Page: Hashable {
+        case preferences
+    }
+
     let info: SettingsInfo
     /// The day list below, which owns the meals and Apple Health.
     var today: TodayViewModel?
     var environment: AppEnvironment = .current
 
-    @AppStorage(SpeechSettings.speakResultEntry) private var speakResult = SpeechSettings.speakResultDefault
+    @State private var path: [Page] = []
     @State private var accountDeletion = AccountDeletion()
     @State private var estimate = EstimateSettings()
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
-        NavigationStack {
-            Form {
-                if let account = info.account {
-                    AccountSection(
-                        session: account, deletion: accountDeletion, today: today, support: info.deletionSupport,
-                        onSignedOut: leaveToEntry
-                    )
-                }
-                if let goal = info.goal {
-                    EstimateSection(book: goal, estimate: estimate)
-                }
-                Section {
-                    Toggle("settings.speak", isOn: $speakResult)
-                        .tint(PratoColor.accent)
-                } footer: {
-                    Text("settings.speak.footer")
-                }
-                if info.sendsPhotos {
-                    PhotoSendSection()
-                }
-                if let health, HealthStatusSection.isVisible(health: health) {
-                    HealthStatusSection(health: health)
-                }
-                Section {
-                    if info.sendsPhotos {
-                        Text("settings.about.analysis")
-                    } else {
-                        Text("settings.about \(info.catalogVersion)")
-                    }
-                    if info.skipWeightEnabled {
-                        Text("settings.about.photo")
-                    }
-                }
-                .font(.footnote)
-                .foregroundStyle(PratoColor.textSecondary)
-                if showsDiagnostics {
-                    DiagnosticsSection(
-                        health: health?.diagnostics(),
-                        meals: info.skipWeightEnabled ? info.mealCounts() : nil,
-                        addWeightUsed: info.skipWeightEnabled ? info.addWeightUsed() : nil,
-                        login: info.account?.counters,
-                        goal: info.goalCounters,
-                        home: info.homeCounters
-                    )
-                }
+        NavigationStack(path: $path) {
+            page(isOnTop: path.isEmpty) {
+                if info.hasHome { accountSections } else { settingsSections }
             }
-            // The 2c notice shows here while Settings covers the root screen.
-            .healthBackfillNotice(health, hostedBySettings: true)
-            .accountEndedNotice(info.account, after: health, hostedBySettings: true)
             .estimateScreens(estimate, name: personName)
-            .navigationTitle(Text("settings.title"))
-            .navigationBarTitleDisplayMode(.inline)
+            .navigationTitle(Text(info.hasHome ? "account.screen.title" : "settings.title"))
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
                     Button("action.ok") { dismiss() }
                 }
+            }
+            .navigationDestination(for: Page.self) { _ in
+                page(isOnTop: true) { preferences }
+                    .navigationTitle(Text("settings.title"))
             }
         }
         .sheet(isPresented: $accountDeletion.showsNextStep, onDismiss: leaveToEntry) { deletedSheet }
@@ -103,13 +69,68 @@ struct SettingsSheet: View {
         .preferredColorScheme(.dark)
     }
 
+    /// The notices show here while this covers the root screen, and only on the page that is on top.
+    private func page(isOnTop: Bool, @ViewBuilder content: () -> some View) -> some View {
+        Form(content: content)
+            .healthBackfillNotice(isOnTop ? health : nil, hostedBySettings: true)
+            .accountEndedNotice(isOnTop ? info.account : nil, after: health, hostedBySettings: true)
+            .navigationBarTitleDisplayMode(.inline)
+    }
+
+    // MARK: Sections
+
+    @ViewBuilder
+    private var accountSections: some View {
+        accountSection(showsExit: false)
+        if let goal = info.goal {
+            EstimateSection(book: goal, estimate: estimate, showsAnswers: true)
+        }
+        Section {
+            NavigationLink(value: Page.preferences) { Text("settings.title") }
+        }
+        if let account = info.account, account.state.isSignedIn {
+            Section {
+                AccountExitButtons(
+                    deletion: accountDeletion,
+                    deletionActions: deletionActions(account),
+                    onSignOut: { await account.signOut(then: leaveToEntry) }
+                )
+            }
+        }
+    }
+
+    @ViewBuilder
+    private var settingsSections: some View {
+        accountSection(showsExit: true)
+        if let goal = info.goal {
+            EstimateSection(book: goal, estimate: estimate)
+        }
+        preferences
+    }
+
+    private var preferences: some View {
+        PreferencesSections(info: info, health: health, environment: environment)
+    }
+
+    @ViewBuilder
+    private func accountSection(showsExit: Bool) -> some View {
+        if let account = info.account {
+            AccountSection(
+                session: account, deletion: accountDeletion, today: today, support: info.deletionSupport,
+                showsExit: showsExit, onSignedOut: leaveToEntry
+            )
+        }
+    }
+
+    private func deletionActions(_ account: AccountSession) -> AccountDeletionActions {
+        AccountDeletionActions(session: account, today: today, support: info.deletionSupport)
+    }
+
     @ViewBuilder
     private var deletedSheet: some View {
         if let account = info.account {
             AccountDeletedSheet(model: accountDeletion.summary) {
-                accountDeletion.tryAnswersAgain(
-                    AccountDeletionActions(session: account, today: today, support: info.deletionSupport)
-                )
+                accountDeletion.tryAnswersAgain(deletionActions(account))
             }
         }
     }
@@ -134,17 +155,6 @@ struct SettingsSheet: View {
     }
 
     private var health: HealthSyncCoordinator? { today?.health }
-
-    private var showsDiagnostics: Bool {
-        DiagnosticsSection.isVisible(
-            environment: environment,
-            healthEnabled: health != nil,
-            skipWeightEnabled: info.skipWeightEnabled,
-            loginEnabled: info.account != nil,
-            goalEnabled: info.goalCounters != nil,
-            homeEnabled: info.homeCounters != nil
-        )
-    }
 }
 
 #if DEBUG

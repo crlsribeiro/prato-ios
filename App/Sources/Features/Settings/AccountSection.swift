@@ -73,6 +73,8 @@ struct AccountSection: View {
     var today: TodayViewModel?
     /// The answers, which leave with the account.
     var support: AccountDeletionSupport?
+    /// "Minha conta" has signing out and deleting at the end of the screen instead.
+    var showsExit = true
     /// Settings closes, and the entry takes its place (RN10).
     var onSignedOut: () -> Void = {}
 
@@ -81,16 +83,11 @@ struct AccountSection: View {
             model: AccountSectionModel(state: session.state),
             onSignIn: { Task { await session.signIn() } },
             onRename: session.rename,
-            onSignOut: signOut,
+            onSignOut: { await session.signOut(then: onSignedOut) },
             deletion: deletion,
-            deletionActions: AccountDeletionActions(session: session, today: today, support: support)
+            deletionActions: AccountDeletionActions(session: session, today: today, support: support),
+            showsExit: showsExit
         )
-    }
-
-    private func signOut() async -> Bool {
-        guard await session.signOut() else { return false }
-        onSignedOut()
-        return true
     }
 }
 
@@ -104,6 +101,7 @@ struct AccountSectionContent: View {
     let onSignOut: () async -> Bool
     let deletion: AccountDeletion
     let deletionActions: AccountDeletionActions
+    var showsExit = true
 
     private enum FocusTarget: Hashable {
         case person
@@ -112,10 +110,6 @@ struct AccountSectionContent: View {
 
     /// The ring closes only when the person signs in here, not each time Settings opens.
     @State private var askedHere = false
-    @State private var confirmsSignOut = false
-    /// Read when the person asks, so the text does not change under the finger.
-    @State private var signOutMentionsAnswers = false
-    @State private var signOutFailed = false
     @State private var signInCount = 0
     @AccessibilityFocusState private var focus: FocusTarget?
 
@@ -127,8 +121,9 @@ struct AccountSectionContent: View {
             case let .signedIn(name):
                 personRow(name)
                 AccountNameButton(name: name, onRename: onRename)
-                signOutButton
-                AccountDeleteButton(deletion: deletion, actions: deletionActions)
+                if showsExit {
+                    AccountExitButtons(deletion: deletion, deletionActions: deletionActions, onSignOut: onSignOut)
+                }
             }
         } header: {
             Text("account.title")
@@ -210,35 +205,6 @@ struct AccountSectionContent: View {
         }
         .accessibilityElement(children: .combine)
         .accessibilityFocused($focus, equals: .person)
-    }
-
-    private var signOutButton: some View {
-        Button {
-            signOutMentionsAnswers = deletionActions.answersAreThere
-            confirmsSignOut = true
-        } label: {
-            Text("account.signOut").foregroundStyle(PratoColor.accent)
-        }
-        .confirmationDialog(
-            Text("account.signOut.title"),
-            isPresented: $confirmsSignOut,
-            titleVisibility: .visible
-        ) {
-            Button("account.signOut", role: .destructive, action: signOut)
-            Button("action.cancel", role: .cancel) {}
-        } message: {
-            Text(LocalizedStringKey(AccountSectionModel.signOutMessageKey(mentionsAnswers: signOutMentionsAnswers)))
-        }
-        .alert(Text("account.signOut.failed.title"), isPresented: $signOutFailed) {
-            Button("action.tryAgain", action: signOut)
-            Button("action.cancel", role: .cancel) {}
-        } message: {
-            Text("account.signOut.failed.body")
-        }
-    }
-
-    private func signOut() {
-        Task { signOutFailed = await !onSignOut() }
     }
 
     /// Haptic and VoiceOver focus only for what was asked here.
