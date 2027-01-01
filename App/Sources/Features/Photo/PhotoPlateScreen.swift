@@ -55,6 +55,7 @@ struct PhotoPlateScreen: View {
             .padding(.bottom, 24)
         }
         .scrollBounceBehavior(.basedOnSize)
+        .coversStatusBar()
         .safeAreaInset(edge: .bottom, spacing: 0) {
             if isResult, barFloats {
                 actionBar

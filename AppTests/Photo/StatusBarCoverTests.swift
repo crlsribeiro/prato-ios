@@ -26,21 +26,32 @@ struct StatusBarCoverTests {
         try await Task.sleep(for: .milliseconds(500))
 
         let safeTop = host.view.safeAreaInsets.top
-        #expect(try brightness(of: host.view, atHeight: safeTop / 2) < 0.2)
-        #expect(try brightness(of: host.view, atHeight: safeTop - 2) < 0.2)
-        #expect(try brightness(of: host.view, atHeight: safeTop + 40) > 0.9)
+        let screen = try picture(of: host.view)
+        #expect(try brightness(of: screen, atHeight: safeTop / 2) < 0.2)
+        #expect(try brightness(of: screen, atHeight: safeTop - 2) < 0.2)
+        #expect(try brightness(of: screen, atHeight: safeTop + 40) > 0.9)
+    }
+
+    /// One pixel per point.
+    private func picture(of view: UIView) throws -> CGImage {
+        let format = UIGraphicsImageRendererFormat()
+        format.scale = 1
+        let image = UIGraphicsImageRenderer(size: view.bounds.size, format: format).image { _ in
+            view.drawHierarchy(in: view.bounds, afterScreenUpdates: true)
+        }
+        return try #require(image.cgImage)
     }
 
     /// From 0 (black) to 1 (white), in the middle of the line.
-    private func brightness(of view: UIView, atHeight height: Double) throws -> Double {
-        let format = UIGraphicsImageRendererFormat()
-        format.scale = 1
-        let point = CGRect(x: 0, y: 0, width: 1, height: 1)
-        let image = UIGraphicsImageRenderer(bounds: point, format: format).image { _ in
-            let origin = CGPoint(x: -view.bounds.midX, y: -height)
-            view.drawHierarchy(in: CGRect(origin: origin, size: view.bounds.size), afterScreenUpdates: true)
-        }
-        let pixel = try #require(image.cgImage?.dataProvider?.data as Data?)
+    private func brightness(of image: CGImage, atHeight height: Double) throws -> Double {
+        let line = CGRect(x: image.width / 2, y: Int(height), width: 1, height: 1)
+        let point = try #require(image.cropping(to: line))
+        var pixel = [UInt8](repeating: 0, count: 4)
+        let context = try #require(CGContext(
+            data: &pixel, width: 1, height: 1, bitsPerComponent: 8, bytesPerRow: 4,
+            space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue
+        ))
+        context.draw(point, in: CGRect(x: 0, y: 0, width: 1, height: 1))
         return Double(pixel[1]) / 255
     }
 }
