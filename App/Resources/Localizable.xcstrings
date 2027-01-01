@@ -1,6 +1,118 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "about.contact" : {
+      "comment" : "About: opens an email to the support",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Contact Prato" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Falar com o Prato" } }
+      }
+    },
+    "about.licenses.body" : {
+      "comment" : "About: the app has no third-party code",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Prato doesn't use third-party libraries, only what Apple offers in iOS." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "O Prato não usa bibliotecas de terceiros, só o que a Apple oferece no iOS." } }
+      }
+    },
+    "about.licenses.title" : {
+      "comment" : "About: header of the licenses",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Licenses" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Licenças" } }
+      }
+    },
+    "about.numbers" : {
+      "comment" : "About: what is a calculation of the app, without photo analysis",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "The values of each food come from the table below. The totals and the estimates are calculated by Prato." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Os valores de cada alimento vêm da tabela abaixo. As somas e as estimativas são contas do Prato." } }
+      }
+    },
+    "about.numbers.photo" : {
+      "comment" : "About: what each one does, with photo analysis",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Google (Gemini) identifies the food and estimates the amount. The calories come from the tables below or, when a food is not in them, from an estimate by Gemini. The totals and the other estimates are calculated by Prato." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "O Google (Gemini) identifica a comida e estima a quantidade. As calorias vêm das tabelas abaixo ou, quando o alimento não está nelas, de uma estimativa do Gemini. As somas e as outras estimativas são contas do Prato." } }
+      }
+    },
+    "about.numbers.title" : {
+      "comment" : "About: header of how the numbers are made",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "The Numbers" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Os números" } }
+      }
+    },
+    "about.privacy.policy" : {
+      "comment" : "About: link to the privacy policy",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Privacy Policy" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Política de privacidade" } }
+      }
+    },
+    "about.privacy.title" : {
+      "comment" : "About: header of what happens to the photo",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Privacy" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Privacidade" } }
+      }
+    },
+    "about.source.taco.terms" : {
+      "comment" : "About: terms of the TACO table, as the publication says",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Partial or total reproduction of this work is allowed, as long as the source is cited." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "É permitida a reprodução parcial ou total desta obra, desde que citada a fonte." } }
+      }
+    },
+    "about.source.usda.terms" : {
+      "comment" : "About: terms of the USDA table",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Public domain (CC0 1.0)." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Domínio público (CC0 1.0)." } }
+      }
+    },
+    "about.sources.title" : {
+      "comment" : "About: header of the food tables",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Food Tables" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Tabelas de alimentos" } }
+      }
+    },
+    "about.title" : {
+      "comment" : "My Account: row that opens About, and its title",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "About" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Sobre" } }
+      }
+    },
+    "about.version %@" : {
+      "comment" : "My Account: version next to About",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Version %@" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Versão %@" } }
+      }
+    },
+    "about.version.full %@ %@" : {
+      "comment" : "About: version and build",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Version %1$@ (%2$@)" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Versão %1$@ (%2$@)" } }
+      }
+    },
     "account.data.age %lld" : {
       "comment" : "My Account: age, always 18 or more",
       "extractionState" : "manual",
@@ -3649,6 +3761,14 @@
       "localizations" : {
         "en" : { "stringUnit" : { "state" : "translated", "value" : "Apple Health is not available on this iPhone." } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "O Apple Saúde não está disponível neste iPhone." } }
+      }
+    },
+    "settings.photo.footer" : {
+      "comment" : "Settings, below the permission to send photos. About has the details",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Without this permission, no photo is sent. What happens to the photo is in About." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Sem essa permissão, nenhuma foto é enviada. O que acontece com a foto está em Sobre." } }
       }
     },
     "settings.photo.send" : {

@@ -23,7 +23,8 @@ struct AboutTests {
 
     @Test("Política ou contato não definidos: nenhum link vazio", .tags(.acceptance), arguments: [
         [:], ["PrivacyPolicyPage": "", "SupportEmail": ""], ["PrivacyPolicyPage": "  ", "SupportEmail": "  "],
-        ["PrivacyPolicyPage": "no address", "SupportEmail": "nobody"], ["PrivacyPolicyPage": "host", "SupportEmail": "a@b"]
+        ["PrivacyPolicyPage": "no address", "SupportEmail": "nobody"],
+        ["PrivacyPolicyPage": "host", "SupportEmail": "a@b"]
     ])
     func missingLinks(info: [String: String]) {
         let links = AboutLinks(info: info)

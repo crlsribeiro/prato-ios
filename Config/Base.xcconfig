@@ -1,6 +1,6 @@
 // Shared build settings for all environments.
 BASE_BUNDLE_ID = app.carlosribeiro.prato
-MARKETING_VERSION = 0.1.0
+MARKETING_VERSION = 1.0.0
 CURRENT_PROJECT_VERSION = 1
 
 // Minimum iOS version for every target (ADR 0005).
@@ -19,6 +19,11 @@ APP_ENTITLEMENTS = App/Prato.entitlements
 // Name of the photo server, without "https://" (so-a-foto). Empty = example answers in Dev, no analysis in QA
 // and Prod. The address is personal: put PLATE_SERVER_HOST[config=Dev] = name.workers.dev in Local.xcconfig.
 PLATE_SERVER_HOST =
+
+// Required before external TestFlight and the store. Empty = the row does not show in "Sobre".
+// The page goes without "https://" (example: name.com/privacy). The email is the one of the support.
+PRIVACY_POLICY_PAGE =
+SUPPORT_EMAIL =
 
 // Signing team is personal: put DEVELOPMENT_TEAM = XXXXXXXXXX in Config/Local.xcconfig (git-ignored).
 #include? "Local.xcconfig"

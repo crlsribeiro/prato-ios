@@ -654,7 +654,7 @@ Os outros documentos mudam no PR que mudar o comportamento.
 | Consentimento | Dado de saúde é sensível: específico, destacado e revogável ([LGPD, art. 8º e 11](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm)) | RN4 e RN36 |
 | Estimativa não é prescrição | A [Resolução CFN 600/2018](https://cfn.org.br/wp-content/uploads/resolucoes/Res_600_2018.htm) reserva a prescrição dietética ao nutricionista; não achamos norma sobre estimativa automática | Revisão de nutricionista e consulta a advogado antes da loja |
 | TACO | "É permitida a reprodução parcial ou total desta obra, desde que citada a fonte" ([NEPA/UNICAMP, 4ª ed., 2011](https://www.nepa.unicamp.br/arquivo/uploads/taco-4-edicao-ampliada-e-revisada/taco_4_edicao_ampliada_e_revisada/)) | Citação completa no Sobre |
-| Versão e tela de licenças | Não há regra que as exija dentro do app | Boa prática. Continua 0.1.0 (1) agora e vira 1.0.0 na estreia, pelo [plano de entrega](../so-foto-sem-peso/05-entrega.md#plano-de-release) |
+| Versão e tela de licenças | Não há regra que as exija dentro do app | Boa prática. O dono pediu 1.0.0 já na tela Sobre (janeiro de 2027) |
 
 ## Riscos
 

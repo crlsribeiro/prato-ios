@@ -1,8 +1,10 @@
 import DesignSystem
 import SwiftUI
 
-/// Gives or takes back the permission to send meal photos. The text is the same one that asked for it.
+/// Gives or takes back the permission to send meal photos. Without "Sobre", the footer is the text that asked for it.
 struct PhotoSendSection: View {
+    let footer: LocalizedStringKey
+
     @AppStorage(PhotoConsent.entry) private var isAllowed = false
 
     var body: some View {
@@ -10,7 +12,7 @@ struct PhotoSendSection: View {
             Toggle("settings.photo.send", isOn: $isAllowed)
                 .tint(PratoColor.accent)
         } footer: {
-            Text("photo.permission.body")
+            Text(footer)
         }
     }
 }
