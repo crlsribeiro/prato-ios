@@ -100,3 +100,12 @@ O PR 1 da decisão passou do tamanho combinado e virou dois: **1a** (Core e tabe
   - O texto da permissão não tem o link "Política de privacidade": ainda não existe um endereço publicado.
 - **Débitos criados:** nenhum.
 - **Pendências:** ligar o serviço de verdade (PR 4 e publicação do servidor) e repetir o caminho em um iPhone com a câmera.
+
+## 2027-01-01 — Correção: o resultado passava por baixo do relógio
+
+- **Branch:** `fix/photo-status-bar`
+- **O que foi feito:** ao rolar o resultado da foto, o conteúdo some em um degradê de 12 pt logo abaixo da barra de status. Nada é lido atrás do relógio.
+- **Arquivos:** `App/Sources/Features/Photo/{StatusBarCover (novo), PhotoPlateScreen}.swift`.
+- **Testes:** `StatusBarCoverTests` (regressão) desenha uma tela rolada e mede a cor atrás do relógio e abaixo dele. Falha sem a correção.
+- **Visto no simulador:** iPhone 17, iOS 26.5, resultado parado e rolado. Não testado em iPhone de verdade.
+- **Desvios, débitos e pendências:** nenhum.
