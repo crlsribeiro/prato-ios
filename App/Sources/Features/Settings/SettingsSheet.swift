@@ -28,11 +28,12 @@ struct SettingsInfo {
 }
 
 /// "Minha conta", opened by the person in the home: who is signed in, the estimate, the answers, signing out and
-/// deleting. What the app does is one tap away, in "Ajustes".
+/// deleting. "Ajustes" and "Sobre" are one tap away.
 /// With the `home` flag off it is the old Settings, with everything in one list.
 struct SettingsSheet: View {
     enum Page: Hashable {
         case preferences
+        case about
     }
 
     let info: SettingsInfo
@@ -57,9 +58,13 @@ struct SettingsSheet: View {
                     Button("action.ok") { dismiss() }
                 }
             }
-            .navigationDestination(for: Page.self) { _ in
-                page(isOnTop: true) { preferences }
-                    .navigationTitle(Text("settings.title"))
+            .navigationDestination(for: Page.self) { page in
+                switch page {
+                case .preferences:
+                    self.page(isOnTop: true) { preferences }.navigationTitle(Text("settings.title"))
+                case .about:
+                    self.page(isOnTop: true) { AboutSections(info: info) }.navigationTitle(Text("about.title"))
+                }
             }
         }
         .sheet(isPresented: $accountDeletion.showsNextStep, onDismiss: leaveToEntry) { deletedSheet }
@@ -87,6 +92,9 @@ struct SettingsSheet: View {
         }
         Section {
             NavigationLink(value: Page.preferences) { Text("settings.title") }
+            NavigationLink(value: Page.about) {
+                LabeledContent("about.title") { Text("about.version \(AppVersion().number)") }
+            }
         }
         if let account = info.account, account.state.isSignedIn {
             Section {

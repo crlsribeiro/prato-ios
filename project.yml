@@ -58,6 +58,8 @@ targets:
         FFDailyGoal: $(FF_DAILY_GOAL)
         FFPhotoAnalysis: $(FF_PHOTO_ANALYSIS)
         PlateServerHost: $(PLATE_SERVER_HOST)
+        PrivacyPolicyPage: $(PRIVACY_POLICY_PAGE)
+        SupportEmail: $(SUPPORT_EMAIL)
         UILaunchScreen:
           UIColorName: LaunchBackground
         UIApplicationSceneManifest:

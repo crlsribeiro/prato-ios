@@ -17,11 +17,26 @@ struct PreferencesSections: View {
             Text("settings.speak.footer")
         }
         if info.sendsPhotos {
-            PhotoSendSection()
+            PhotoSendSection(footer: info.hasHome ? "settings.photo.footer" : "photo.permission.body")
         }
         if let health, HealthStatusSection.isVisible(health: health) {
             HealthStatusSection(health: health)
         }
+        if !info.hasHome { numbers }
+        if showsDiagnostics {
+            DiagnosticsSection(
+                health: health?.diagnostics(),
+                meals: info.skipWeightEnabled ? info.mealCounts() : nil,
+                addWeightUsed: info.skipWeightEnabled ? info.addWeightUsed() : nil,
+                login: info.account?.counters,
+                goal: info.goalCounters,
+                home: info.homeCounters
+            )
+        }
+    }
+
+    /// With the home, "Sobre" says it.
+    private var numbers: some View {
         Section {
             if info.sendsPhotos {
                 Text("settings.about.analysis")
@@ -34,16 +49,6 @@ struct PreferencesSections: View {
         }
         .font(.footnote)
         .foregroundStyle(PratoColor.textSecondary)
-        if showsDiagnostics {
-            DiagnosticsSection(
-                health: health?.diagnostics(),
-                meals: info.skipWeightEnabled ? info.mealCounts() : nil,
-                addWeightUsed: info.skipWeightEnabled ? info.addWeightUsed() : nil,
-                login: info.account?.counters,
-                goal: info.goalCounters,
-                home: info.homeCounters
-            )
-        }
     }
 
     private var showsDiagnostics: Bool {

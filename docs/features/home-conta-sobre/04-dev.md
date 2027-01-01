@@ -338,7 +338,7 @@ Uma entrada por PR da quebra técnica da arquitetura. Cada PR = uma branch = um 
 
 ## 2027-01-01 — Fatia 5 (Minha conta)
 
-- **Branch:** `feat/account-screen`
+- **Branch / PR:** `feat/account-screen` · PR #108 · CI verde · mergeado (squash)
 - **O que foi feito:** com `home` ligada, o avatar da home abre "Minha conta". Com `home` desligada, os Ajustes continuam como antes.
   - Topo: nome e "Usando Iniciar sessão com a Apple", ou o botão de entrar para quem está sem conta.
   - Minha estimativa: objetivo, calorias e água por dia, IMC, "Refazer respostas" e "Como calculamos".
@@ -356,3 +356,22 @@ Uma entrada por PR da quebra técnica da arquitetura. Cada PR = uma branch = um 
   - **Não entrou:** estimativa para quem só acompanha, sem virar meta. Pede um estado novo no arquivo de respostas. Hoje essa pessoa refaz as perguntas e escolhe um objetivo.
 - **Débitos criados:** `SettingsSheet` mantém as duas versões até a flag `home` sair.
 - **Pendências:** em aparelho: sair e apagar com uma Conta Apple de verdade e VoiceOver com voz. Próximo: fatia 6.
+
+## 2027-01-01 — Fatia 6 (Sobre)
+
+- **Branch:** `feat/about-screen`
+- **O que foi feito:** "Sobre" abre por Minha conta, que já mostra a versão na linha.
+  - Versão e build lidos do próprio app. A versão do projeto passou de 0.1.0 para **1.0.0**, como o dono pediu.
+  - Os números: aviso de que é estimativa e não substitui médico ou nutricionista, e quem faz cada parte da conta.
+  - Tabelas de alimentos: citações da USDA (FNDDS 2021-2023) e da TACO, com os termos e o link de cada uma.
+  - Privacidade da foto: o mesmo texto do pedido de permissão (Google, até 55 dias).
+  - Licenças: o app não tem biblioteca de terceiros. Conferido nos pacotes e em todos os `import`.
+  - Ajustes não repete mais nada disso: o envio de fotos ficou com um rodapé curto que aponta para Sobre.
+- **Termos conferidos na fonte oficial em 2027-01-01:** [USDA](https://fdc.nal.usda.gov/api-guide/), domínio público, CC0 1.0; [TACO, 4ª ed.](https://www.nepa.unicamp.br/arquivo/uploads/taco-4-edicao-ampliada-e-revisada/taco_4_edicao_ampliada_e_revisada/), página iii, "É permitida a reprodução parcial ou total desta obra, desde que citada a fonte".
+- **Política e contato:** um lugar só, `Config/Base.xcconfig` (`PRIVACY_POLICY_PAGE` e `SUPPORT_EMAIL`), os dois vazios. Sem valor válido, a linha não aparece. **Bloqueia TestFlight externo e loja.**
+- **Arquivos:** `AboutInfo` e `AboutSections` (novos), `SettingsSheet`, `PreferencesSections`, `PhotoSendSection`, `project.yml`, `Base.xcconfig`, textos, testes e roteiro.
+- **Testes (critério coberto):** `AboutTests`: "Versão real", "Fontes, sem internet" (citações dentro do app), "Política ou contato não definidos", os dois links com valores de exemplo e os textos. `AccountScreenshots` (local) abre Sobre no app de verdade.
+- **Resultado:** 822 testes do app: 816 passaram e 6 foram pulados, no simulador iOS 26.5. `swiftlint --strict` sem violações. Telas vistas no iPhone 17 e no SE, em pt-BR, em inglês e em AX5.
+- **Desvios do plano:** a checagem que reprova o envio sem política ou contato é um item manual do [checklist de entrega](05-entrega.md), porque ainda não há automação de envio.
+- **Débitos criados:** nenhum.
+- **Pendências:** endereço da política e e-mail de contato, do dono. Em aparelho: VoiceOver com voz.

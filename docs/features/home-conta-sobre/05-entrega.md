@@ -39,7 +39,8 @@ A 3 tem dois sentidos bem diferentes. **Voz do app** é a fala do resultado; sem
 - [ ] **Erro, vazio e offline.** Cobertos por teste e vistos em parte no simulador. Falta o aparelho.
 - [ ] **Acessibilidade.** Texto grande visto no simulador, com exceções anotadas no [04-dev.md](04-dev.md). VoiceOver nunca foi testado.
 - [x] **Privacy Manifest e permissões.** Nada novo: nenhuma permissão, SDK ou envio de dados.
-- [ ] **Versão e build.** Hoje `0.1.0 (1)`, nunca enviado. Cada envio pede um número de build maior.
+- [ ] **Versão e build.** Hoje `1.0.0 (1)`, nunca enviado. Cada envio pede um número de build maior.
+- [ ] **Política e contato.** Preencher `PRIVACY_POLICY_PAGE` e `SUPPORT_EMAIL` em `Config/Base.xcconfig`. Vazios, **não enviar** ao TestFlight externo nem à loja: as linhas não aparecem em Sobre.
 - [ ] **Riscos de revisão da Apple.** Levantados [abaixo](#revisão-da-app-store); faltam política, contato e nutricionista.
 
 ## Roteiro de teste no iPhone

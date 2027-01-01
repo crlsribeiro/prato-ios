@@ -26,5 +26,13 @@ final class AccountScreenshots: XCTestCase {
 
         estimate.openPreferences()
         estimate.save("ajustes")
+        estimate.app.navigationBars.buttons.firstMatch.tap()
+        estimate.tap("Sobre")
+        estimate.check("Versão 1.0.0 (1)")
+        estimate.save("sobre")
+        estimate.app.swipeUp()
+        estimate.save("sobre-fim")
+        XCTAssertFalse(estimate.app.buttons["Política de privacidade"].exists)
+        XCTAssertFalse(estimate.app.buttons["Falar com o Prato"].exists)
     }
 }
