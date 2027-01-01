@@ -174,6 +174,16 @@ enum GoalFormat {
     static func liters(_ milliliters: Int, locale: Locale) -> String {
         (Double(milliliters) / 1000).formatted(.number.precision(.fractionLength(1)).locale(locale))
     }
+
+    /// Always with one decimal: "25,0".
+    static func bmi(_ bmi: BodyMassIndex, locale: Locale) -> String {
+        (Double(bmi.tenths) / 10).formatted(.number.precision(.fractionLength(1)).locale(locale))
+    }
+
+    /// As the person types it: "68" or "68,1".
+    static func weight(tenths: Int, locale: Locale) -> String {
+        (Double(tenths) / 10).formatted(.number.precision(.fractionLength(0 ... 1)).locale(locale))
+    }
 }
 
 /// Nothing was saved: try again, or go on without the new goal.

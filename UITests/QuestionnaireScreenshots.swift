@@ -33,6 +33,7 @@ final class QuestionnaireScreenshots: XCTestCase {
         estimate.openSettingsFromHome()
         estimate.show("Refazer respostas")
         estimate.check("cerca de 1.650 kcal e 1,6 L")
+        estimate.openPreferences()
         checkCounters(seen: 1, completed: 1, skipped: 0)
         estimate.save("04-diagnostico")
     }
@@ -50,6 +51,7 @@ final class QuestionnaireScreenshots: XCTestCase {
         XCTAssertFalse(app.staticTexts["O que você busca?"].exists)
         estimate.openSettingsFromHome()
         estimate.show("Calcular minha estimativa")
+        estimate.openPreferences()
         checkCounters(seen: 1, completed: 0, skipped: 1)
     }
 
@@ -95,6 +97,7 @@ final class QuestionnaireScreenshots: XCTestCase {
         waitForHome()
         // The day of the meal is the day of the photo, which in the simulator is years ago: the count shows it.
         estimate.openSettingsFromHome()
+        estimate.openPreferences()
         checkRow("Refeições com peso", 1)
         estimate.save("09-refeicoes-continuam")
     }

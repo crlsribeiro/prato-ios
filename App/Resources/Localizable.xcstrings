@@ -1,6 +1,46 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "account.data.age %lld" : {
+      "comment" : "My Account: age, always 18 or more",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "%lld years" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "%lld anos" } }
+      }
+    },
+    "account.data.footer" : {
+      "comment" : "My Account: below the answers of the questionnaire",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "This data stays only on this iPhone. To change it, tap “Answer Again”." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Esses dados ficam só neste iPhone. Para mudar algum, toque em “Refazer respostas”." } }
+      }
+    },
+    "account.data.height %lld" : {
+      "comment" : "My Account: height in centimeters",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "%lld cm" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "%lld cm" } }
+      }
+    },
+    "account.data.title" : {
+      "comment" : "My Account: header of the answers of the questionnaire",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "My Data" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Meus dados" } }
+      }
+    },
+    "account.data.weight %@" : {
+      "comment" : "My Account: weight in kilograms",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "%@ kg" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "%@ kg" } }
+      }
+    },
     "account.delete" : {
       "comment" : "Settings > Account: button that deletes the account",
       "extractionState" : "manual",
@@ -337,6 +377,14 @@
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Conta Apple" } }
       }
     },
+    "account.objective" : {
+      "comment" : "My Account: what the person is looking for",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Goal" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Objetivo" } }
+      }
+    },
     "account.revoked.body" : {
       "comment" : "Card when the access was removed in the Apple Account (RN13)",
       "extractionState" : "manual",
@@ -351,6 +399,22 @@
       "localizations" : {
         "en" : { "stringUnit" : { "state" : "translated", "value" : "You were signed out." } },
         "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Sua sessão foi encerrada." } }
+      }
+    },
+    "account.routine" : {
+      "comment" : "My Account: how much the person moves",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Routine" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Rotina" } }
+      }
+    },
+    "account.screen.title" : {
+      "comment" : "Title of the account screen, and the person in the home that opens it",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "My Account" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Minha conta" } }
       }
     },
     "account.signOut" : {

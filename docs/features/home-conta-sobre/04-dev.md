@@ -335,3 +335,24 @@ Uma entrada por PR da quebra técnica da arquitetura. Cada PR = uma branch = um 
 - **Desvios do plano:** com Reduzir Movimento, a lista ainda desliza um pouco quando o título muda de altura. É a animação da lista do sistema.
 - **Débitos criados:** nenhum.
 - **Pendências:** em aparelho: fluidez, haptic, câmera de verdade e VoiceOver. iOS 18. Próximo: Pilar 5 das fatias 1 a 4, ou fatia 5.
+
+## 2027-01-01 — Fatia 5 (Minha conta)
+
+- **Branch:** `feat/account-screen`
+- **O que foi feito:** com `home` ligada, o avatar da home abre "Minha conta". Com `home` desligada, os Ajustes continuam como antes.
+  - Topo: nome e "Usando Iniciar sessão com a Apple", ou o botão de entrar para quem está sem conta.
+  - Minha estimativa: objetivo, calorias e água por dia, IMC, "Refazer respostas" e "Como calculamos".
+  - Meus dados: peso, altura, idade de hoje, sexo e rotina, com "Apagar meus dados". Sem respostas, aparece só "Calcular minha estimativa".
+  - Sair e Apagar conta no fim, só com sessão e sempre com confirmação. Sair fecha a tela e volta para o login, como antes.
+  - Ajustes vira uma linha: falar resultado, envio de fotos, Apple Saúde e, em Dev e QA, Diagnóstico. Não repete a conta nem a estimativa.
+- **Arquivos:** `AccountExitButtons` e `PreferencesSections` (novos), `SettingsSheet`, `AccountSection`, `EstimateSection`, `BMICard`, `ResultScreen`, `HomeHeader`, textos, testes e roteiros.
+- **Testes (critério coberto):** `AccountScreenTests`: "Ver e mudar meus dados" (68 para 68,1 kg dá 1.550 kcal), "Sem meta", "Sair" e sair com falha, "Apagar meus dados", a flag e os textos. As exclusões e a volta ao login continuam nos testes que já existiam. `AccountScreenshots` (local) percorre a tela sem conta.
+- **Resultado:** 815 testes do app: 809 passaram e 6 foram pulados, no simulador iOS 26.5. `swiftlint --strict` sem violações. Tela vista no iPhone 17 em pt-BR, em inglês e em AX5.
+- **Defeito encontrado na captura e corrigido aqui:** objetivo e sexo apareciam com a chave do texto.
+- **Desvios do plano:**
+  - Não há e-mail na tela: o app nunca pede o e-mail à Apple (PRD do login).
+  - Ajustes fica a um toque, e não na mesma lista da RN34, para a tela ficar curta como na imagem 08.
+  - "Mudar" refaz o questionário já preenchido; não há edição campo a campo.
+  - **Não entrou:** estimativa para quem só acompanha, sem virar meta. Pede um estado novo no arquivo de respostas. Hoje essa pessoa refaz as perguntas e escolhe um objetivo.
+- **Débitos criados:** `SettingsSheet` mantém as duas versões até a flag `home` sair.
+- **Pendências:** em aparelho: sair e apagar com uma Conta Apple de verdade e VoiceOver com voz. Próximo: fatia 6.

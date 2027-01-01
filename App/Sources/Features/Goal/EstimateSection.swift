@@ -75,10 +75,11 @@ final class EstimateSettings {
 
 extension QuestionnaireModel: Identifiable {}
 
-/// "Minha estimativa" in Settings, only with the `dailyGoal` flag on.
+/// "Minha estimativa", only with the `dailyGoal` flag on. In "Minha conta", also the answers behind it.
 struct EstimateSection: View {
     let book: GoalBook
     @Bindable var estimate: EstimateSettings
+    var showsAnswers = false
 
     @Environment(\.locale) private var locale
 
@@ -86,13 +87,49 @@ struct EstimateSection: View {
         EstimateContent(state: book.state, today: book.targets(on: .now))
     }
 
+    var answers: QuestionnaireAnswers? { showsAnswers ? book.savedAnswers : nil }
+
     var body: some View {
+        let answers = answers
         Section {
+            if let answers {
+                row("account.objective", Text(LocalizedStringKey(answers.objective.titleKey)))
+            }
             summary
-            ForEach(content.actions, id: \.self, content: button)
+            if let answers { bmiRow(BodyMassIndex(body: answers.body)) }
+            ForEach(content.actions.filter { $0 != .delete || answers == nil }, id: \.self, content: button)
         } header: {
             Text("goal.settings.title")
+        } footer: {
+            if answers != nil { Text("goal.result.estimate") }
         }
+        if let answers { answersSection(answers) }
+    }
+
+    /// With the age of today. Deleting is next to what it deletes.
+    private func answersSection(_ answers: QuestionnaireAnswers) -> some View {
+        Section {
+            row("goal.weight", Text(
+                "account.data.weight \(GoalFormat.weight(tenths: answers.body.weightTenths, locale: locale))"
+            ))
+            row("goal.height", Text("account.data.height \(answers.body.heightCm)"))
+            row("goal.age", Text("account.data.age \(answers.body.age)"))
+            row("goal.sex", Text(LocalizedStringKey(answers.body.sex.titleKey)))
+            row("account.routine", Text(LocalizedStringKey(answers.activity.titleKey)))
+            deleteButton
+        } header: {
+            Text("account.data.title")
+        } footer: {
+            Text("account.data.footer")
+        }
+    }
+
+    private func bmiRow(_ bmi: BodyMassIndex) -> some View {
+        row("bmi.title", Text("bmi.value \(GoalFormat.bmi(bmi, locale: locale)) \(bmi.category.name)"))
+    }
+
+    private func row(_ title: LocalizedStringKey, _ value: Text) -> some View {
+        ValueRow(title: Text(title), value: value)
     }
 
     @ViewBuilder
@@ -164,6 +201,15 @@ struct EstimateSection: View {
     private func delete() {
         Task { estimate.delete(book) }
     }
+}
+
+/// The same names as in the questionnaire.
+extension GoalObjective {
+    var titleKey: String { "goal.objective.\(rawValue)" }
+}
+
+extension BiologicalSex {
+    var titleKey: String { "goal.sex.\(rawValue)" }
 }
 
 extension View {
