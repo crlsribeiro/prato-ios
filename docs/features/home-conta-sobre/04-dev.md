@@ -347,6 +347,7 @@ Uma entrada por PR da quebra técnica da arquitetura. Cada PR = uma branch = um 
   - Ajustes vira uma linha: falar resultado, envio de fotos, Apple Saúde e, em Dev e QA, Diagnóstico. Não repete a conta nem a estimativa.
 - **Arquivos:** `AccountExitButtons` e `PreferencesSections` (novos), `SettingsSheet`, `AccountSection`, `EstimateSection`, `BMICard`, `ResultScreen`, `HomeHeader`, textos, testes e roteiros.
 - **Testes (critério coberto):** `AccountScreenTests`: "Ver e mudar meus dados" (68 para 68,1 kg dá 1.550 kcal), "Sem meta", "Sair" e sair com falha, "Apagar meus dados", a flag e os textos. As exclusões e a volta ao login continuam nos testes que já existiam. `AccountScreenshots` (local) percorre a tela sem conta.
+- **Resultado:** 815 testes do app: 809 passaram e 6 foram pulados, no simulador iOS 26.5. `swiftlint --strict` sem violações. Tela vista no iPhone 17 em pt-BR, em inglês e em AX5.
 - **Defeito encontrado na captura e corrigido aqui:** objetivo e sexo apareciam com a chave do texto.
 - **Desvios do plano:**
   - Não há e-mail na tela: o app nunca pede o e-mail à Apple (PRD do login).
