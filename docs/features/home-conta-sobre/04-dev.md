@@ -338,7 +338,7 @@ Uma entrada por PR da quebra técnica da arquitetura. Cada PR = uma branch = um 
 
 ## 2027-01-01 — Fatia 5 (Minha conta)
 
-- **Branch:** `feat/account-screen`
+- **Branch / PR:** `feat/account-screen` · PR #108 · CI verde · mergeado (squash)
 - **O que foi feito:** com `home` ligada, o avatar da home abre "Minha conta". Com `home` desligada, os Ajustes continuam como antes.
   - Topo: nome e "Usando Iniciar sessão com a Apple", ou o botão de entrar para quem está sem conta.
   - Minha estimativa: objetivo, calorias e água por dia, IMC, "Refazer respostas" e "Como calculamos".
