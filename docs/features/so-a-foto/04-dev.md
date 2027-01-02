@@ -113,3 +113,10 @@ O PR 1 da decisão passou do tamanho combinado e virou dois: **1a** (Core e tabe
 ## 2027-01-01 — Ajustes: o texto da foto foi para Sobre
 
 - Com `home` ligada, o texto completo do envio (Google, até 55 dias) fica em "Sobre". Em Ajustes, a permissão tem um rodapé curto que aponta para lá. O pedido antes do primeiro envio não mudou. Detalhes no [04-dev.md da conta](../home-conta-sobre/04-dev.md).
+
+## 2027-01-02 — Servidor com o Gemini 3.8 Flash
+
+- **Branch:** `feat/server-stronger-model`
+- **O que foi feito:** o servidor usa `gemini-3.8-flash` no lugar de `gemini-3.5-flash-lite`. O nível de raciocínio virou configuração (`THINKING_LEVEL`), porque este modelo recusa `minimal`. Os preços mudaram junto. O teto de US$ 1 por dia é o mesmo.
+- **Testes:** configuração publicada e pedido enviado ao Gemini. 69 testes do servidor passando.
+- **Não testado:** Gemini real, acerto e tempo de resposta.

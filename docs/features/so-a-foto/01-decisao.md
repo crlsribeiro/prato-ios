@@ -54,7 +54,7 @@ Resposta:
 Um arquivo só, `food-table.json`, usado pelo app e pelo servidor: cerca de 250 alimentos e bebidas do FNDDS (USDA, domínio público) mais os 30 da TACO, com `id` estável, nome em pt-BR e en, e valores por 100 g. Um script no repositório gera o arquivo a partir da fonte oficial, para os números poderem ser conferidos.
 
 ## Servidor
-Cloudflare Workers. Serviço: Gemini 3.5 Flash-Lite, só em conta paga; o modelo é configuração. Limites: 20 fotos por aparelho por dia e US$ 1 por dia no total, também configuráveis. Foto só na memória, sem log de conteúdo. Sem App Attest funcionando, não se publica.
+Cloudflare Workers. Serviço: Gemini 3.8 Flash, só em conta paga; o modelo é configuração. Começou como 3.5 Flash-Lite e mudou em 02/01/2027, porque o dono preferiu começar com um modelo mais forte. O acerto dos dois com fotos reais ainda não foi medido. Limites: 20 fotos por aparelho por dia e US$ 1 por dia no total, também configuráveis. Foto só na memória, sem log de conteúdo. Sem App Attest funcionando, não se publica.
 
 ## Entregas
 | PR | Conteúdo | Depende de |

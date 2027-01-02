@@ -5,6 +5,7 @@ import type { Ledger } from "./ledger.ts";
 export interface Env {
   LEDGER: DurableObjectNamespace<Ledger>;
   MODEL: string;
+  THINKING_LEVEL: string;
   INPUT_USD_PER_MILLION_TOKENS: string;
   OUTPUT_USD_PER_MILLION_TOKENS: string;
   DAILY_PHOTOS_PER_DEVICE: string;
@@ -39,10 +40,11 @@ export function attestedApps(env: Env): AttestedApp[] {
 }
 
 export function makeGemini(env: Env): GeminiProvider {
-  if (!env.PROVIDER_KEY || !env.MODEL) throw new Error("invalid setting");
+  if (!env.PROVIDER_KEY || !env.MODEL || !env.THINKING_LEVEL) throw new Error("invalid setting");
   return new GeminiProvider({
     key: env.PROVIDER_KEY,
     model: env.MODEL,
+    thinkingLevel: env.THINKING_LEVEL,
     inputPrice: numberFrom(env.INPUT_USD_PER_MILLION_TOKENS, isPrice),
     outputPrice: numberFrom(env.OUTPUT_USD_PER_MILLION_TOKENS, isPrice),
   });
