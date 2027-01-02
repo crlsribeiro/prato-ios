@@ -323,7 +323,15 @@ describe("published configuration", () => {
       "INPUT_USD_PER_MILLION_TOKENS",
       "MODEL",
       "OUTPUT_USD_PER_MILLION_TOKENS",
+      "THINKING_LEVEL",
     ]);
+    // The price follows the model: a wrong one breaks the daily budget.
+    expect(config.vars).toMatchObject({
+      MODEL: "gemini-3.8-flash",
+      THINKING_LEVEL: "low",
+      INPUT_USD_PER_MILLION_TOKENS: "1.50",
+      OUTPUT_USD_PER_MILLION_TOKENS: "7.50",
+    });
   });
 
   it("refuses at the real entry point, whatever settings someone adds", async () => {

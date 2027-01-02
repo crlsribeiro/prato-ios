@@ -20,9 +20,10 @@
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Ledger"] }],
   // Secrets are never here: PROVIDER_KEY and APPLE_TEAM_ID live only in Cloudflare.
   "vars": {
-    "MODEL": "gemini-3.5-flash-lite",
-    "INPUT_USD_PER_MILLION_TOKENS": "0.30",
-    "OUTPUT_USD_PER_MILLION_TOKENS": "2.50",
+    "MODEL": "gemini-3.8-flash",
+    "THINKING_LEVEL": "low",
+    "INPUT_USD_PER_MILLION_TOKENS": "1.50",
+    "OUTPUT_USD_PER_MILLION_TOKENS": "7.50",
     "DAILY_PHOTOS_PER_DEVICE": "20",
     "DAILY_BUDGET_USD": "1",
     // Only the Dev app sends photos for now. Add the other apps when their flag is on.

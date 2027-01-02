@@ -63,6 +63,8 @@ const foodList = ["Food list, as id|name:", ...foods.map((food) => `${food.id}|$
 interface GeminiOptions {
   key: string;
   model: string;
+  /** Each model accepts its own levels: 3.8 Flash refuses "minimal". */
+  thinkingLevel: string;
   /** Dollars per million tokens, which is the same as millionths of a dollar per token. */
   inputPrice: number;
   outputPrice: number;
@@ -107,7 +109,7 @@ export class GeminiProvider implements PlateProvider {
       model: this.options.model,
       store: false,
       system_instruction: instructions,
-      generation_config: { thinking_level: "minimal", max_output_tokens: maxOutputTokens },
+      generation_config: { thinking_level: this.options.thinkingLevel, max_output_tokens: maxOutputTokens },
       response_format: { type: "text", mime_type: "application/json", schema },
       input: [
         { type: "text", text: foodList },

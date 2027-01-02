@@ -38,11 +38,11 @@ No app (`App/Sources/Services/Analysis/`):
 |---|---|---|
 | Fotos por aparelho por dia | 20 | `DAILY_PHOTOS_PER_DEVICE` |
 | Gasto total por dia | US$ 1 | `DAILY_BUDGET_USD` |
-| Modelo e preços | Gemini 3.5 Flash-Lite, US$ 0,30 e US$ 2,50 por milhão de tokens | `MODEL`, `INPUT_USD_PER_MILLION_TOKENS`, `OUTPUT_USD_PER_MILLION_TOKENS` |
+| Modelo, raciocínio e preços | Gemini 3.8 Flash, `low`, [US$ 1,50 e US$ 7,50 por milhão de tokens](https://aistudio.google.com/docs/models/gemini-3.8-flash) | `MODEL`, `THINKING_LEVEL`, `INPUT_USD_PER_MILLION_TOKENS`, `OUTPUT_USD_PER_MILLION_TOKENS` |
 | Espera pelo Gemini | 15 s | código |
 | Tamanho do pedido | 1,5 MB | código |
 
-- Os quatro primeiros ficam em `server/wrangler.jsonc`. **Quem trocar o modelo precisa trocar os preços**, senão o teto fica errado.
+- Os quatro primeiros ficam em `server/wrangler.jsonc`. **Quem trocar o modelo precisa trocar os preços**, senão o teto fica errado, e conferir o nível de raciocínio: o 3.8 Flash recusa `minimal`. Para voltar ao mais barato: `gemini-3.5-flash-lite`, `minimal`, `0.30` e `2.50`.
 - O dia vira à meia-noite UTC: 19h ou 20h em Nova York, 21h em Brasília.
 - Toda tentativa aceita conta nas 20, mesmo que o Gemini falhe.
 - Se o Gemini demorar demais ou a conexão cair, a reserva inteira continua gasta, porque não dá para saber se houve cobrança.
