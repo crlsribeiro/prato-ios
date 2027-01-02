@@ -18,6 +18,7 @@ function provider(reply: () => Response) {
   const gemini = new GeminiProvider({
     key: "test-only",
     model: "some-model",
+    thinkingLevel: "low",
     inputPrice: 0.3,
     outputPrice: 2.5,
     fetch: async (input, init) => {
@@ -40,6 +41,7 @@ describe("Gemini", () => {
     expect(request.headers.get("x-goog-api-key")).toBe("test-only");
     const body = (await request.json()) as Record<string, any>;
     expect(body.model).toBe("some-model");
+    expect(body.generation_config.thinking_level).toBe("low");
     expect(body.store).toBe(false);
     expect(body.response_format).toMatchObject({ type: "text", mime_type: "application/json" });
     expect(body.input.at(-1)).toMatchObject({ type: "image", mime_type: "image/jpeg", data: photo.image });
